@@ -4,7 +4,26 @@
   var ACCESS_KEY = '0a445442-6022-4f68-a6e0-ef4ffae840a6'; // public key, safe in browser code
   // Google Ads conversion label for booking requests (fill in from Google Ads > Goals > Conversions)
   var ADS_SEND_TO = window.SOCI_ADS_SEND_TO || '';
+  var LOADED = Date.now();
+  // Booking checks: we only cater in North Carolina, and we need a real guest count and time to quote.
+  var NC = /\bnorth\s+carolina\b|,\s*nc\b|\bnc\s*2[78]\d{3}\b|\b2[78]\d{3}\b/i;
+  var OTHER_STATE = /,\s*(?!nc\b)(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy|dc)\b\s*\d{0,5}|\b(new york|nyc|brooklyn|manhattan|california|florida|texas|south carolina|virginia|georgia|tennessee)\b/i;
+  var JUNK = /^\s*(n\/?a|na|none|tbd|tba|unknown|idk|\?+|-+|\.+|x+|test)\s*$/i;
+  var SPAMMY = /\b(funding|financing|loans?|capital|investors?|backing|merchant cash|business credit|line of credit|grant money|synergy|seo|search engine|rank(ing)? (on|in) google|web ?design|website (design|redesign|development)|marketing (services|agency)|lead generation|more leads|social media management|app development|virtual assistant|bookkeeping services|crypto|bitcoin)\b|right person to (talk|speak)|who('?s| is) the (right|best) person|decision maker|business owner\?/i;
+  function checkBooking(form, d) {
+    var f = function (n) { return form.querySelector('[name="' + n + '"]'); };
+    var g = String(d['How many guests will be eating pizza?'] || ''), gn = (g.match(/\d+/) || [])[0];
+    if (!gn || JUNK.test(g) || +gn < 5 || +gn > 2000) return [f('How many guests will be eating pizza?'), 'Please enter how many guests you expect, as a number (an estimate like 80 is fine).'];
+    var t = String(d['Service time'] || '');
+    if (JUNK.test(t) || !/\d|noon|morning|afternoon|evening|lunch|dinner|brunch|night|midday/i.test(t)) return [f('Service time'), 'Please enter an approximate service time, for example 6–8pm.'];
+    var loc = String(d['Event location'] || '');
+    if (JUNK.test(loc) || loc.trim().length < 6) return [f('Event location'), 'Please enter the event address or venue, including the city.'];
+    if (OTHER_STATE.test(loc) && !NC.test(loc)) return [f('Event location'), 'Sorry, we only cater events in North Carolina.'];
+    if (!NC.test(loc)) return [f('Event location'), 'Please pick your venue from the list, or add the city and "NC". We only cater events in North Carolina.'];
+    return null;
+  }
   document.querySelectorAll('form[data-form]').forEach(function (form) {
+    form.addEventListener('input', function (e) { if (e.target.setCustomValidity) e.target.setCustomValidity(''); var st = form.querySelector('.form-status'); if (st) st.textContent = ''; });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = form.querySelector('button[type=submit]');
@@ -25,12 +44,24 @@
       });
       if (data.botcheck) return; // spam bot filled the hidden field
       delete data.botcheck;
+      var spam = false;
+      if (form.getAttribute('data-form') === 'booking') {
+        var bad = checkBooking(form, data);
+        if (bad) {
+          status.textContent = bad[1];
+          if (bad[0]) { bad[0].setCustomValidity(bad[1]); bad[0].reportValidity(); bad[0].focus(); }
+          return;
+        }
+        // sales pitches (funding, SEO, "who's the right person…") and forms filled in seconds still arrive, but flagged and kept out of the leads
+        spam = SPAMMY.test(String(data["Anything else you'd like to share?"] || '')) || (Date.now() - LOADED) < 6000;
+      }
       // where they came from (first visit), saved by the site header script
       try {
         var s = JSON.parse(localStorage.getItem('soci_src') || 'null');
         if (s) { data['Source (auto-detected)'] = s.src; data['First page visited'] = s.landing; }
       } catch (e) {}
       data = (form.getAttribute('data-form') === 'booking') ? bookingEmail(data) : buildEmail(data);
+      if (spam) data.subject = 'Possible spam from the website (not a booking)';
       data.access_key = ACCESS_KEY;
       if (data.Email) data.replyto = data.Email;
       btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…';
@@ -123,7 +154,7 @@
       timer = setTimeout(function () {
         fetch('https://api.mapbox.com/search/searchbox/v1/suggest?q=' + encodeURIComponent(q) + '&language=en&country=us&limit=5&types=address,poi,place&proximity=-78.9,35.8&session_token=' + session + '&access_token=' + MAPBOX)
           .then(function (r) { return r.json(); })
-          .then(function (j) { items = (j.suggestions || []).map(function (s) { return { id: s.mapbox_id, name: s.name, full: s.full_address || s.place_formatted || '' }; }); active = -1; render(); })
+          .then(function (j) { items = (j.suggestions || []).map(function (s) { return { id: s.mapbox_id, name: s.name, full: s.full_address || s.place_formatted || '' }; }).filter(function (it) { return /north carolina/i.test(it.full) || /north carolina/i.test(it.name); }); active = -1; render(); })
           .catch(function () {});
       }, 250);
     });
