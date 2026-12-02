@@ -14,8 +14,16 @@
     var f = function (n) { return form.querySelector('[name="' + n + '"]'); };
     var g = String(d['How many guests will be eating pizza?'] || ''), gn = (g.match(/\d+/) || [])[0];
     if (!gn || JUNK.test(g) || +gn < 5 || +gn > 2000) return [f('How many guests will be eating pizza?'), 'Please enter how many guests you expect, as a number (an estimate like 80 is fine).'];
-    var t = String(d['Service time'] || '');
-    if (JUNK.test(t) || !/\d|noon|morning|afternoon|evening|lunch|dinner|brunch|night|midday/i.test(t)) return [f('Service time'), 'Please enter an approximate service time, for example 6–8pm.'];
+    var ts = form.querySelector('[name="time_start"]');
+    if (ts) {
+      var te = form.querySelector('[name="time_end"]');
+      if (!ts.value) return [ts, 'Please pick a start time (your best guess is fine).'];
+      if (!te.value) return [te, 'Please pick an end time (your best guess is fine).'];
+      if (te.selectedIndex <= ts.selectedIndex) return [te, 'The end time needs to be after the start time.'];
+    } else {
+      var t = String(d['Service time'] || '');
+      if (JUNK.test(t) || !/\d|noon|morning|afternoon|evening|lunch|dinner|brunch|night|midday/i.test(t)) return [f('Service time'), 'Please enter an approximate service time, for example 6–8pm.'];
+    }
     var loc = String(d['Event location'] || '');
     if (JUNK.test(loc) || loc.trim().length < 6) return [f('Event location'), 'Please enter the event address or venue, including the city.'];
     if (OTHER_STATE.test(loc) && !NC.test(loc)) return [f('Event location'), 'Sorry, we only cater events in North Carolina.'];
@@ -33,6 +41,8 @@
       new FormData(form).forEach(function (v, k) {
         if (data[k]) data[k] += ', ' + v; else data[k] = v;
       });
+      // start + end pickers become one line, e.g. "6:00 PM – 8:00 PM"
+      if (data.time_start || data.time_end) { data['Service time'] = (data.time_start && data.time_end) ? data.time_start + ' – ' + data.time_end : ''; delete data.time_start; delete data.time_end; }
       // "Other" text boxes replace the word "Other"
       form.querySelectorAll('[data-other-for]').forEach(function (inp) {
         var key = inp.getAttribute('data-other-for');
@@ -176,5 +186,9 @@
 (function () {
   var t = new Date(), iso = function (d) { return d.toISOString().slice(0, 10); };
   var max = new Date(t); max.setFullYear(t.getFullYear() + 5);
-  document.querySelectorAll('form[data-form] input[type=date]').forEach(function (d) { d.min = iso(t); d.max = iso(max); });
+  document.querySelectorAll('form[data-form] input[type=date]').forEach(function (d) {
+    d.min = iso(t); d.max = iso(max);
+    var w = d.closest('.datew'), sync = function () { if (w) w.classList.toggle('has', !!d.value); };
+    d.addEventListener('input', sync); d.addEventListener('change', sync); sync();
+  });
 })();

@@ -11,8 +11,19 @@ const nav = [
   ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'], ['Pricing', '/pricing'],
   ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
 ];
-const ldWebsite = { url: 'https://www.socipizza.com', name: 'Soci Pizza', description: '', image: 'https://www.socipizza.com' + img.logo, '@context': 'http://schema.org', '@type': 'WebSite' };
-const ldBusiness = { address: '', image: 'https://www.socipizza.com/images/localbusiness-image.webp', openingHours: '', '@context': 'http://schema.org', '@type': 'LocalBusiness' };
+const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh-Durham, Charlotte and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
+// Business facts for Google (service-area business: no street address, like the Business Profile)
+const ldBusiness = {
+  '@context': 'https://schema.org', '@type': ['FoodEstablishment', 'LocalBusiness'], '@id': 'https://www.socipizza.com/#business',
+  name: 'Soci Pizza', url: 'https://www.socipizza.com', telephone: '+1-667-290-4315', email: 'book@socipizza.com',
+  description: 'Neapolitan pizza truck catering for weddings, rehearsal dinners, private parties and corporate events, served from a vintage Italian Piaggio Ape pizza truck or a pop-up tent.',
+  logo: 'https://www.socipizza.com' + img.logo,
+  image: ['https://www.socipizza.com/images/soci-pizza-truck-catering-raleigh-durham-nc.webp', 'https://www.socipizza.com/images/localbusiness-image.webp'],
+  servesCuisine: ['Pizza', 'Italian'], priceRange: '$$', currenciesAccepted: 'USD',
+  address: { '@type': 'PostalAddress', addressLocality: 'Pittsboro', addressRegion: 'NC', postalCode: '27312', addressCountry: 'US' },
+  areaServed: ['Raleigh', 'Durham', 'Chapel Hill', 'Cary', 'Pittsboro', 'Apex', 'Carrboro', 'Hillsborough', 'Wake Forest', 'Charlotte'].map((n) => ({ '@type': 'City', name: n + ', NC' })).concat([{ '@type': 'State', name: 'North Carolina' }]),
+  sameAs: ['https://www.instagram.com/socipizza', 'https://www.facebook.com/socipizza', 'https://www.youtube.com/@socipizza', 'https://www.tiktok.com/@socipizza']
+};
 ---
 <!doctype html>
 <html lang="en-US">
