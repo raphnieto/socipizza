@@ -5,9 +5,9 @@
   // Google Ads conversion label for booking requests (fill in from Google Ads > Goals > Conversions)
   var ADS_SEND_TO = window.SOCI_ADS_SEND_TO || '';
   var LOADED = Date.now();
-  // Booking checks: we only cater in North Carolina, and we need a real guest count and time to quote.
+  // Booking checks: block only addresses that clearly end in another state (customers may live out of state but marry here), and we need a real guest count and time to quote.
   var NC = /\bnorth\s+carolina\b|,\s*nc\b|\bnc\s*2[78]\d{3}\b|\b2[78]\d{3}\b/i;
-  var OTHER_STATE = /,\s*(?!nc\b)(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy|dc)\b\s*\d{0,5}|\b(new york|nyc|brooklyn|manhattan|california|florida|texas|south carolina|virginia|georgia|tennessee)\b/i;
+  var OTHER_STATE = /,\s*(?!nc\b)(al|ak|az|ar|ca|co|ct|de|fl|ga|hi|id|il|in|ia|ks|ky|la|me|md|ma|mi|mn|ms|mo|mt|ne|nv|nh|nj|nm|ny|nd|oh|ok|or|pa|ri|sc|sd|tn|tx|ut|vt|va|wa|wv|wi|wy|dc)\s*(\d{5})?\s*(,\s*(usa|us|united states))?\s*$|,\s*(new york|california|florida|texas|south carolina|virginia|georgia|tennessee|new jersey|pennsylvania|maryland)\s*(\d{5})?\s*(,\s*(usa|us|united states))?\s*$/i;
   var JUNK = /^\s*(n\/?a|na|none|tbd|tba|unknown|idk|\?+|-+|\.+|x+|test)\s*$/i;
   var SPAMMY = /\b(funding|financing|loans?|capital|investors?|backing|merchant cash|business credit|line of credit|grant money|synergy|seo|search engine|rank(ing)? (on|in) google|web ?design|website (design|redesign|development)|marketing (services|agency)|lead generation|more leads|social media management|app development|virtual assistant|bookkeeping services|crypto|bitcoin)\b|right person to (talk|speak)|who('?s| is) the (right|best) person|decision maker|business owner\?/i;
   function checkBooking(form, d) {
@@ -19,7 +19,6 @@
     var loc = String(d['Event location'] || '');
     if (JUNK.test(loc) || loc.trim().length < 6) return [f('Event location'), 'Please enter the event address or venue, including the city.'];
     if (OTHER_STATE.test(loc) && !NC.test(loc)) return [f('Event location'), 'Sorry, we only cater events in North Carolina.'];
-    if (!NC.test(loc)) return [f('Event location'), 'Please pick your venue from the list, or add the city and "NC". We only cater events in North Carolina.'];
     return null;
   }
   document.querySelectorAll('form[data-form]').forEach(function (form) {
