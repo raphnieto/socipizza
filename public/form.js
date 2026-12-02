@@ -22,6 +22,8 @@
     return null;
   }
   document.querySelectorAll('form[data-form]').forEach(function (form) {
+    var started = false;
+    form.addEventListener('focusin', function () { if (!started && window.gtag) { started = true; gtag('event', 'form_start', { form: form.getAttribute('data-form') }); } });
     form.addEventListener('input', function (e) { if (e.target.setCustomValidity) e.target.setCustomValidity(''); var st = form.querySelector('.form-status'); if (st) st.textContent = ''; });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -47,6 +49,7 @@
       if (form.getAttribute('data-form') === 'booking') {
         var bad = checkBooking(form, data);
         if (bad) {
+          if (window.gtag) gtag('event', 'form_blocked', { form: 'booking', reason: bad[1].slice(0, 90) });
           status.textContent = bad[1];
           if (bad[0]) { bad[0].setCustomValidity(bad[1]); bad[0].reportValidity(); bad[0].focus(); }
           return;
@@ -82,7 +85,8 @@
             gtag('event', evName, { form: kind });
           }
         })
-        .catch(function () {
+        .catch(function (err) {
+          if (window.gtag) gtag('event', 'form_error', { form: form.getAttribute('data-form'), message: String(err && err.message || err).slice(0, 90) });
           btn.disabled = false; btn.textContent = btn.dataset.label;
           status.textContent = 'Sorry, something went wrong. Please email book@socipizza.com or call (667) 290-4315.';
         });
