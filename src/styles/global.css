@@ -145,3 +145,13 @@ p { margin: 0 0 1em; }
 }
 .dd-btn { line-height: inherit; display: inline-flex; align-items: center; gap: 4px; }
 .main-nav > a, .dd { line-height: 1; }
+
+/* Floating "dates filling fast" banner, shown after the hero */
+.float-cta { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 14px; background: var(--white); border-radius: 14px; padding: 12px 12px 12px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.16); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.float-cta.on { opacity: 1; transform: none; pointer-events: auto; }
+.float-cta p { margin: 0; font-weight: 600; font-size: 15px; }
+.float-cta .btn-sm { min-height: 40px; font-size: 13px; }
+@media (max-width: 767px) {
+  .float-cta { left: 0; right: 0; bottom: 0; border-radius: 14px 14px 0 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); justify-content: space-between; }
+  .float-cta p { font-size: 14px; }
+}

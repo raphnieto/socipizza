@@ -133,6 +133,22 @@ const ldBusiness = {
     <main id="page">
       <slot />
     </main>
+    <div class="float-cta" id="floatCta" aria-hidden="true">
+      <p>2027/28 dates filling fast</p>
+      <a href="/book-now" class="btn btn-sm">Book now</a>
+    </div>
+    <script is:inline>
+      (function () {
+        var el = document.getElementById('floatCta'); if (!el || location.pathname.indexOf('/book-now') === 0) return;
+        function check() {
+          var hero = document.querySelector('.hero');
+          var limit = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600;
+          var on = window.scrollY > limit - 80;
+          el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true');
+        }
+        window.addEventListener('scroll', check, { passive: true }); check();
+      })();
+    </script>
     <footer class="site-footer">
       <div class="wrap footer-grid">
         <div>
