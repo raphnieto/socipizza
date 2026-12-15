@@ -229,3 +229,12 @@ h4 { font-size: var(--fs-h4); }
 .m-more summary .chev { display: inline-block; margin-left: 4px; transition: transform .2s ease; }
 .m-more[open] summary .chev { transform: rotate(180deg); }
 .m-more-menu a { font-family: var(--font) !important; font-weight: 400 !important; font-size: var(--fs-body) !important; }
+/* Floating book bar: green pill, cream text, yellow button; floats with space on all sides */
+.float-cta { background: var(--green); border-radius: 999px; padding: 8px 8px 8px 22px; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+.float-cta p { color: var(--cream); font-weight: 500; }
+.float-cta .btn-sm { background: var(--yellow); color: var(--black); text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 15px; min-height: 44px; padding: 0 22px; border-radius: 999px; }
+@media (max-width: 767px) {
+  .float-cta { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); border-radius: 999px; padding: 6px 6px 6px 20px; }
+  .float-cta p { font-size: 15px; }
+  .float-cta .btn-sm { min-height: 44px; }
+}
