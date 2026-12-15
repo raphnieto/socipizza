@@ -225,3 +225,7 @@ h4 { font-size: var(--fs-h4); }
 .hdr-green .main-nav > a:not(.btn), .hdr-dark .main-nav > a:not(.btn), .hdr-green .m-nav > a, .hdr-dark .m-nav > a, .hdr-green .m-more summary, .hdr-dark .m-more summary { color: var(--white) !important; }
 /* Phones up to 440px (all iPhones): Menu goes inside More so the logo never touches the links */
 @media (max-width: 440px) { .m-nav .m-menu { display: none !important; } .m-menu-in { display: block !important; } .m-nav { gap: 14px; } }
+/* Mobile nav: 4 links max (Weddings, Parties, Pricing, More); Menu lives in More; clean chevron; dropdown matches nav weight */
+.m-more summary .chev { display: inline-block; margin-left: 4px; transition: transform .2s ease; }
+.m-more[open] summary .chev { transform: rotate(180deg); }
+.m-more-menu a { font-family: var(--font) !important; font-weight: 400 !important; font-size: var(--fs-body) !important; }
