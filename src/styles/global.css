@@ -238,3 +238,9 @@ h4 { font-size: var(--fs-h4); }
   .float-cta p { font-size: 15px; }
   .float-cta .btn-sm { min-height: 44px; }
 }
+/* Mobile floater: lifted clear of rounded screen corners and Chrome/Safari bottom bars */
+@media (max-width: 767px) {
+  .float-cta { left: 16px; right: 16px; bottom: max(22px, calc(env(safe-area-inset-bottom) + 14px)); padding: 5px 5px 5px 18px; }
+  .float-cta p { font-size: 14px; }
+  .float-cta .btn-sm { min-height: 42px; padding: 0 18px; font-size: 15px; }
+}
