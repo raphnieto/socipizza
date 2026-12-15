@@ -26,8 +26,8 @@ const faqs = [
     <div class="wrap hero-grid">
       <div class="hero-text">
         <Rating />
-        <h1><span class="red"><strong>Pizza food truck catering</strong></span><strong> for weddings &amp; parties in Raleigh &amp; NC</strong></h1>
-        <h4>Trusted with 200 guests at <a target="_blank" rel="noopener" href="https://www.lavenderoaks.farm">Lavender Oaks Farm</a>, <a target="_blank" rel="noopener" href="https://www.heightshousenc.com">Heights House</a> &amp; <a target="_blank" rel="noopener" href="https://www.wral.com/lifestyles/wral-lighting-towers-raleigh-durham-rocky-mount/">WRAL</a>. Serving Raleigh, Durham, Greensboro, Charlotte &amp; NC.</h4>
+        <h1>Pizza food truck catering for weddings &amp; parties in Raleigh &amp; NC</h1>
+        <p class="hero-sub">Trusted with 200 guests at <a target="_blank" rel="noopener" href="https://www.lavenderoaks.farm">Lavender Oaks Farm</a>, <a target="_blank" rel="noopener" href="https://www.heightshousenc.com">Heights House</a> &amp; <a target="_blank" rel="noopener" href="https://www.wral.com/lifestyles/wral-lighting-towers-raleigh-durham-rocky-mount/">WRAL</a>. Serving Raleigh, Durham, Greensboro, Charlotte &amp; NC.</p>
         <div class="hero-cta">
           <a href="/book-now" class="btn btn-lg">Book now</a>
           <p class="btn-note">Most events $1.5K–$3K+ · Tastings available</p>
@@ -80,14 +80,19 @@ const faqs = [
 </Base>
 
 <style>
-  .hero { padding: 3.4vw 0 8.7vw; }
-  .hero-grid { display: grid; grid-template-columns: 37.9vw 41.8vw; column-gap: 4.65vw; align-items: center; }
-  .hero h1 { margin-bottom: 0.35em; }
-  .hero h4 a { color: var(--black); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .hero-cta { display: flex; flex-direction: column; width: 22.5vw; margin-top: 10px; }
-  .hero-cta .btn { width: 100%; }
-  .hero-img img { width: 100%; height: calc(15vw + 428px); object-fit: cover; border-radius: 16px; }
-  .hero-cta .btn-note { text-align: center; white-space: nowrap; }
+  /* Hero: everything essential fits on the first screen */
+  .hero { padding: 0; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; column-gap: 64px; align-items: center; min-height: calc(100svh - 96px); padding: 32px 48px; max-width: 1440px; margin: 0 auto; }
+  .hero-text { max-width: 580px; }
+  .hero-text { font-family: var(--font); }
+  .hero :global(.rating) { font-family: var(--font); font-size: 15px; margin: 0 0 14px; }
+  .hero h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--black); font-size: clamp(40px, 3.9vw, 62px); line-height: 1.08; letter-spacing: -0.5px; margin: 0 0 22px; text-wrap: balance; }
+  .hero-sub { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; margin: 0 0 28px; max-width: 34em; }
+  .hero-sub a { color: var(--black); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .hero-cta { display: inline-flex; flex-direction: column; align-items: center; }
+  .hero-cta .btn { width: 300px; min-height: 56px; font-family: var(--font); font-weight: 700; font-size: 18px; letter-spacing: 0; padding: 0 1em; }
+  .hero-cta .btn-note { margin: 10px 0 0; font-size: 14px; white-space: nowrap; text-align: center; }
+  .hero-img img { width: 100%; height: min(calc(100svh - 96px - 64px), 640px); object-fit: cover; border-radius: 16px; display: block; }
 
   .intro { margin: 0 auto 5.2vw; }
   .events-intro h2 { max-width: 45.3vw; margin: 0 auto 0.3em; }
@@ -98,17 +103,17 @@ const faqs = [
   .event h3 { color: var(--green); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; font-weight: 700; margin-bottom: 0.9em; }
 
   @media (max-width: 767px) {
-    /* Live order on phones: rating, title, text, landscape photo, button, note */
-    .hero { padding: 28px 0 59px; }
-    .hero-grid { display: flex; flex-direction: column; align-items: stretch; }
+    /* Phones: rating, title, text, photo, button, note: all on the first screen */
+    .hero-grid { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 16px 16px 24px; }
     .hero-text { display: contents; }
-    .hero-text :global(.rating) { order: 1; margin-bottom: 7px; }
-    .hero h1 { order: 2; margin-bottom: 10px; }
-    .hero h4 { order: 3; margin-bottom: 10px; }
+    .hero :global(.rating) { order: 1; font-size: 13px; margin-bottom: 8px; }
+    .hero h1 { order: 2; font-size: 31px; line-height: 1.08; margin-bottom: 10px; }
+    .hero-sub { order: 3; font-size: 14.5px; line-height: 1.4; margin-bottom: 14px; }
     .hero-img { order: 4; }
-    .hero-img img { height: auto; aspect-ratio: 343 / 296; }
-    .hero-cta { order: 5; width: 100%; min-width: 0; margin-top: 44px; }
-    .hero-cta .btn-note { margin-top: 10px; }
+    .hero-img img { height: max(150px, calc(100svh - 64px - 400px)); object-position: 50% 15%; }
+    .hero-cta { order: 5; display: flex; width: 100%; margin-top: 14px; }
+    .hero-cta .btn { width: 100%; min-height: 50px; font-size: 17px; }
+    .hero-cta .btn-note { margin-top: 8px; font-size: 13px; }
 
     .events-intro { margin-bottom: 38px; }
     .events-intro h2 { max-width: none; margin-bottom: 5px; }

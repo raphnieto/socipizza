@@ -1,6 +1,7 @@
 ---
 import Social from '../components/Social.astro';
 import { img, sized } from '../data/images';
+import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 
 interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; }
@@ -93,10 +94,6 @@ const ldBusiness = {
     </script>
   </head>
   <body class={`hdr-${header}`}>
-    <div class="announce" id="announce">
-      <p><strong>2026/27 weekends are filling fast. </strong><a href="/book-now"><strong>Book now</strong></a><strong>.</strong></p>
-      <button type="button" aria-label="Close Announcement" onclick="document.getElementById('announce').remove()">×</button>
-    </div>
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="60" /></a>
