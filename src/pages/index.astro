@@ -12,7 +12,7 @@ const faqs = [
   ['What’s included in your pizza catering experience?', '<p>We’ll work with you to customize your pizza catering experience, and every package includes:</p><ul><li>Professional staff</li><li>Full setup and cleanup</li><li>Fresh Neapolitan pizzas baked on our mobile pizza truck</li></ul><p>Optional add-ons include Caprese skewers, salad, and cannoli.</p>'],
   ['What is the minimum to hire you?', '<p>Please visit our <a href="/pricing">pricing page</a> for details on all packages.</p>'],
   ['What’s the setup process for your pizza food truck?', '<p>Our process is simple. We arrive 2–4 hours before service (depending on event size and details) to set up and begin prep. Service is buffet-style: guests choose their pizzas and sides with staff assistance, and pizzas are baked fresh and replenished continuously. After service, we handle cleanup and head out.</p>'],
-  ['Do you travel outside Raleigh-Durham for pizza catering?', '<p>Yes. Soci Pizza is based in the Triangle and regularly serves Raleigh, Durham, Chapel Hill, Cary, Pittsboro, Apex, Hillsborough, and surrounding areas. We also travel for select events outside the Triangle, including Charlotte and other North Carolina destinations.</p><p>If you\'re outside our typical service area, contact book@socipizza.com for a custom travel quote.</p>'],
+  ['Do you travel outside Raleigh-Durham for pizza catering?', '<p>Yes. Soci Pizza is based in Raleigh-Durham and regularly serves Raleigh, Durham, Chapel Hill, Cary, Pittsboro, Apex, Hillsborough, and surrounding areas. We also travel for select events farther out, including Charlotte and other North Carolina destinations.</p><p>If you\'re outside our typical service area, contact book@socipizza.com for a custom travel quote.</p>'],
   ['What if it rains or weather is bad?', '<p>We can typically operate in light rain using our truck and tents. If severe weather (such as heavy rain or high winds) makes service unsafe, we\'ll work with you to reschedule, subject to availability. We also recommend having a nearby covered backup area where we can safely operate if needed.</p>'],
   ['Can I cancel or reschedule my pizza truck booking?', '<p>If you need to reschedule, your deposit may be transferred to a new date (subject to availability) with at least 7 days’ notice. One reschedule per booking is allowed.</p><p>All deposits are non-refundable. This is because deposits secure your date and allow us to turn away other requests, so backing out affects our ability to book other customers.</p>'],
 ];
@@ -27,7 +27,7 @@ const faqs = [
       <div class="hero-text">
         <Rating />
         <h1>Pizza food truck catering for weddings &amp; parties in Raleigh &amp; NC</h1>
-        <p class="hero-sub">Trusted with 200 guests at <a target="_blank" rel="noopener" href="https://www.lavenderoaks.farm">Lavender Oaks Farm</a>, <a target="_blank" rel="noopener" href="https://www.heightshousenc.com">Heights House Hotel</a> &amp; <a target="_blank" rel="noopener" href="https://www.wral.com/lifestyles/wral-lighting-towers-raleigh-durham-rocky-mount/">WRAL</a>. Serving Raleigh, Durham, Greensboro, Charlotte &amp; NC.</p>
+        <p class="hero-sub">Trusted with 200 guests at <a target="_blank" rel="noopener" href="https://www.lavenderoaks.farm">Lavender Oaks Farm</a>, <a target="_blank" rel="noopener" href="https://www.heightshousenc.com">Heights House Hotel</a> &amp; <a target="_blank" rel="noopener" href="https://www.wral.com/lifestyles/wral-lighting-towers-raleigh-durham-rocky-mount/">WRAL</a>. Based in Raleigh-Durham, serving all of North Carolina.</p>
         <div class="hero-cta">
           <a href="/book-now" class="btn btn-lg">Book now</a>
           <p class="btn-note">Most events $1.5K–$3K+ · Tastings available</p>
@@ -72,6 +72,15 @@ const faqs = [
   <!-- Instagram -->
   <Instagram sub="See recent events, pizza shots, and behind the scenes from Raleigh-Durham, Charlotte, and select destinations across North Carolina." />
 
+  <!-- Where we serve -->
+  <section class="serve bg-cream">
+    <div class="wrap center">
+      <h2>Where we serve</h2>
+      <p class="serve-list">Raleigh · Durham · Chapel Hill · Cary · Pittsboro · Greensboro · Winston-Salem · Charlotte</p>
+      <p class="serve-note">Select events statewide, including Wilmington and Asheville. <a href="/book-now">Ask about travel</a>.</p>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <Faq title="Pizza catering FAQ" items={faqs} />
 
@@ -94,6 +103,12 @@ const faqs = [
   /* Photo keeps one shape (5:4) at every screen size; it only gets smaller to fit the screen height */
   .hero-img { justify-self: end; width: min(100%, calc((100svh - 160px) * 1.25)); }
   .hero-img img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; display: block; }
+
+  .serve { padding: clamp(48px, 6vw, 88px) 24px; }
+  .serve h2 { margin: 0 0 18px; }
+  .serve-list { font-size: var(--fs-h4); line-height: 1.6; max-width: 46em; margin: 0 auto 12px; }
+  .serve-note { font-size: var(--fs-body); margin: 0; }
+  .serve-note a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
 
   .intro { margin: 0 auto 5.2vw; }
   .events-intro h2 { max-width: 45.3vw; margin: 0 auto 0.3em; }
