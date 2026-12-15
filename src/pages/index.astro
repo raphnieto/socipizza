@@ -80,19 +80,20 @@ const faqs = [
 </Base>
 
 <style>
-  /* Hero: everything essential fits on the first screen */
+  /* Hero: everything essential fits on the first screen. Sizes come from the type system in global.css. */
   .hero { padding: 0; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; column-gap: 64px; align-items: center; min-height: calc(100svh - 96px); padding: 32px 48px; max-width: 1440px; margin: 0 auto; }
-  .hero-text { max-width: 580px; }
-  .hero-text { font-family: var(--font); }
-  .hero :global(.rating) { font-family: var(--font); font-size: 15px; margin: 0 0 14px; }
-  .hero h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; color: var(--black); font-size: clamp(40px, 3.9vw, 62px); line-height: 1.08; letter-spacing: -0.5px; margin: 0 0 22px; text-wrap: balance; }
-  .hero-sub { font-size: clamp(16px, 1.3vw, 19px); line-height: 1.45; margin: 0 0 28px; max-width: 34em; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 64px; align-items: center; min-height: calc(100svh - 96px); padding: 32px 48px; max-width: 1440px; margin: 0 auto; }
+  .hero-text { max-width: 560px; }
+  .hero :global(.rating) { font-size: var(--fs-small); margin: 0 0 14px; }
+  .hero h1 { color: var(--black); margin: 0 0 22px; text-wrap: pretty; }
+  .hero-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0 0 28px; max-width: 30em; }
   .hero-sub a { color: var(--black); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  .hero-cta { display: inline-flex; flex-direction: column; align-items: center; }
-  .hero-cta .btn { width: 300px; min-height: 56px; font-family: var(--font); font-weight: 700; font-size: 18px; letter-spacing: 0; padding: 0 1em; }
-  .hero-cta .btn-note { margin: 10px 0 0; font-size: 14px; white-space: nowrap; text-align: center; }
-  .hero-img img { width: 100%; height: min(calc(100svh - 96px - 64px), 640px); object-fit: cover; border-radius: 16px; display: block; }
+  .hero-cta { display: flex; flex-direction: column; align-items: flex-start; }
+  .hero-cta .btn { width: 300px; min-height: 56px; font-weight: 700; font-size: var(--fs-body); letter-spacing: 0; padding: 0 1em; }
+  .hero-cta .btn-note { margin: 10px 0 0; font-size: var(--fs-small); white-space: nowrap; width: 300px; text-align: center; }
+  /* Photo keeps one shape (5:4) at every screen size; it only gets smaller to fit the screen height */
+  .hero-img { justify-self: end; width: min(100%, calc((100svh - 160px) * 1.25)); }
+  .hero-img img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; display: block; }
 
   .intro { margin: 0 auto 5.2vw; }
   .events-intro h2 { max-width: 45.3vw; margin: 0 auto 0.3em; }
@@ -106,14 +107,14 @@ const faqs = [
     /* Phones: rating, title, text, photo, button, note: all on the first screen */
     .hero-grid { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding: 16px 16px 24px; }
     .hero-text { display: contents; }
-    .hero :global(.rating) { order: 1; font-size: 13px; margin-bottom: 8px; }
-    .hero h1 { order: 2; font-size: 31px; line-height: 1.08; margin-bottom: 10px; }
-    .hero-sub { order: 3; font-size: 14.5px; line-height: 1.4; margin-bottom: 14px; }
-    .hero-img { order: 4; }
-    .hero-img img { height: max(150px, calc(100svh - 64px - 400px)); object-position: 50% 15%; }
+    .hero :global(.rating) { order: 1; margin-bottom: 8px; }
+    .hero h1 { order: 2; margin-bottom: 10px; }
+    .hero-sub { order: 3; font-size: 15px; line-height: 1.4; margin-bottom: 14px; }
+    .hero-img { order: 4; width: 100%; }
+    .hero-img img { aspect-ratio: auto; height: max(150px, calc(100svh - 64px - 430px)); object-position: 50% 15%; }
     .hero-cta { order: 5; display: flex; width: 100%; margin-top: 14px; }
-    .hero-cta .btn { width: 100%; min-height: 50px; font-size: 17px; }
-    .hero-cta .btn-note { margin-top: 8px; font-size: 13px; }
+    .hero-cta .btn { width: 100%; min-height: 50px; }
+    .hero-cta .btn-note { margin-top: 8px; width: 100%; }
 
     .events-intro { margin-bottom: 38px; }
     .events-intro h2 { max-width: none; margin-bottom: 5px; }

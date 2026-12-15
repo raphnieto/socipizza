@@ -10,10 +10,8 @@ let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').rep
 const canonical = 'https://www.socipizza.com' + (path || '/');
 const nav = [
   ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'], ['Pricing', '/pricing'],
-  ['Menu', '/catering-menu'],
+  ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
 ];
-const experiences = [['Pizza classes', '/pizza-classes'], ['Bachelorette parties', '/bachelorette-parties']];
-const aboutMenu = [['Our story', '/about'], ['FAQ', '/faq'], ['Partners', '/partners']];
 const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh-Durham, Charlotte and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
 // Business facts for Google (service-area business: no street address, like the Business Profile)
 const ldBusiness = {
@@ -99,14 +97,6 @@ const ldBusiness = {
         <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="60" /></a>
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-          <div class="dd">
-            <button type="button" class="dd-btn" aria-haspopup="true">Experiences <span class="caret">▾</span></button>
-            <div class="dd-menu">{experiences.map(([label, href]) => <a href={href}>{label}</a>)}</div>
-          </div>
-          <div class="dd">
-            <button type="button" class="dd-btn" aria-haspopup="true">About <span class="caret">▾</span></button>
-            <div class="dd-menu dd-right">{aboutMenu.map(([label, href]) => <a href={href}>{label}</a>)}</div>
-          </div>
         </nav>
         <nav class="m-nav" aria-label="Mobile">
           <a href="/weddings">Weddings</a>
@@ -118,10 +108,8 @@ const ldBusiness = {
             <div class="m-more-menu">
               <a href="/catering-menu" class="m-menu-in">Menu</a>
               <a href="/corporate">Corporate</a>
-              <p class="m-label">Experiences</p>
-              {experiences.map(([label, href]) => <a href={href}>{label}</a>)}
-              <p class="m-label">About</p>
-              {aboutMenu.map(([label, href]) => <a href={href}>{label}</a>)}
+              <a href="/faq">FAQ</a>
+              <a href="/about">About</a>
             </div>
           </details>
         </nav>
