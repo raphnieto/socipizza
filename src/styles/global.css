@@ -218,3 +218,4 @@ h4 { font-size: var(--fs-h4); }
 .hdr-white .site-header { background: var(--white); }
 @media (max-width: 400px) { .m-nav .m-menu { display: none !important; } .m-menu-in { display: block !important; } .m-nav > a, .m-more summary { font-size: 15px; } }
 .site-header .logo img { filter: brightness(0) !important; }
+.site-header .logo img { filter: none !important; }
