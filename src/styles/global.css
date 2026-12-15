@@ -219,3 +219,7 @@ h4 { font-size: var(--fs-h4); }
 @media (max-width: 400px) { .m-nav .m-menu { display: none !important; } .m-menu-in { display: block !important; } .m-nav > a, .m-more summary { font-size: 15px; } }
 .site-header .logo img { filter: brightness(0) !important; }
 .site-header .logo img { filter: none !important; }
+/* FAQ and About: header sits over the photo, transparent with white logo and links */
+.hdr-green .site-header, .hdr-dark .site-header { background: transparent; position: absolute; left: 0; right: 0; top: 0; }
+.hdr-green .site-header .logo img, .hdr-dark .site-header .logo img { filter: brightness(0) invert(1) !important; }
+.hdr-green .main-nav > a:not(.btn), .hdr-dark .main-nav > a:not(.btn), .hdr-green .m-nav > a, .hdr-dark .m-nav > a, .hdr-green .m-more summary, .hdr-dark .m-more summary { color: var(--white) !important; }
