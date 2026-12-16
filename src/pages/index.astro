@@ -104,7 +104,9 @@ const faqs = [
   .events-intro .sub { margin: 0; font-size: var(--fs-body); }
   .events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; max-width: 1180px; margin: 0 auto; }
   .event-img img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; border-radius: 16px; display: block; margin-bottom: 14px; }
-  .event-body { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .event { display: flex; flex-direction: column; }
+  .event-body { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; flex: 1; }
+  .event-body .chip { margin-top: auto; }
   .event h3 { margin: 0; font-size: var(--fs-h3); line-height: 1.15; }
   .event h3 a { color: #4E6B2A; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
   .event p { margin: 0; font-size: var(--fs-body); line-height: 1.5; }
@@ -144,7 +146,7 @@ const faqs = [
   @media (max-width: 767px) {
     .events-intro { margin-bottom: 24px; }
     .events { grid-template-columns: 1fr; gap: 20px; }
-    .event { display: flex; gap: 14px; align-items: flex-start; }
+    .event { display: flex; flex-direction: row; gap: 14px; align-items: flex-start; }
     .event-img { flex-shrink: 0; }
     .event-img img { width: 100px; height: 140px; aspect-ratio: auto; border-radius: 14px; margin: 0; }
     .event-body { gap: 6px; min-width: 0; }
