@@ -267,3 +267,4 @@ h4 { font-size: var(--fs-h4); }
   body.scrolled.hdr-green .site-header { background: var(--green); }
   body.scrolled.hdr-dark .site-header { background: #000; }
 }
+@media (min-width: 768px) { .site-header .logo img { width: 82px; } }
