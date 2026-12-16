@@ -255,3 +255,15 @@ h4 { font-size: var(--fs-h4); }
   .m-nav { gap: 14px !important; }
 }
 @media (max-width: 380px) { .m-nav > a, .m-more summary { font-size: 17px !important; } .m-nav { gap: 11px !important; } }
+/* Phones: bottom bar docks flat to the screen bottom; it and the top nav swap as you scroll */
+@media (max-width: 767px) {
+  .float-cta { left: 0; right: 0; bottom: 0; border-radius: 0; box-shadow: 0 -4px 16px rgba(0,0,0,.12); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) 16px; gap: 10px; opacity: 1; transform: translateY(110%); transition: transform .3s ease; }
+  .float-cta.on { transform: none; }
+  .float-cta p { font-size: 14px; line-height: 1.25; }
+  .float-cta .btn-sm { font-size: 14px; padding: 0 14px; min-height: 42px; white-space: nowrap; flex-shrink: 0; }
+  .site-header { position: sticky; top: 0; transition: transform .3s ease, background-color .2s; }
+  .hdr-green .site-header, .hdr-dark .site-header { position: fixed; }
+  body.nav-hide .site-header { transform: translateY(-100%); }
+  body.scrolled.hdr-green .site-header { background: var(--green); }
+  body.scrolled.hdr-dark .site-header { background: #000; }
+}

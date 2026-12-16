@@ -118,17 +118,24 @@ const ldBusiness = {
       <slot />
     </main>
     <div class="float-cta" id="floatCta" aria-hidden="true">
-      <p>2027/28 dates filling fast</p>
-      <a href="/book-now" class="btn btn-sm">Book now</a>
+      <p>2027 &amp; 2028 dates are booking up fast!</p>
+      <a href="/book-now" class="btn btn-sm">Reserve your date</a>
     </div>
     <script is:inline>
       (function () {
         var el = document.getElementById('floatCta'); if (!el || location.pathname.indexOf('/book-now') === 0) return;
+        var mq = window.matchMedia('(max-width: 767px)'), last = window.scrollY, b = document.body;
+        function limit() { var hero = document.querySelector('.hero'); return (hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600) - 80; }
+        function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); }
         function check() {
-          var hero = document.querySelector('.hero');
-          var limit = hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600;
-          var on = window.scrollY > limit - 80;
-          el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true');
+          var y = window.scrollY, dy = y - last;
+          b.classList.toggle('scrolled', y > 40);
+          if (!mq.matches) { b.classList.remove('nav-hide'); show(y > limit()); last = y; return; }
+          if (y < 120) { b.classList.remove('nav-hide'); show(false); last = y; return; }
+          if (Math.abs(dy) < 6) return;
+          if (dy > 0) { b.classList.add('nav-hide'); show(y > limit()); }
+          else { b.classList.remove('nav-hide'); show(false); }
+          last = y;
         }
         window.addEventListener('scroll', check, { passive: true }); check();
       })();
