@@ -1,13 +1,13 @@
 ---
 // Home page FAQ: heading + help card on the left, 6 questions on the right.
 // Below 1024px the card is hidden and the bottom floater switches to the help version (see helpAt in Base.astro).
-import { homeFaqs, faqCount } from '../data/faqs';
+import { homeFaqs } from '../data/faqs';
 ---
 <section class="section bg-white home-faq" id="home-faq">
   <div class="hf">
     <div class="hf-side">
       <h2>Pizza catering FAQ</h2>
-      <p class="hf-sub">What people ask before booking.</p>
+      <p class="hf-sub">What couples and hosts ask us before booking pizza catering in Raleigh &amp; NC.</p>
       <div class="hf-help">
         <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto, owner of Soci Pizza" width="60" height="60" loading="lazy" />
         <div>
@@ -27,14 +27,15 @@ import { homeFaqs, faqCount } from '../data/faqs';
           </details>
         ))}
       </div>
-      <a class="hf-all" href="/faq">See all {faqCount} questions</a>
+      <a class="hf-all" href="/faq">Visit our FAQ page for all questions →</a>
     </div>
   </div>
 </section>
 <style>
-  .hf { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 88px; align-items: start; }
+  .hf { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 72px; align-items: start; }
+  .hf-side { position: sticky; top: 110px; }
   .hf h2 { margin: 0 0 12px; }
-  .hf-sub { margin: 0; }
+  .hf-sub { margin: 0; line-height: 1.45; }
   .hf-help { margin-top: 28px; background: var(--cream); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: 60px 1fr; gap: 16px 14px; align-items: center; }
   .hf-help img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
   .hf-help p { margin: 0; line-height: 1.4; }
@@ -58,7 +59,7 @@ import { homeFaqs, faqCount } from '../data/faqs';
   @media (max-width: 1023px) {
     .hf { display: block; padding: 0 6vw; }
     .hf-help { display: none; }
-    .hf-side { margin-bottom: 28px; }
+    .hf-side { position: static; margin-bottom: 28px; }
   }
   @media (max-width: 767px) {
     .hf h2 { margin-bottom: 10px; }
