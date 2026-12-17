@@ -29,11 +29,9 @@ const { sub } = Astro.props;
       </a>
     ))}
     <a class="ig-post ig-cta" href="https://www.instagram.com/socipizza" target="_blank" rel="noopener">
-      <svg class="ig-cta-icon" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
-      <span class="ig-cta-title">Ready to follow our journey?</span>
-      <span class="ig-cta-handle">@socipizza</span>
-      <span class="ig-cta-btn">Follow us</span>
-      <span class="ig-cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="ig-cta-top"><span class="ig-cta-title">Ready to follow our journey?</span>
+      <span class="ig-cta-handle">@socipizza</span></span>
+      <span class="ig-cta-btn">Follow us <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </a>
   </div>
   <div class="ig-foot">
@@ -81,13 +79,13 @@ const { sub } = Astro.props;
   .ig-cta:hover, .ig-cta:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.22); }
   @media (prefers-reduced-motion: reduce) { .ig-photo, .ig-cta { transition: none; } .ig-post:hover .ig-photo, .ig-cta:hover { transform: none; } }
 
-  .ig-cta { position: relative; background: var(--yellow); color: #1a1a1a; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: clamp(24px, 2.4vw, 36px); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
-  .ig-cta-arrow { position: absolute; top: clamp(18px, 1.8vw, 26px); right: clamp(18px, 1.8vw, 26px); width: 56px; height: 56px; border-radius: 50%; background: #1a1a1a; color: var(--yellow); display: grid; place-items: center; transition: transform .25s ease; }
-  .ig-cta:hover .ig-cta-arrow { transform: translate(3px, -3px); }
-  .ig-cta-icon { color: var(--red, #bb1e1e); }
+  .ig-cta { position: relative; background: var(--yellow); color: #1a1a1a; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 14px; padding: clamp(24px, 2.4vw, 36px); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
   .ig-cta-title { font-family: var(--serif); font-size: clamp(30px, 2.6vw, 42px); line-height: 1.05; }
-  .ig-cta-handle { font-weight: 700; color: var(--red, #bb1e1e); }
-  .ig-cta-btn { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; background: #1a1a1a; color: var(--yellow); padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+  .ig-cta-top { display: flex; flex-direction: column; gap: 12px; }
+  .ig-cta-handle { font-weight: 700; color: #1a1a1a; }
+  .ig-cta-btn { margin-top: 6px; display: inline-flex; align-items: center; gap: 8px; background: #1a1a1a; color: var(--yellow); padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+  .ig-cta-btn svg { transition: transform .25s ease; }
+  .ig-cta:hover .ig-cta-btn svg { transform: translate(2px, -2px); }
   .ig-foot { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(18px, 2vw, 28px); font-size: 14px; }
 
   @media (max-width: 767px) {
