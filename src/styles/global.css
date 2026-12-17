@@ -378,3 +378,7 @@ body.scrolled.hdr-dark .site-header { background: #000; }
   .float-cta.fc2 .fc-arrow { display: inline; margin-left: 6px; font-size: 17px; line-height: 1; }
   .float-cta.fc2 .fc-book { padding: 0 16px; }
 }
+@media (max-width: 767px) {
+  .float-cta.fc2 { transform: translateY(calc(100% + 80px)); opacity: 0; transition: transform .3s ease, opacity .2s ease; }
+  .float-cta.fc2.on { transform: none; opacity: 1; }
+}
