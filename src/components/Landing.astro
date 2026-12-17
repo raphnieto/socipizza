@@ -4,7 +4,6 @@ import Rating from './Rating.astro';
 import PricingSection from './PricingSection.astro';
 import Instagram from './Instagram.astro';
 import Faq from './Faq.astro';
-import Cta from './Cta.astro';
 
 interface P {
   hero: { img: string; alt: string; h1: string; h4: string; btn: string; note: string; wide?: boolean; tall?: boolean };
@@ -69,7 +68,6 @@ const icons: Record<string, string> = {
 
 <PricingSection bg="bg-white" id="pricing" />
 <Faq title={faq.title} items={faq.items} more={faq.more} />
-<Cta bg="bg-yellow" btn="btn-green" />
 
 <style>
   /* Measured from the live pages at 1200 & 1440px */

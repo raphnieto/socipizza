@@ -4,7 +4,6 @@ import Rating from '../components/Rating.astro';
 import PricingSection from '../components/PricingSection.astro';
 import Instagram from '../components/Instagram.astro';
 import Faq from '../components/Faq.astro';
-import Cta from '../components/Cta.astro';
 import { homeFaqs } from '../data/faqs';
 import { img, sized } from '../data/images';
 
@@ -72,7 +71,6 @@ const faqs = homeFaqs.map((x) => [x.q, x.a] as [string, string]);
   <Faq title="Pizza catering FAQ" items={faqs} />
 
   <!-- CTA -->
-  <Cta />
 </Base>
 
 <style>
