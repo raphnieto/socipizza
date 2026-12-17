@@ -382,3 +382,6 @@ body.scrolled.hdr-dark .site-header { background: #000; }
   .float-cta.fc2 { transform: translateY(calc(100% + 80px)); opacity: 0; transition: transform .3s ease, opacity .2s ease; }
   .float-cta.fc2.on { transform: none; opacity: 1; }
 }
+@media (max-width: 767px) {
+  .float-cta.fc2 { left: 20px; right: 20px; bottom: max(20px, calc(env(safe-area-inset-bottom) - 14px)); }
+}
