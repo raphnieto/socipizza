@@ -361,3 +361,11 @@ body.scrolled.hdr-dark .site-header { background: #000; }
   .float-cta.fc2 .fc-book:hover { background: #a01919; }
   .float-cta.fc2 .fc-initial { background: #E4EBD8; color: #4E6B2A; }
 }
+/* Booking pill v4 (phone): floating white pill, red button */
+@media (max-width: 767px) {
+  .float-cta.fc2 { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; border-radius: 999px; padding: 6px; gap: 10px; background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+  .float-cta.fc2 .fc-rv { color: #111; }
+  .float-cta.fc2 .fc-rv-by { opacity: 1; color: #555; }
+  .float-cta.fc2 .fc-book { background: var(--red); color: #fff; }
+  .float-cta.fc2 .fc-initial { background: #E4EBD8; color: #4E6B2A; }
+}
