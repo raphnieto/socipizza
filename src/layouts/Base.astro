@@ -4,8 +4,8 @@ import { img, sized } from '../data/images';
 import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 
-interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help'; }
-const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews' } = Astro.props;
+interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help'; helpAt?: string; }
+const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews', helpAt } = Astro.props;
 let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = 'https://www.socipizza.com' + (path || '/');
 const fcReviews = [
@@ -133,17 +133,17 @@ const ldBusiness = {
     </main>
     {floater === 'help' ? (
     <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true">
-      <div class="fc-rv"><span class="fc-rv-item">
-        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto, owner of Soci Pizza" width="56" height="56" loading="lazy" />
+      <div class="fc-rv"><a class="fc-rv-item" href="tel:6672904315" aria-label="Call or text Raphael at (667) 290-4315">
+        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" />
         <span class="fc-rv-text">
-          <span class="fc-rv-q"><strong>Still have questions?</strong></span>
-          <span class="fc-rv-by">Call or text Raphael · <a href="tel:6672904315">(667) 290-4315</a></span>
+          <span class="fc-rv-q"><strong>Questions? Call or text</strong></span>
+          <span class="fc-tel">(667) 290-4315</span>
         </span>
-      </span></div>
+      </a></div>
       <a href="/book-now" class="btn btn-sm fc-book" aria-label="Book now">Book<span class="fc-arrow" aria-hidden="true">→</span></a>
     </div>
     ) : (
-    <div class="float-cta fc2" id="floatCta" aria-hidden="true">
+    <div class="float-cta fc2" id="floatCta" aria-hidden="true" data-help-at={helpAt}>
       <div class="fc-rv" aria-label="Google reviews">
         <span class="fc-rv-track">
           {fcReviews.map((r) => (
@@ -157,6 +157,13 @@ const ldBusiness = {
           ))}
         </span>
       </div>
+      {helpAt && <div class="fc-rv fc-rv-help"><a class="fc-rv-item" href="tel:6672904315" aria-label="Call or text Raphael at (667) 290-4315">
+        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" />
+        <span class="fc-rv-text">
+          <span class="fc-rv-q"><strong>Questions? Call or text</strong></span>
+          <span class="fc-tel">(667) 290-4315</span>
+        </span>
+      </a></div>}
       <a href="/book-now" class="btn btn-sm fc-book" aria-label="Book now">Book<span class="fc-now">&nbsp;now</span><span class="fc-arrow" aria-hidden="true">→</span></a>
     </div>
     )}
@@ -166,7 +173,10 @@ const ldBusiness = {
         var mq = window.matchMedia('(max-width: 767px)'), last = window.scrollY, b = document.body;
         function limit() { var hero = document.querySelector('.hero'); return (hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600) - 80; }
         function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+        var helpSec = el.dataset.helpAt && document.querySelector(el.dataset.helpAt);
+        function help() { if (helpSec) el.classList.toggle('fc-help', helpSec.getBoundingClientRect().top < window.innerHeight * 0.6); }
         function check() {
+          help();
           var y = window.scrollY, dy = y - last;
           b.classList.toggle('scrolled', y > 40);
           if (y < 120) { b.classList.remove('nav-hide'); show(false); last = y; return; }

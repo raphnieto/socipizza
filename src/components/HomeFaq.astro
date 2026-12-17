@@ -1,0 +1,69 @@
+---
+// Home page FAQ: heading + help card on the left, 6 questions on the right.
+// Below 1024px the card is hidden and the bottom floater switches to the help version (see helpAt in Base.astro).
+import { homeFaqs, faqCount } from '../data/faqs';
+---
+<section class="section bg-white home-faq" id="home-faq">
+  <div class="hf">
+    <div class="hf-side">
+      <h2>Pizza catering FAQ</h2>
+      <p class="hf-sub">What people ask before booking.</p>
+      <div class="hf-help">
+        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto, owner of Soci Pizza" width="60" height="60" loading="lazy" />
+        <div>
+          <p class="hf-q">Still have questions?</p>
+          <p class="hf-s">Call or text Raphael</p>
+          <a class="hf-tel" href="tel:6672904315">(667) 290-4315</a>
+        </div>
+        <a href="/book-now" class="btn hf-btn">Book now</a>
+      </div>
+    </div>
+    <div>
+      <div class="hf-list">
+        {homeFaqs.map((x, i) => (
+          <details open={i === 0}>
+            <summary><h3>{x.q}</h3><span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer" set:html={x.a} />
+          </details>
+        ))}
+      </div>
+      <a class="hf-all" href="/faq">See all {faqCount} questions</a>
+    </div>
+  </div>
+</section>
+<style>
+  .hf { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 88px; align-items: start; }
+  .hf h2 { margin: 0 0 12px; }
+  .hf-sub { margin: 0; }
+  .hf-help { margin-top: 28px; background: var(--cream); border-radius: 16px; padding: 20px; display: grid; grid-template-columns: 60px 1fr; gap: 16px 14px; align-items: center; }
+  .hf-help img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+  .hf-help p { margin: 0; line-height: 1.4; }
+  .hf-q { font-weight: 700; font-size: 16px; }
+  .hf-s { font-size: 15px; }
+  .hf-tel { font-weight: 700; font-size: 16px; line-height: 1.4; }
+  .hf-btn { grid-column: 1 / -1; width: 100%; min-height: 48px; letter-spacing: 0; }
+  .hf-list details { border-top: 1px solid #000; }
+  .hf-list details:last-child { border-bottom: 1px solid #000; }
+  .hf-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; }
+  .hf-list summary::-webkit-details-marker { display: none; }
+  .hf-list h3 { margin: 0; font-family: var(--font); font-size: var(--fs-h4); line-height: 1.3; letter-spacing: -0.35px; }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ''; position: absolute; background: #000; }
+  .plus::before { left: 0; right: 0; top: 50%; height: 1px; }
+  .plus::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+  details[open] .plus::after { display: none; }
+  .answer { padding: 0 64px 24px 0; line-height: 1.5; }
+  .answer :global(p:last-child) { margin-bottom: 0; }
+  .hf-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 16px; color: #56683a; text-underline-offset: 3px; }
+  @media (max-width: 1023px) {
+    .hf { display: block; padding: 0 6vw; }
+    .hf-help { display: none; }
+    .hf-side { margin-bottom: 28px; }
+  }
+  @media (max-width: 767px) {
+    .hf h2 { margin-bottom: 10px; }
+    .hf-list summary { padding: 20px 0; }
+    .answer { padding-right: 0; }
+    .hf-all { margin-top: 12px; }
+  }
+</style>

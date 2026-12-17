@@ -66,7 +66,7 @@ export const faqGroups: FaqGroup[] = [
       f('indoors', 'Can you serve indoors?',
         '<p>Yes. For safety, our propane ovens and all cooking stay outdoors in a well-ventilated area, but we’re happy to serve your guests indoors. Our service is usually buffet-style, and we’ll work with you to set it up the way you’d like.</p>'),
       f('rain', 'What if it rains or weather is bad?',
-        '<p>We can typically operate in light rain using our truck and tents. If severe weather makes service unsafe, we’ll work with you to move your event to a new date that works on our calendar.</p><p>If you have a safe, covered backup area nearby, like an open garage, we may be able to serve from there. We look at those case by case.</p>'),
+        '<p>We serve in light to moderate rain using our tent. A safe, covered backup spot nearby, like an open garage, is always a good idea, and we look at those case by case.</p><p>If unsafe weather (like high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months.</p>'),
     ],
   },
   {
@@ -82,7 +82,17 @@ export const faqGroups: FaqGroup[] = [
 
 const all = faqGroups.flatMap((g) => g.items);
 export const faqById = (id: string) => all.find((x) => x.id === id)!;
-export const homeFaqs = ['advance', 'included', 'minimum', 'setup', 'travel', 'rain', 'cancel'].map(faqById);
+export const faqCount = all.length;
+// Home page: 6 questions with shorter answers. The full answers live on /faq.
+const home: [string, string][] = [
+  ['advance', '<p>Weddings book 8–12 months ahead, and spring, summer and fall weekends fill up first. Parties and corporate events book 1–3 months out. Last minute? Ask anyway, we run more than one crew.</p>'],
+  ['minimum', '<p>Our Chef package is $499 for up to 15 guests, on open dates. Tent, Moto and Truck start at $1,350 for up to 45 guests, then $27 per extra guest. Most events land between $1.4K and $4K.</p>'],
+  ['how-much', '<p>As much as they want. Pizza is unlimited during service, and most guests eat 2–3 slices. We plan for your guest count, so there’s nothing for you to count.</p>'],
+  ['space', '<p>About 9 × 18 ft of flat, firm ground fits most events up to 150 guests. We cook with propane, so we don’t need your electricity or water.</p>'],
+  ['travel', '<p>Yes, anywhere in North Carolina. Travel is free within 30 minutes of Pittsboro, and longer trips are quoted upfront, before you book.</p>'],
+  ['rain', '<p>We serve in light to moderate rain with our tent. If unsafe weather stops service, your deposit becomes a credit toward a new date within 12 months.</p>'],
+];
+export const homeFaqs: Faq[] = home.map(([id, a]) => ({ ...faqById(id), a }));
 
 const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 export const faqLd = (items: Faq[]) => ({

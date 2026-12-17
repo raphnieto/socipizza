@@ -3,15 +3,14 @@ import Base from '../layouts/Base.astro';
 import Rating from '../components/Rating.astro';
 import PricingSection from '../components/PricingSection.astro';
 import Instagram from '../components/Instagram.astro';
-import Faq from '../components/Faq.astro';
-import { homeFaqs } from '../data/faqs';
+import HomeFaq from '../components/HomeFaq.astro';
 import { img, sized } from '../data/images';
 
-const faqs = homeFaqs.map((x) => [x.q, x.a] as [string, string]);
 ---
 <Base
   title="Pizza Truck & Pizza Catering Raleigh NC | Soci Pizza"
   description="Rent Soci's pizza truck for your wedding or party. Neapolitan pizza made fresh on site for 25–200+ guests in Raleigh, Durham, Chapel Hill and all of NC. 4.9 ★ on Google."
+  helpAt="#home-faq"
 >
   <!-- Hero -->
   <section class="hero bg-cream">
@@ -68,7 +67,7 @@ const faqs = homeFaqs.map((x) => [x.q, x.a] as [string, string]);
   <Instagram sub="Real events, fresh pies and behind the scenes across North Carolina." />
 
   <!-- FAQ -->
-  <Faq title="Pizza catering FAQ" items={faqs} />
+  <HomeFaq />
 
   <!-- CTA -->
 </Base>

@@ -388,9 +388,15 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 
 /* Help floater (FAQ page) */
 .float-cta.fc-help .fc-rv-q { -webkit-line-clamp: 1; }
-.float-cta.fc-help .fc-rv-by a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.fc-help .fc-rv-q, .fc-tel { letter-spacing: 0; }
+.fc-tel { font-size: 15px; line-height: 1.25; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
 .float-cta.fc-help .fc-arrow { display: inline; margin-left: 6px; }
 @media (min-width: 1024px) { .float-cta.fc-help { display: none !important; } }
+/* Home page: the review floater switches to the help version once the FAQ is on screen */
+.fc-rv-help { display: none; }
+.float-cta.fc-help .fc-rv-help { display: block; }
+.float-cta.fc-help .fc-rv-help ~ .fc-book .fc-now { display: none; }
+.float-cta.fc-help:has(.fc-rv-help) .fc-rv:not(.fc-rv-help) { display: none; }
 
 /* Footer v2: cream, minimal columns */
 .site-footer { background: var(--cream); color: #111; font-size: 15px; border-top: 1px solid #e2ddcf; padding: 56px 0 28px; }
