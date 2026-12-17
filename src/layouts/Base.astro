@@ -4,8 +4,8 @@ import { img, sized } from '../data/images';
 import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 
-interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; }
-const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [] } = Astro.props;
+interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help'; }
+const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews' } = Astro.props;
 let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = 'https://www.socipizza.com' + (path || '/');
 const fcReviews = [
@@ -131,6 +131,18 @@ const ldBusiness = {
     <main id="page">
       <slot />
     </main>
+    {floater === 'help' ? (
+    <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true">
+      <div class="fc-rv"><span class="fc-rv-item">
+        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto, owner of Soci Pizza" width="56" height="56" loading="lazy" />
+        <span class="fc-rv-text">
+          <span class="fc-rv-q"><strong>Still have questions?</strong></span>
+          <span class="fc-rv-by">Call or text Raphael · <a href="tel:6672904315">(667) 290-4315</a></span>
+        </span>
+      </span></div>
+      <a href="sms:6672904315" class="btn btn-sm fc-book">Text<span class="fc-arrow" aria-hidden="true">→</span></a>
+    </div>
+    ) : (
     <div class="float-cta fc2" id="floatCta" aria-hidden="true">
       <div class="fc-rv" aria-label="Google reviews">
         <span class="fc-rv-track">
@@ -147,6 +159,7 @@ const ldBusiness = {
       </div>
       <a href="/book-now" class="btn btn-sm fc-book" aria-label="Book now">Book<span class="fc-now">&nbsp;now</span><span class="fc-arrow" aria-hidden="true">→</span></a>
     </div>
+    )}
     <script is:inline>
       (function () {
         var el = document.getElementById('floatCta'); if (!el || location.pathname.indexOf('/book-now') === 0) return;

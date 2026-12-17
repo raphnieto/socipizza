@@ -385,3 +385,8 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 @media (max-width: 767px) {
   .float-cta.fc2 { left: 20px; right: 20px; bottom: max(20px, calc(env(safe-area-inset-bottom) - 14px)); }
 }
+
+/* Help floater (FAQ page) */
+.float-cta.fc-help .fc-rv-q { -webkit-line-clamp: 1; }
+.float-cta.fc-help .fc-rv-by a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.float-cta.fc-help .fc-arrow { display: inline; margin-left: 6px; }
