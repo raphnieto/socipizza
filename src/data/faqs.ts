@@ -37,7 +37,7 @@ export const faqGroups: FaqGroup[] = [
       f('included', 'What’s included in your pizza catering?',
         '<p>Every package includes:</p><ul><li>2 hours of service (Chef: 90 min)</li><li>4 signature pizzas (Chef: 3)</li><li>Plates, napkins &amp; utensils</li><li>Tables &amp; tablecloths</li><li>Our rain-ready tent, when the forecast calls for it</li><li>Free travel within 30 minutes</li></ul><p>Our staff also handles full setup and cleanup. Add-ons include Caesar salad, caprese skewers, cannoli, soft drinks, beer &amp; wine bartending, server help and a photo package. See them all on our <a href="/pricing">pricing page</a>.</p>'),
       f('how-much', 'How much pizza do guests get?',
-        '<p>Pizza is unlimited during service. Our Neapolitan pizzas are about 12 inches and served by the slice, and most guests enjoy 2–4 slices. We plan the amount for your guest count, so you never have to count pizzas.</p>'),
+        '<p>As much as they want. Pizza is unlimited during service, and we make sure every guest is fed well. Appetites vary: some guests have two slices, and a few have been known to eat two whole pizzas. Either way, there’s nothing for you to count or worry about. We plan for your guest count and take care of everyone.</p>'),
       f('pizzas', 'Which pizzas can we choose?',
         '<p>Pick 4 from our signature menu: Margherita, Pepperoni with hot honey, Prosciutto &amp; Arugula, Bianca, Mushroom &amp; Truffle, and All Meats. For 150+ guests, we suggest 3 for a smoother flow. See the full <a href="/catering-menu">catering menu</a>.</p>'),
       f('customize', 'Can I customize toppings or menu options?',
