@@ -128,7 +128,7 @@ const ldBusiness = {
       <slot />
     </main>
     <div class="float-cta fc2" id="floatCta" aria-hidden="true">
-      <a class="fc-rv" href="https://share.google/VZ2poGUfvyTA4J0fn" target="_blank" rel="noopener" aria-label="Read our Google reviews">
+      <div class="fc-rv" aria-label="Google reviews">
         <span class="fc-rv-track">
           {fcReviews.map((r) => (
             <span class="fc-rv-item">
@@ -140,11 +140,8 @@ const ldBusiness = {
             </span>
           ))}
         </span>
-      </a>
-      <div class="fc-main">
-        <p>2027/28 dates are booking up!</p>
-        <a href="/book-now" class="btn btn-sm">Reserve your date</a>
       </div>
+      <a href="/book-now" class="btn btn-sm fc-book">Book now</a>
     </div>
     <script is:inline>
       (function () {

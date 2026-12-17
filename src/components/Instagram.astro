@@ -23,7 +23,7 @@ const { sub } = Astro.props;
       <a class="ig-post" href={p.href} target="_blank" rel="noopener">
         <span class="ig-photo"><img src={p.src} alt={p.alt || 'Soci Pizza on Instagram'} loading="lazy" width="640" height="800" /></span>
         <span class="ig-cap">
-          <span class="ig-loc"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></svg>{p.loc}</span>
+          <span class="ig-loc">{p.loc}</span>
           <span class="ig-text">{p.cap}</span>
         </span>
       </a>
@@ -69,16 +69,17 @@ const { sub } = Astro.props;
   }
   .ig-track::-webkit-scrollbar { display: none; }
   .ig { --ph: clamp(230px, 40vh, 400px); }
-  .ig-post { flex: 0 0 auto; width: calc(var(--ph) * .8); display: flex; flex-direction: column; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: var(--cream); color: #1a1a1a; text-decoration: none; }
-  .ig-photo { display: block; height: var(--ph); background: rgba(0,0,0,.15); }
+  .ig-post { flex: 0 0 auto; width: calc(var(--ph) * .8); display: flex; flex-direction: column; scroll-snap-align: start; border-radius: 16px; color: var(--cream); text-decoration: none; }
+  .ig-photo { display: block; height: var(--ph); background: rgba(0,0,0,.15); border-radius: 16px; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
   .ig-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .ig-cap { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px 16px; flex: 1; }
-  .ig-loc { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--red); letter-spacing: .01em; }
-  .ig-loc svg { flex-shrink: 0; }
-  .ig-text { font-size: 14px; line-height: 1.38; color: #2a2a2a; }
-  .ig-post { transition: transform .25s ease, box-shadow .25s ease; }
-  .ig-post:hover, .ig-post:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.22); }
-  @media (prefers-reduced-motion: reduce) { .ig-post { transition: none; } .ig-post:hover { transform: none; } }
+  .ig-cap { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 2px 4px; flex: 1; }
+  .ig-loc { display: inline-block; background: #3a4a22; color: #fff; border-radius: 999px; padding: 4px 11px; font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+  .ig-text { font-size: 14px; line-height: 1.42; color: var(--cream); }
+  .ig-post:hover .ig-photo, .ig-post:focus-visible .ig-photo { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+  .ig-cta { align-self: flex-start; height: var(--ph); box-sizing: border-box; overflow: hidden; }
+  .ig-cta { transition: transform .25s ease, box-shadow .25s ease; }
+  .ig-cta:hover, .ig-cta:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.22); }
+  @media (prefers-reduced-motion: reduce) { .ig-photo, .ig-cta { transition: none; } .ig-post:hover .ig-photo, .ig-cta:hover { transform: none; } }
 
   .ig-cta { position: relative; background: var(--yellow); color: #1a1a1a; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; padding: clamp(24px, 2.4vw, 36px); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
   .ig-cta-arrow { position: absolute; top: clamp(18px, 1.8vw, 26px); right: clamp(18px, 1.8vw, 26px); width: 56px; height: 56px; border-radius: 50%; background: #1a1a1a; color: var(--yellow); display: grid; place-items: center; transition: transform .25s ease; }
@@ -94,7 +95,7 @@ const { sub } = Astro.props;
     .ig-arrows { display: none; }
     .ig { --edge: 16px; }
     .ig-track { gap: 10px; }
-    .ig-post:hover { transform: none; box-shadow: none; }
+    .ig-post:hover .ig-photo, .ig-cta:hover { transform: none; box-shadow: none; }
     .ig { --ph: min(80vw, 375px); }
     .ig-post { width: calc(var(--ph) * .8); border-radius: 14px; }
     .ig-foot { gap: 10px; font-size: 13px; }
