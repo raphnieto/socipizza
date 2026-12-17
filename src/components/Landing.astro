@@ -8,17 +8,12 @@ import Cta from './Cta.astro';
 
 interface P {
   hero: { img: string; alt: string; h1: string; h4: string; btn: string; note: string; wide?: boolean; tall?: boolean };
-  reviews: { h2: string; h3: string; lastLink?: string };
+  reviews: { page: 'weddings' | 'parties' | 'corporate'; title: string };
   five: { h2: string; h3: string; img: string; alt?: string; narrow?: boolean; aspect: string; reasons: [string, string][] };
   instaSub: string;
   faq: { title: string; items: [string, string][]; more?: string };
 }
 const { hero, reviews, five, instaSub, faq } = Astro.props as P;
-const rv = [
-  { name: 'Annmarie Klapper', img: '/images/annie-soci-pizza-customer-in-chapel-hill-nc.webp', quote: '“Enchanting, delicious. An experience that instantly elevates any gathering.”', href: 'https://share.google/VZ2poGUfvyTA4J0fn', cls: 'rv-yellow', link: 'Read full Google review' },
-  { name: 'Ruth Stewart', img: '/images/ruth-steward-soci-pizza-catering-customer-sanford-nc.webp', quote: '“Had a great experience with Soci Pizza. The pizza is divine. Highly recommend!”', href: 'https://share.google/VZ2poGUfvyTA4J0fn', cls: 'rv-pink', link: 'Read full Google review' },
-  { name: 'Anna Pickens', img: '/images/anna-louise-pickens-headshot.webp', quote: '“We had a wonderful experience with Soci, and the Pizza was delicious!”', href: reviews.lastLink ?? 'https://share.google/VZ2poGUfvyTA4J0fn', cls: 'rv-green', link: reviews.lastLink ? 'Read full Google review' : 'Read full Google Review' },
-];
 ---
 <section class="w-hero bg-cream">
   <div class="wrap w-hero-grid">
@@ -37,25 +32,7 @@ const rv = [
   </div>
 </section>
 
-<section class="section bg-white">
-  <div class="wrap">
-    <div class="center rv-intro">
-      <h2><strong set:html={reviews.h2} /></h2>
-      <h3>{reviews.h3}</h3>
-    </div>
-    <div class="rv-grid">
-      {rv.map((r) => (
-        <div class={`rv ${r.cls}`}>
-          <img src={r.img} alt="" loading="lazy" />
-          <h4><strong>{r.name}</strong></h4>
-          <p class="rv-stars">★★★★★</p>
-          <p class="rv-quote">{r.quote}</p>
-          <p class="rv-link"><a href={r.href} target="_blank" rel="noopener">{r.link}</a></p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
+<Instagram page={reviews.page} title={reviews.title} />
 
 <section class="section bg-cream">
   <div class="five">
@@ -73,7 +50,6 @@ const rv = [
 </section>
 
 <PricingSection bg="bg-white" id="pricing" />
-<Instagram sub={instaSub} />
 <Faq title={faq.title} items={faq.items} more={faq.more} />
 <Cta bg="bg-yellow" btn="btn-green" />
 

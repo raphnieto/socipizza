@@ -1,12 +1,18 @@
 ---
 import Social from './Social.astro';
 import { img } from '../data/images';
-const { sub } = Astro.props;
+import { reviewsByPage } from '../data/reviews';
+const { page, title = 'Real events, real reviews' } = Astro.props as { page?: 'weddings' | 'parties' | 'corporate'; title?: string };
+type Item = { kind: 'post'; href: string; src: string; alt: string; loc: string; rv?: string; by?: string; ev?: string; cap?: string } | { kind: 'quote'; quote: string; by: string; ev: string; av?: string; initial?: string };
+const byCode = (c: string) => img.insta.find((p: any) => p.href.includes(`/p/${c}/`)) as any;
+const items: Item[] = page
+  ? reviewsByPage[page].map((r) => r.post ? { kind: 'post', ...byCode(r.post), rv: r.quote, by: r.name, ev: r.ev } : { kind: 'quote', quote: r.quote, by: r.name, ev: r.ev, av: r.av, initial: r.initial })
+  : img.insta.map((p: any) => ({ kind: 'post', ...p }));
 ---
 <section class="ig bg-green">
   <div class="ig-head">
     <div>
-      <h2 class="ig-title">Real events, real reviews</h2>
+      <h2 class="ig-title">{title}</h2>
       <p class="ig-sub ig-sub-d">Follow <a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener" class="yellow-link">@SociPizza</a> on Instagram <span class="ig-dot" aria-hidden="true">·</span> <a href="https://share.google/VZ2poGUfvyTA4J0fn" target="_blank" rel="noopener" class="ig-google"><span class="ig-stars" aria-hidden="true">★</span> 4.9 on Google, read all reviews</a></p>
       <p class="ig-sub ig-sub-m"><a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener">@SociPizza <svg class="ig-arr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ig-dot" aria-hidden="true">·</span><a href="https://share.google/VZ2poGUfvyTA4J0fn" target="_blank" rel="noopener"><span class="ig-stars" aria-hidden="true">★</span> 4.9 on Google <svg class="ig-arr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
     </div>
@@ -20,7 +26,15 @@ const { sub } = Astro.props;
     </div></div>
   </div>
   <div class="ig-track" tabindex="0" aria-label="Recent Instagram posts, scroll sideways">
-    {img.insta.map((p) => (
+    {items.map((p: any) => p.kind === 'quote' ? (
+      <div class="ig-post ig-q">
+        {p.av ? <img class="ig-q-av" src={`/images/reviews/avatars/${p.av}.webp`} alt="" width="56" height="56" loading="lazy" /> : <span class="ig-q-av ig-q-init" aria-hidden="true">{p.initial}</span>}
+        <span class="ig-rv-stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <span class="ig-q-text">“{p.quote}”</span>
+        <span class="ig-rv-by">~ {p.by} · {p.ev}</span>
+        <span class="ig-q-src">Google review</span>
+      </div>
+    ) : (
       <a class="ig-post" href={p.href} target="_blank" rel="noopener">
         <span class="ig-photo"><img src={p.src} alt={p.alt || 'Soci Pizza on Instagram'} loading="lazy" width="640" height="800" /></span>
         <span class="ig-cap">
@@ -91,6 +105,11 @@ const { sub } = Astro.props;
   .ig-rv-stars { color: #f0a830; font-size: 13px; letter-spacing: 1px; }
   .ig-rv { font-family: var(--serif); font-size: 19px; line-height: 1.15; color: var(--cream); margin-top: -4px; }
   .ig-rv-by { font-size: 13px; color: var(--cream); opacity: .8; }
+  .ig-q { box-sizing: border-box; background: rgba(0,0,0,.13); border-radius: 16px; padding: 24px 22px; gap: 10px; color: var(--cream); }
+  .ig-q-av { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0; margin-bottom: 6px; }
+  .ig-q-init { display: grid; place-items: center; background: var(--cream); color: var(--green); font-family: var(--serif); font-size: 28px; }
+  .ig-q-text { font-family: var(--serif); font-size: 24px; line-height: 1.14; color: var(--cream); }
+  .ig-q-src { margin-top: auto; font-size: 12px; opacity: .65; letter-spacing: .02em; }
   .ig-text { font-size: 14px; line-height: 1.42; color: var(--cream); }
   .ig-post:hover .ig-photo, .ig-post:focus-visible .ig-photo { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
   .ig-cta { align-self: flex-start; height: var(--ph); box-sizing: border-box; overflow: hidden; }
