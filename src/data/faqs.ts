@@ -47,7 +47,7 @@ export const faqGroups: FaqGroup[] = [
       f('drinks', 'Do you provide drinks?',
         '<p>Yes, as add-ons: soft drinks (iced tea, lemonade and sodas) for $3 per guest, and beer &amp; wine bartending for $350 (2 hours of service, you bring the beer and wine).</p>'),
       f('leftovers', 'Can guests take leftovers home?',
-        '<p>Yes. We bring a few to-go boxes so you can keep any leftover pizza at the end of service.</p>'),
+        '<p>Yes. We bring 1–3 to-go boxes, so any pizza left on the table when service ends is yours to keep. Leftovers are whatever remains from your event; we don’t bake extra pizzas to take home.</p>'),
     ],
   },
   {
