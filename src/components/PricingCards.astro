@@ -3,10 +3,10 @@ import { img } from '../data/images';
 const packages = [
   { name: 'Truck', key: 'truck', badge: 'Classic', price: '$1,950', guests: 'Up to 45 guests · $27/additional guest',
     desc: 'Our vintage pizza truck for high-impact events. Includes the tent.', image: img.pkg2Truck,
-    alt: 'Illustration of the Soci vintage pizza truck and tent with pizzaiolos and guests taking photos.' },
+    alt: 'Illustration of a bride and groom in the window of the red Soci vintage pizza truck.' },
   { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,750', guests: 'Up to 45 guests · $27/additional guest',
     desc: 'Vintage scooter & sidecar for memorable photos. Includes the tent.', image: img.pkg2Moto,
-    alt: 'Illustration of a bride and groom on the red Soci scooter and sidecar beside the pizza tent.' },
+    alt: 'Illustration of a bride and groom sharing pizza on the red Soci scooter and sidecar.' },
   { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,350', guests: 'Up to 45 guests · $27/additional guest',
     desc: 'Great value. Two ovens under our tent, all about the pizza.', image: img.pkg2Tent,
     alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
@@ -80,7 +80,7 @@ const inc = [
     .pkg { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
     .pkg:hover { transform: none; box-shadow: none; }
     .pkg-badge { display: none; }
-    .pkg img { width: 96px; height: 64px; flex-shrink: 0; }
+    .pkg img { width: 92px; height: 84px; flex-shrink: 0; object-fit: cover; }
     .pkg-body { gap: 2px; min-width: 0; flex: 1; }
     .pkg-top { align-items: center; gap: 6px; }
     .pkg-name { font-size: 22px; display: flex; align-items: center; gap: 8px; }
