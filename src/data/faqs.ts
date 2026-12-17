@@ -24,7 +24,7 @@ export const faqGroups: FaqGroup[] = [
       f('fees', 'Are there any hidden fees?',
         '<p>No. Your price includes our staff, setup and cleanup, plates, napkins and utensils, and tables and tablecloths. Travel within 30 minutes of Pittsboro is free, and longer trips are quoted upfront, before you book.</p><p>Sales tax is added to your invoice. Tips are appreciated but always optional.</p>'),
       f('payment', 'How do the deposit and payment work?',
-        '<p>A 50% deposit locks in your date, and the balance is due on your event day. You can pay online by bank transfer or card. Your invoice and confirmation email serve as your booking agreement, and a written contract is available on request.</p>'),
+        '<p>We send your invoice through Square. A 50% deposit locks in your date, and the balance is due on your event day. Your invoice and confirmation email serve as your booking agreement, and a written contract is available on request.</p>'),
       f('guest-count', 'What if my guest count changes?',
         '<p>Just let us know. Adding guests is $27 each, subject to availability.</p>'),
       f('cancel', 'Can I cancel or reschedule my pizza truck booking?',
