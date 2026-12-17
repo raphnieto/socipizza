@@ -369,3 +369,12 @@ body.scrolled.hdr-dark .site-header { background: #000; }
   .float-cta.fc2 .fc-book { background: var(--red); color: #fff; }
   .float-cta.fc2 .fc-initial { background: #E4EBD8; color: #4E6B2A; }
 }
+
+/* Phone pill: even 14px gap on left, right and bottom; "Book →" */
+.fc-arrow { display: none; }
+@media (max-width: 767px) {
+  .float-cta.fc2 { left: 14px; right: 14px; bottom: max(14px, calc(env(safe-area-inset-bottom) - 20px)); }
+  .float-cta.fc2 .fc-now { display: none; }
+  .float-cta.fc2 .fc-arrow { display: inline; margin-left: 6px; font-size: 17px; line-height: 1; }
+  .float-cta.fc2 .fc-book { padding: 0 16px; }
+}
