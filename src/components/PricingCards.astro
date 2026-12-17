@@ -15,7 +15,7 @@ const packages = [
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
 const inc = [
-  ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas'], ['plate', 'Plates & napkins'],
+  ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas**'], ['plate', 'Plates, napkins & utensils'],
   ['table', 'Tables & tablecloths'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel*'],
 ];
 const sides = [['Caesar salad', '', '$5/guest'], ['Caprese skewers', '', '$5/guest'], ['Cannoli', '', '$6/guest']];
@@ -70,7 +70,7 @@ const extras = [
     </div>
   </div>
 </div>
-<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days. <a href="/terms-conditions">See terms</a>.</p>
+<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days. <a href="/terms-conditions">See terms</a>.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
 <style>
   .inc { width: fit-content; max-width: 1220px; margin: 0 auto 24px; background: #E4EBD8; border-radius: 16px; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 32px; }
   .inc-title { margin: 0; font-family: var(--serif); font-size: 22px; }
@@ -106,8 +106,8 @@ const extras = [
     .inc-title { font-size: 20px; }
     .inc { align-items: stretch; padding: 14px; }
     .inc-title { text-align: center; }
-    .inc-items { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; width: 100%; }
-    .inc-item { font-size: 13px; line-height: 1.25; }
+    .inc-items { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 9px 8px; width: 100%; }
+    .inc-item { font-size: 12.5px; line-height: 1.25; white-space: nowrap; gap: 6px; }
     .inc-item svg { width: 22px; height: 22px; }
     .pkgs { grid-template-columns: 1fr; gap: 8px; }
     .pkg { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
@@ -127,4 +127,5 @@ const extras = [
     .addon { font-size: 14px; padding: 7px 0; }
     .pkg-foot { margin-top: 12px; font-size: 12px; line-height: 1.45; }
   }
+  @media (max-width: 389px) { .inc-items { grid-template-columns: 1fr 1fr; } .inc-item { white-space: normal; } }
 </style>
