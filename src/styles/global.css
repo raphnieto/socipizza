@@ -390,4 +390,4 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 .float-cta.fc-help .fc-rv-q { -webkit-line-clamp: 1; }
 .float-cta.fc-help .fc-rv-by a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .float-cta.fc-help .fc-arrow { display: inline; margin-left: 6px; }
-@media (min-width: 768px) { .float-cta.fc-help { display: none !important; } }
+@media (min-width: 1024px) { .float-cta.fc-help { display: none !important; } }
