@@ -26,7 +26,7 @@ const nav = [
   ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'], ['Pricing', '/pricing'],
   ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
 ];
-const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh-Durham, Charlotte and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
+const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
 // Business facts for Google (service-area business: no street address, like the Business Profile)
 const ldBusiness = {
   '@context': 'https://schema.org', '@type': ['FoodEstablishment', 'LocalBusiness'], '@id': 'https://www.socipizza.com/#business',
@@ -36,7 +36,7 @@ const ldBusiness = {
   image: ['https://www.socipizza.com/images/soci-pizza-truck-catering-raleigh-durham-nc.webp', 'https://www.socipizza.com/images/localbusiness-image.webp'],
   servesCuisine: ['Pizza', 'Italian'], priceRange: '$$', currenciesAccepted: 'USD',
   address: { '@type': 'PostalAddress', addressLocality: 'Pittsboro', addressRegion: 'NC', postalCode: '27312', addressCountry: 'US' },
-  areaServed: ['Raleigh', 'Durham', 'Chapel Hill', 'Cary', 'Pittsboro', 'Apex', 'Carrboro', 'Hillsborough', 'Wake Forest', 'Charlotte'].map((n) => ({ '@type': 'City', name: n + ', NC' })).concat([{ '@type': 'State', name: 'North Carolina' }]),
+  areaServed: ['Raleigh', 'Durham', 'Chapel Hill', 'Cary', 'Pittsboro', 'Apex', 'Carrboro', 'Hillsborough', 'Wake Forest'].map((n) => ({ '@type': 'City', name: n + ', NC' })).concat([{ '@type': 'State', name: 'North Carolina' }]),
   sameAs: ['https://www.instagram.com/socipizza', 'https://www.facebook.com/socipizza', 'https://www.youtube.com/@socipizza', 'https://www.tiktok.com/@socipizza']
 };
 ---
@@ -183,7 +183,7 @@ const ldBusiness = {
           <Social />
         </div>
         <div>
-          <p>Based in Pittsboro, NC. Proudly serving Raleigh-Durham, Charlotte &amp; select North Carolina destinations. 🇺🇸</p>
+          <p>Based in Pittsboro, NC. Proudly serving Raleigh &amp; all of North Carolina. 🇺🇸</p>
         </div>
         <div>
           <p>Questions? <a href="/faq">Visit our FAQ</a> or contact book@socipizza.com.</p>
