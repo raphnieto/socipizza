@@ -2,12 +2,13 @@
 // Home page FAQ: heading + help card on the left, 6 questions on the right.
 // Below 1024px the card is hidden and the bottom floater switches to the help version (see helpAt in Base.astro).
 import { homeFaqs } from '../data/faqs';
+const { title = 'Pizza catering FAQ', sub = 'What couples and hosts ask us before booking pizza catering in Raleigh &amp; NC.', items = homeFaqs.map((x) => [x.q, x.a]) } = Astro.props as { title?: string; sub?: string; items?: [string, string][] };
 ---
 <section class="section bg-white home-faq" id="home-faq">
   <div class="hf">
     <div class="hf-side">
-      <h2>Pizza catering FAQ</h2>
-      <p class="hf-sub">What couples and hosts ask us before booking pizza catering in Raleigh &amp; NC.</p>
+      <h2>{title}</h2>
+      <p class="hf-sub" set:html={sub} />
       <div class="hf-help">
         <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto, owner of Soci Pizza" width="60" height="60" loading="lazy" />
         <div>
@@ -20,10 +21,10 @@ import { homeFaqs } from '../data/faqs';
     </div>
     <div>
       <div class="hf-list">
-        {homeFaqs.map((x, i) => (
+        {items.map(([q, a], i) => (
           <details open={i === 0}>
-            <summary><h3>{x.q}</h3><span class="plus" aria-hidden="true"></span></summary>
-            <div class="answer" set:html={x.a} />
+            <summary><h3>{q}</h3><span class="plus" aria-hidden="true"></span></summary>
+            <div class="answer" set:html={a} />
           </details>
         ))}
       </div>
