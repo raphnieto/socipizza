@@ -330,3 +330,18 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 .float-cta.fc2 .fc-rv, .float-cta.fc2 .fc-rv-item { height: 56px; flex-basis: 56px; }
 .float-cta.fc2 .fc-rv-q { display: -webkit-box; white-space: normal; -webkit-line-clamp: 2; font-size: 13px; line-height: 1.22; }
 @media (max-width: 767px) { .float-cta.fc2 { width: auto; } .float-cta.fc2 .fc-rv, .float-cta.fc2 .fc-rv-item { height: 50px; flex-basis: 50px; } .float-cta.fc2 .fc-rv-q { font-size: 12.5px; } }
+/* Booking pill: equal 8px inset on every side for photo and button */
+.float-cta.fc2 { padding: 8px; gap: 12px; }
+.float-cta.fc2 .fc-rv, .float-cta.fc2 .fc-rv-item { height: 52px; flex-basis: 52px; }
+.float-cta.fc2 .fc-rv-item { padding: 0; gap: 12px; }
+.float-cta.fc2 .fc-rv-item img { width: 52px; height: 52px; }
+.float-cta.fc2 .fc-book { min-height: 52px; height: 52px; padding: 0 26px; }
+@media (max-width: 767px) {
+  .float-cta.fc2 { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)) 8px; gap: 10px; }
+  .float-cta.fc2 .fc-rv, .float-cta.fc2 .fc-rv-item { height: 46px; flex-basis: 46px; }
+  .float-cta.fc2 .fc-rv-item { gap: 10px; }
+  .float-cta.fc2 .fc-rv-item img { width: 46px; height: 46px; }
+  .float-cta.fc2 .fc-book { min-height: 46px; height: 46px; padding: 0 18px; }
+}
+.float-cta.fc2 .fc-rv-item { overflow: hidden; }
+@media (max-width: 767px) { .float-cta.fc2 .fc-rv-q { line-height: 1.18; } .float-cta.fc2 .fc-rv-text { gap: 1px; } }
