@@ -1,13 +1,15 @@
 ---
 import Social from './Social.astro';
 import { img } from '../data/images';
-import { reviewsByPage } from '../data/reviews';
 const { page, title = 'Real events, real reviews' } = Astro.props as { page?: 'weddings' | 'parties' | 'corporate'; title?: string };
 type Item = { kind: 'post'; href: string; src: string; alt: string; loc: string; rv?: string; by?: string; ev?: string; cap?: string } | { kind: 'quote'; quote: string; by: string; ev: string; av?: string; initial?: string };
 const byCode = (c: string) => img.insta.find((p: any) => p.href.includes(`/p/${c}/`)) as any;
-const items: Item[] = page
-  ? reviewsByPage[page].map((r) => r.post ? { kind: 'post', ...byCode(r.post), rv: r.quote, by: r.name, ev: r.ev } : { kind: 'quote', quote: r.quote, by: r.name, ev: r.ev, av: r.av, initial: r.initial })
-  : img.insta.map((p: any) => ({ kind: 'post', ...p }));
+const order: Record<string, string[]> = {
+  weddings: ['DdkM5EXFYBX', 'DgdopPzmIqK', 'Dgykc-hjUtQ', 'DW6_muRlSjn', 'De9owAAjRJ0', 'DatWKcLFe7C', 'DaBLVhuFXD2', 'DgiPSSfoM7Q', 'DadS79WFbXr', 'DXFjITUFeo6'],
+  parties: ['DQZ6R3qEXbg', 'DYPsjmKjbSX', 'DaBLVhuFXD2', 'DT6U9DejZ61', 'DeNmNkYDQm4', 'DYfiwDiPXnM', 'DTEbmcUDUS-', 'DVUrYnzDSza'],
+  corporate: ['DeNmNkYDQm4', 'DYPsjmKjbSX', 'DTEbmcUDUS-', 'DadS79WFbXr', 'DQZ6R3qEXbg', 'DYfiwDiPXnM', 'DVUrYnzDSza', 'DT6U9DejZ61'],
+};
+const items: Item[] = (page ? order[page].map(byCode) : img.insta).map((p: any) => ({ kind: 'post', ...p }));
 ---
 <section class="ig bg-green">
   <div class="ig-head">
