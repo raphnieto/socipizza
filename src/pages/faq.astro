@@ -13,14 +13,14 @@ const quick = [
 <Base
   title="FAQ – Pizza Truck Catering & Mobile Pizza Truck Questions — Soci Pizza"
   description="Answers to your pizza truck catering questions: booking, pricing, menu, setup, weather, travel and more, for Soci's mobile Neapolitan pizza catering in Raleigh and all of North Carolina."
-  header="dark"
+  header="white"
   extraLd={[faqLd(allFaqs)]}
   floater="help"
 >
-  <section class="banner">
-    <img src="/images/soci-pizza-catering-faq-banner.webp" alt="" fetchpriority="high" />
-    <h1><strong>Frequently Asked Questions.</strong></h1>
-  </section>
+  <section class="bg-white"><div class="faq-intro">
+    <h1>Pizza truck catering FAQ</h1>
+    <p class="faq-sub">Quick answers about booking, pricing, the menu and your event day.</p>
+  </div></section>
 
 
   <section class="section bg-white faq-section">
@@ -28,7 +28,7 @@ const quick = [
     <aside class="faq-side">
       <p class="side-h">Topics</p>
       <nav class="side-nav" aria-label="FAQ topics">
-        {faqGroups.map((g, i) => <a href={`#${g.id}`} class={i === 0 ? 'on' : ''} data-cat={g.id}>{g.label} <span>{g.items.length}</span></a>)}
+        {faqGroups.map((g, i) => <a href={`#${g.id}`} class={i === 0 ? 'on' : ''} data-cat={g.id}>{g.label}</a>)}
       </nav>
       <div class="help">
         <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto, owner of Soci Pizza" width="56" height="56" loading="lazy" />
@@ -123,6 +123,9 @@ const quick = [
   .faq-cats a:hover { border-color: #111; }
   .faq-cats a.on { background: #111; border-color: #111; color: #fff; }
 
+  .faq-intro { max-width: 1180px; margin: 0 auto; padding: 56px 40px 12px; }
+  .faq-intro h1 { color: var(--black); margin: 0 0 14px; }
+  .faq-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 34em; }
   .faq-layout { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
   .faq-side { position: sticky; top: 110px; }
   .side-h { font-family: var(--serif); font-size: 30px; margin: 0 0 10px; }
@@ -147,7 +150,7 @@ const quick = [
   .qa-t { font-weight: 700; font-size: 14px; margin-top: 8px; }
   .qa-s { font-size: 13px; color: #555; }
   .faq-wrap { min-width: 0; }
-  .faq-section { padding-top: 40px; padding-bottom: 9vw; }
+  .faq-section { padding-top: 36px; padding-bottom: 9vw; }
   .faq-group { scroll-margin-top: 140px; }
   .faq-group + .faq-group { margin-top: 56px; }
   .faq-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 42px); margin: 0 0 12px; }
@@ -171,11 +174,14 @@ const quick = [
   .phone a { color: var(--green); }
   @media (max-width: 1023px) {
     .faq-layout { display: block; padding: 0; }
+    .faq-intro { padding: 32px 6vw 0; }
     .faq-side { display: none; }
     .faq-cats { display: block; margin: 0 -6vw 28px; }
     .faq-wrap { padding: 0 6vw; }
   }
   @media (max-width: 767px) {
+    .faq-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
+    .faq-sub { font-size: 16px; line-height: 1.4; }
     .quick { margin: 0 -6vw 20px; }
     .quick .faq-h { padding: 0 6vw; }
     .quick-grid { display: flex; overflow-x: auto; gap: 10px; padding: 0 6vw 4px; scroll-snap-type: x mandatory; scroll-padding-inline: 6vw; scrollbar-width: none; }
