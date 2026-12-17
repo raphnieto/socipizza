@@ -3,26 +3,71 @@ import Social from './Social.astro';
 import { img } from '../data/images';
 const { sub } = Astro.props;
 ---
-<section class="section bg-green">
-  <div class="wrap center">
-    <h1 class="insta-title"><strong>Follow <a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener" class="yellow-link">@SociPizza</a> on Instagram</strong></h1>
-    <h4 class="insta-sub" set:html={sub} />
-    <div class="insta-grid">
-      {img.insta.map((p) => (
-        <a href={p.href} target="_blank" rel="noopener"><img src={p.src} alt="Soci Pizza on Instagram" loading="lazy" /></a>
-      ))}
+<section class="ig bg-green">
+  <div class="ig-head">
+    <div>
+      <h2 class="ig-title">Follow <a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener" class="yellow-link">@SociPizza</a> on Instagram</h2>
+      <p class="ig-sub" set:html={sub} />
     </div>
-    <p class="small">Not on Instagram? Follow us on:</p>
-    <div class="insta-social"><Social size={20} /></div>
+    <div class="ig-arrows" aria-hidden="true">
+      <button type="button" class="ig-arrow" data-dir="-1" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="ig-arrow" data-dir="1" tabindex="-1">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="ig-track" tabindex="0" aria-label="Recent Instagram posts, scroll sideways">
+    {img.insta.map((p) => (
+      <a class="ig-post" href={p.href} target="_blank" rel="noopener">
+        <img src={p.src} alt={p.alt || 'Soci Pizza on Instagram'} loading="lazy" width="640" height="800" />
+      </a>
+    ))}
+  </div>
+  <div class="ig-foot">
+    <span>Not on Instagram? Follow us on:</span>
+    <Social size={20} />
   </div>
 </section>
+<script>
+  document.querySelectorAll<HTMLElement>('.ig').forEach((sec) => {
+    const track = sec.querySelector<HTMLElement>('.ig-track')!;
+    sec.querySelectorAll<HTMLButtonElement>('.ig-arrow').forEach((b) => {
+      b.addEventListener('click', () => {
+        track.scrollBy({ left: Number(b.dataset.dir) * track.clientWidth * 0.8, behavior: 'smooth' });
+      });
+    });
+  });
+</script>
 <style>
-  .insta-title { max-width: 37.8vw; margin: 0 auto 0.15em; }
+  .ig { padding: clamp(40px, 4.5vw, 72px) 0 clamp(32px, 3.5vw, 56px); color: var(--white); }
+  .ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 var(--inset); margin-bottom: clamp(18px, 2vw, 28px); }
+  .ig-title { margin: 0 0 6px; }
   .yellow-link { color: var(--yellow); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-  .insta-sub { max-width: 37.8vw; margin: 0 auto 3.3vw; }
-  .insta-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 47px; }
-  .insta-grid img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 16px; }
-  .small { font-size: 14px; margin-bottom: 8px; }
-  .insta-social { display: flex; justify-content: center; color: var(--white); }
-  @media (max-width: 767px) { .insta-title { max-width: none; margin-bottom: 8px; } .insta-sub { max-width: none; margin-bottom: 40px; } .insta-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 63px; } }
+  .ig-sub { margin: 0; opacity: .92; }
+  .ig-arrows { display: flex; gap: 10px; flex-shrink: 0; }
+  .ig-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.55); background: transparent; color: var(--white); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+  .ig-arrow:hover { background: var(--yellow); border-color: var(--yellow); color: #000; }
+
+  .ig-track {
+    display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--inset);
+    padding: 0 var(--inset) 6px; scrollbar-width: none;
+  }
+  .ig-track::-webkit-scrollbar { display: none; }
+  .ig-post { flex: 0 0 auto; height: clamp(260px, 46vh, 440px); aspect-ratio: 4 / 5; scroll-snap-align: start; border-radius: 16px; overflow: hidden; background: rgba(0,0,0,.15); }
+  .ig-post img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+  .ig-post:hover img { transform: scale(1.04); }
+
+  .ig-foot { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(18px, 2vw, 28px); font-size: 14px; }
+
+  @media (max-width: 767px) {
+    .ig-head { display: block; }
+    .ig-arrows { display: none; }
+    .ig-track { gap: 10px; }
+    .ig-post { height: auto; width: 64vw; max-width: 300px; border-radius: 14px; }
+    .ig-foot { gap: 10px; font-size: 13px; }
+    .ig-post { width: 60vw; }
+  }
 </style>
