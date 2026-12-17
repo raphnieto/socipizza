@@ -414,7 +414,7 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 /* Footer brand block (cream) */
 .ft { display: grid; grid-template-columns: 320px 1fr; column-gap: 64px; }
 .ft-brand img { height: 40px; width: auto; filter: brightness(0); }
-.ft-brand p { font-family: var(--serif); font-size: 26px; line-height: 1.15; margin: 14px 0 0; color: #111; }
+.ft-brand p { font-family: var(--serif); font-size: 26px; line-height: 1.15; margin: 0; color: #111; }
 .ft-cols { justify-self: end; max-width: none; gap: 56px; grid-template-columns: repeat(4, auto); margin: 0; padding: 0; }
 .ft-bottom { grid-column: 1 / -1; }
 @media (max-width: 1023px) { .ft { display: block; } .ft-brand { margin-bottom: 36px; } .ft-cols { justify-self: stretch; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
