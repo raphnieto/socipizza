@@ -182,4 +182,15 @@ const icons: Record<string, string> = {
     .w-cta .btn { width: 100%; min-height: 50px; }
     .w-cta .btn-note { margin-top: 8px; width: 100%; font-size: 14px; }
   }
+
+  .w-hero-text h1, .w-hero-text h1 :global(*) { color: var(--black) !important; }
+  @media (min-width: 600px) and (max-width: 1229px) {
+    .w-hero-grid { align-items: center; }
+    .w-hero-img { position: static; }
+    .w-hero-img img, .w-hero-img img.tall { position: static; height: auto; aspect-ratio: 1 / 1; }
+  }
+  @media (max-width: 599px) {
+    .w-hero-img { flex: none; min-height: 0; display: block; }
+    .w-hero-img img, .w-hero-img img.tall { height: auto; aspect-ratio: 8 / 9; flex: none; }
+  }
 </style>

@@ -154,4 +154,14 @@ const faqs = [
     .chip { font-size: 13px; padding: 4px 12px; }
     .event p { margin: 0; }
   }
+
+  @media (min-width: 600px) and (max-width: 1229px) {
+    .hero-grid { align-items: center; }
+    .hero-img { position: static; }
+    .hero-img img { position: static; height: auto; aspect-ratio: 1 / 1; }
+  }
+  @media (max-width: 599px) {
+    .hero-img { flex: none; min-height: 0; display: block; }
+    .hero-img img { height: auto; aspect-ratio: 8 / 9; flex: none; }
+  }
 </style>
