@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Landing from '../components/Landing.astro';
 
-const reasons: [string, string][] = [
-  ['1. Simple pricing = easy budgeting', 'All-inclusive pricing makes office catering easy and stress-free, with no awkward last-minute fees. Clear pricing from day one helps your budget stay on track.'],
-  ['2. A fun setup that runs itself', 'Our vintage Italian pizza truck brings charm and excitement to your corporate lunch or team event. Self-contained with power, water, and professional equipment. We handle setup, service, and cleanup.'],
-  ['3. Pizza everyone at the office actually enjoys', 'Office catering needs to please a wide range of tastes. Our corporate pizza catering focuses on approachable, high-quality Neapolitan pizza that works for teams of all sizes.'],
-  ['4. Reliable service for professional settings', 'Corporate events run on schedules, and so do we. From office lunches to larger team events, our mobile pizza catering is paced, organized, and dependable, so your event stays smooth.'],
-  ['5. Authentic Neapolitan pizza for great corporate catering', 'Our Neapolitan pizza is made with a long-fermented dough and cooked on-site in our pizza food truck, delivering consistent quality that stands out from standard office catering. It’s a simple upgrade that makes corporate lunches feel intentional and memorable.'],
+const reasons: [string, string, string][] = [
+  ['tag', 'Simple pricing = easy budgeting', 'All-inclusive pricing makes office catering easy and stress-free, with no awkward last-minute fees. Clear pricing from day one helps your budget stay on track.'],
+  ['truck', 'A fun setup that runs itself', 'Our vintage Italian pizza truck brings charm and excitement to your corporate lunch or team event. Self-contained with power, water, and professional equipment. We handle setup, service, and cleanup.'],
+  ['people', 'Pizza everyone at the office actually enjoys', 'Office catering needs to please a wide range of tastes. Our corporate pizza catering focuses on approachable, high-quality Neapolitan pizza that works for teams of all sizes.'],
+  ['clock', 'Reliable service for professional settings', 'Corporate events run on schedules, and so do we. From office lunches to larger team events, our mobile pizza catering is paced, organized, and dependable, so your event stays smooth.'],
+  ['dough', 'Authentic Neapolitan pizza for great corporate catering', 'Our Neapolitan pizza is made with a long-fermented dough and cooked on-site in our pizza food truck, delivering consistent quality that stands out from standard office catering. It’s a simple upgrade that makes corporate lunches feel intentional and memorable.'],
 ];
 
 const faqs: [string, string][] = [
@@ -30,8 +30,7 @@ const faqs: [string, string][] = [
       h4: 'Bring your team together with our pizza truck. Perfect for office lunches in Raleigh-Durham, Charlotte &amp; select North Carolina destinations.',
       btn: 'Request a quote  🤝', note: '✓ Team-approved ✓ Hassle-free' }}
     reviews={{ page: 'corporate', title: 'What our clients say' }}
-    five={{ h2: '5 Reasons companies choose Soci Pizza for corporate events', h3: 'The pizza catering truck offices keep talking about.',
-      img: '/images/corporate.webp', aspect: '547 / 462', narrow: true, reasons }}
+    five={{ h2: '5 reasons companies choose Soci Pizza for corporate pizza catering', h3: 'The pizza catering truck offices keep talking about.', reasons }}
     instaSub="Real events, fresh pies and behind the scenes across North Carolina."
     faq={{ title: 'Corporate pizza catering FAQ', items: faqs, more: 'Check out our <a href="/faq">FAQ section</a> for more answers about pizza truck catering.' }}
   />

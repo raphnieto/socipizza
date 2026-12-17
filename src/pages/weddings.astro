@@ -2,12 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Landing from '../components/Landing.astro';
 
-const reasons: [string, string][] = [
-  ['1. Show-stopping experience for your guests', 'From backyard weddings to rustic barns, our vintage mini pizza food truck creates a fun, memorable centerpiece your guests will love.'],
-  ['2. Stress-free catering for 100+ guests', 'We keep the pizza flowing smoothly, so you can relax and enjoy your day, No bottlenecks, no surprises. Call us to learn about our service flow.'],
-  ['3. Custom menus that match your vibe', 'Our menu is very popular but we are flexible! Depending on availability we work with you to create a pizza catering menu that fits your event.'],
-  ['4. Neapolitan pizza with a gourmet touch', 'Our 72-hour dough, made with Guglhupf and local + Italian ingredients, delivers unforgettable flavor you and your guests will remember.'],
-  ['5. Transparent worry-free pricing', 'Gratuity is welcome but not mandatory. We have no hidden fees, so you can plan confidently and focus on your celebration.'],
+const reasons: [string, string, string][] = [
+  ['truck', 'Show-stopping experience for your guests', 'From backyard weddings to rustic barns, our vintage mini pizza food truck creates a fun, memorable centerpiece your guests will love.'],
+  ['people', 'Stress-free catering for 100+ guests', 'We keep the pizza flowing smoothly, so you can relax and enjoy your day. No bottlenecks, no surprises. Call us to learn about our service flow.'],
+  ['menu', 'Custom menus that match your vibe', 'Our menu is very popular but we are flexible! Depending on availability we work with you to create a pizza catering menu that fits your event.'],
+  ['dough', 'Neapolitan pizza with a gourmet touch', 'Our 72-hour dough, made with Guglhupf and local + Italian ingredients, delivers unforgettable flavor you and your guests will remember.'],
+  ['tag', 'Transparent worry-free pricing', 'Gratuity is welcome but not mandatory. We have no hidden fees, so you can plan confidently and focus on your celebration.'],
 ];
 
 const faqs: [string, string][] = [
@@ -30,8 +30,7 @@ const faqs: [string, string][] = [
       h4: 'From backyards to rustic barns, we serve 100+ guests smoothly in Raleigh-Durham, Charlotte &amp; select North Carolina destinations.',
       btn: 'Start the conversation', note: '✓ Tasting available ✓ Stress-free' }}
     reviews={{ page: 'weddings', title: 'Real weddings, real reviews' }}
-    five={{ h2: '5 reasons couples choose Soci Pizza for their big day', h3: 'The pizza truck for couples who want more than pizza.',
-      img: '/images/private-wedding-pizza-truck-raleigh-nc.webp', aspect: '593 / 530', reasons }}
+    five={{ h2: '5 reasons couples choose Soci Pizza for wedding pizza catering', h3: 'The pizza truck for couples who want more than pizza.', reasons }}
     instaSub="Real events, fresh pies and behind the scenes across North Carolina."
     faq={{ title: 'Wedding pizza FAQ', items: faqs }}
   />
