@@ -268,3 +268,9 @@ h4 { font-size: var(--fs-h4); }
   body.scrolled.hdr-dark .site-header { background: #000; }
 }
 @media (min-width: 768px) { .site-header .logo img { width: 82px; } }
+/* All screens: top nav hides on scroll down and returns on scroll up; the booking floater does the opposite */
+.site-header { position: sticky; top: 0; z-index: 50; transition: transform .3s ease, background-color .2s; }
+.hdr-green .site-header, .hdr-dark .site-header { position: fixed; left: 0; right: 0; }
+body.nav-hide .site-header { transform: translateY(-100%); }
+body.scrolled.hdr-green .site-header { background: var(--green); }
+body.scrolled.hdr-dark .site-header { background: #000; }
