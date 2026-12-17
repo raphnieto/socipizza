@@ -118,6 +118,8 @@
       'Keep me posted': d['Keep me posted'] === 'Yes' ? 'Yes' : 'No',
       'Source (auto-detected)': d['Source (auto-detected)'] || 'Unknown', 'First page visited': d['First page visited'] || '—'
     };
+    if (d['Event type']) out['Event type'] = d['Event type'];
+    if (d['Quick estimate']) out['Quick estimate shown'] = d['Quick estimate'];
     return out;
   }
   function buildEmail(d) {
