@@ -1,0 +1,92 @@
+// Shared FAQ content. Home page picks a few by id; the FAQ page shows every group.
+export type Faq = { id: string; q: string; a: string };
+export type FaqGroup = { id: string; label: string; items: Faq[] };
+
+const f = (id: string, q: string, a: string): Faq => ({ id, q, a });
+
+export const faqGroups: FaqGroup[] = [
+  {
+    id: 'booking', label: 'Booking',
+    items: [
+      f('advance', 'How far in advance should I book my pizza truck catering?',
+        '<p>Most couples book 8–12 months ahead, and spring, summer and fall weekends in Raleigh and across North Carolina fill up first. Parties and corporate events usually book 1–3 months out.</p><p>Reach out anytime, even last minute. We run more than one crew, so if one package is taken on your date, another may still be open. Our Chef package is run by one pizzaiolo, so it’s often the easiest to fit in on short notice, depending on crew availability. Your deposit locks in your date.</p>'),
+      f('how-book', 'How do I book Soci Pizza?',
+        '<p>Send your date, guest count and venue through our <a href="/book-now">booking form</a>. It takes about 2 minutes. We’ll reply within 24 hours with availability and your exact price.</p><p>When you’re ready, we send an invoice. Paying the 50% deposit locks in your date, and we add you to our calendar with your event itinerary.</p>'),
+      f('tasting', 'Do you offer pizza tastings?',
+        '<p>Yes. Tastings are $150 for a 45-minute session in Pittsboro, NC, with three of our signature pizzas. It’s a great way to pick your menu and meet the team before your wedding or event.</p>'),
+    ],
+  },
+  {
+    id: 'pricing', label: 'Pricing',
+    items: [
+      f('minimum', 'What is the minimum to hire you?',
+        '<p>Our smallest package is the Chef: <strong>$499 for up to 15 guests</strong>, with one pizzaiolo, 90 minutes of service and 3 signature pizzas (open dates only).</p><p>For weddings, parties and corporate events, choose the Tent ($1,350), Moto ($1,650) or Truck ($1,950). Each covers up to 45 guests with 2 hours of service, plus $27 per additional guest. Most events land between $1.4K and $4K.</p><p>See every package side by side on our <a href="/pricing">pricing page</a>.</p>'),
+      f('fees', 'Are there any hidden fees?',
+        '<p>No. Your price includes our staff, setup and cleanup, plates, napkins and utensils, and tables and tablecloths. Travel within 30 minutes of Pittsboro is free, and longer trips are quoted upfront, before you book.</p><p>Sales tax is added to your invoice. Tips are appreciated but always optional.</p>'),
+      f('payment', 'How do the deposit and payment work?',
+        '<p>A 50% deposit locks in your date, and the balance is due on your event day. You can pay online by bank transfer or card. Your invoice and confirmation email serve as your booking agreement, and a written contract is available on request.</p>'),
+      f('guest-count', 'What if my guest count changes?',
+        '<p>Just let us know. Adding guests is $27 each. Your price is based on the guest count you book, so a lower final count doesn’t lower the price.</p>'),
+      f('cancel', 'Can I cancel or reschedule my pizza truck booking?',
+        '<p>If you need to reschedule, your deposit may be transferred to a new date (subject to availability) with at least 7 days’ notice. One reschedule per booking is allowed.</p><p>All deposits are non-refundable. This is because deposits secure your date and allow us to turn away other requests, so backing out affects our ability to book other customers.</p>'),
+    ],
+  },
+  {
+    id: 'menu', label: 'Menu',
+    items: [
+      f('included', 'What’s included in your pizza catering?',
+        '<p>Every package includes:</p><ul><li>2 hours of service (Chef: 90 min)</li><li>4 signature pizzas (Chef: 3)</li><li>Plates, napkins &amp; utensils</li><li>Tables &amp; tablecloths</li><li>Our rain-ready tent, when the forecast calls for it</li><li>Free travel within 30 minutes</li></ul><p>Our staff also handles full setup and cleanup. Add-ons include Caesar salad, caprese skewers, cannoli, soft drinks, beer &amp; wine bartending, server help and a photo package. See them all on our <a href="/pricing">pricing page</a>.</p>'),
+      f('how-much', 'How much pizza do guests get?',
+        '<p>Pizza is unlimited during service. Our Neapolitan pizzas are about 12 inches and served by the slice, and most guests enjoy 3–4 slices. We plan the amount for your guest count, so you never have to count pizzas.</p>'),
+      f('pizzas', 'Which pizzas can we choose?',
+        '<p>Pick 4 from our signature menu: Margherita, Pepperoni with hot honey, Prosciutto &amp; Arugula, Bianca, Mushroom &amp; Truffle, and All Meats. For 150+ guests, we suggest 3 for a smoother flow. See the full <a href="/catering-menu">catering menu</a>.</p>'),
+      f('customize', 'Can I customize toppings or menu options?',
+        '<p>We do our best! While staying true to Neapolitan methods, we can adjust toppings, offer vegetarian options, and occasionally accommodate special requests.</p>'),
+      f('dietary', 'Can you accommodate vegetarian, vegan or gluten-free guests?',
+        '<p>Yes for vegetarians: several of our pizzas are meat-free. We can also prepare vegan Margherita pizzas for a limited number of guests.</p><p>Unfortunately, we are unable to offer gluten-free pizzas due to the high risk of cross-contamination with wheat flour. If you have a few guests who need gluten-free options, we recommend ordering a few pizzas from a local pizzeria that specializes in gluten-free preparation.</p>'),
+      f('drinks', 'Do you provide drinks?',
+        '<p>Yes, as add-ons: soft drinks (iced tea, lemonade and sodas) for $3 per guest, and beer &amp; wine bartending for $350 (2 hours, you bring the drinks). For a full bar, we love our friends at <a href="https://www.vitamielie.com/" target="_blank" rel="noopener">Vita Mielie</a>, another vintage Piaggio Ape serving the Raleigh area.</p>'),
+      f('leftovers', 'Can guests take leftovers home?',
+        '<p>Yes. We bring a few to-go boxes so you can keep any leftover pizza at the end of service.</p>'),
+    ],
+  },
+  {
+    id: 'event-day', label: 'Event day',
+    items: [
+      f('setup', 'What’s the setup process for your pizza food truck?',
+        '<p>Our crew arrives about 1–2 hours before service (a little earlier for large events) to set up tables, ovens and the tent, and to start baking.</p><p>Service is buffet-style. Pizzas come out of the oven in small batches and go straight to the serving table, so they’re always hot. Guests help themselves while our staff keeps the table full and fresh. In the last 15 minutes of service we start packing up, and we leave your space clean.</p>'),
+      f('speed', 'How fast do you serve? Will guests wait in line?',
+        '<p>Each of our ovens bakes a Neapolitan pizza in about 90 seconds, and we bring the right number of ovens and staff for your guest count. For large events we bake ahead and finish pizzas fresh during service, so even 200 guests get hot pizza without long lines.</p>'),
+      f('staff', 'Do you provide staff for serving and slicing?',
+        '<p>Yes. Our staff handles pizza cooking, slicing, and guest service. Larger events may include additional staff to help manage lines and cleanup.</p>'),
+      f('space', 'How much space do you need?',
+        '<p>For one pizza station (ovens, tables and tent), plan on a flat, firm spot about the size of two parking spaces. The Truck also needs a level spot that a tow truck can reach. Events over 150 guests usually use two stations.</p>'),
+      f('power', 'Do you need access to electricity or water?',
+        '<p>No. We bring our own silent generator, which powers all of our equipment and provides hot water. The only thing we ask is access to a restroom for our staff during the event.</p>'),
+      f('indoors', 'Can you serve indoors?',
+        '<p>Yes, we can serve guests indoors. However, for safety reasons, our propane ovens and all cooking equipment must remain outdoors in a well-ventilated area. Our service is buffet-style, so ideally we would always be set up for outdoor service. No matter your setup, we will always make an effort to accommodate your request!</p>'),
+      f('rain', 'What if it rains or weather is bad?',
+        '<p>We can typically operate in light rain using our truck and tents. If severe weather (such as heavy rain or high winds) makes service unsafe, we’ll work with you to reschedule, subject to availability. We also recommend having a nearby covered backup area where we can safely operate if needed.</p>'),
+    ],
+  },
+  {
+    id: 'travel', label: 'Travel & venues',
+    items: [
+      f('travel', 'Do you travel outside the Raleigh area for pizza catering?',
+        '<p>Yes. Soci Pizza is based in Pittsboro and regularly serves Raleigh, Durham, Chapel Hill, Cary, Pittsboro, Apex, Hillsborough, and surrounding areas. We also travel to events anywhere in North Carolina.</p><p>If you’re outside our typical service area, contact <a href="mailto:book@socipizza.com">book@socipizza.com</a> for a custom travel quote.</p>'),
+      f('insurance', 'Are you insured? Can you send our venue a COI?',
+        '<p>Yes. Soci Pizza carries general liability insurance, and we’re happy to send your venue a certificate of insurance (COI) and work with your planner on load-in times and vendor details.</p>'),
+    ],
+  },
+];
+
+const all = faqGroups.flatMap((g) => g.items);
+export const faqById = (id: string) => all.find((x) => x.id === id)!;
+export const homeFaqs = ['advance', 'included', 'minimum', 'setup', 'travel', 'rain', 'cancel'].map(faqById);
+
+const strip = (h: string) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+export const faqLd = (items: Faq[]) => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: items.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: strip(x.a) } })),
+});
+export const allFaqs = all;

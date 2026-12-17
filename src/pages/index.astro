@@ -5,17 +5,10 @@ import PricingSection from '../components/PricingSection.astro';
 import Instagram from '../components/Instagram.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
+import { homeFaqs } from '../data/faqs';
 import { img, sized } from '../data/images';
 
-const faqs = [
-  ['How far in advance should I book my pizza truck catering?', '<p>Reach out anytime, but we recommend booking our vintage pizza truck at least 2–3 months in advance, especially for weekends, weddings, and peak spring–summer dates in Raleigh and all of North Carolina.</p>'],
-  ['What’s included in your pizza catering experience?', '<p>We’ll work with you to customize your pizza catering experience, and every package includes:</p><ul><li>Professional staff</li><li>Full setup and cleanup</li><li>Fresh Neapolitan pizzas baked on our mobile pizza truck</li></ul><p>Optional add-ons include Caprese skewers, salad, and cannoli.</p>'],
-  ['What is the minimum to hire you?', '<p>Please visit our <a href="/pricing">pricing page</a> for details on all packages.</p>'],
-  ['What’s the setup process for your pizza food truck?', '<p>Our process is simple. We arrive 2–4 hours before service (depending on event size and details) to set up and begin prep. Service is buffet-style: guests choose their pizzas and sides with staff assistance, and pizzas are baked fresh and replenished continuously. After service, we handle cleanup and head out.</p>'],
-  ['Do you travel outside the Raleigh area for pizza catering?', '<p>Yes. Soci Pizza is based in Pittsboro and regularly serves Raleigh, Durham, Chapel Hill, Cary, Pittsboro, Apex, Hillsborough, and surrounding areas. We also travel to events anywhere in North Carolina.</p><p>If you\'re outside our typical service area, contact book@socipizza.com for a custom travel quote.</p>'],
-  ['What if it rains or weather is bad?', '<p>We can typically operate in light rain using our truck and tents. If severe weather (such as heavy rain or high winds) makes service unsafe, we\'ll work with you to reschedule, subject to availability. We also recommend having a nearby covered backup area where we can safely operate if needed.</p>'],
-  ['Can I cancel or reschedule my pizza truck booking?', '<p>If you need to reschedule, your deposit may be transferred to a new date (subject to availability) with at least 7 days’ notice. One reschedule per booking is allowed.</p><p>All deposits are non-refundable. This is because deposits secure your date and allow us to turn away other requests, so backing out affects our ability to book other customers.</p>'],
-];
+const faqs = homeFaqs.map((x) => [x.q, x.a] as [string, string]);
 ---
 <Base
   title="Pizza Truck & Pizza Catering Raleigh NC | Soci Pizza"

@@ -1,41 +1,75 @@
 ---
 import Base from '../layouts/Base.astro';
-import Faq from '../components/Faq.astro';
-const faqs: [string, string][] = [
-  ['How far in advance should I book my pizza truck catering?', '<p>Reach out anytime, but we recommend booking our vintage pizza truck at least 6-8 months in advance, especially for weekends, weddings, and peak spring–summer dates in Raleigh and all of North Carolina.</p>'],
-  ['What’s included in your pizza catering experience?', '<ul><li>The right amount of staff members</li></ul><ul><li>Full setup and cleanup</li><li>Unlimited fresh Neapolitan pizzas</li><li>Napkins, plates, and utensils</li></ul><p>Optional add-ons include Caprese skewers, salad, and cannoli.</p>'],
-  ['What is the minimum to hire you?', '<p>Please visit our <a href="/pricing">pricing page</a> for details on all packages.</p>'],
-  ['What’s the setup process for your pizza food truck?', '<p>Our process is simple. We arrive 2–4 hours before service (depending on event size and details) to set up and begin prep. Service is buffet-style: guests choose their pizzas and sides with staff assistance, and pizzas are baked fresh and replenished continuously. After service, we handle cleanup and head out.</p>'],
-  ['Do you travel outside the Raleigh area for pizza catering?', '<p>Yes. Soci Pizza is based in Pittsboro and regularly serves Raleigh, Durham, Chapel Hill, Cary, Pittsboro, Apex, Hillsborough, and surrounding areas. We also travel to events anywhere in North Carolina.<br><br>If you\'re outside our typical service area, contact <a href="mailto:book@socipizza.com">book@socipizza.com</a> for a custom travel quote.</p>'],
-  ['What if it rains or weather is bad?', '<p>We can typically operate in light rain using our truck and tents. If severe weather (such as heavy rain or high winds) makes service unsafe, we\'ll work with you to reschedule, subject to availability. We also recommend having a nearby covered backup area where we can safely operate if needed.</p>'],
-  ['Can I cancel or reschedule my pizza truck booking?', '<p>If you need to reschedule, your deposit may be transferred to a new date (subject to availability) with at least 7 days’ notice. One reschedule per booking is allowed. <br><br>All deposits are non-refundable. This is because deposits secure your date and allow us to turn away other requests, so backing out affects our ability to book other customers.</p>'],
-  ['Can I customize toppings or menu options?', '<p>We do our best! While staying true to Neapolitan methods, we can adjust toppings, offer vegetarian options, and occasionally accommodate special requests. Gluten-free dough is not currently available.</p>'],
-  ['Do you provide staff for serving and slicing?', '<p>Yes. Our staff handles pizza cooking, slicing, and guest service. Larger events may include additional staff to help manage lines and cleanup.</p>'],
-  ['Do you provide drinks?', '<p>No. However, we’ve partnered with Vita Mielie, another vintage Piaggio Ape that offers elegant beverage service in the Raleigh area, we strongly recommend you check them out! <a href="https://www.vitamielie.com/">https://www.vitamielie.com/</a> </p>'],
-  ['Do you require a deposit or contract? What are the payment terms?', '<p>A 50% deposit is required at booking, with the remaining balance due before the event. Your invoice and email confirmation act as the booking agreement. A written contract is available upon request.</p>'],
-  ['Where does Soci pizza provide pizza truck catering in North Carolina?', '<p>Soci Pizza is based in Pittsboro and proudly serves Raleigh, Durham, Chapel Hill, Cary, Apex, Pittsboro, Hillsborough, and communities throughout the Raleigh area. We also travel anywhere in North Carolina for weddings, private parties, corporate events, and rehearsal dinners. If you\'re outside our typical service area, contact us for a custom travel quote.</p>'],
-  ['Can you accommodate vegan, or gluten-free guests?', '<p>We can prepare vegan Margherita pizzas for a limited number of guests.</p><p>Unfortunately, we are unable to offer gluten-free pizzas due to the high risk of cross-contamination with wheat flour. <br><br>If you have a few guests who require gluten-free options, we recommend ordering a few pizzas from a local pizzeria that specializes in gluten-free preparation.</p>'],
-  ['Do you need access to electricity or water?', '<p>No. We bring our own silent generator, which powers all of our equipment and provides hot water. The only thing we ask is access to a restroom for our staff during the event.</p>'],
-  ['Can you serve indoors?', '<p>Yes, we can serve guests indoors. However, for safety reasons, our propane ovens and all cooking equipment must remain outdoors in a well-ventilated area. Our service is buffet-style, so ideally we would always be set up for outdoor service. No matter your setup, we will always make an effort to accommodate your request!</p>'],
-  ['Are there any hidden fees?', '<p>Absolutely not. Our pricing is transparent, and gratuity is appreciated, but always optional.</p><p>Travel within 30 minutes is included; extended NC travel ranges from $150 to $600.</p>'],
-];
+import { faqGroups, faqLd, allFaqs } from '../data/faqs';
 ---
 <Base
   title="FAQ – Pizza Truck Catering & Mobile Pizza Truck Questions — Soci Pizza"
-  description="Find answers to your pizza truck catering questions: setup, menu, staffing, weather policy, travel, cancellation, and more — for Soci's mobile pizza services in Raleigh and all of North Carolina."
+  description="Answers to your pizza truck catering questions: booking, pricing, menu, setup, weather, travel and more, for Soci's mobile Neapolitan pizza catering in Raleigh and all of North Carolina."
   header="dark"
+  extraLd={[faqLd(allFaqs)]}
 >
   <section class="banner">
     <img src="/images/soci-pizza-catering-faq-banner.webp" alt="" fetchpriority="high" />
     <h1><strong>Frequently Asked Questions.</strong></h1>
   </section>
-  <Faq items={faqs} more="">
-    <div class="ready center">
-      <p><strong>Ready to <em>elevate</em> your event?</strong></p>
-      <a href="/book-now" class="btn btn-lg">Reserve your date</a>
-      <p class="phone">Or text/call <a href="tel:6672904315">(667) 290-4315</a></p>
+
+  <nav class="faq-cats" id="faqCats" aria-label="FAQ topics">
+    <div class="faq-cats-in">
+      {faqGroups.map((g, i) => <a href={`#${g.id}`} class={i === 0 ? 'on' : ''} data-cat={g.id}>{g.label}</a>)}
     </div>
-  </Faq>
+  </nav>
+
+  <section class="section bg-white faq-section">
+    <div class="faq-wrap">
+      {faqGroups.map((g) => (
+        <div class="faq-group" id={g.id}>
+          <h2 class="faq-h">{g.label}</h2>
+          <div class="faq">
+            {g.items.map((x) => (
+              <details id={`q-${x.id}`}>
+                <summary><h3>{x.q}</h3><span class="plus" aria-hidden="true"></span></summary>
+                <div class="answer" set:html={x.a} />
+              </details>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="ready center">
+        <p><strong>Ready to <em>elevate</em> your event?</strong></p>
+        <a href="/book-now" class="btn btn-lg">Reserve your date</a>
+        <p class="phone">Or text/call <a href="tel:6672904315">(667) 290-4315</a></p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('faqCats'); if (!bar) return;
+      var links = [].slice.call(bar.querySelectorAll('a')), hdr = document.querySelector('.site-header');
+      var groups = links.map(function (a) { return document.getElementById(a.dataset.cat); });
+      function top() { var h = hdr ? hdr.getBoundingClientRect().bottom : 0; return Math.max(0, h); }
+      function sync() {
+        bar.style.top = top() + 'px';
+        var y = top() + bar.offsetHeight + 24, cur = 0;
+        groups.forEach(function (g, i) { if (g.getBoundingClientRect().top <= y) cur = i; });
+        links.forEach(function (a, i) {
+          var on = i === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+        });
+      }
+      links.forEach(function (a, i) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var y = groups[i].getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 16;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+          history.replaceState(null, '', '#' + groups[i].id);
+        });
+      });
+      window.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync);
+      setInterval(sync, 400); sync();
+      var h = location.hash.slice(1), d = h && document.getElementById(h);
+      if (d && d.tagName === 'DETAILS') d.open = true;
+    })();
+  </script>
 </Base>
 
 <style>
@@ -44,9 +78,45 @@ const faqs: [string, string][] = [
   .banner { position: relative; height: calc(45.75vw - 34px); min-height: 360px; background: #000; display: flex; align-items: center; justify-content: center; padding-top: 60px; overflow: hidden; }
   .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .banner h1 { position: relative; color: var(--white); text-align: center; margin: 0; padding: 0 24px; }
-  .ready { margin-top: 46px; display: flex; flex-direction: column; align-items: center; }
+
+  .faq-cats { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid #eee; transition: top .3s ease; }
+  .faq-cats-in { width: 53.3vw; margin: 0 auto; display: flex; gap: 8px; padding: 12px 0; overflow-x: auto; scrollbar-width: none; }
+  .faq-cats-in::-webkit-scrollbar { display: none; }
+  .faq-cats a { flex: none; padding: 8px 16px; border-radius: 999px; border: 1px solid #d9d3c2; color: #111; text-decoration: none; font-size: 15px; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+  .faq-cats a:hover { border-color: #111; }
+  .faq-cats a.on { background: #111; border-color: #111; color: #fff; }
+
+  .faq-wrap { width: 53.3vw; margin: 0 auto; }
+  .faq-section { padding-top: 40px; padding-bottom: 9vw; }
+  .faq-group { scroll-margin-top: 140px; }
+  .faq-group + .faq-group { margin-top: 56px; }
+  .faq-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 42px); margin: 0 0 12px; }
+  .faq details { border-top: 1px solid #000; }
+  .faq details:last-child { border-bottom: 1px solid #000; }
+  .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 24px 0; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary h3 { margin: 0; font-family: var(--font); font-weight: 400; font-size: var(--fs-h4); line-height: 1.3; letter-spacing: -0.35px; }
+  .plus { position: relative; width: 14px; height: 14px; flex: none; }
+  .plus::before, .plus::after { content: ''; position: absolute; background: #000; }
+  .plus::before { left: 0; right: 0; top: 50%; height: 1px; }
+  .plus::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+  details[open] .plus::after { display: none; }
+  .answer { padding: 4px 0 24px; max-width: 70%; }
+  .answer :global(p:last-child) { margin-bottom: 0; }
+  .answer :global(a) { color: var(--green); }
+  .ready { margin-top: 64px; display: flex; flex-direction: column; align-items: center; }
   .ready p { margin: 0 0 11px; }
   .ready .btn { width: 22.5vw; }
   .phone { margin-top: 11px !important; }
   .phone a { color: var(--green); }
+  @media (max-width: 767px) {
+    .faq-cats-in { width: auto; padding: 10px 6vw; }
+    .faq-cats a { font-size: 14px; padding: 7px 14px; }
+    .faq-wrap { width: auto; padding: 0 6vw; }
+    .faq-section { padding-top: 28px; }
+    .faq-group + .faq-group { margin-top: 40px; }
+    .faq summary { padding: 20px 0; }
+    .answer { max-width: none; }
+    .ready .btn { width: 100%; }
+  }
 </style>
