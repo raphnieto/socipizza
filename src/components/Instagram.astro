@@ -15,8 +15,7 @@ const items: Item[] = (page ? order[page].map(byCode) : img.insta).map((p: any) 
   <div class="ig-head">
     <div>
       <h2 class="ig-title">{title}</h2>
-      <p class="ig-sub ig-sub-d">Follow <a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener" class="yellow-link">@SociPizza</a> on Instagram <span class="ig-dot" aria-hidden="true">·</span> <a href="https://share.google/VZ2poGUfvyTA4J0fn" target="_blank" rel="noopener" class="ig-google"><span class="ig-stars" aria-hidden="true">★</span> 4.9 on Google, read all reviews</a></p>
-      <p class="ig-sub ig-sub-m"><a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener">@SociPizza <svg class="ig-arr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><span class="ig-dot" aria-hidden="true">·</span><a href="https://share.google/VZ2poGUfvyTA4J0fn" target="_blank" rel="noopener"><span class="ig-stars" aria-hidden="true">★</span> 4.9 on Google <svg class="ig-arr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      <p class="ig-sub ig-links"><span class="ig-chunk">Follow <a href="https://www.instagram.com/socipizza" target="_blank" rel="noopener">@SociPizza <svg class="ig-arr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span><span class="ig-dot" aria-hidden="true">·</span><span class="ig-chunk">Read reviews <a href="https://share.google/VZ2poGUfvyTA4J0fn" target="_blank" rel="noopener"><span class="ig-stars" aria-hidden="true">★</span> 4.9 on Google <svg class="ig-arr" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></span></p>
     </div>
     <div class="ig-right"><div class="ig-social-top"><Social size={18} /></div><div class="ig-arrows" aria-hidden="true">
       <button type="button" class="ig-arrow" data-dir="-1" tabindex="-1">
@@ -101,9 +100,10 @@ const items: Item[] = (page ? order[page].map(byCode) : img.insta).map((p: any) 
   .ig-google { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
   .ig-stars { color: #f0a830; text-decoration: none; display: inline-block; }
   .ig-dot { margin: 0 6px; opacity: .7; }
-  .ig-sub-m { display: none; }
-  .ig-sub-m a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
-  .ig-sub-m .ig-dot { margin: 0 10px; }
+  .ig-links { display: flex; flex-wrap: wrap; align-items: center; row-gap: 4px; color: var(--cream); }
+  .ig-chunk { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .ig-links a { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+  .ig-links .ig-dot { margin: 0 12px; }
   .ig-rv-stars { color: #f0a830; font-size: 13px; letter-spacing: 1px; }
   .ig-rv { font-family: var(--serif); font-size: 19px; line-height: 1.15; color: var(--cream); margin-top: -4px; }
   .ig-rv-by { font-size: 13px; color: var(--cream); opacity: .8; }
@@ -134,8 +134,8 @@ const items: Item[] = (page ? order[page].map(byCode) : img.insta).map((p: any) 
     .ig-arrows { display: none; }
     .ig-social-top { display: none; }
     .ig .ig-foot { display: flex !important; align-items: center; justify-content: center; gap: 10px; margin-top: 24px; font-size: 15px; padding: 0 16px; }
-    .ig-sub-d { display: none; }
-    .ig-sub-m { display: flex; align-items: center; flex-wrap: nowrap; white-space: nowrap; }
+    .ig-links .ig-dot { display: none; }
+    .ig-links { flex-direction: column; align-items: flex-start; }
     .ig-sub { line-height: 1.5; }
     .ig { --edge: 16px; }
     .ig-track { gap: 10px; }
