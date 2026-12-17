@@ -12,6 +12,10 @@ export const img = {
   pkgChef: I('soci-private-pizza-chef-raleigh-nc.webp'),
   pkgTent: I('tent-package-thumbnail-soci-pizza-raleigh-nc.webp'),
   pkgTruck: I('truck-package-thumbnail-soci-pizza-catering-nc.webp'),
+  pkg2Truck: I('truck-package-soci-pizza-truck-catering-nc.webp'),
+  pkg2Moto: I('moto-package-vintage-scooter-sidecar-soci-pizza-nc.webp'),
+  pkg2Tent: I('tent-package-soci-pizza-catering-raleigh-nc.webp'),
+  pkg2Chef: I('chef-package-private-pizza-chef-soci-pizza-nc.webp'),
   insta: [
     { src: I('instagram-17811104.webp'), href: 'https://www.instagram.com/p/DZaaDPKlQyY/' },
     { src: I('instagram-17807727.webp'), href: 'https://www.instagram.com/p/DZQQWqjPAog/' },

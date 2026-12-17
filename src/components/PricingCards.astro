@@ -1,68 +1,93 @@
 ---
-import { img, sized } from '../data/images';
+import { img } from '../data/images';
 const packages = [
-  {
-    name: 'Chef (package #1)', price: '$875', guests: 'Up to 25 guests', note: '$27/additional guest. Ideal for small and intimate experiences.',
-    image: img.pkgChef, alt: "Pizza chef illustration for Soci Pizza's Chef package.",
-    items: [
-      ['Triangle travel included; extended NC travel $150–$600', false], ['Napkins, plates, and utensils', false],
-      ['90 mins of unlimited service', false], ['3 signature pizza recipes', false], ['Pizza Chef (no truck/tent)', false],
-    ],
-  },
-  {
-    name: 'Tent (package #2)', price: '$1,350', guests: 'Up to 45 guests', note: '$27/additional guest. Ideal for pizza-only mid-sized groups.',
-    image: img.pkgTent, alt: 'Illustration of two pizza chefs under a tent cooking Neapolitan pizza by Soci Pizza.',
-    items: [
-      ['Triangle travel included; extended NC travel $150–$600', false], ['Napkins, plates, and utensils', false],
-      ['2 hours of unlimited service', true], ['4 signature pizza recipes', true], ['Soci Pizza tent (no truck)', true],
-    ],
-  },
-  {
-    name: 'Truck (package #3)', price: '$1,950', guests: 'Up to 45 guests', note: '$27/additional guest. Ideal for weddings with smooth service.',
-    image: img.pkgTruck, alt: 'Pizza truck and tent illustration with 3 chefs and ovens.',
-    items: [
-      ['Triangle travel included; extended NC travel $150–$600', false], ['Napkins, plates, and utensils', false],
-      ['2 hours of unlimited service', false], ['4 signature pizzas recipes', false], ['Soci Pizza truck', true], ['Truck photo ops', true],
-    ],
-  },
-] as const;
+  { name: 'Truck', key: 'truck', badge: 'Classic', price: '$1,950', guests: 'Up to 45 guests · $27/additional guest',
+    desc: 'Our vintage pizza truck for high-impact events. Includes the tent.', image: img.pkg2Truck,
+    alt: 'Illustration of the Soci vintage pizza truck and tent with pizzaiolos and guests taking photos.' },
+  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,750', guests: 'Up to 45 guests · $27/additional guest',
+    desc: 'Vintage scooter & sidecar for memorable photos. Includes the tent.', image: img.pkg2Moto,
+    alt: 'Illustration of a bride and groom on the red Soci scooter and sidecar beside the pizza tent.' },
+  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,350', guests: 'Up to 45 guests · $27/additional guest',
+    desc: 'Great value. Two ovens under our tent, all about the pizza.', image: img.pkg2Tent,
+    alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
+  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$499*', guests: 'Up to 15 guests · $27/additional guest',
+    desc: 'One pizzaiolo and oven for small gatherings. Limited dates.', image: img.pkg2Chef,
+    alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
+];
+const inc = [
+  ['clock', '2 hrs of service*'], ['pizza', '4 signature pizzas*'], ['plate', 'Plates & napkins'], ['van', 'Free travel, 30 min'],
+];
 ---
-<div class="pkg-grid">
+<div class="inc">
+  <p class="inc-title">Every package includes:</p>
+  <div class="inc-items">
+    {inc.map(([icon, label]) => (
+      <span class="inc-item">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E6B2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {icon === 'clock' && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
+          {icon === 'pizza' && <><path d="M12 3l9 16H3z" /><circle cx="10" cy="13" r="1" /><circle cx="14" cy="15" r="1" /><circle cx="12" cy="9.5" r="1" /></>}
+          {icon === 'plate' && <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /></>}
+          {icon === 'van' && <><path d="M3 16V8h11v8" /><path d="M14 11h4l3 3v2h-7" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>}
+        </svg>
+        <span>{label}</span>
+      </span>
+    ))}
+  </div>
+</div>
+<div class="pkgs">
   {packages.map((p) => (
-    <div class="pkg">
-      <h4><strong>{p.name}</strong></h4>
-      <h1 class="pkg-price"><strong>{p.price}</strong></h1>
-      <h3 class="pkg-guests"><strong>{p.guests}</strong></h3>
-      <h4 class="pkg-note"><em>{p.note}</em></h4>
-      <img src={sized(p.image, 750)} alt={p.alt} loading="lazy" />
-      <p class="pkg-includes"><strong>Includes:</strong></p>
-      <ul>
-        {p.items.map(([t, bold]) => <li>✔ {bold ? <strong>{t}</strong> : t}</li>)}
-      </ul>
-      <a href="/book-now" class="btn">Check availability</a>
-    </div>
+    <a class={`pkg${p.hot ? ' pkg-hot' : ''}`} href={`/book-now?package=${p.key}`} aria-label={`${p.name} package, ${p.price.replace('*', '')}`}>
+      <span class={`pkg-badge${p.hot ? ' hot' : ''}`}>{p.badge}</span>
+      <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" />
+      <div class="pkg-body">
+        <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
+        <p class="pkg-guests">{p.guests}</p>
+        <p class="pkg-desc">{p.desc}</p>
+      </div>
+    </a>
   ))}
 </div>
+<p class="pkg-foot">*Chef package: 90 min of service and 3 signature pizzas, open dates only. For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
 <style>
-  .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1vw; }
-  .pkg { background: var(--white); border: 1px solid var(--green); border-radius: 16px; padding: 3.85vw; display: flex; flex-direction: column; }
-  .pkg h4 { margin: 0 0 10px; }
-  .pkg-price { margin: 0 0 11px; }
-  .pkg-guests { margin: 0 0 3.2vw; }
-  .pkg .pkg-note { margin: 0 0 10px; }
-  .pkg img { width: 100%; height: calc(12vw + 53px); object-fit: contain; margin: 0 auto 3.85vw; }
-  .pkg-includes { margin: 0; }
-  .pkg ul { list-style: none; padding: 0; margin: 0 0 3.3vw; }
-  .pkg .btn { margin-top: auto; width: 100%; min-height: calc(4.17vw + 7px); }
+  .inc { width: fit-content; max-width: 100%; margin: 0 auto 24px; background: #E4EBD8; border-radius: 16px; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 32px; }
+  .inc-title { margin: 0; font-family: var(--serif); font-size: 22px; }
+  .inc-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; }
+  .inc-item { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .pkgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1220px; margin: 0 auto; }
+  .pkg { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
+  .pkg:hover, .pkg:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .pkg-hot { border: 2px solid var(--red); }
+  .pkg img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
+  .pkg-badge { position: absolute; top: 12px; left: 12px; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .pkg-badge.hot, .pkg-badge-m.hot { background: #f6d03e; font-weight: 700; }
+  .pkg-badge-m { display: none; }
+  .pkg-body { display: flex; flex-direction: column; gap: 8px; }
+  .pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .pkg-name { font-family: var(--serif); font-size: 28px; }
+  .pkg-price { font-family: var(--serif); font-size: 34px; }
+  .pkg-guests { margin: 0; font-size: 14px; font-weight: 700; text-wrap: balance; }
+  .pkg-desc { margin: 0; font-size: 15px; line-height: 1.45; }
+  .pkg-foot { margin: 24px auto 0; text-align: center; font-size: 13px; color: #4a4a4a; max-width: 760px; }
+  @media (prefers-reduced-motion: reduce) { .pkg { transition: none; } .pkg:hover { transform: none; } }
+  @media (max-width: 1100px) and (min-width: 768px) { .pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 767px) {
-    .pkg-grid { grid-template-columns: 1fr; gap: 12px; }
-    .pkg { padding: 35px 11.6vw 34px; }
-    .pkg h4 { margin-bottom: 24px; }
-    .pkg-price { margin-bottom: 10px; }
-    .pkg-guests { margin-bottom: 7px; }
-    .pkg .pkg-note { margin-bottom: 11px; }
-    .pkg img { width: calc(100% + 58px); max-width: none; margin: 0 -29px 11px; height: 234px; }
-    .pkg ul { margin-bottom: 47px; }
-    .pkg .btn { min-height: 59px; }
+    .inc { width: auto; flex-direction: column; gap: 10px; padding: 12px 8px; margin-bottom: 12px; }
+    .inc-title { font-size: 20px; }
+    .inc-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
+    .inc-item { flex-direction: column; gap: 4px; text-align: center; font-size: 12px; line-height: 1.25; }
+    .inc-item svg { width: 22px; height: 22px; }
+    .pkgs { grid-template-columns: 1fr; gap: 8px; }
+    .pkg { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
+    .pkg:hover { transform: none; box-shadow: none; }
+    .pkg-badge { display: none; }
+    .pkg img { width: 96px; height: 64px; flex-shrink: 0; }
+    .pkg-body { gap: 2px; min-width: 0; flex: 1; }
+    .pkg-top { align-items: center; gap: 6px; }
+    .pkg-name { font-size: 22px; display: flex; align-items: center; gap: 8px; }
+    .pkg-badge-m { display: inline-block; font-family: var(--font); background: #E4EBD8; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+    .pkg-price { font-size: 22px; }
+    .pkg-guests { font-size: 12px; }
+    .pkg-desc { font-size: 12px; line-height: 1.35; }
+    .pkg-foot { margin-top: 12px; text-align: left; font-size: 11px; }
   }
 </style>
