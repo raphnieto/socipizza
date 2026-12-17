@@ -1,21 +1,29 @@
 ---
 import { img } from '../data/images';
 const packages = [
-  { name: 'Truck', key: 'truck', badge: 'Classic', price: '$1,950', guests: 'Up to 45 guests · $27/additional guest',
-    desc: 'Our vintage pizza truck for high-impact events. Includes the tent.', image: img.pkg2Truck,
+  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$1,950', guests: 'Up to 45 guests · $27/additional',
+    desc: 'The star of your event. Make your own pizza while we snap the moment.', image: img.pkg2Truck,
     alt: 'Illustration of a bride and groom in the window of the red Soci vintage pizza truck.' },
-  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,750', guests: 'Up to 45 guests · $27/additional guest',
-    desc: 'Vintage scooter & sidecar for memorable photos. Includes the tent.', image: img.pkg2Moto,
+  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,650', guests: 'Up to 45 guests · $27/additional',
+    desc: 'Vintage scooter & sidecar. Honk the horn, feel the breeze, get the shot.', image: img.pkg2Moto,
     alt: 'Illustration of a bride and groom sharing pizza on the red Soci scooter and sidecar.' },
-  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,350', guests: 'Up to 45 guests · $27/additional guest',
-    desc: 'Great value. The same Neapolitan pizza, all about the food.', image: img.pkg2Tent,
+  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,350', guests: 'Up to 45 guests · $27/additional',
+    desc: 'All about the food. Same Neapolitan pizza, great value for any crowd.', image: img.pkg2Tent,
     alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
-  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$499*', guests: 'Up to 15 guests · $27/additional guest',
-    desc: 'One pizzaiolo and oven for small gatherings. Limited dates.', image: img.pkg2Chef,
+  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$499', guests: 'Up to 15 guests · 90 min · 3 pizzas',
+    desc: 'Your own pizzaiolo and oven for intimate weddings and small gatherings.', image: img.pkg2Chef,
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
 const inc = [
-  ['clock', '2 hrs of service*'], ['pizza', '4 signature pizzas*'], ['plate', 'Plates & napkins'], ['van', 'Free travel, 30 min'],
+  ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas'], ['plate', 'Plates & napkins'],
+  ['table', 'Tables & tablecloths'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel*'],
+];
+const sides = [['Caesar salad', '', '$5/guest'], ['Caprese skewers', '', '$5/guest'], ['Cannoli', '', '$6/guest']];
+const extras = [
+  ['Server help', 'Serving, bussing, cleanup', '$55/hr'],
+  ['Beer & wine bartending', '2 hrs, you bring the drinks', '$350'],
+  ['Soft drinks', 'Iced tea, lemonade, sodas', '$3/guest'],
+  ['Photo package', 'Up to 15 social-media-ready photos', '$99'],
 ];
 ---
 <div class="inc">
@@ -23,10 +31,12 @@ const inc = [
   <div class="inc-items">
     {inc.map(([icon, label]) => (
       <span class="inc-item">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E6B2A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4E6B2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           {icon === 'clock' && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
-          {icon === 'pizza' && <><path d="M12 3l9 16H3z" /><circle cx="10" cy="13" r="1" /><circle cx="14" cy="15" r="1" /><circle cx="12" cy="9.5" r="1" /></>}
-          {icon === 'plate' && <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /></>}
+          {icon === 'pizza' && <><path d="M12 21L3.5 6.5a10 10 0 0 1 17 0z" /><path d="M5.2 9.4a7 7 0 0 1 13.6 0" /><circle cx="10" cy="11.5" r="1" /><circle cx="14" cy="12.5" r="1" /><circle cx="12" cy="16" r="1" /></>}
+          {icon === 'plate' && <><circle cx="11" cy="12" r="7.5" /><circle cx="11" cy="12" r="4" /><path d="M21 5v14M20 5v4a1 1 0 0 0 2 0V5" /></>}
+          {icon === 'table' && <><path d="M3 8.5h18l-1.2 5.5q-2 1.6-3.9 0q-2 1.6-3.9 0q-2 1.6-3.9 0q-2 1.6-3.9 0z" /><path d="M6.5 14.6V20M17.5 14.6V20" /></>}
+          {icon === 'tent' && <><path d="M2.5 10L12 3.5L21.5 10z" /><path d="M2.5 10v1.6h19V10" /><path d="M4 11.6V21M20 11.6V21M8.5 11.6V18.5M15.5 11.6V18.5" /></>}
           {icon === 'van' && <><path d="M3 16V8h11v8" /><path d="M14 11h4l3 3v2h-7" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>}
         </svg>
         <span>{label}</span>
@@ -47,9 +57,22 @@ const inc = [
     </a>
   ))}
 </div>
-<p class="pkg-foot">*Chef package: 90 min of service and 3 signature pizzas, open dates only. For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
+<div class="addons">
+  <h3 class="addons-title">Add-ons</h3>
+  <div class="addons-cols">
+    <div>
+      <p class="addons-k">Sides</p>
+      {sides.map(([n, d, pr]) => <p class="addon"><span><b>{n}</b></span><span class="addon-p">{pr}</span></p>)}
+    </div>
+    <div>
+      <p class="addons-k">Service &amp; extras</p>
+      {extras.map(([n, d, pr]) => <p class="addon"><span><b>{n}</b> <span class="addon-d">· {d}</span></span><span class="addon-p">{pr}</span></p>)}
+    </div>
+  </div>
+</div>
+<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days. <a href="/terms-conditions">See terms</a>.</p>
 <style>
-  .inc { width: fit-content; max-width: 100%; margin: 0 auto 24px; background: #E4EBD8; border-radius: 16px; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 32px; }
+  .inc { width: fit-content; max-width: 1220px; margin: 0 auto 24px; background: #E4EBD8; border-radius: 16px; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 32px; }
   .inc-title { margin: 0; font-family: var(--serif); font-size: 22px; }
   .inc-items { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 32px; }
   .inc-item { display: flex; align-items: center; gap: 8px; font-size: 15px; }
@@ -67,14 +90,24 @@ const inc = [
   .pkg-price { font-family: var(--serif); font-size: 34px; }
   .pkg-guests { margin: 0; font-size: 14px; font-weight: 700; text-wrap: balance; }
   .pkg-desc { margin: 0; font-size: 15px; line-height: 1.45; }
-  .pkg-foot { margin: 24px auto 0; text-align: center; font-size: 13px; color: #4a4a4a; max-width: 760px; }
+  .addons { max-width: 1220px; margin: 24px auto 0; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 24px 28px; }
+  .addons-title { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; }
+  .addons-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+  .addons-k { margin: 10px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #4E6B2A; }
+  .addon { margin: 0; display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #d9d3c2; font-size: 15px; }
+  .addon-d { color: #555; }
+  .addon-p { margin-left: auto; white-space: nowrap; }
+  .pkg-foot { margin: 16px auto 0; max-width: 1220px; font-size: 13px; color: #4a4a4a; }
+  .pkg-foot a { color: inherit; }
   @media (prefers-reduced-motion: reduce) { .pkg { transition: none; } .pkg:hover { transform: none; } }
   @media (max-width: 1100px) and (min-width: 768px) { .pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 767px) {
     .inc { width: auto; flex-direction: column; gap: 10px; padding: 12px 8px; margin-bottom: 12px; }
     .inc-title { font-size: 20px; }
-    .inc-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
-    .inc-item { flex-direction: column; gap: 4px; text-align: center; font-size: 12px; line-height: 1.25; }
+    .inc { align-items: stretch; padding: 14px; }
+    .inc-title { text-align: center; }
+    .inc-items { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 10px; width: 100%; }
+    .inc-item { font-size: 13px; line-height: 1.25; }
     .inc-item svg { width: 22px; height: 22px; }
     .pkgs { grid-template-columns: 1fr; gap: 8px; }
     .pkg { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
@@ -88,6 +121,10 @@ const inc = [
     .pkg-price { font-size: 22px; }
     .pkg-guests { font-size: 12px; }
     .pkg-desc { font-size: 12px; line-height: 1.35; }
-    .pkg-foot { margin-top: 12px; text-align: left; font-size: 13px; line-height: 1.45; }
+    .addons { margin-top: 12px; padding: 16px; border-radius: 16px; }
+    .addons-title { font-size: 26px; }
+    .addons-cols { grid-template-columns: 1fr; }
+    .addon { font-size: 14px; padding: 7px 0; }
+    .pkg-foot { margin-top: 12px; font-size: 12px; line-height: 1.45; }
   }
 </style>
