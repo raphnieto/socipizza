@@ -22,11 +22,6 @@ const quick = [
     <h1><strong>Frequently Asked Questions.</strong></h1>
   </section>
 
-  <nav class="faq-cats" id="faqCats" aria-label="FAQ topics">
-    <div class="faq-cats-in">
-      {faqGroups.map((g, i) => <a href={`#${g.id}`} class={i === 0 ? 'on' : ''} data-cat={g.id}>{g.label}</a>)}
-    </div>
-  </nav>
 
   <section class="section bg-white faq-section">
     <div class="faq-layout">
@@ -52,6 +47,11 @@ const quick = [
           {quick.map(([big, t, sub, to]) => <a class="qa" href={`#${to}`} data-open={to}><span class="qa-big">{big}</span><span class="qa-t">{t}</span><span class="qa-s">{sub}</span></a>)}
         </div>
       </div>
+      <nav class="faq-cats" id="faqCats" aria-label="FAQ topics">
+        <div class="faq-cats-in">
+          {faqGroups.map((g, i) => <a href={`#${g.id}`} class={i === 0 ? 'on' : ''} data-cat={g.id}>{g.label}</a>)}
+        </div>
+      </nav>
       {faqGroups.map((g) => (
         <div class="faq-group" id={g.id}>
           <h2 class="faq-h">{g.label}</h2>
@@ -65,11 +65,6 @@ const quick = [
           </div>
         </div>
       ))}
-      <div class="ready center">
-        <p><strong>Ready to <em>elevate</em> your event?</strong></p>
-        <a href="/book-now" class="btn btn-lg">Reserve your date</a>
-        <p class="phone">Or text/call <a href="tel:6672904315">(667) 290-4315</a></p>
-      </div>
     </div>
     </div>
   </section>
@@ -177,11 +172,11 @@ const quick = [
   @media (max-width: 1023px) {
     .faq-layout { display: block; padding: 0; }
     .faq-side { display: none; }
-    .faq-cats { display: block; }
+    .faq-cats { display: block; margin: 0 -6vw 28px; }
     .faq-wrap { padding: 0 6vw; }
   }
   @media (max-width: 767px) {
-    .quick { margin: 0 -6vw 36px; }
+    .quick { margin: 0 -6vw 20px; }
     .quick .faq-h { padding: 0 6vw; }
     .quick-grid { display: flex; overflow-x: auto; gap: 10px; padding: 0 6vw 4px; scroll-snap-type: x mandatory; scroll-padding-inline: 6vw; scrollbar-width: none; }
     .quick-grid::-webkit-scrollbar { display: none; }
