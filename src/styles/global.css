@@ -347,3 +347,6 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 @media (max-width: 767px) { .float-cta.fc2 .fc-rv-q { line-height: 1.18; } .float-cta.fc2 .fc-rv-text { gap: 1px; } }
 .fc-initial { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--cream); color: var(--green); display: grid; place-items: center; font-family: var(--serif); font-size: 26px; }
 @media (max-width: 767px) { .fc-initial { width: 46px; height: 46px; font-size: 23px; } }
+.float-cta.fc2 a.fc-rv-item { color: inherit; text-decoration: none; cursor: pointer; }
+.float-cta.fc2 .fc-rv { cursor: auto; }
+.float-cta.fc2 a.fc-rv-item:hover .fc-rv-q { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

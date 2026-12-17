@@ -9,18 +9,18 @@ const { title, description = '', ogTitle = title, ogDescription = description, h
 let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = 'https://www.socipizza.com' + (path || '/');
 const fcReviews = [
-  { name: 'Kerry L.', event: 'Rehearsal dinner', img: 'kerry-long', quote: 'The crust was 1000/10, light, crispy, airy, all the good stuff!' },
-  { name: 'Hannah W.', event: 'Engagement party', img: 'hannah-wessler', quote: 'The whole process from first contact to cleanup was super easy.' },
-  { name: 'Alex S.', event: 'Wedding', initial: 'A', quote: 'I wish I could give Raphael and his team more than just five stars.' },
-  { name: 'Arsalan D.', event: 'Private party', img: 'arsalan-daudi', quote: 'Best pizza in town! Not just in the catering or food truck category but across the board!' },
-  { name: 'Carol W.', event: 'Engagement party', img: 'carol-wessler', quote: 'The pizza truck and pizza was the centerpiece of the evening.' },
-  { name: 'Nikki W.', event: 'Wedding show', img: 'nikki-whitt', quote: '10 out of 10 experience! I came back for seconds!' },
-  { name: 'Katherine T.', event: 'Wedding', initial: 'K', quote: 'Everyone RAVED about how delicious the pizzas were.' },
-  { name: 'Catherine D.', event: 'Private event', img: 'catherine-davidge', quote: 'I’ve had NY, Chicago, homemade, frozen… Soci is far and away the best.' },
-  { name: 'Greyson S.', event: 'Halloween party', img: 'greyson-sidebotham', quote: 'We had the best experience with Soci Pizza. The pizza was absolutely delicious.' },
-  { name: 'Rebekka S.', event: 'Wedding', img: 'rebekka-stephen', quote: 'Loved working with Soci Pizza for our wedding! Highly recommend.' },
-  { name: 'Anna P.', event: 'Private event', img: 'anna-louise-pickens', quote: '10/10 communication, and the pizza was delicious!' },
-  { name: 'Sanctuary Farm', event: 'Wedding venue', img: 'sanctuary-farm-host', quote: 'Their simple, efficient setup made it easy to serve a large group quickly.' },
+  { name: 'Kerry L.', href: 'https://www.google.com/maps/contrib/110702146666954040567/reviews', event: 'Rehearsal dinner', img: 'kerry-long', quote: 'The crust was 1000/10, light, crispy, airy, all the good stuff!' },
+  { name: 'Hannah W.', href: 'https://www.google.com/maps/contrib/103634125523369898474/reviews', event: 'Engagement party', img: 'hannah-wessler', quote: 'The whole process from first contact to cleanup was super easy.' },
+  { name: 'Alex S.', href: 'https://www.google.com/maps/contrib/104340843754244673300/reviews', event: 'Wedding', initial: 'A', quote: 'I wish I could give Raphael and his team more than just five stars.' },
+  { name: 'Arsalan D.', href: 'https://www.google.com/maps/contrib/111905982676372974150/reviews', event: 'Private party', img: 'arsalan-daudi', quote: 'Best pizza in town! Not just in the catering or food truck category but across the board!' },
+  { name: 'Carol W.', href: 'https://www.google.com/maps/contrib/102717695530411724820/reviews', event: 'Engagement party', img: 'carol-wessler', quote: 'The pizza truck and pizza was the centerpiece of the evening.' },
+  { name: 'Nikki W.', href: 'https://www.google.com/maps/contrib/103124767992816697164/reviews', event: 'Wedding show', img: 'nikki-whitt', quote: '10 out of 10 experience! I came back for seconds!' },
+  { name: 'Katherine T.', href: 'https://www.google.com/maps/contrib/100938257443373083034/reviews', event: 'Wedding', initial: 'K', quote: 'Everyone RAVED about how delicious the pizzas were.' },
+  { name: 'Catherine D.', href: 'https://www.google.com/maps/contrib/113576466571550610344/reviews', event: 'Private event', img: 'catherine-davidge', quote: 'I’ve had NY, Chicago, homemade, frozen… Soci is far and away the best.' },
+  { name: 'Greyson S.', href: 'https://www.google.com/maps/contrib/103333282301066653840/reviews', event: 'Halloween party', img: 'greyson-sidebotham', quote: 'We had the best experience with Soci Pizza. The pizza was absolutely delicious.' },
+  { name: 'Rebekka S.', href: 'https://www.google.com/maps/contrib/102343994054220829837/reviews', event: 'Wedding', img: 'rebekka-stephen', quote: 'Loved working with Soci Pizza for our wedding! Highly recommend.' },
+  { name: 'Anna P.', href: 'https://www.google.com/maps/contrib/112988546968711355035/reviews', event: 'Private event', img: 'anna-louise-pickens', quote: '10/10 communication, and the pizza was delicious!' },
+  { name: 'Sanctuary Farm', href: 'https://www.google.com/maps/contrib/115215301165180244883/reviews', event: 'Wedding venue', img: 'sanctuary-farm-host', quote: 'Their simple, efficient setup made it easy to serve a large group quickly.' },
 ];
 const nav = [
   ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'], ['Pricing', '/pricing'],
@@ -135,13 +135,13 @@ const ldBusiness = {
       <div class="fc-rv" aria-label="Google reviews">
         <span class="fc-rv-track">
           {fcReviews.map((r) => (
-            <span class="fc-rv-item">
+            <a class="fc-rv-item" href={r.href} target="_blank" rel="noopener" aria-label={`Read ${r.name}'s Google review`}>
               {r.img ? <img src={`/images/reviews/avatars/${r.img}.webp`} alt="" width="56" height="56" loading="lazy" /> : <span class="fc-initial" aria-hidden="true">{r.initial}</span>}
               <span class="fc-rv-text">
                 <span class="fc-rv-q">“{r.quote}”</span>
                 <span class="fc-rv-by"><span class="fc-stars" aria-hidden="true">★★★★★</span> {r.name} · {r.event}</span>
               </span>
-            </span>
+            </a>
           ))}
         </span>
       </div>
