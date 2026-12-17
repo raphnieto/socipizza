@@ -6,81 +6,81 @@ const build = [
   ['/images/plumbing-and-wiring-mini-food-truck-ready.webp', 'Close-up of plumbing and wiring installation under a stainless-steel sink during the Piaggio Ape food-truck build by Soci Pizza in Pittsboro NC, highlighting electrical and plumbing craftsmanship.', '<strong>Summer 2025: </strong>Every bit of plumbing, wiring, and paint got me closer to the finish line.'],
   ['/images/soci-pizza-truck-piaggio-ape-farm-to-table-truck-finish.webp', 'Red panel of the Soci Pizza truck Piaggio Ape mini food truck with “Farm to Table Neapolitan Pizza” lettering, marking the final branding and completion of the custom build in North Carolina.', '<strong>Fall 2025:</strong> Final touches, branding, sealing, and testing. The Soci pizza truck came to life.'],
 ];
+const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New York'], ['1991', 'Piaggio Ape, rebuilt by hand'], ['4.9 ★', 'on Google in NC']];
 ---
 <Base
   title="About – Mobile Pizza Truck Catering in Raleigh & NC — Soci Pizza"
-  description="From New York roots to North Carolina farms, Soci Pizza was built by hand—one bolt, one pizza at a time. Today, our vintage Italian pizza truck serves weddings, parties, and private events across Raleigh and all of North Carolina."
-  header="green"
+  description="Meet Raphael Nieto: a New York restaurant owner who hand-built a 1991 Piaggio Ape pizza truck in Pittsboro to bring Neapolitan pizza catering to weddings, parties and events in Raleigh & all of North Carolina."
+  header="white"
 >
-  <section class="a-hero bg-green">
-    <div class="wrap a-grid">
-      <div>
-        <h1><strong>The </strong><span class="yellow"><strong>Soci Pizza</strong></span><strong> story.</strong></h1>
-        <h4>New York roots, North Carolina farms, and the build of a vintage Italian pizza truck.</h4>
-      </div>
-      <div>
-        <img src="/images/soci-pizza-catering-about-image-owner-raphael-nieto.webp" alt="" fetchpriority="high" />
-        <p class="caption">— <em>Raphael Nieto, Owner &amp; Operator</em></p>
-      </div>
-    </div>
-  </section>
+  <section class="bg-white"><div class="ab-intro">
+    <h1>About Soci Pizza</h1>
+    <p class="ab-sub">A New York restaurant owner, a 1991 Piaggio Ape and a garage in Pittsboro, North Carolina.</p>
+  </div></section>
 
-  <section class="section bg-cream">
-    <div class="a-col">
-      <h2 class="center"><strong>“Life gives you but a few chances. It’s a </strong><span class="red"><strong>dream come true</strong></span><strong> to bring about special moments through Neapolitan pizza.”</strong></h2>
-      <p>Soci (Italian for “partners”) was started because I missed the pizza I grew up loving in New York but couldn’t find after moving to North Carolina. Noticing the beautiful farms around Raleigh, I wanted to make Neapolitan pizza that represented local and Italian flavors.</p>
-      <p>In the fall of 2024, I began developing partnerships to source the best local and imported ingredients while simultaneously planning the design and construction of a vintage Piaggio Ape food truck in my garage. After a year of building and testing recipes, Soci is now ready to bring true-quality <em>private-only</em> mobile pizza catering to Raleigh and all of North Carolina.</p>
-      <p>In New York City, I ran a restaurant that gathered 500+ 4.5-star reviews and earned accolades from <em>The New York Times</em>, <em>Time Out</em>, and <em>Eater</em>. For the Ape build, I leveraged my background in product design and learned a few things along the way.<br /><br />—<em> Raphael Nieto, Owner &amp; Operator</em></p>
-      <div class="center"><a href="/book-now" class="btn btn-lg btn-outline">Hire Pizza Truck</a></div>
-    </div>
-  </section>
+  <section class="section bg-white ab-section">
+    <div class="ab-wrap">
+      <div class="ab-meet">
+        <img class="ab-photo" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" fetchpriority="high" />
+        <div>
+          <h2 class="ab-h">Meet Raphael</h2>
+          <p class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</p>
+          <p>Soci means “partners” in Italian. I started it because I missed the pizza I grew up loving in New York and couldn’t find it after moving to North Carolina.</p>
+          <p>Before Soci, I ran my own restaurant at Columbus Circle in New York City for five years. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>.</p>
+          <p>Here, I pair the farms around Raleigh with premium Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf ↗</a> in Durham, for private events across Raleigh and all of North Carolina.</p>
+          <p class="ab-sign">— Raphael Nieto, owner &amp; pizzaiolo</p>
+          <div class="ab-facts">{facts.map(([a, b]) => <div><span class="f-big">{a}</span><span class="f-s">{b}</span></div>)}</div>
+        </div>
+      </div>
 
-  <section class="a-build bg-white">
-    <div class="a-col">
-      <h2><strong>About the build.</strong></h2>
-      <p>After running into overpriced, poorly built food trucks, I decided to design and build my own, a 1991 Piaggio Ape mini food truck, custom-engineered for <em>private-only</em> mobile pizza catering. Every inch was handcrafted in my Pittsboro garage using American aluminum, modular design, and a Gozney pizza oven mounted above the cab, a placement now <em>patent pending</em>.</p>
-      <p>This one-year solo build became the heart of Soci Pizza.</p>
-      <div class="steps">
-        {build.map(([src, alt, cap]) => (
-          <div><img src={src} alt={alt} loading="lazy" /><p set:html={cap} /></div>
-        ))}
+      <div class="ab-build">
+        <h2 class="ab-h">The build</h2>
+        <p class="ab-build-p">Tired of overpriced, poorly built food trucks, I designed and built my own: a 1991 Piaggio Ape, custom-engineered in my Pittsboro garage for private-only pizza catering, with an American aluminum frame and a Gozney oven mounted above the cab, a placement now <em>patent pending</em>.</p>
+        <div class="steps">
+          {build.map(([src, alt, cap]) => (
+            <div><img src={src} alt={alt} loading="lazy" /><p set:html={cap} /></div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .a-hero { padding: 145px 0 54px; color: var(--white); }
-  .a-grid { display: grid; grid-template-columns: 37.8vw 41.75vw; column-gap: 4.6vw; align-items: center; }
-  .a-hero h1 { margin-bottom: 0.55em; }
-  .a-hero h4 { max-width: 34vw; }
-  .yellow { color: var(--yellow); }
-  .a-hero img { width: 100%; height: calc(15vw + 249px); object-fit: cover; border-radius: 16px; }
-  .caption { text-align: right; margin: 23px 0 0; }
-
-  .a-col { width: 61vw; margin: 0 auto; }
-  .a-col h2 { margin-bottom: 1.25em; }
-  .a-col p { margin-bottom: 15px; }
-  .a-col p a { color: var(--green); }
-  .btn-outline { background: transparent; color: var(--red); border: 1px solid var(--red); font-weight: 400; margin-top: 30px; }
-
-  .a-build { padding: 5.75vw 0 8.25vw; }
-  .a-build h2 { margin-bottom: 0.7em; }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 10px; }
-  .steps img { width: 100%; aspect-ratio: 175 / 128; object-fit: cover; border-radius: 6px; margin-bottom: 11px; }
-  .b-cta { width: 30vw; min-width: 300px; margin: 60px auto 0; display: flex; flex-direction: column; align-items: center; }
-  .b-cta p { margin: 0 0 11px; }
-  .b-cta .btn { width: 100%; }
-  .phone { margin-top: 11px !important; }
-  .phone a { color: var(--green); }
-
-  @media (max-width: 767px) {
-    .a-hero { padding: 120px 0 48px; }
-    .a-grid { grid-template-columns: 1fr; row-gap: 28px; }
-    .a-hero h4 { max-width: none; }
-    .a-hero img { height: auto; aspect-ratio: 7 / 6; }
-    .a-col { width: auto; padding: 0 24px; }
+  .ab-intro { max-width: 1180px; margin: 0 auto; padding: 56px 40px 12px; }
+  .ab-intro h1 { color: var(--black); margin: 0 0 14px; }
+  .ab-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 60em; }
+  .ab-section { padding-top: 36px; }
+  .ab-wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
+  .ab-meet { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .ab-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 20px; position: sticky; top: 110px; }
+  .ab-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 40px); margin: 0 0 14px; }
+  .ab-quote { font-family: var(--serif); font-size: clamp(22px, 1.6vw + 8px, 28px); line-height: 1.2; margin: 0 0 18px; }
+  .ab-meet p { line-height: 1.55; }
+  .ab-meet p a { color: var(--green); }
+  .ab-sign { font-family: var(--serif); font-size: 22px; margin: 6px 0 24px; }
+  .ab-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ab-facts div { background: #E4EBD8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; }
+  .f-big { font-family: var(--serif); font-size: 32px; line-height: 1; }
+  .f-s { font-size: 13px; color: #444; margin-top: 6px; }
+  .ab-build { margin-top: 64px; padding-top: 40px; border-top: 1px solid #ebe7dc; }
+  .ab-build-p { max-width: 780px; line-height: 1.55; margin: 0 0 22px; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .steps img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin-bottom: 10px; }
+  .steps p { margin: 0; font-size: 14px; line-height: 1.4; color: #444; }
+  .steps p :global(strong) { color: var(--red); display: block; }
+  @media (max-width: 1023px) {
+    .ab-intro { padding: 32px 6vw 0; }
+    .ab-wrap { padding: 0 6vw; }
+    .ab-meet { grid-template-columns: 1fr; gap: 24px; }
+    .ab-photo { position: static; aspect-ratio: 1 / 1; max-width: 560px; }
     .steps { grid-template-columns: 1fr 1fr; }
-    .b-cta { width: auto; padding: 0 24px; }
+  }
+  @media (max-width: 767px) {
+    .ab-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
+    .ab-sub { font-size: 16px; line-height: 1.4; }
+    .ab-section { padding-top: 24px; }
+    .ab-build { margin-top: 44px; padding-top: 32px; }
+    .steps { gap: 14px; }
   }
 </style>

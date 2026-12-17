@@ -1,93 +1,188 @@
 ---
 import Base from '../layouts/Base.astro';
-const pizzas = [
-  ['Margherita', 'San Marzano tomatoes, fior di latte, local basil, parmesan, &amp; EVOO.', '/images/margherita-pizza-by-soci-pizza-durham-nc.webp', ''],
-  ['Pepperoni (&amp; hot honey on the side)', 'San Marzano tomatoes, fior di latte, pepperoni, honey, parmesan, &amp; EVOO.', '/images/pepperoni-pizza-by-soci-pizza.webp', 'A pepperoni pizza by Soci pizza on a table with a bottle of hot honey in North Carolina.'],
-  ['Prosciutto &amp; arugula', 'Fior di latte, ricotta, organic arugula, Prosciutto di Parma, parmesan, &amp; EVOO.', '/images/prosciutto-arugula-pizza-soci-pizza-catering-raleigh-durham-nc.webp', 'Prosciutto and arugula pizza served from Soci Pizza truck catering in Raleigh-Durham, NC, fresh and ready to enjoy.'],
-  ['Mushroom &amp; truffle', 'Fior di latte, mushrooms, Maldon salt flakes, and truffle oil.', '/images/mushroom-truffle-pizza-soci-pizza-nc.webp', ''],
-  ['All meats', 'San Marzano tomatoes, fior di latte, pepperoni, sausage, pancetta, parmesan, &amp; EVOO.', '/images/all-meats.webp', ''],
-  ['Bianca', 'Fior di latte, ricotta, Maldon salt flakes, &amp; EVOO.', '/images/bianca-pizza-with-lemon-soci-pizza-nc.webp', 'Bianca pizza by Soci pizza with a lemon on the red checkered table in North Carolina.'],
+type Item = { name: string; desc: string; img: string; alt: string; tags: string[]; price?: string };
+const pizzas: Item[] = [
+  { name: 'Margherita', desc: 'San Marzano tomatoes, fior di latte, local basil, parmesan, EVOO.', img: '/images/margherita-pizza-by-soci-pizza-durham-nc.webp', alt: 'Margherita Neapolitan pizza by Soci Pizza catering in Durham, NC.', tags: ['Most popular', 'Vegetarian'] },
+  { name: 'Pepperoni & hot honey', desc: 'San Marzano tomatoes, fior di latte, pepperoni, parmesan, hot honey.', img: '/images/pepperoni-pizza-by-soci-pizza.webp', alt: 'A pepperoni pizza by Soci Pizza on a table with a bottle of hot honey in North Carolina.', tags: ['Most popular'] },
+  { name: 'Bianca', desc: 'Fior di latte, ricotta, lemon zest, Maldon salt flakes, EVOO.', img: '/images/bianca-pizza-with-lemon-soci-pizza-nc.webp', alt: 'Bianca pizza by Soci Pizza with a lemon on a red checkered table in North Carolina.', tags: ['Popular', 'Vegetarian'] },
+  { name: 'Prosciutto & arugula', desc: 'Fior di latte, ricotta, arugula, Prosciutto di Parma, parmesan.', img: '/images/prosciutto-arugula-pizza-soci-pizza-catering-raleigh-durham-nc.webp', alt: 'Prosciutto and arugula pizza served from the Soci Pizza truck, catering in Raleigh and Durham.', tags: ['Popular'] },
+  { name: 'Mushroom & truffle', desc: 'Fior di latte, mushrooms, Maldon salt flakes, truffle oil.', img: '/images/mushroom-truffle-pizza-soci-pizza-nc.webp', alt: 'Mushroom and truffle Neapolitan pizza by Soci Pizza in NC.', tags: ['Vegetarian'] },
+  { name: 'All meats', desc: 'San Marzano tomatoes, fior di latte, pepperoni, sausage, pancetta.', img: '/images/all-meats.webp', alt: 'All meats Neapolitan pizza with pepperoni, sausage and pancetta by Soci Pizza.', tags: [] },
 ];
-const addons = [
-  ['Cannoli with homemade filling ($6/guest)', 'Homemade filling, Ghirardelli dark chocolate or hand-crushed pistachios.', '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', ''],
-  ['Gourmet caesar salad ($5/guest)', 'Romaine lettuce, baby greens, croutons, and vegetarian house made dressing.', '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', ''],
-  ['Caprese skewers ($5/guest)', 'Cherry tomatoes, mozzarella, local basil, balsamic glaze.', '/images/caprese-skewers-by-soci-pizza-durham-nc.webp', ''],
+const sides: Item[] = [
+  { name: 'Caesar salad', desc: 'Romaine, baby greens, croutons, vegetarian house dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Vegetarian'], price: '$5/guest' },
+  { name: 'Caprese skewers', desc: 'Cherry tomatoes, mozzarella, local basil, balsamic glaze.', img: '/images/caprese-skewers-by-soci-pizza-durham-nc.webp', alt: 'Caprese skewers by Soci Pizza catering in Durham, NC.', tags: ['Vegetarian'], price: '$5/guest' },
+  { name: 'Cannoli', desc: 'Homemade filling with dark chocolate or crushed pistachios.', img: '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', alt: 'Fresh cannoli with Sicilian shells by Soci Pizza in NC.', tags: ['Vegetarian'], price: '$6/guest' },
 ];
+const extras = [
+  ['Soft drinks', 'Iced tea, lemonade, sodas', '$3/guest'],
+  ['Beer & wine bartending', '2 hrs, you bring the drinks', '$350'],
+  ['Server help', 'Serving, bussing, cleanup', '$55/hr'],
+  ['Photo package', 'Up to 15 social-media-ready photos', '$99'],
+];
+const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Drinks & extras']];
 ---
 <Base
   title="Menu – Pizza Truck Catering in Raleigh & NC — Soci Pizza"
-  description="Discover our authentic Neapolitan pizzas made with 72-hour enzyme-rich dough. Perfect for weddings, parties, and corporate events in Raleigh & all of North Carolina."
+  description="Our Neapolitan pizza catering menu: Margherita, pepperoni & hot honey, Bianca and more, made with 72-hour Guglhupf dough. Sides, drinks and extras for events in Raleigh & all of NC."
+  header="white"
 >
-  <section class="m-hero bg-cream">
-    <div class="wrap m-hero-grid">
-      <img class="m-hero-img" src="/images/soci-pizza-catering-raleigh-menu-photo-main.webp" alt="Three men holding 3 pizzas from Soci Pizza in Raleigh, NC." fetchpriority="high" />
-      <div>
-        <h1><span class="red"><strong>Pizza catering menu</strong></span><strong> with local &amp; Italian ingredients.</strong></h1>
-        <p class="m-lead">Local ingredients, premium Italian imports, plus a dough made in an exclusive partnership with <a target="_blank" rel="noopener" href="https://guglhupf.com/">Guglhupf</a> in Durham.</p>
-        <img class="gug" src="/images/guglhupf-logo-bakery-rest.webp" alt="" />
+  <section class="bg-white"><div class="mn-intro">
+    <h1>Pizza catering menu</h1>
+    <p class="mn-sub">Neapolitan pizza made fresh at your event: pick 4 signature pizzas (3 with Chef), then add sides and drinks.</p>
+  </div></section>
+
+  <section class="section bg-white mn-section">
+    <div class="mn-layout">
+      <aside class="mn-side">
+        <p class="side-h">Menu</p>
+        <nav class="side-nav" aria-label="Menu sections">
+          {cats.map(([id, label], i) => <a href={`#${id}`} class={i === 0 ? 'on' : ''} data-cat={id}>{label}</a>)}
+        </nav>
+        <a class="gug" href="https://guglhupf.com/" target="_blank" rel="noopener">
+          <img src="/images/guglhupf-logo-bakery-rest.webp" alt="Guglhupf bakery, Durham NC" width="120" height="48" loading="lazy" />
+          <span>Our 72-hour dough is made in an exclusive partnership with <strong>Guglhupf</strong>, the Durham bakery. <span class="ext" aria-hidden="true">↗</span></span>
+        </a>
+      </aside>
+
+      <div class="mn-main">
+        <a class="gug gug-m" href="https://guglhupf.com/" target="_blank" rel="noopener">
+          <img src="/images/guglhupf-logo-bakery-rest.webp" alt="Guglhupf bakery, Durham NC" width="90" height="36" loading="lazy" />
+          <span>Our 72-hour dough is made with <strong>Guglhupf</strong> bakery in Durham. <span class="ext" aria-hidden="true">↗</span></span>
+        </a>
+        <nav class="mn-cats" id="mnCats" aria-label="Menu sections">
+          <div class="mn-cats-in">{cats.map(([id, label], i) => <a href={`#${id}`} class={i === 0 ? 'on' : ''} data-cat={id}>{label}</a>)}</div>
+        </nav>
+
+        <div class="mn-group" id="pizzas">
+          <h2 class="mn-h">Pizzas</h2>
+          <div class="mn-grid">
+            {pizzas.map((x) => (
+              <div class="mn-card">
+                <div class="mn-txt">
+                  <h3>{x.name}</h3>
+                  <p>{x.desc}</p>
+                  {x.tags.length > 0 && <div class="tags">{x.tags.map((t) => <span class={t.includes('opular') ? 'tag pop' : 'tag veg'}>{t.includes('opular') && <span aria-hidden="true">★ </span>}{t}</span>)}</div>}
+                </div>
+                <img src={x.img} alt={x.alt} loading="lazy" width="120" height="120" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mn-group" id="sides">
+          <h2 class="mn-h">Sides &amp; dessert <span>Priced per guest</span></h2>
+          <div class="mn-grid">
+            {sides.map((x) => (
+              <div class="mn-card">
+                <div class="mn-txt">
+                  <h3>{x.name}</h3>
+                  <p>{x.desc}</p>
+                  <div class="tags">{x.tags.map((t) => <span class="tag veg">{t}</span>)}<span class="price">{x.price}</span></div>
+                </div>
+                <img src={x.img} alt={x.alt} loading="lazy" width="120" height="120" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="mn-group" id="extras">
+          <h2 class="mn-h">Drinks &amp; extras</h2>
+          <div class="mn-extras">
+            {extras.map(([n, d, p]) => <div class="ex"><div><p class="ex-n">{n}</p><p class="ex-d">{d}</p></div><span>{p}</span></div>)}
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="m-menu bg-white">
-    <div class="center m-intro">
-      <h2><strong>Simple pricing + </strong><span class="red"><strong>no hidden fees</strong></span></h2>
-      <h3>All-inclusive packages for up to 45 guests. Most events land between $1.4K and $4K. <a href="/pricing">See pricing</a>.</h3>
-    </div>
-    <div class="m-list">
-      <h4><strong>Pizzas</strong></h4>
-      <div class="m-grid">
-        {pizzas.map(([t, d, src, alt]) => (
-          <div class="m-card"><p><strong set:html={t} /><br /><span set:html={d} /></p><img src={src} alt={alt} loading="lazy" /></div>
-        ))}
-      </div>
-      <h4 class="addons-h"><strong>Essential ad-ons</strong></h4>
-      <div class="m-grid">
-        {addons.map(([t, d, src, alt]) => (
-          <div class="m-card"><p><strong set:html={t} /><br /><span set:html={d} /></p><img src={src} alt={alt} loading="lazy" /></div>
-        ))}
-      </div>
-    </div>
-  </section>
+  <script is:inline>
+    (function () {
+      var bar = document.getElementById('mnCats'); if (!bar) return;
+      var pills = [].slice.call(bar.querySelectorAll('a')), side = [].slice.call(document.querySelectorAll('.side-nav a')), hdr = document.querySelector('.site-header');
+      var groups = pills.map(function (a) { return document.getElementById(a.dataset.cat); });
+      var firstCard = document.querySelector('#pizzas .mn-card');
+      function top() { return Math.max(0, hdr ? hdr.getBoundingClientRect().bottom : 0); }
+      function sync() {
+        bar.style.top = top() + 'px';
+        if (firstCard) { var r = firstCard.getBoundingClientRect(); bar.classList.toggle('show', r.top + r.height / 2 < top()); }
+        var y = top() + 80, cur = 0;
+        groups.forEach(function (g, i) { if (g.getBoundingClientRect().top <= y) cur = i; });
+        side.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+        pills.forEach(function (a, i) { var on = i === cur; if (on !== a.classList.contains('on')) { a.classList.toggle('on', on); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); } });
+      }
+      function go(i, e) { e.preventDefault(); var off = top() + (bar.offsetHeight || 0) + 16; window.scrollTo({ top: groups[i].getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' }); }
+      side.forEach(function (a, i) { a.addEventListener('click', function (e) { go(i, e); }); });
+      pills.forEach(function (a, i) { a.addEventListener('click', function (e) { go(i, e); }); });
+      window.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); setInterval(sync, 400); sync();
+    })();
+  </script>
 </Base>
 
 <style>
-  .m-hero { padding: 45px 0 72px; }
-  .m-hero-grid { display: grid; grid-template-columns: 41.75vw 37.8vw; column-gap: 4.65vw; align-items: center; }
-  .m-hero-img { width: 100%; height: calc(15vw + 249px); object-fit: cover; border-radius: 16px; }
-  .m-hero h1 { margin-bottom: 0.35em; }
-  .m-lead { max-width: 34vw; margin-bottom: 23px; }
-  .m-lead a { color: var(--green); }
-  .gug { width: 83px; height: auto; }
-
-  .m-menu { padding: 35px 0 64px; }
-  .m-intro { width: 53.3vw; margin: 0 auto 46px; }
-  .m-intro h2 { margin-bottom: 0.6em; }
-  .m-intro h3 { max-width: 45.6vw; margin: 0 auto; }
-  .m-intro a { color: var(--green); }
-  .m-list { width: 76.6vw; margin: 0 auto; }
-  .m-list h4 { margin: 0 0 7px; }
-  .addons-h { margin-top: 46px !important; }
-  .m-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
-  .m-card { background: #f5f5f5; border-radius: 16px; display: flex; justify-content: space-between; min-height: 10.67vw; }
-  .m-card strong { font-size: 1.12em; }
-  .m-card p { font-size: var(--fs-body); line-height: 1.55; padding: 1.5vw 0 1.5vw 1.5vw; margin: 0; max-width: 23vw; }
-  .m-card img { width: 10.67vw; min-height: 10.67vw; height: auto; align-self: stretch; object-fit: cover; border-radius: 16px; flex: none; }
-  .m-cta { margin-top: 46px; display: flex; flex-direction: column; align-items: center; }
-  .m-cta p { margin: 0 0 11px; }
-  .m-cta .btn { width: 22.5vw; }
-  .phone { margin-top: 11px !important; }
-  .phone a { color: var(--green); }
-
+  .mn-intro { max-width: 1180px; margin: 0 auto; padding: 56px 40px 12px; }
+  .mn-intro h1 { color: var(--black); margin: 0 0 14px; }
+  .mn-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 60em; }
+  .mn-section { padding-top: 36px; }
+  .mn-layout { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .mn-side { position: sticky; top: 110px; }
+  .side-h { font-family: var(--serif); font-size: 30px; margin: 0 0 10px; }
+  .side-nav { display: flex; flex-direction: column; gap: 2px; }
+  .side-nav a { padding: 10px 14px; border-radius: 10px; color: #444; text-decoration: none; font-size: 16px; }
+  .side-nav a:hover { background: #f3f1ea; }
+  .side-nav a.on { background: #E4EBD8; color: #111; font-weight: 700; }
+  .gug { margin-top: 24px; display: block; background: var(--cream); border-radius: 16px; padding: 18px; color: #111; text-decoration: none; transition: transform .2s ease; }
+  .gug:hover { transform: translateY(-2px); }
+  .gug img { height: 44px; width: auto; display: block; margin-bottom: 10px; }
+  .gug > span { display: block; font-size: 14px; line-height: 1.45; }
+  .gug .ext { white-space: nowrap; }
+  .gug .ext { font-weight: 700; }
+  .gug-m { display: none; }
+  .mn-cats { display: none; }
+  .mn-group { scroll-margin-top: 130px; }
+  .mn-group + .mn-group { margin-top: 48px; }
+  .mn-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 40px); margin: 0 0 16px; display: flex; align-items: baseline; gap: 12px; }
+  .mn-h span { font-family: var(--font); font-size: 14px; color: #777; }
+  .mn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .mn-card { display: flex; gap: 14px; border: 1px solid #ebe7dc; border-radius: 16px; padding: 14px; background: #fff; }
+  .mn-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .mn-txt h3 { margin: 0; font-family: var(--font); font-size: 17px; font-weight: 700; letter-spacing: 0; }
+  .mn-txt p { margin: 0; font-size: 14px; line-height: 1.4; color: #555; }
+  .mn-card img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; flex: none; }
+  .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .tag.pop { background: var(--red); color: #fff; }
+  .tag.veg { background: #E4EBD8; color: #3a4a22; }
+  .price { font-size: 15px; font-weight: 700; margin-left: auto; }
+  .mn-extras { border: 1px solid #ebe7dc; border-radius: 16px; padding: 4px 18px; }
+  .ex { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #e2ddcf; }
+  .ex:last-child { border-bottom: 0; }
+  .ex p { margin: 0; }
+  .ex-n { font-weight: 700; font-size: 15px; }
+  .ex-d { font-size: 13px; color: #666; }
+  .ex > span { margin-left: auto; white-space: nowrap; font-size: 15px; }
+  @media (max-width: 1023px) {
+    .mn-layout { display: block; padding: 0 6vw; }
+    .mn-intro { padding: 32px 6vw 0; }
+    .mn-side { display: none; }
+    .gug-m { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; padding: 12px 14px; }
+    .gug-m img { height: 34px; margin: 0; }
+    .gug-m span { font-size: 13px; line-height: 1.35; }
+    .mn-cats { display: block; position: fixed; left: 0; right: 0; z-index: 40; background: #fff; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: top .3s ease, opacity .2s ease, transform .2s ease; }
+    .mn-cats.show { opacity: 1; transform: none; pointer-events: auto; }
+    .mn-cats-in { display: flex; gap: 8px; padding: 10px 6vw; overflow-x: auto; scrollbar-width: none; }
+    .mn-cats-in::-webkit-scrollbar { display: none; }
+    .mn-cats a { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid #d9d3c2; color: #111; text-decoration: none; font-size: 14px; white-space: nowrap; }
+    .mn-cats a.on { background: #111; border-color: #111; color: #fff; }
+  }
   @media (max-width: 767px) {
-    .m-hero { padding: 24px 0 48px; }
-    .m-hero-grid { grid-template-columns: 1fr; row-gap: 28px; }
-    .m-hero-img { height: auto; aspect-ratio: 7 / 6; }
-    .m-lead, .m-intro, .m-intro h3 { max-width: none; width: auto; }
-    .m-intro { padding: 0 24px; }
-    .m-list { width: auto; padding: 0 24px; }
-    .m-grid { grid-template-columns: 1fr; }
-    .m-card p { max-width: none; padding: 19px 12px 19px 19px; font-size: 15px; }
-    .m-card img { width: 110px; min-height: 110px; }
+    .mn-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
+    .mn-sub { font-size: 16px; line-height: 1.4; }
+    .mn-section { padding-top: 24px; }
+    .mn-grid { grid-template-columns: 1fr; gap: 10px; }
+    .mn-card { padding: 12px; min-height: 138px; box-sizing: border-box; }
+    .mn-card img { width: 100px; height: 100px; }
+    .mn-txt h3 { font-size: 16px; }
+    .mn-txt p { font-size: 13px; }
   }
 </style>

@@ -429,3 +429,4 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 /* Subtle divider between two white sections (e.g. pricing → FAQ) */
 .bg-white + .bg-white { border-top: 1px solid #ebe7dc; }
 .bg-white + .faq-section { border-top: 0; }
+.bg-white + .mn-section, .bg-white + .ab-section { border-top: 0; }
