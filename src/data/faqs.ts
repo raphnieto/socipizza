@@ -28,7 +28,7 @@ export const faqGroups: FaqGroup[] = [
       f('guest-count', 'What if my guest count changes?',
         '<p>Just let us know. Adding guests is $27 each, subject to availability.</p>'),
       f('cancel', 'Can I cancel or reschedule my pizza truck booking?',
-        '<p>Deposits are non-refundable, since they hold your date and we turn other events away. You can move your date once for free with at least 14 days’ notice, subject to availability. Changes within 14 days carry a $500 fee, since crew and food are already committed.</p><p>We serve in light to moderate rain, and a covered backup spot nearby is always a good idea. If unsafe weather (like high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months.</p>'),
+        '<p>Deposits are non-refundable, since they hold your date and we turn other events away. You can move your date once for free with at least 14 days’ notice, subject to availability. Changes within 14 days carry a late-change fee of 25% of your event total (about $125 for a Chef event, around $500–650 for most Tent and Truck events), since crew and food are already committed.</p><p>We serve in light to moderate rain, and a covered backup spot nearby is always a good idea. If unsafe weather (like high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months.</p>'),
     ],
   },
   {
