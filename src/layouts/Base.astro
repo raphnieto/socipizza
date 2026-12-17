@@ -170,7 +170,7 @@ const ldBusiness = {
           el.addEventListener('mouseleave', function () { paused = false; });
           setInterval(function () {
             if (paused || !el.classList.contains('on') || document.hidden) return;
-            i++; tr.style.transition = ''; tr.style.transform = 'translateY(' + (-100 * i / (items.length)) + '%)';
+            i++; tr.style.transition = ''; tr.style.transform = 'translateY(' + (items[0].offsetTop - items[i].offsetTop) + 'px)';
             if (i === items.length - 1) setTimeout(function () { tr.style.transition = 'none'; tr.style.transform = 'translateY(0)'; i = 0; }, 650);
           }, 4500);
         }

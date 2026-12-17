@@ -350,3 +350,14 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 .float-cta.fc2 a.fc-rv-item { color: inherit; text-decoration: none; cursor: pointer; }
 .float-cta.fc2 .fc-rv { cursor: auto; }
 .float-cta.fc2 a.fc-rv-item:hover .fc-rv-q { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* Booking pill v4 (desktop): white pill, red button, ~25% narrower */
+@media (min-width: 768px) {
+  .float-cta.fc2 { width: 390px; background: #fff; box-shadow: 0 10px 28px rgba(0,0,0,.18); }
+  .float-cta.fc2 .fc-rv { color: #111; }
+  .float-cta.fc2 .fc-rv-q { font-size: 13px; line-height: 1.2; }
+  .float-cta.fc2 .fc-rv-by { font-size: 11.5px; opacity: 1; color: #555; }
+  .float-cta.fc2 .fc-book { background: var(--red); color: #fff; padding: 0 20px; }
+  .float-cta.fc2 .fc-book:hover { background: #a01919; }
+  .float-cta.fc2 .fc-initial { background: #E4EBD8; color: #4E6B2A; }
+}
