@@ -391,14 +391,12 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-x { display: none; }
   .bk-chef-note { margin: 4px 0 0; font-size: 14px; color: #555; }
   .bk-chef-note a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
-  .form label.bk-choice.is-off { pointer-events: none; background: #f2f2f0; border-color: #e6e6e3; color: #9a9a96; }
-  .bk-choice.is-off .bk-pkg-img { background: #f2f2f0; }
-  .bk-choice.is-off .bk-pkg-img img { mix-blend-mode: multiply; }
-  .bk-choice.is-off .bk-pkg-img img { filter: grayscale(1); opacity: .35; }
-  .bk-choice.is-off .bk-x { display: block; position: absolute; inset: 0; }
-  .bk-choice.is-off .bk-x::before, .bk-choice.is-off .bk-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 2px; background: #9a9a96; border-radius: 2px; }
-  .bk-choice.is-off .bk-x::before { transform: translate(-50%, -50%) rotate(45deg); }
-  .bk-choice.is-off .bk-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
+  .form label.bk-choice.is-off { pointer-events: none; background: repeating-linear-gradient(135deg, #f7f7f5 0 8px, #efefec 8px 16px); border-color: #e6e6e3; color: #8f8f8b; }
+  .bk-choice.is-off .bk-pkg-img { background: transparent; }
+  .bk-choice.is-off .bk-pkg-img img { filter: grayscale(1); opacity: .35; mix-blend-mode: multiply; }
+  .bk-choice.is-off .pr { color: #aaa; }
+  .bk-choice.is-off .bk-x { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; }
+  .bk-choice.is-off .bk-x::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/18px no-repeat; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
   .bk-pub-ok { font-weight: 700; margin: 0 !important; }
   .bk-helpc { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2ddcf; text-decoration: none; color: inherit; }
   .bk-helpc img { border-radius: 50%; width: 44px; height: 44px; object-fit: cover; flex: none; }
