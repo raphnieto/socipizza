@@ -107,6 +107,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer guests">−</button><input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" /><button type="button" class="bk-pm" data-d="1" aria-label="More guests">+</button></div>
                 <input type="range" class="bk-range" min="5" max="300" step="1" value="45" aria-label="Guests slider" />
               </div>
+              <p class="bk-chef-note" data-chef-note hidden>More than 25 guests? <a href="#" data-to-tent>Tent</a> is built for bigger groups.</p>
             </div>
           </fieldset>
 
@@ -182,12 +183,13 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       function rules() {
         var g = parseInt(G.value, 10) || 0, pub = val('Event type') === 'Public';
         var chef = form.querySelector('input[name="Which package are you interested in?"][value="Chef"]'), lab = chef.closest('label');
-        if (chef.checked && g > 15) { G.value = 15; g = 15; }
-        var off = pub || (touched && g > 15); lab.classList.toggle('is-off', off); chef.disabled = off;
-        lab.querySelector('small').textContent = off ? (pub ? 'Not available for public events' : 'Only for 15 guests or fewer') : 'Up to 15 guests · Intimate · open dates only';
+        if (chef.checked && g > 25) { G.value = 25; g = 25; }
+        var off = pub || (touched && g > 25); lab.classList.toggle('is-off', off); chef.disabled = off;
+        lab.querySelector('small').textContent = off ? (pub ? 'Not available for public events' : 'Only for 25 guests or fewer') : 'Up to 15 guests · Intimate · open dates only';
         if (off && chef.checked) chef.checked = false;
-        var cap = chef.checked ? 15 : 2000, rg = G.closest('[data-counter]').querySelector('.bk-range');
-        G.max = cap; rg.max = chef.checked ? 15 : 300;
+        var cap = chef.checked ? 25 : 2000, rg = G.closest('[data-counter]').querySelector('.bk-range');
+        G.max = cap; rg.max = chef.checked ? 25 : 300;
+        var cn = form.querySelector('[data-chef-note]'); if (cn) cn.hidden = !(chef.checked && g >= 25);
         if ((parseInt(G.value, 10) || 0) > cap) G.value = cap;
         var v = Math.min(+rg.max, Math.max(+rg.min, parseInt(G.value, 10) || 5)); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min) * 100) + '%');
         form.querySelector('[data-attend]').hidden = !pub;
@@ -292,6 +294,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       });
       G.closest('[data-counter]').addEventListener('input', function () { touched = true; });
       G.closest('[data-counter]').addEventListener('click', function (e) { if (e.target.closest('.bk-pm')) touched = true; });
+      form.querySelector('[data-to-tent]').addEventListener('click', function (e) { e.preventDefault(); var t = form.querySelector('input[name="Which package are you interested in?"][value="Tent"]'); t.checked = true; estimate(); show(1); });
       // counters: +/- buttons, typing, or the slider (kept in sync)
       form.querySelectorAll('[data-counter]').forEach(function (c) {
         var num = c.querySelector('input[type=number]'), rg = c.querySelector('.bk-range');
@@ -373,6 +376,8 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-pkg .pr { margin-left: 0; }
   .form label.bk-pkg-help { grid-column: 1 / -1; }
   .bk-x { display: none; }
+  .bk-chef-note { margin: 4px 0 0; font-size: 14px; color: #555; }
+  .bk-chef-note a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
   .form label.bk-choice.is-off { pointer-events: none; background: #f2f2f0; border-color: #e6e6e3; color: #9a9a96; }
   .bk-choice.is-off .bk-pkg-img { background: #f2f2f0; }
   .bk-choice.is-off .bk-pkg-img img { mix-blend-mode: multiply; }
