@@ -360,7 +360,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         }
         var st = form.querySelector('.form-status');
         if (bad) {
-          var msg = bad.type === 'radio' ? 'Please pick a package to continue.' : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
+          var msg = bad.type === 'radio' ? (bad.name === 'Which package are you interested in?' ? 'Please pick a package to continue.' : 'Please pick one option to continue.') : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
           st.textContent = msg; if (bad.type !== 'radio') bad.focus(); return false;
         }
         st.textContent = ''; return true;
