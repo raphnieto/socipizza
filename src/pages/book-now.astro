@@ -324,13 +324,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
         var pkOn = !!val('Which package are you interested in?');
-        back.hidden = i === 0; next.hidden = i === 0 || (i === 1 && !pkOn) || i === steps.length - 1; send.hidden = i !== steps.length - 1;
+        back.hidden = i === 0; next.hidden = i === 0 || i === steps.length - 1; next.classList.toggle('is-dis', i === 1 && !pkOn); send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0;
         var sec = form.closest('.bk'); sec.className = sec.className.replace(/\bst-\d\b/, 'st-' + i);
         document.querySelector('[data-mstep]').textContent = 'Step ' + (i + 1) + ' of 5 · ' + NAMES[i];
         document.querySelectorAll('.bk-mseg i').forEach(function (x, j) { x.classList.toggle('on', j <= i); });
         document.querySelector('[data-mback]').hidden = i === 0;
-        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0 || (i === 1 && !pkOn);
+        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0; dn.classList.toggle('is-dis', i === 1 && !pkOn);
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
         var top = form.getBoundingClientRect().top + window.scrollY - 120;
@@ -360,7 +360,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         }
         var st = form.querySelector('.form-status');
         if (bad) {
-          var msg = bad.type === 'radio' ? 'Please pick one option to continue.' : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
+          var msg = bad.type === 'radio' ? 'Please pick a package to continue.' : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
           st.textContent = msg; if (bad.type !== 'radio') bad.focus(); return false;
         }
         st.textContent = ''; return true;
@@ -518,6 +518,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-prog-m { display: none; }
   .bk-pz { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
   .bk-pz { margin-top: 22px; }
+  .form .bk-next.is-dis, .bk-dock-next.is-dis { background: #e9e9e9 !important; color: #9a9a9a !important; cursor: default; box-shadow: none; }
   .bk-pz-title { margin: 0; }
   .bk-pz-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 4px; font-size: 15px; color: #555; }
   .bk-pz-cnt { flex: none; background: #f2f2f2; color: #111; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
