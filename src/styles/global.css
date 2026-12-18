@@ -435,3 +435,6 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 .main-nav > a.nav-book { background: var(--red); color: #fff !important; border-radius: 999px; padding: 11px 20px; font-size: 16px; font-weight: 700; text-decoration: none; line-height: 1; transition: background .15s, transform .15s; }
 .main-nav > a.nav-book:hover { background: #9e1818; transform: translateY(-1px); }
 .m-more-menu a.m-book { margin: 8px 12px 4px; padding: 12px 16px; background: var(--red); color: #fff !important; border-radius: 999px; text-align: center; font-weight: 700; }
+
+/* footer: white with a light gray top line */
+.site-footer { background: #fff; border-top: 1px solid #e6e3da; }
