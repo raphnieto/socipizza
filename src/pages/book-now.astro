@@ -84,7 +84,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               ))}
               <label class="bk-choice bk-helpme"><input type="radio" name="Which package are you interested in?" value="Help me choose" required />
                 <span class="bk-pkg-txt"><b>Not sure yet? Help me choose</b><small>Tell us about your event, we’ll recommend one</small></span>
-                <svg class="bk-helpme-arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <span class="bk-helpme-rad" aria-hidden="true"></span>
               </label>
             </div>
             <div class="bk-pz" data-pz hidden>
@@ -582,11 +582,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pkg .bk-badge { align-self: flex-start; margin-top: 10px; background: #E4EBD8; color: #111; border-radius: 999px; padding: 3px 10px; font-size: 12px; line-height: 1.3; }
   .bk-pkg .bk-badge.hot { background: #f6d03e; font-weight: 700; }
   .form label.bk-helpme { grid-column: 1 / -1; border-style: dashed; border-color: #c9c2b0; gap: 14px; padding: 16px 18px; }
-  .bk-helpme:has(input:checked) { border-style: solid; padding: 15px 17px; }
+  .form label.bk-helpme:has(input:checked) { border: 2px solid #111; padding: 15px 17px; background: #fff; }
   .bk-helpme-ic { flex: none; color: var(--red); }
   .bk-helpme .bk-pkg-txt { padding: 0; }
-  .bk-helpme-arr { margin-left: auto; flex: none; transition: transform .15s; }
-  .bk-helpme:hover .bk-helpme-arr { transform: translateX(3px); }
+  .bk-helpme-rad { margin-left: auto; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #bbb; box-sizing: border-box; }
+  .bk-helpme:has(input:checked) .bk-helpme-rad { border: 0; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
   .bk-x { display: none; }
   .bk-time-note { margin: 10px 0 0; padding: 12px 16px; background: #fdf1ef; border-radius: 12px; font-size: 15px; }
   .bk-time-note[hidden] { display: none; }
