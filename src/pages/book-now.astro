@@ -110,20 +110,20 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             </div>
             </div>
             <div class="bk-sub" data-vendors hidden>
-              <p class="bk-q2">How many other food vendors?</p>
+              <p class="bk-q2 bk-q">How many other food vendors?</p>
               <div class="bk-counter" data-counter>
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer vendors">−</button><input name="Other food vendors" type="number" inputmode="numeric" min="1" max="30" value="2" aria-label="Other food vendors" /><button type="button" class="bk-pm" data-d="1" aria-label="More vendors">+</button></div>
                 <input type="range" class="bk-range" min="1" max="15" step="1" value="2" aria-label="Other food vendors slider" />
               </div>
             </div>
             <div class="bk-sub" data-attend hidden>
-              <p class="bk-q2">How many people are you expecting?</p>
+              <p class="bk-q2 bk-q">How many people are you expecting?</p>
               <div class="bk-counter" data-counter>
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer people">−</button><input name="Expected attendance" type="number" inputmode="numeric" min="5" max="5000" value="150" aria-label="Expected attendance" /><button type="button" class="bk-pm" data-d="1" aria-label="More people">+</button></div>
                 <input type="range" class="bk-range" min="5" max="500" step="1" value="150" aria-label="Expected attendance slider" />
               </div>
             </div>
-            <div class="bk-sub">
+            <div class="bk-sub" data-gblk>
               <p class="bk-q2 bk-q" data-g-q>How many guests will eat pizza?</p>
               <p class="bk-help2" data-g-help>An estimate is fine, but a good baseline makes sure everyone’s covered.</p>
               <div class="bk-counter" data-counter>
@@ -284,11 +284,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (chef.checked) { setRole('Main meal'); } else if (autoRole === 'Main meal') { setRole(''); }
         if ((parseInt(G.value, 10) || 0) > cap) G.value = cap;
         var v = Math.min(+rg.max, Math.max(+rg.min, parseInt(G.value, 10) || 5)); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min) * 100) + '%');
-        form.querySelector('[data-attend]').hidden = !pub;
+        var gate = !chef.checked && !val('What role will Soci Pizza play?');
+        form.querySelector('[data-gblk]').hidden = gate;
+        if (cur === 2) { next.classList.toggle('is-dis', gate); var dnx = document.querySelector('[data-dock-next]'); if (dnx) dnx.classList.toggle('is-dis', gate); }
+        form.querySelector('[data-attend]').hidden = !pub || gate;
         form.querySelector('[name="Expected attendance"]').disabled = !pub;
         var gmin = pub ? 45 : 5; G.min = gmin; if ((parseInt(G.value, 10) || 0) < gmin) G.value = gmin;
         var vend = !chef.checked && val('What role will Soci Pizza play?') === 'Additional food vendor';
-        form.querySelector('[data-vendors]').hidden = !vend;
+        form.querySelector('[data-vendors]').hidden = !vend || gate;
         form.querySelector('[name="Other food vendors"]').disabled = !vend;
         form.querySelector('[data-g-q]').textContent = pub ? 'How many guests do you want covered?' : 'How many guests will eat pizza?';
         form.querySelector('[data-g-help]').textContent = pub ? '45 are included in the package, $28 per extra guest. Everyone else buys by the slice.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
@@ -324,13 +327,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
         var pkOn = !!val('Which package are you interested in?');
-        back.hidden = i === 0; next.hidden = i === 0 || i === steps.length - 1; next.classList.toggle('is-dis', i === 1 && !pkOn); send.hidden = i !== steps.length - 1;
+        back.hidden = i === 0; next.hidden = i === 0 || i === steps.length - 1; next.classList.toggle('is-dis', (i === 1 && !pkOn) || (i === 2 && !form.querySelector('[data-roleblk]').hidden && !val('What role will Soci Pizza play?'))); send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0;
         var sec = form.closest('.bk'); sec.className = sec.className.replace(/\bst-\d\b/, 'st-' + i);
         document.querySelector('[data-mstep]').textContent = 'Step ' + (i + 1) + ' of 5 · ' + NAMES[i];
         document.querySelectorAll('.bk-mseg i').forEach(function (x, j) { x.classList.toggle('on', j <= i); });
         document.querySelector('[data-mback]').hidden = i === 0;
-        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0; dn.classList.toggle('is-dis', i === 1 && !pkOn);
+        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0; dn.classList.toggle('is-dis', next.classList.contains('is-dis'));
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
         var top = form.getBoundingClientRect().top + window.scrollY - 120;
