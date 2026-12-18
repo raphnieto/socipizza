@@ -83,12 +83,15 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           </fieldset>
 
           <fieldset class="bk-step" data-step="3">
-            <legend class="bk-q">What role will Soci Pizza play?</legend>
+            <legend class="sr-only">Guests</legend>
+            <div class="bk-roleblk" data-roleblk>
+            <p class="bk-q">What role will Soci Pizza play?</p>
             <p class="bk-help">Some events have other food vendors. Knowing helps us quote accurately.</p>
             <div class="bk-roles">
               <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><span>The main meal</span></label>
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>One of several vendors</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>One of several food vendors</span></label>
               <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><span>Not sure yet</span></label>
+            </div>
             </div>
             <div class="bk-sub" data-vendors hidden>
               <p class="bk-q2">How many other food vendors?</p>
@@ -111,7 +114,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer guests">−</button><input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" /><button type="button" class="bk-pm" data-d="1" aria-label="More guests">+</button></div>
                 <input type="range" class="bk-range" min="5" max="300" step="1" value="45" aria-label="Guests slider" />
               </div>
-              <p class="bk-chef-note" data-chef-note hidden>More than 25 guests? <a href="#" data-to-tent>Tent</a> is built for bigger groups.</p>
+              <p class="bk-chef-note" data-chef-note hidden>Chef goes up to 25 guests. For more, <a href="#" data-to-pkg>pick another package</a>.</p>
             </div>
           </fieldset>
 
@@ -183,23 +186,36 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
       function calc(p, g) { var b = PK[p]; return b[0] + Math.max(0, g - b[1]) * 27; }
-      var touched = false;
+      var touched = false, autoRole = '', lastPkg = '';
+      function setRole(v) {
+        form.querySelectorAll('[name="What role will Soci Pizza play?"]').forEach(function (r) { r.checked = r.value === v; });
+        autoRole = v;
+      }
       function rules() {
         var g = parseInt(G.value, 10) || 0, pub = val('Event type') === 'Public';
         var chef = form.querySelector('input[name="Which package are you interested in?"][value="Chef"]'), lab = chef.closest('label');
+        var pk = val('Which package are you interested in?');
+        if (pk !== lastPkg) {
+          if (pk === 'Chef' && !(touched && g <= 25)) { G.value = 15; g = 15; }
+          else if (lastPkg === 'Chef' && pk && !touched && g === 15) { G.value = 45; g = 45; }
+          lastPkg = pk;
+        }
         if (chef.checked && g > 25) { G.value = 25; g = 25; }
         var off = pub || (touched && g > 25); lab.classList.toggle('is-off', off); chef.disabled = off;
         lab.querySelector('small').textContent = off ? (pub ? 'Not available for this selection' : 'Only for 25 guests or fewer') : 'Up to 15 guests'; lab.querySelector('.bk-badge').hidden = off;
         if (off && chef.checked) chef.checked = false;
         var cap = chef.checked ? 25 : 2000, rg = G.closest('[data-counter]').querySelector('.bk-range');
         G.max = cap; rg.max = chef.checked ? 25 : 300;
-        var cn = form.querySelector('[data-chef-note]'); if (cn) cn.hidden = !(chef.checked && g >= 25);
+        if (!chef.checked) form.querySelector('[data-chef-note]').hidden = true;
+        form.querySelector('[data-roleblk]').hidden = chef.checked;
+        form.querySelector('[data-g-q]').classList.toggle('bk-q', chef.checked);
+        if (chef.checked) { setRole('Main meal'); } else if (autoRole === 'Main meal') { setRole(''); }
         if ((parseInt(G.value, 10) || 0) > cap) G.value = cap;
         var v = Math.min(+rg.max, Math.max(+rg.min, parseInt(G.value, 10) || 5)); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min) * 100) + '%');
         form.querySelector('[data-attend]').hidden = !pub;
         form.querySelector('[name="Expected attendance"]').disabled = !pub;
         var gmin = pub ? 45 : 5; G.min = gmin; if ((parseInt(G.value, 10) || 0) < gmin) G.value = gmin;
-        var vend = val('What role will Soci Pizza play?') === 'Additional food vendor';
+        var vend = !chef.checked && val('What role will Soci Pizza play?') === 'Additional food vendor';
         form.querySelector('[data-vendors]').hidden = !vend;
         form.querySelector('[name="Other food vendors"]').disabled = !vend;
         form.querySelector('[data-g-q]').textContent = pub ? 'How many guests do you want covered?' : 'How many guests will eat pizza?';
@@ -261,7 +277,8 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && cur < steps.length - 1) { e.preventDefault(); next.click(); } });
       form.addEventListener('submit', function (e) { if (!valid(cur)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
       form.addEventListener('change', function (e) {
-        if (e.target.name === 'Event type') publicCheck();
+        if (e.target.name === 'Event type') { publicCheck(); if (e.target.value !== 'Public' && autoRole === 'Additional food vendor') setRole(''); }
+        if (e.target.name === 'What role will Soci Pizza play?') autoRole = '';
         estimate();
       });
       form.addEventListener('input', estimate);
@@ -284,7 +301,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       form.querySelector('[data-pub-yes]').addEventListener('click', function () {
         form.querySelector('[name="Public event terms"]').value = 'Public event: OK with booking a package (minimum); asked about selling by the slice with a temporary permit';
         form.querySelector('[data-pub-sub]').hidden = true;
-        var r = form.querySelector('[name="What role will Soci Pizza play?"][value="Additional food vendor"]'); if (r) r.checked = true;
+        setRole('Additional food vendor');
         estimate(); show(1);
       });
       form.querySelector('[data-pub-no]').addEventListener('click', function () { form.querySelector('[data-pub-sub]').hidden = false; form.querySelector('[data-sub-email]').focus(); });
@@ -298,7 +315,10 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       });
       G.closest('[data-counter]').addEventListener('input', function () { touched = true; });
       G.closest('[data-counter]').addEventListener('click', function (e) { if (e.target.closest('.bk-pm')) touched = true; });
-      form.querySelector('[data-to-tent]').addEventListener('click', function (e) { e.preventDefault(); var t = form.querySelector('input[name="Which package are you interested in?"][value="Tent"]'); t.checked = true; estimate(); show(1); });
+      form.querySelector('[data-to-pkg]').addEventListener('click', function (e) { e.preventDefault(); show(1); });
+      // Chef: over-25 attempts show a red note
+      G.closest('[data-counter]').addEventListener('click', function (e) { var b = e.target.closest('.bk-pm'); if (b && +b.dataset.d > 0 && val('Which package are you interested in?') === 'Chef' && (parseInt(G.value, 10) || 0) >= 25) form.querySelector('[data-chef-note]').hidden = false; }, true);
+      G.addEventListener('input', function () { if (val('Which package are you interested in?') === 'Chef') form.querySelector('[data-chef-note]').hidden = !((parseInt(G.value, 10) || 0) > 25); });
       // counters: +/- buttons, typing, or the slider (kept in sync)
       form.querySelectorAll('[data-counter]').forEach(function (c) {
         var num = c.querySelector('input[type=number]'), rg = c.querySelector('.bk-range');
@@ -318,6 +338,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   <script is:inline src="/form.js" defer></script>
 </Base>
 <style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .bk { padding: 56px 0 72px; }
   .bk-wrap { max-width: 1180px; margin: 0 auto; padding: 0 40px; }
   .bk-intro h1 { color: var(--black); margin: 0 0 14px; }
@@ -388,7 +409,11 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-helpme-arr { margin-left: auto; flex: none; transition: transform .15s; }
   .bk-helpme:hover .bk-helpme-arr { transform: translateX(3px); }
   .bk-x { display: none; }
-  .bk-chef-note { margin: 4px 0 0; font-size: 14px; color: #555; }
+  .bk-chef-note { margin: 4px 0 0; font-size: 14px; color: var(--red); }
+  .bk-roleblk { display: flex; flex-direction: column; gap: 18px; }
+  .bk-roleblk[hidden] { display: none; }
+  .bk-roleblk .bk-q { margin: 0; }
+  .bk-roleblk .bk-help { margin-top: -10px !important; }
   .bk-chef-note a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
   .form label.bk-choice.is-off { pointer-events: none; background: repeating-linear-gradient(135deg, #f7f7f5 0 8px, #efefec 8px 16px); border-color: #e6e6e3; color: #8f8f8b; }
   .bk-choice.is-off .bk-pkg-img { background: transparent; }
