@@ -76,7 +76,6 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
                 <label class={'bk-choice bk-pkg' + (PIMG[v] ? '' : ' bk-pkg-help')}><input type="radio" name="Which package are you interested in?" value={v} required />{PIMG[v] && <span class="bk-pkg-img"><img src={PIMG[v]} alt="" width="600" height="400" loading="lazy" /><i class="bk-x" aria-hidden="true"></i></span>}<span class="bk-pkg-txt"><span class="bk-pkg-top"><b>{v}</b>{price && <span class="pr">{price}</span>}</span><small>{g}</small>{badge && <small class="bk-badge">{badge}</small>}</span></label>
               ))}
               <label class="bk-choice bk-helpme"><input type="radio" name="Which package are you interested in?" value="Help me choose" required />
-                <svg class="bk-helpme-ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg>
                 <span class="bk-pkg-txt"><b>Not sure yet? Help me choose</b><small>Tell us about your event, we’ll recommend one</small></span>
                 <svg class="bk-helpme-arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </label>
