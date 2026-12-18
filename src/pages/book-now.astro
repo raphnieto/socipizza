@@ -138,7 +138,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             <legend class="bk-q">When and where?</legend>
             <div class="bk-date">
               <span class="bk-lbl" id="bk-date-l">Event date</span>
-              <p class="bk-date-sel" data-date-txt>Pick your date below</p>
+              <div class="bk-date-top"><p class="bk-date-sel" data-date-txt>Pick a date below, or jump to a month</p><select class="bk-cal-jump" data-cal-jump aria-label="Jump to month"></select></div>
               <input type="date" name="Event date" required hidden />
               <div class="bk-cal" data-cal></div>
             </div>
@@ -464,7 +464,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var start = new Date(today.getFullYear(), today.getMonth(), 1), view = new Date(start);
         var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-        function count() { var w = cal.clientWidth || form.clientWidth; return w >= 600 ? 3 : w >= 420 ? 2 : 1; }
+        function count() { var w = cal.clientWidth || form.clientWidth; return w >= 760 ? 3 : w >= 440 ? 2 : 1; }
         function month(y, m, first, last) {
           var f = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
           var h = '<div class="cal-m"><div class="cal-h">' + (first ? '<button type="button" data-cm="-1" aria-label="Previous months"' + (view <= start ? ' disabled' : '') + '>‹</button>' : '<i></i>') + '<b>' + MON[m] + ' ' + y + '</b>' + (last ? '<button type="button" data-cm="1" aria-label="Next months">›</button>' : '<i></i>') + '</div><div class="cal-g">';
@@ -476,9 +476,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           }
           return h + '</div></div>';
         }
+        var jump = form.querySelector('[data-cal-jump]');
+        for (var q = 0; q < 24; q++) { var md = new Date(start.getFullYear(), start.getMonth() + q, 1); var o = document.createElement('option'); o.value = iso(md); o.textContent = MON[md.getMonth()] + ' ' + md.getFullYear(); jump.appendChild(o); }
+        jump.addEventListener('change', function () { var p = jump.value.split('-'); view = new Date(+p[0], +p[1] - 1, 1); draw(); });
         var n = 1;
         function draw() {
-          n = count(); cal.style.setProperty('--n', n); var h = '';
+          n = count(); cal.style.setProperty('--n', n); var h = ''; jump.value = iso(view);
           for (var i = 0; i < n; i++) { var d = new Date(view.getFullYear(), view.getMonth() + i, 1); h += month(d.getFullYear(), d.getMonth(), i === 0, i === n - 1); }
           cal.innerHTML = h;
         }
@@ -489,6 +492,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           txt.textContent = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
           txt.classList.add('has'); draw(); inp.dispatchEvent(new Event('change', { bubbles: true }));
         });
+        var tx = null;
+        cal.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+        cal.addEventListener('touchend', function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) < 45) return; if (dx < 0) view.setMonth(view.getMonth() + n); else { view.setMonth(view.getMonth() - n); if (view < start) view = new Date(start); } draw(); }, { passive: true });
         draw();
         var lastN = n; window.addEventListener('resize', function () { if (count() !== lastN) { lastN = count(); draw(); } });
         new MutationObserver(function () { if (cal.offsetParent && count() !== n) draw(); }).observe(form.querySelector('[data-step="4"]'), { attributes: true, attributeFilter: ['class'] });
@@ -701,9 +707,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-date-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #cfcab9; border-radius: 12px; background: #fff; font: inherit; color: #777; cursor: pointer; text-align: left; transition: border-color .15s; }
   .bk-date-btn.has { color: #111; }
   .bk-date-btn:hover { border-color: #999; }
-  .bk-date-sel { margin: 0 0 10px; font-size: 15px; color: #777; }
+  .bk-date-sel { margin: 0; font-size: 15px; color: #777; }
   .bk-date-sel.has { color: #111; font-weight: 600; }
-  .bk-cal { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 24px; border: 1px solid #e3dfd2; border-radius: 16px; padding: 16px; background: #fff; }
+  .bk-date-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 10px; }
+  .bk-date-top .bk-date-sel { margin: 0; }
+  .form .bk-cal-jump { width: auto; min-height: 40px; padding: 0 36px 0 14px; font-size: 14px; border-radius: 999px; }
+  .bk-cal { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 12px; touch-action: pan-y; }
+  .bk-cal :global(.cal-m) { border: 1px solid #e3dfd2; border-radius: 16px; padding: 14px; background: #fff; }
   .bk-cal :global(.cal-h) { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; min-height: 32px; }
   .bk-cal :global(.cal-h b) { font-family: var(--serif); font-weight: 400; font-size: 20px; }
   .bk-cal :global(.cal-h i) { width: 32px; }
