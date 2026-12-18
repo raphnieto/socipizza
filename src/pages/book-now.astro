@@ -70,7 +70,6 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
 
           <fieldset class="bk-step" data-step="2">
             <legend class="bk-q">Which package are you interested in?</legend>
-            <p class="bk-help">All include 2 hours of service (90 min for Chef), staff, tables and a rain-ready tent.* <a href="/pricing" target="_blank" rel="noopener">Compare packages ↗</a></p>
             <div class="bk-choices bk-pkgs">
               {PKGS.filter(([v]) => v !== 'Help me choose').map(([v, price, g, badge]) => (
                 <label class={'bk-choice bk-pkg' + (v === 'Moto' ? ' bk-hot' : '')}><input type="radio" name="Which package are you interested in?" value={v} required />{PIMG[v] && <span class="bk-pkg-img"><img src={PIMG[v]} alt="" width="600" height="400" loading="lazy" /><i class="bk-x" aria-hidden="true"></i></span>}<span class="bk-pkg-txt"><span class="bk-pkg-top"><b>{v}</b>{price && <span class="pr">{price}</span>}</span><small>{g}</small>{badge && <span class={'bk-badge' + (v === 'Moto' ? ' hot' : '')}>{badge}</span>}</span></label>
