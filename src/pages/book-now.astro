@@ -114,7 +114,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer guests">−</button><input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" /><button type="button" class="bk-pm" data-d="1" aria-label="More guests">+</button></div>
                 <input type="range" class="bk-range" min="5" max="300" step="1" value="45" aria-label="Guests slider" />
               </div>
-              <p class="bk-chef-note" data-chef-note hidden>Chef goes up to 25 guests. For more, <a href="#" data-to-pkg>pick another package</a>.</p>
+              <p class="bk-chef-note" data-chef-note hidden><b>Chef goes up to 25 guests.</b> For more, <a href="#" data-to-pkg>pick another package</a>.</p>
             </div>
           </fieldset>
 
@@ -409,7 +409,8 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-helpme-arr { margin-left: auto; flex: none; transition: transform .15s; }
   .bk-helpme:hover .bk-helpme-arr { transform: translateX(3px); }
   .bk-x { display: none; }
-  .bk-chef-note { margin: 4px 0 0; font-size: 14px; color: var(--red); }
+  .bk-chef-note { margin: 6px 0 0; padding: 12px 16px; background: #fdf1ef; border-radius: 12px; font-size: 15px; color: #111; }
+  .bk-chef-note[hidden] { display: none; }
   .bk-roleblk { display: flex; flex-direction: column; gap: 18px; }
   .bk-roleblk[hidden] { display: none; }
   .bk-roleblk .bk-q { margin: 0; }
