@@ -338,8 +338,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0; dn.classList.toggle('is-dis', next.classList.contains('is-dis'));
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
-        var top = form.getBoundingClientRect().top + window.scrollY - 120;
-        if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
+        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.gtag) gtag('event', 'booking_step', { step: i + 1, name: NAMES[i] });
       }
       var pubOpen = false;
