@@ -383,6 +383,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
           pubOpen = t.checked;
         } else if (t.name === 'Event type') pubOpen = false;
+        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; pz(); show(1); estimate(); return; }
+        if (t.name === 'Which package are you interested in?') pkWas = t.value;
         if (t.name === 'Which package are you interested in?') { pz(); show(1); setTimeout(function () { var el = form.querySelector('[data-pz]'); if (el.getBoundingClientRect().bottom > window.innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
         var o = t.closest && t.closest('.bk-pz-o');
         if (o) {
@@ -404,6 +406,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelector('[data-pz-n]').textContent = picks.length + ' of ' + max;
         form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, suggest some' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
       }
+      var pkWas = '';
       // jump between steps from the progress bar (forward only through valid steps)
       prog.forEach(function (b, j) { b.addEventListener('click', function () {
         if (j <= cur) { form.querySelector('.form-status').textContent = ''; return show(j); }
