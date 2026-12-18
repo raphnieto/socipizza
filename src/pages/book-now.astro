@@ -182,6 +182,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
         if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
         if (window.gtag) gtag('event', 'booking_step', { step: i + 1, name: NAMES[i] });
       }
+      var pubOpen = false;
       function publicCheck() {
         var pub = val('Event type') === 'Public';
         form.querySelector('[data-public]').hidden = !pub;
@@ -216,6 +217,10 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       form.addEventListener('click', function (e) {
         var t = e.target;
         if (t.name === 'Event type' && t.value !== 'Public') setTimeout(function () { if (cur === 0) show(1); }, 180);
+        if (t.name === 'Event type' && t.value === 'Public') {
+          if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
+          pubOpen = t.checked;
+        } else if (t.name === 'Event type') pubOpen = false;
         if (t.name === 'Which package are you interested in?') setTimeout(function () { if (cur === 2) show(3); }, 180);
       });
       // jump between steps from the progress bar (forward only through valid steps)
