@@ -120,7 +120,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           <fieldset class="bk-step" data-step="4">
             <legend class="bk-q">When and where?</legend>
             <label>Event date<span class="datew"><input type="date" name="Event date" required /><span class="ph" aria-hidden="true">Select a date</span><svg class="ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span></label>
-            <fieldset class="timef"><legend>Service time<small>1.5 to 2 hours covers most events. Longer service will likely add to your quote.</small></legend>
+            <fieldset class="timef"><legend>Service time<small>2 hours included (90 min for Chef), plenty for most events.</small></legend>
               <div class="timer">
                 <select name="time_start" required aria-label="Start time"><option value="">Start time</option>{TIMES.map((t) => <option value={t}>{t}</option>)}</select>
                 <span class="to">to</span>
@@ -162,7 +162,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
           <div class="est-rows" data-rows></div>
           <p class="est-note">A rough number to plan with, not a quote. Travel past 30 minutes, add-ons and sales tax are added in your exact quote, which we send within 24 hours.</p>
-          <div class="bk-incl" data-incl>
+          <div class="bk-incl" data-incl hidden>
             <p class="est-k">Every package includes</p>
             <ul>
               <li>2 hours of service (90 min for Chef)</li>
@@ -201,7 +201,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         var st = form.querySelector('[name=time_start]'), en = form.querySelector('[name=time_end]'), n = form.querySelector('[data-time-note]');
         var chef = val('Which package are you interested in?') === 'Chef', lim = chef ? 3 : 4, d = en.selectedIndex - st.selectedIndex;
         n.hidden = !(st.value && en.value && d > lim);
-        n.innerHTML = chef ? '<b>That’s longer than 90 minutes.</b> Chef includes 90 minutes of service, so extra time will be added to your exact quote.' : '<b>That’s over 2 hours.</b> Packages include 2 hours of service, so extra time will be added to your exact quote.';
+        n.innerHTML = chef ? '<b>Over 90 minutes.</b> Extra time is added to your quote.' : '<b>Over 2 hours.</b> Extra time is added to your quote.';
       }
       var touched = false, autoRole = '', lastPkg = '';
       function setRole(v) {
@@ -258,7 +258,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         cur = i;
         steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
-        form.ownerDocument.querySelector('[data-incl]').hidden = i > 1;
+        form.ownerDocument.querySelector('[data-incl]').hidden = i !== 1;
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
         back.hidden = i === 0; next.hidden = i === 0 || i === 1 || i === steps.length - 1; send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0;
