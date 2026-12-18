@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 type Item = { name: string; desc: string; img: string; alt: string; tags: string[]; price?: string };
 const pizzas: Item[] = [
-  { name: 'Margherita', desc: 'San Marzano tomatoes, fior di latte, local basil, parmesan, EVOO.', img: '/images/margherita-pizza-by-soci-pizza-durham-nc.webp', alt: 'Margherita Neapolitan pizza by Soci Pizza catering in Durham, NC.', tags: ['Most popular', 'Vegetarian'] },
-  { name: 'Pepperoni & hot honey', desc: 'San Marzano tomatoes, fior di latte, pepperoni, parmesan, hot honey.', img: '/images/pepperoni-pizza-by-soci-pizza.webp', alt: 'A pepperoni pizza by Soci Pizza on a table with a bottle of hot honey in North Carolina.', tags: ['Most popular'] },
+  { name: 'Margherita', desc: 'San Marzano tomatoes, fior di latte, local basil, parmesan, EVOO.', img: '/images/margherita-pizza-by-soci-pizza-durham-nc.webp', alt: 'Margherita Neapolitan pizza by Soci Pizza catering in Durham, NC.', tags: ['Popular', 'Vegetarian'] },
+  { name: 'Pepperoni & hot honey', desc: 'San Marzano tomatoes, fior di latte, pepperoni, parmesan, hot honey.', img: '/images/pepperoni-pizza-by-soci-pizza.webp', alt: 'A pepperoni pizza by Soci Pizza on a table with a bottle of hot honey in North Carolina.', tags: ['Popular'] },
   { name: 'Bianca', desc: 'Fior di latte, ricotta, lemon zest, Maldon salt flakes, EVOO.', img: '/images/bianca-pizza-with-lemon-soci-pizza-nc.webp', alt: 'Bianca pizza by Soci Pizza with a lemon on a red checkered table in North Carolina.', tags: ['Popular', 'Vegetarian'] },
   { name: 'Prosciutto & arugula', desc: 'Fior di latte, ricotta, arugula, Prosciutto di Parma, parmesan.', img: '/images/prosciutto-arugula-pizza-soci-pizza-catering-raleigh-durham-nc.webp', alt: 'Prosciutto and arugula pizza served from the Soci Pizza truck, catering in Raleigh and Durham.', tags: ['Popular'] },
   { name: 'Mushroom & truffle', desc: 'Fior di latte, mushrooms, Maldon salt flakes, truffle oil.', img: '/images/mushroom-truffle-pizza-soci-pizza-nc.webp', alt: 'Mushroom and truffle Neapolitan pizza by Soci Pizza in NC.', tags: ['Vegetarian'] },
   { name: 'All meats', desc: 'San Marzano tomatoes, fior di latte, pepperoni, sausage, pancetta.', img: '/images/all-meats.webp', alt: 'All meats Neapolitan pizza with pepperoni, sausage and pancetta by Soci Pizza.', tags: [] },
 ];
 const sides: Item[] = [
-  { name: 'Caesar salad', desc: 'Romaine, baby greens, croutons, vegetarian house dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Vegetarian'], price: '$5/guest' },
+  { name: 'Caesar salad', desc: 'Romaine, baby greens, croutons, vegetarian house dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Popular', 'Vegetarian'], price: '$5/guest' },
   { name: 'Caprese skewers', desc: 'Cherry tomatoes, mozzarella, local basil, balsamic glaze.', img: '/images/caprese-skewers-by-soci-pizza-durham-nc.webp', alt: 'Caprese skewers by Soci Pizza catering in Durham, NC.', tags: ['Vegetarian'], price: '$5/guest' },
   { name: 'Cannoli', desc: 'Homemade filling with dark chocolate or crushed pistachios.', img: '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', alt: 'Fresh cannoli with Sicilian shells by Soci Pizza in NC.', tags: ['Vegetarian'], price: '$6/guest' },
 ];
@@ -62,7 +62,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
                 <div class="mn-txt">
                   <h3>{x.name}</h3>
                   <p>{x.desc}</p>
-                  {x.tags.length > 0 && <div class="tags">{x.tags.map((t) => <span class={t.includes('opular') ? 'tag pop' : 'tag veg'}>{t.includes('opular') && <span aria-hidden="true">★ </span>}{t}</span>)}</div>}
+                  {x.tags.length > 0 && <div class="tags">{x.tags.map((t) => <span class={t === 'Popular' ? 'tag pop' : 'tag veg'}>{t === 'Popular' && <span aria-hidden="true">🔥 </span>}{t}</span>)}</div>}
                 </div>
                 <img src={x.img} alt={x.alt} loading="lazy" width="120" height="120" />
               </div>
@@ -76,9 +76,9 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
             {sides.map((x) => (
               <div class="mn-card">
                 <div class="mn-txt">
-                  <h3>{x.name}</h3>
+                  <h3>{x.name} <span class="h-price">· {x.price}</span></h3>
                   <p>{x.desc}</p>
-                  <div class="tags">{x.tags.map((t) => <span class="tag veg">{t}</span>)}<span class="price">{x.price}</span></div>
+                  <div class="tags">{x.tags.map((t) => <span class={t === 'Popular' ? 'tag pop' : 'tag veg'}>{t === 'Popular' && <span aria-hidden="true">🔥 </span>}{t}</span>)}</div>
                 </div>
                 <img src={x.img} alt={x.alt} loading="lazy" width="120" height="120" />
               </div>
@@ -151,7 +151,8 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   .mn-card img { width: 120px; height: 120px; object-fit: cover; border-radius: 12px; flex: none; }
   .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
   .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
-  .tag.pop { background: var(--red); color: #fff; }
+  .tag.pop { background: #f6d03e; color: #111; }
+  .h-price { font-family: var(--font); font-size: 15px; font-weight: 400; color: #444; white-space: nowrap; }
   .tag.veg { background: #E4EBD8; color: #3a4a22; }
   .price { font-size: 15px; font-weight: 700; margin-left: auto; }
   .mn-extras { border: 1px solid #ebe7dc; border-radius: 16px; padding: 4px 18px; }

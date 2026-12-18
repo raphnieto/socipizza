@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 const build = [
-  ['/images/vintage-piaggio-ape-mini-food-truck-build-garage.webp', 'Raphael Nieto working inside his Pittsboro garage on the early stage of a custom Piaggio Ape mini food-truck build for Soci Pizza, shaping the foundation of a North Carolina mobile pizza catering truck.', '<strong>Fall 2024:</strong> Sketches, material hunts, and lots of trial and error marked the start of the build.'],
-  ['/images/soci-pizza-piaggio-ape-aluminum-frame-build-nc.webp', 'Blue vintage Piaggio Ape with a newly mounted aluminum modular frame in a garage, showing the lightweight structure used in Soci Pizza’s custom mini food-truck build in North Carolina.', '<strong>Spring 2025: </strong>A modular frame built from American aluminum poles, strong yet flexible.'],
-  ['/images/plumbing-and-wiring-mini-food-truck-ready.webp', 'Close-up of plumbing and wiring installation under a stainless-steel sink during the Piaggio Ape food-truck build by Soci Pizza in Pittsboro NC, highlighting electrical and plumbing craftsmanship.', '<strong>Summer 2025: </strong>Every bit of plumbing, wiring, and paint got me closer to the finish line.'],
-  ['/images/soci-pizza-truck-piaggio-ape-farm-to-table-truck-finish.webp', 'Red panel of the Soci Pizza truck Piaggio Ape mini food truck with “Farm to Table Neapolitan Pizza” lettering, marking the final branding and completion of the custom build in North Carolina.', '<strong>Fall 2025:</strong> Final touches, branding, sealing, and testing. The Soci pizza truck came to life.'],
+  ['/images/vintage-piaggio-ape-mini-food-truck-build-garage.webp', 'Raphael Nieto in his Pittsboro garage at the start of the custom Piaggio Ape pizza truck build for Soci Pizza.', 'Fall 2024', 'The idea', 'A 1991 Piaggio Ape, a garage in Pittsboro and a lot of sketches.'],
+  ['/images/soci-pizza-piaggio-ape-aluminum-frame-build-nc.webp', 'Blue vintage Piaggio Ape with a new American aluminum frame, built by Soci Pizza in North Carolina.', 'Spring 2025', 'The frame', 'A modular frame of American aluminum: strong, light and flexible.'],
+  ['/images/plumbing-and-wiring-mini-food-truck-ready.webp', 'Plumbing and wiring under a stainless-steel sink in the Soci Pizza truck build in Pittsboro, NC.', 'Summer 2025', 'Plumbing and power', 'Every pipe, wire and coat of paint, done by hand.'],
+  ['/images/sb-patent-pending-piaggio-ape-pizza-truck-design-with-roof-mounted-gozney-oven.webp', 'Soci Pizza truck design with a Gozney pizza oven mounted above the cab, patent pending.', 'Early fall 2025', 'An oven on top', 'A Gozney oven mounted above the cab, a design now patent pending.'],
+  ['/images/soci-pizza-truck-piaggio-ape-farm-to-table-truck-finish.webp', 'The finished red Soci Pizza truck with Farm to Table Neapolitan Pizza lettering in North Carolina.', 'October 2025', 'Soci Pizza opens', 'Branding, testing, then our first private events around Raleigh and Pittsboro.'],
+  ['/images/private-wedding-pizza-truck-raleigh-nc.webp', 'Soci Pizza truck serving Neapolitan pizza at a private wedding near Raleigh, NC.', '2026', 'Weddings across NC', 'Dozens of weddings, parties and corporate events, and a 4.9 on Google.'],
 ];
 const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New York'], ['1991', 'Piaggio Ape, rebuilt by hand'], ['4.9', 'on Google in NC']];
 ---
@@ -23,7 +25,7 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
       <div class="ab-meet">
         <img class="ab-photo" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" fetchpriority="high" />
         <div>
-          <h2 class="ab-h">Meet Raphael</h2>
+          <div class="ab-mh"><img class="ab-av" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="" width="72" height="72" /><h2 class="ab-h">Meet Raphael<span class="ab-role">Owner and pizzaiolo, Pittsboro NC</span></h2></div>
           <p class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</p>
           <p>Soci means “partners” in Italian. I started it because I missed the pizza I grew up loving in New York and couldn’t find it after moving to North Carolina.</p>
           <p>Before Soci, I ran my own restaurant at Columbus Circle in New York City for five years. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>.</p>
@@ -34,13 +36,13 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
       </div>
 
       <div class="ab-build">
-        <h2 class="ab-h">The build</h2>
+        <h2 class="ab-h">From a garage build to weddings across NC</h2>
         <p class="ab-build-p">Tired of overpriced, poorly built food trucks, I designed and built my own: a 1991 Piaggio Ape, custom-engineered in my Pittsboro garage for private-only pizza catering, with an American aluminum frame and a Gozney oven mounted above the cab, a placement now <em>patent pending</em>.</p>
-        <div class="steps">
-          {build.map(([src, alt, cap]) => (
-            <div><img src={src} alt={alt} loading="lazy" /><p set:html={cap} /></div>
+        <ol class="tl">
+          {build.map(([src, alt, when, title, txt]) => (
+            <li><span class="tl-dot" aria-hidden="true"></span><span class="tl-when">{when}</span><h3 class="tl-t">{title}</h3><p>{txt}</p><img src={src} alt={alt} loading="lazy" width="600" height="450" /></li>
           ))}
-        </div>
+        </ol>
       </div>
     </div>
   </section>
@@ -65,23 +67,41 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
   .f-s { font-size: 13px; color: #444; margin-top: 6px; }
   .ab-build { margin-top: 64px; padding-top: 40px; border-top: 1px solid #ebe7dc; }
   .ab-build-p { max-width: 780px; line-height: 1.55; margin: 0 0 22px; }
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .steps img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; margin-bottom: 10px; }
-  .steps p { margin: 0; font-size: 14px; line-height: 1.4; color: #444; }
-  .steps p :global(strong) { color: var(--red); display: block; }
+  .ab-mh { display: flex; align-items: center; gap: 14px; }
+  .ab-av { display: none; }
+  .ab-role { display: none; }
+  .tl { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; position: relative; }
+  .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: #e3dfd2; }
+  .tl li { position: relative; padding-top: 28px; display: flex; flex-direction: column; }
+  .tl-dot { position: absolute; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid #111; }
+  .tl li:last-child .tl-dot { background: var(--red); border-color: var(--red); }
+  .tl-when { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b63; }
+  .tl-t { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 4px 0 6px; color: #111; }
+  .tl p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: #444; }
+  .tl img { width: 100%; height: auto; flex: none; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; margin-top: auto; }
   @media (max-width: 1023px) {
     .ab-intro { padding: 32px 6vw 0; }
     .ab-wrap { padding: 0 6vw; }
     .ab-meet { grid-template-columns: 1fr; gap: 24px; }
     .ab-photo { position: static; aspect-ratio: 1 / 1; max-width: 560px; }
-    .steps { grid-template-columns: 1fr 1fr; }
+    .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 32px; }
+    .tl::before { display: none; }
   }
   @media (max-width: 767px) {
     .ab-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
     .ab-sub { font-size: 16px; line-height: 1.4; }
     .ab-section { padding-top: 24px; }
     .ab-build { margin-top: 44px; padding-top: 32px; }
-    .steps { gap: 14px; }
+    .ab-photo { display: none; }
+    .ab-av { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 20%; flex: none; }
+    .ab-mh { margin-bottom: 16px; }
+    .ab-mh .ab-h { margin: 0; }
+    .ab-role { display: block; font-family: var(--font); font-size: 14px; color: #666; margin-top: 4px; }
+    .tl { grid-template-columns: 1fr; gap: 0; padding-left: 26px; }
+    .tl::before { display: block; left: 6px; right: auto; top: 8px; bottom: 8px; width: 2px; height: auto; }
+    .tl li { padding: 0 0 28px; }
+    .tl-dot { left: -26px; top: 2px; }
+    .tl img { aspect-ratio: 2 / 1; max-width: 100%; margin-top: 0; }
   }
   .f-stars { display: block; color: #f2b01e; font-size: 14px; letter-spacing: 2px; line-height: 1; margin: 2px 0 4px; }
 </style>
