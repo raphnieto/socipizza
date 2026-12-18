@@ -46,9 +46,12 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
               ))}
             </div>
             <div class="bk-pub" data-public hidden>
-              <p class="bk-pub-t">We only cater private events</p>
-              <p class="bk-pub-s">We don’t sell slices at our own risk like a regular food truck.</p>
-              <p class="bk-pub-b">You can still bring Soci: book the base cost of any package, starting at $499, and we’ll look into a temporary food permit to sell slices to any extra guests.</p>
+              <p class="bk-pub-k">Private events only</p>
+              <p class="bk-pub-t">Book a package, sell the rest by the slice</p>
+              <ul class="bk-pub-l">
+                <li>Cover the base cost of <a href="/pricing" target="_blank" rel="noopener">any package</a>, starting at $499</li>
+                <li>We look into a temporary permit to sell slices to extra guests</li>
+              </ul>
               <div class="bk-pub-btns">
                 <button type="button" class="bk-back bk-ghost" data-pub-no>No thanks</button>
                 <button type="button" class="btn" data-pub-yes>Yes, continue →</button>
@@ -305,14 +308,17 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-choice b { display: block; font-size: 16px; }
   .bk-choice small { display: block; font-size: 13px; color: #666; line-height: 1.35; margin-top: 2px; opacity: 1; }
   .bk-choice .pr { margin-left: auto; font-family: var(--serif); font-size: 26px; }
-  .bk-pub { border: 1px solid #e3dfd2; border-left: 4px solid var(--red); border-radius: 14px; padding: 18px 20px; font-size: 15px; line-height: 1.5; }
+  .bk-pub { background: #fdf1ef; border: 0; border-radius: 16px; padding: 20px 22px; font-size: 15px; line-height: 1.5; }
   .bk-pub p { margin: 0; }
-  .bk-pub-t { font-weight: 700; font-size: 17px; }
-  .bk-pub-s { color: #666; font-size: 14px; margin-top: 2px !important; }
-  .bk-pub-b { margin-top: 12px !important; }
+  .bk-pub-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .bk-pub-t { font-family: var(--serif); font-size: 28px; line-height: 1.1; margin: 6px 0 12px !important; }
+  .bk-pub-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .bk-pub-l li { position: relative; padding-left: 28px; }
+  .bk-pub-l li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 8px; border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg); }
+  .bk-pub-l a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
   .bk-pub-btns { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
   .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; min-height: 46px; margin: 0; padding: 0 22px; font-size: 15px; }
-  .bk-pub-sub { margin-top: 16px; padding-top: 16px; border-top: 1px solid #ebe7dc; }
+  .bk-pub-sub { margin-top: 16px; padding-top: 16px; border-top: 1px solid #f3d9d4; }
   .bk-pub-sub p { margin-bottom: 10px !important; }
   .bk-pub-row { display: flex; gap: 10px; }
   .form .bk-pub-row input { flex: 1 1 200px; min-width: 0; }
