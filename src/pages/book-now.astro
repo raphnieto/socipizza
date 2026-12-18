@@ -93,9 +93,9 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
             <p class="bk-q">What role will Soci Pizza play?</p>
             <p class="bk-help">Some events have other food vendors. Knowing helps us quote accurately.</p>
             <div class="bk-roles">
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><span>The main meal</span></label>
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>One of several food vendors</span></label>
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><span>Not sure yet</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><span>Main meal</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>Another food vendor</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><span>Not sure</span></label>
             </div>
             </div>
             <div class="bk-sub" data-vendors hidden>
@@ -133,11 +133,10 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
             </div>
             <fieldset class="timef"><legend>Service time<small>2 hours included (90 min for Chef), plenty for most events.</small></legend>
               <div class="timer">
-                <input name="time_start" required list="bk-times" autocomplete="off" placeholder="Start, e.g. 5:00 PM" aria-label="Start time" />
+                <select name="time_start" required aria-label="Start time"><option value="">Start time</option>{TIMES.map((t) => <option value={t}>{t}</option>)}</select>
                 <span class="to">to</span>
-                <input name="time_end" required list="bk-times" autocomplete="off" placeholder="End, e.g. 7:00 PM" aria-label="End time" />
+                <select name="time_end" required aria-label="End time"><option value="">End time</option>{TIMES.map((t) => <option value={t}>{t}</option>)}</select>
               </div>
-              <datalist id="bk-times">{TIMES.map((t) => <option value={t} />)}</datalist>
               <p class="bk-time-note" data-time-note hidden></p>
             </fieldset>
             <label class="addr">Event location<input name="Event location" required data-address autocomplete="off" placeholder="Start typing address or venue" /></label>
@@ -196,8 +195,8 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
     <div class="bk-scrim" data-scrim hidden></div>
     <div class="bk-dock">
       <button type="button" class="bk-dock-info" data-dock-info aria-expanded="false" aria-label="Show estimate details">
-        <span class="dk-slide on" data-dk="est"><small>Quick estimate <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b data-bar-total>$0</b></span>
-        <span class="dk-slide" data-dk="help"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="32" height="32" /><span><small>Questions along the way?</small><b class="dk-txt">Text Raphael</b></span></span>
+        <span class="dk-slide on" data-dk="est"><small>Quick estimate · <u data-dk-more>Show details</u> <i class="dk-pm" aria-hidden="true"></i></small><b data-bar-total>$0</b></span>
+        <span class="dk-slide" data-dk="help"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="32" height="32" /><span><small>Questions? Text Raphael</small><b class="dk-txt">(667) 290-4315</b></span></span>
       </button>
       <button type="button" class="bk-dock-next" data-dock-next hidden>Next <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
@@ -229,7 +228,6 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       function times() {
         var st = form.querySelector('[name=time_start]'), en = form.querySelector('[name=time_end]');
         var a = parseT(st.value), b = parseT(en.value);
-        if (a != null && b != null && b <= a && b + 720 < 1440 && b + 720 > a && !/[ap]/i.test(en.value)) b += 720;
         return { st: st, en: en, a: a, b: b };
       }
       function timeNote() {
@@ -336,7 +334,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         }
         var st = form.querySelector('.form-status');
         if (bad) {
-          var msg = bad.type === 'radio' ? 'Please pick one option to continue.' : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? (bad.value ? 'Try a time like 5:30 PM.' : 'Please add a start and end time (your best guess is fine).') : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
+          var msg = bad.type === 'radio' ? 'Please pick one option to continue.' : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
           st.textContent = msg; if (bad.type !== 'radio') bad.focus(); return false;
         }
         st.textContent = ''; return true;
@@ -346,7 +344,6 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && cur < steps.length - 1) { e.preventDefault(); next.click(); } });
       form.addEventListener('submit', function (e) { if (!valid(cur)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
       form.addEventListener('change', function (e) {
-        if (e.target.name === 'time_start' || e.target.name === 'time_end') { var tt = times(); if (e.target.name === 'time_start' && tt.a != null) tt.st.value = fmtT(tt.a); if (e.target.name === 'time_end' && tt.b != null) tt.en.value = fmtT(tt.b); }
         if (e.target.name === 'time_start' || e.target.name === 'time_end' || e.target.name === 'Which package are you interested in?') timeNote();
         if (e.target.name === 'Event type') { publicCheck(); if (e.target.value !== 'Public' && autoRole === 'Additional food vendor') setRole(''); }
         if (e.target.name === 'What role will Soci Pizza play?') autoRole = '';
@@ -393,11 +390,19 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       // mobile: back, dock, sheet, rotation
       document.querySelector('[data-mback]').addEventListener('click', function () { back.click(); });
       document.querySelector('[data-dock-next]').addEventListener('click', function () { if (cur === steps.length - 1) send.click(); else next.click(); });
-      var aside = document.querySelector('.bk-est'), scrim = document.querySelector('[data-scrim]'), info = document.querySelector('[data-dock-info]');
-      function sheet(open) { aside.classList.toggle('open', open); scrim.hidden = !open; info.setAttribute('aria-expanded', open); document.body.classList.toggle('bk-lock', open); }
-      info.addEventListener('click', function () { sheet(!aside.classList.contains('open')); });
-      scrim.addEventListener('click', function () { sheet(false); });
       var slides = [].slice.call(document.querySelectorAll('.dk-slide')), si = 0;
+      var aside = document.querySelector('.bk-est'), scrim = document.querySelector('[data-scrim]'), info = document.querySelector('[data-dock-info]');
+      function sheet(open) {
+        if (open) { slides.forEach(function (x) { x.classList.toggle('on', x.dataset.dk === 'est'); }); si = 0; }
+        document.querySelector('[data-dk-more]').textContent = open ? 'Hide details' : 'Show details';
+        document.querySelector('.bk-dock').classList.toggle('open', open);
+        aside.classList.toggle('open', open); scrim.hidden = !open; info.setAttribute('aria-expanded', open); document.body.classList.toggle('bk-lock', open); }
+      info.addEventListener('click', function () {
+        var help = document.querySelector('.dk-slide[data-dk="help"]').classList.contains('on') && !aside.classList.contains('open');
+        if (help) { location.href = 'sms:+16672904315'; return; }
+        sheet(!aside.classList.contains('open'));
+      });
+      scrim.addEventListener('click', function () { sheet(false); });
       setInterval(function () { if (aside.classList.contains('open') || document.hidden) return; slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); }, 4500);
       // calendar
       (function () {
@@ -675,14 +680,32 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
     .bk-dock-next { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
     .bk-dock-next[hidden] { display: none; }
     .bk-est { display: none; }
-    .bk-est.open { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom) - 6px) + 74px); z-index: 69; max-height: 68vh; overflow: auto; box-shadow: 0 14px 36px rgba(0,0,0,.2); }
+    .bk-est.open { display: block; position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom) - 6px) + 64px); z-index: 71; border-radius: 18px 18px 0 0; padding: 18px 16px 6px; box-shadow: 0 -10px 26px rgba(0,0,0,.12); }
+    .bk-dock.open { border-radius: 0 0 18px 18px; box-shadow: 0 10px 26px rgba(0,0,0,.16); }
+    .bk-est.open .bk-helpc { display: none; }
+    .bk-est.open .est-big { font-size: 40px; }
+    .bk-est.open .est-rows :global(div) { padding: 3px 0; }
+    .bk-est.open .est-note { margin-top: 6px !important; }
+    .bk-est.open .bk-incl { margin-top: 12px; padding-top: 12px; }
+    .bk-est.open .bk-incl ul { grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 13px; margin-top: 8px; }
+    .bk-est.open .bk-incl li { padding-left: 20px; line-height: 1.3; }
+    .bk-est.open .bk-incl li::before { width: 14px; height: 14px; background-size: 14px; }
+    .bk-est.open .bk-incl-n { margin-top: 8px !important; }
+    .dk-slide u { text-decoration: underline; text-underline-offset: 2px; text-transform: none; letter-spacing: 0; color: #111; }
+    .dk-pm { position: relative; width: 16px; height: 16px; border-radius: 50%; background: #111; display: inline-block; margin-left: 2px; }
+    .dk-pm::before, .dk-pm::after { content: ""; position: absolute; left: 4px; right: 4px; top: 7px; height: 2px; background: #fff; border-radius: 2px; }
+    .dk-pm::after { transform: rotate(90deg); transition: transform .2s; }
+    .bk-dock.open .dk-pm::after { transform: rotate(0); }
+    .bk-roles { grid-template-columns: repeat(3, auto) !important; justify-content: start; gap: 6px !important; }
+    .form label.bk-role-opt { min-height: 40px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
+    .bk-step { min-width: 0; }
+    :global(.focus-mode) .bk { min-height: 0; }
     .bk-scrim:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 65; background: rgba(0,0,0,.25); }
     :global(body.bk-lock) { overflow: hidden; }
-    .bk-roles { grid-template-columns: 1fr; gap: 8px; }
     .bk-counter { flex-direction: column; align-items: stretch; gap: 14px; }
     .form .bk-counter .bk-range { flex: none; width: 100%; margin: 4px 0; }
     .bk-count { justify-content: center; }
-    .bk { padding: 0 0 110px; }
+    .bk { padding: 0 0 96px; }
     .bk-wrap { padding: 0 6vw; }
     .bk-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
     .bk-sub { font-size: 16px; }
