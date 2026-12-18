@@ -51,14 +51,14 @@ const extras = [
       <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" />
       <div class="pkg-body">
         <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
-        <p class="pkg-bank">{p.bank} by bank transfer</p>
+        <p class="pkg-bank">{p.bank} via Square ACH</p>
         <p class="pkg-guests">{p.guests}</p>
         <p class="pkg-desc">{p.desc}</p>
       </div>
     </a>
   ))}
 </div>
-<p class="pkg-save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer and save 3%. Cards welcome at the listed price.</p>
+<p class="pkg-save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer (ACH) through Square and save 3%. Cards welcome at the listed price.</p>
 <div class="addons">
   <h3 class="addons-title">Add-ons</h3>
   <div class="addons-cols">
@@ -90,7 +90,7 @@ const extras = [
   .pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .pkg-name { font-family: var(--serif); font-size: 28px; }
   .pkg-price { font-family: var(--serif); font-size: 34px; }
-  .pkg-bank { margin: -6px 0 0; font-size: 14px; color: #3B6D11; text-align: right; }
+  .pkg-bank { margin: -10px 0 0; font-size: 14px; color: #3B6D11; text-align: right; }
   .pkg-save { max-width: 1220px; margin: 16px auto 0; display: flex; align-items: center; gap: 8px; background: #E4EBD8; color: #27500A; border-radius: 12px; padding: 10px 16px; font-size: 15px; }
   .pkg-guests { margin: 0; font-size: 14px; font-weight: 700; text-wrap: balance; }
   .pkg-desc { margin: 0; font-size: 15px; line-height: 1.45; }

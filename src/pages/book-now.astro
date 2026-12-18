@@ -153,7 +153,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
             <label class="bk-w-phone">Phone <span class="req">(optional)</span><small>Helpful if your date is in high demand.</small><input type="tel" name="Phone" autocomplete="tel" /></label>
             <label>Anything else you’d like to share? <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Venue details, menu ideas, dietary needs…"></textarea></label>
             <fieldset class="bk-found"><legend>How would you like to pay?</legend>
-              <div class="bk-found-opts">{[['Bank transfer', 'Bank transfer · save 3%'], ['Card', 'Card']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><span>{t}</span></label>)}</div>
+              <div class="bk-found-opts">{[['Bank transfer', 'Bank transfer via Square · save 3%'], ['Card', 'Card']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><span>{t}</span></label>)}</div>
             </fieldset>
             <fieldset class="bk-found"><legend>How did you find us? <span class="req">(optional)</span></legend>
               <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><span>{t}</span></label>)}</div>
@@ -291,7 +291,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         if (g && PK[p]) {
           var b = PK[p], extra = Math.max(0, g - b[1]), pub = val('Event type') === 'Public';
           total = money(calc(p, g, bk)); sum = p + ' · ' + g + (pub ? ' covered guests' : ' guests');
-          bankTxt = bk ? 'Bank transfer price. By card: ' + money(calc(p, g, false)) + '.' : 'Or ' + money(calc(p, g, true)) + ' by bank transfer (save 3%).';
+          bankTxt = bk ? 'Bank transfer price (ACH via Square). By card: ' + money(calc(p, g, false)) + '.' : 'Or ' + money(calc(p, g, true)) + ' by bank transfer via Square (save 3%).';
           rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(bk ? b[2] : b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $' + pg + '</i></span><span>' + money(extra * pg) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '');
         }
         else if (g && p === 'Help me choose') {
