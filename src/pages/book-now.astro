@@ -165,10 +165,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             </div>
             <label>Anything else you’d like to share? <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Venue details, menu ideas, dietary needs…"></textarea></label>
             <fieldset class="bk-found"><legend>If we’re available, would you like to save 3% by paying by bank transfer via Square?</legend>
-              <div class="bk-found-opts">{[['Bank transfer', 'Yes'], ['Card', 'No']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><span>{t}</span></label>)}</div>
+              <div class="bk-found-opts">{[['Bank transfer', 'Yes'], ['Card', 'No']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>{t}</span></label>)}</div>
             </fieldset>
             <fieldset class="bk-found"><legend>How did you find us? <span class="req">(optional)</span></legend>
-              <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><span>{t}</span></label>)}</div>
+              <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>{t}</span></label>)}</div>
             </fieldset>
             <input name="found_other" data-other-for="How did you find us?" placeholder="Tell us where" hidden />
             <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -535,8 +535,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-prog-m { display: none; }
   .bk-pz { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
   .bk-pz { margin-top: 22px; }
-  .bk-role-opt .bk-ck { display: none; flex: none; margin-right: 6px; }
-  .bk-role-opt:has(input:checked) .bk-ck { display: block; }
+  .bk-role-opt .bk-ck, .bk-found-opt .bk-ck { display: none; flex: none; margin-right: 6px; }
+  .bk-role-opt:has(input:checked) .bk-ck, .bk-found-opt:has(input:checked) .bk-ck { display: block; }
   .bk-back { display: inline-flex; align-items: center; gap: 8px; }
   .form .bk-q2.bk-q { margin-top: 20px; margin-bottom: 0; }
   .bk-step:has(.bk-roleblk[hidden]) .bk-q2.bk-q { margin-top: 0; }
