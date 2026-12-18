@@ -115,6 +115,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer vendors">−</button><input name="Other food vendors" type="number" inputmode="numeric" min="1" max="30" value="2" aria-label="Other food vendors" /><button type="button" class="bk-pm" data-d="1" aria-label="More vendors">+</button></div>
                 <input type="range" class="bk-range" min="1" max="15" step="1" value="2" aria-label="Other food vendors slider" />
               </div>
+              <div class="bk-found-opts bk-vns"><label class="bk-found-opt"><input type="checkbox" data-vend-ns /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Not sure yet</span></label></div>
+              <input type="hidden" name="Other food vendors" value="Not sure yet" disabled data-vend-ns-v />
             </div>
             <div class="bk-sub" data-attend hidden>
               <p class="bk-q2 bk-q">How many people are you expecting?</p>
@@ -294,7 +296,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var gmin = pub ? 45 : 5; G.min = gmin; if ((parseInt(G.value, 10) || 0) < gmin) G.value = gmin;
         var vend = !chef.checked && val('What role will Soci Pizza play?') === 'Additional food vendor';
         form.querySelector('[data-vendors]').hidden = !vend || gate;
-        form.querySelector('[name="Other food vendors"]').disabled = !vend;
+        var vns = form.querySelector('[data-vend-ns]').checked;
+        form.querySelector('input[type=number][name="Other food vendors"]').disabled = !vend || vns;
+        form.querySelector('[data-vend-ns-v]').disabled = !vend || !vns;
+        form.querySelector('[data-vendors] .bk-counter').classList.toggle('is-off', vns);
         form.querySelector('[data-g-q]').textContent = pub ? 'How many guests do you want covered?' : 'How many guests will eat pizza?';
         form.querySelector('[data-g-help]').textContent = pub ? '45 are included in the package, $28 per extra guest. Everyone else buys by the slice.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
       }
@@ -535,6 +540,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-prog-m { display: none; }
   .bk-pz { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
   .bk-pz { margin-top: 22px; }
+  .bk-vns { margin-top: 10px; }
+  .bk-counter.is-off { opacity: .35; pointer-events: none; }
+  .bk-found-opt:has(input[type=checkbox]:checked) { background: #111; border-color: #111; color: #fff; }
   .bk-role-opt .bk-ck, .bk-found-opt .bk-ck { display: none; flex: none; margin-right: 6px; }
   .bk-role-opt:has(input:checked) .bk-ck, .bk-found-opt:has(input:checked) .bk-ck { display: block; }
   .bk-back { display: inline-flex; align-items: center; gap: 8px; }
