@@ -104,9 +104,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             <p class="bk-q">What role will Soci Pizza play?</p>
             <p class="bk-help">Some events have other food vendors. Knowing helps us quote accurately.</p>
             <div class="bk-roles">
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><span>Main meal</span></label>
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>Another food vendor</span></label>
-              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><span>Not sure</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Main meal</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Another food vendor</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Not sure</span></label>
             </div>
             </div>
             <div class="bk-sub" data-vendors hidden>
@@ -124,7 +124,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               </div>
             </div>
             <div class="bk-sub">
-              <p class="bk-q2" data-g-q>How many guests will eat pizza?</p>
+              <p class="bk-q2 bk-q" data-g-q>How many guests will eat pizza?</p>
               <p class="bk-help2" data-g-help>An estimate is fine, but a good baseline makes sure everyone’s covered.</p>
               <div class="bk-counter" data-counter>
                 <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer guests">−</button><input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" /><button type="button" class="bk-pm" data-d="1" aria-label="More guests">+</button></div>
@@ -175,7 +175,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
 
           <p class="form-status" aria-live="polite"></p>
           <div class="bk-nav" hidden>
-            <button type="button" class="bk-back" hidden>Back</button>
+            <button type="button" class="bk-back" hidden><svg class="bk-arr-l" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back</button>
             <button type="button" class="btn bk-next">Continue <svg class="bk-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <button type="submit" class="btn form-submit bk-send" hidden>Check availability</button>
           </div>
@@ -280,7 +280,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         G.max = cap; rg.max = chef.checked ? 25 : 300;
         if (!chef.checked) form.querySelector('[data-chef-note]').hidden = true;
         form.querySelector('[data-roleblk]').hidden = chef.checked;
-        form.querySelector('[data-g-q]').classList.toggle('bk-q', chef.checked);
+        form.querySelector('[data-g-q]').classList.add('bk-q');
         if (chef.checked) { setRole('Main meal'); } else if (autoRole === 'Main meal') { setRole(''); }
         if ((parseInt(G.value, 10) || 0) > cap) G.value = cap;
         var v = Math.min(+rg.max, Math.max(+rg.min, parseInt(G.value, 10) || 5)); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min) * 100) + '%');
@@ -518,6 +518,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-prog-m { display: none; }
   .bk-pz { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
   .bk-pz { margin-top: 22px; }
+  .bk-role-opt .bk-ck { display: none; flex: none; margin-right: 6px; }
+  .bk-role-opt:has(input:checked) .bk-ck { display: block; }
+  .bk-back { display: inline-flex; align-items: center; gap: 8px; }
+  .form .bk-q2.bk-q { margin-top: 20px; margin-bottom: 0; }
+  .bk-step:has(.bk-roleblk[hidden]) .bk-q2.bk-q { margin-top: 0; }
+  .bk-help2[data-g-help] { margin-top: 6px !important; }
   .form .bk-next.is-dis, .bk-dock-next.is-dis { background: #e9e9e9 !important; color: #9a9a9a !important; cursor: default; box-shadow: none; }
   .bk-pz-title { margin: 0; }
   .bk-pz-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 4px; font-size: 15px; color: #555; }
@@ -707,7 +713,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
 
   /* desktop: estimate starts level with the title and stays pinned */
   @media (min-width: 1024px) {
-    .bk-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 64px; align-items: start; }
+    .bk-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: auto 1fr; column-gap: 64px; align-items: start; }
     .bk-intro { grid-column: 1; grid-row: 1; }
     .bk-grid { display: contents; }
     .form.bk-form { grid-column: 1; grid-row: 2; margin-top: 32px; }
