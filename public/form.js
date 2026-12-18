@@ -19,7 +19,11 @@
       var te = form.querySelector('[name="time_end"]');
       if (!ts.value) return [ts, 'Please pick a start time (your best guess is fine).'];
       if (!te.value) return [te, 'Please pick an end time (your best guess is fine).'];
-      if (te.selectedIndex <= ts.selectedIndex) return [te, 'The end time needs to be after the start time.'];
+      var pm = function (v) { var m = String(v).match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i); return m ? (+m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+      var a = pm(ts.value), b = pm(te.value);
+      if (a == null) return [ts, 'Please enter a start time like 5:30 PM.'];
+      if (b == null) return [te, 'Please enter an end time like 7:30 PM.'];
+      if (b <= a) return [te, 'The end time needs to be after the start time.'];
     } else {
       var t = String(d['Service time'] || '');
       if (JUNK.test(t) || !/\d|noon|morning|afternoon|evening|lunch|dinner|brunch|night|midday/i.test(t)) return [f('Service time'), 'Please enter an approximate service time, for example 6–8pm.'];
