@@ -385,7 +385,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-choice.is-off .bk-pkg-img { background: #f2f2f0; }
   .bk-choice.is-off .bk-pkg-img img { mix-blend-mode: multiply; }
   .bk-choice.is-off .bk-pkg-img img { filter: grayscale(1); opacity: .35; }
-  .bk-choice.is-off .bk-x { display: block; position: absolute; inset: 0; }
+  .bk-choice.is-off .bk-x { display: none; }
   .bk-choice.is-off .bk-x::before, .bk-choice.is-off .bk-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 2px; background: #9a9a96; border-radius: 2px; }
   .bk-choice.is-off .bk-x::before { transform: translate(-50%, -50%) rotate(45deg); }
   .bk-choice.is-off .bk-x::after { transform: translate(-50%, -50%) rotate(-45deg); }
@@ -402,9 +402,9 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-count input::-webkit-outer-spin-button, .bk-count input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .bk-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .form label.bk-role-opt { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 14px; border: 1px solid #e3dfd2; border-radius: 999px; cursor: pointer; font-size: 15px; transition: background .15s, border-color .15s; }
-  .bk-role-opt:hover { background: #f5f3eb; }
+  .bk-role-opt:hover { background: #f2f2f2; }
   .bk-role-opt:has(input:checked):hover { background: #333; }
-  .bk-pm:hover, .bk-back:hover { background: #f5f3eb; }
+  .bk-pm:hover, .bk-back:hover { background: #f2f2f2; }
   .bk-pm, .bk-back { transition: background .15s; }
   .bk-role-opt input { position: absolute; opacity: 0; pointer-events: none; }
   .bk-role-opt:has(input:checked) { background: #111; border-color: #111; color: #fff; }
