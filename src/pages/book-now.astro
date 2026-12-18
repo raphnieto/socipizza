@@ -705,6 +705,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   /* mobile top bar + dock (hidden on desktop) */
   .bk-mtop, .bk-dock, .bk-scrim { display: none; }
 
+  /* desktop: estimate starts level with the title and stays pinned */
+  @media (min-width: 1024px) {
+    .bk-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 380px; column-gap: 64px; align-items: start; }
+    .bk-intro { grid-column: 1; grid-row: 1; }
+    .bk-grid { display: contents; }
+    .form.bk-form { grid-column: 1; grid-row: 2; margin-top: 32px; }
+    .bk-est { grid-column: 2; grid-row: 1 / span 2; top: 24px; }
+  }
   @media (max-width: 1023px) {
     .bk-grid { grid-template-columns: 1fr; gap: 28px; }
     .bk-est { position: static; }
