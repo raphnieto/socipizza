@@ -185,7 +185,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         var chef = form.querySelector('input[name="Which package are you interested in?"][value="Chef"]'), lab = chef.closest('label');
         if (chef.checked && g > 25) { G.value = 25; g = 25; }
         var off = pub || (touched && g > 25); lab.classList.toggle('is-off', off); chef.disabled = off;
-        lab.querySelector('small').textContent = off ? (pub ? 'Not for public events' : 'Only for 25 guests or fewer') : 'Up to 15 guests'; lab.querySelector('.bk-badge').hidden = off;
+        lab.querySelector('small').textContent = off ? (pub ? 'Not available for this selection' : 'Only for 25 guests or fewer') : 'Up to 15 guests'; lab.querySelector('.bk-badge').hidden = off;
         if (off && chef.checked) chef.checked = false;
         var cap = chef.checked ? 25 : 2000, rg = G.closest('[data-counter]').querySelector('.bk-range');
         G.max = cap; rg.max = chef.checked ? 25 : 300;
@@ -369,7 +369,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-choices.bk-pkgs { gap: 12px; }
   .form label.bk-pkg { flex-direction: row; align-items: center; gap: 0; padding: 0; overflow: hidden; min-height: 96px; }
   .bk-pkg:has(input:checked) { padding: 0; }
-  .bk-pkg-img { position: relative; display: block; flex: none; width: 112px; align-self: stretch; background: #fff; border-right: 1px solid #f0ede4; }
+  .bk-pkg-img { position: relative; display: block; flex: none; width: 112px; align-self: stretch; background: #fff; }
   .bk-pkg-img img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 6px; box-sizing: border-box; }
   .bk-pkg-txt { display: block; flex: 1; min-width: 0; padding: 12px 14px; }
   .bk-pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -385,7 +385,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-choice.is-off .bk-pkg-img { background: #f2f2f0; }
   .bk-choice.is-off .bk-pkg-img img { mix-blend-mode: multiply; }
   .bk-choice.is-off .bk-pkg-img img { filter: grayscale(1); opacity: .35; }
-  .bk-choice.is-off .bk-x { display: none; }
+  .bk-choice.is-off .bk-x { display: block; position: absolute; inset: 0; }
   .bk-choice.is-off .bk-x::before, .bk-choice.is-off .bk-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 2px; background: #9a9a96; border-radius: 2px; }
   .bk-choice.is-off .bk-x::before { transform: translate(-50%, -50%) rotate(45deg); }
   .bk-choice.is-off .bk-x::after { transform: translate(-50%, -50%) rotate(-45deg); }

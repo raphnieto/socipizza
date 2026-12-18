@@ -438,8 +438,8 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 
 /* focus mode (Book now): no nav, no footer, just logo + close */
 .focus-mode .main-nav, .focus-mode .m-nav, .focus-mode .site-footer, .focus-mode .float-cta { display: none !important; }
-.focus-x { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #111; border: 1px solid #e3dfd2; background: #fff; transition: background .15s, transform .15s; }
-.focus-x:hover { background: #f5f3eb; transform: rotate(90deg); }
+.focus-x { width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #111; border: 1px solid #e3dfd2; background: #fff; transition: background .15s; }
+.focus-x:hover { background: #f2f2f2; }
 html:has(body.focus-mode), body.focus-mode { background: #fff; }
 .focus-mode main, .focus-mode .bk { min-height: calc(100vh - 100px); }
 .focus-mode .site-header .logo { display: none !important; }
