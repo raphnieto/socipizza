@@ -6,7 +6,7 @@ const build = [
   ['/images/plumbing-and-wiring-mini-food-truck-ready.webp', 'Close-up of plumbing and wiring installation under a stainless-steel sink during the Piaggio Ape food-truck build by Soci Pizza in Pittsboro NC, highlighting electrical and plumbing craftsmanship.', '<strong>Summer 2025: </strong>Every bit of plumbing, wiring, and paint got me closer to the finish line.'],
   ['/images/soci-pizza-truck-piaggio-ape-farm-to-table-truck-finish.webp', 'Red panel of the Soci Pizza truck Piaggio Ape mini food truck with “Farm to Table Neapolitan Pizza” lettering, marking the final branding and completion of the custom build in North Carolina.', '<strong>Fall 2025:</strong> Final touches, branding, sealing, and testing. The Soci pizza truck came to life.'],
 ];
-const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New York'], ['1991', 'Piaggio Ape, rebuilt by hand'], ['4.9 ★', 'on Google in NC']];
+const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New York'], ['1991', 'Piaggio Ape, rebuilt by hand'], ['4.9', 'on Google in NC']];
 ---
 <Base
   title="About – Mobile Pizza Truck Catering in Raleigh & NC — Soci Pizza"
@@ -27,9 +27,9 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
           <p class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</p>
           <p>Soci means “partners” in Italian. I started it because I missed the pizza I grew up loving in New York and couldn’t find it after moving to North Carolina.</p>
           <p>Before Soci, I ran my own restaurant at Columbus Circle in New York City for five years. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>.</p>
-          <p>Here, I pair the farms around Raleigh with premium Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf ↗</a> in Durham, for private events across Raleigh and all of North Carolina.</p>
+          <p>Here, I pair the farms around Raleigh with premium Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf</a> in Durham, for private events across Raleigh and all of North Carolina.</p>
           <p class="ab-sign">— Raphael Nieto, owner &amp; pizzaiolo</p>
-          <div class="ab-facts">{facts.map(([a, b]) => <div><span class="f-big">{a}</span><span class="f-s">{b}</span></div>)}</div>
+          <div class="ab-facts">{facts.map(([a, b]) => <div><span class="f-big">{a}</span>{a === '4.9' && <span class="f-stars" aria-label="5 stars">★★★★★</span>}<span class="f-s">{b}</span></div>)}</div>
         </div>
       </div>
 
@@ -83,4 +83,5 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
     .ab-build { margin-top: 44px; padding-top: 32px; }
     .steps { gap: 14px; }
   }
+  .f-stars { display: block; color: #f2b01e; font-size: 14px; letter-spacing: 2px; line-height: 1; margin: 2px 0 4px; }
 </style>

@@ -41,14 +41,14 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
         </nav>
         <a class="gug" href="https://guglhupf.com/" target="_blank" rel="noopener">
           <img src="/images/guglhupf-logo-bakery-rest.webp" alt="Guglhupf bakery, Durham NC" width="120" height="48" loading="lazy" />
-          <span>Our 72-hour dough is made in an exclusive partnership with <strong>Guglhupf</strong>, the Durham bakery. <span class="ext" aria-hidden="true">↗</span></span>
+          <span>Our 72-hour dough is made in an exclusive partnership with <strong>Guglhupf</strong>, the Durham bakery.</span>
         </a>
       </aside>
 
       <div class="mn-main">
         <a class="gug gug-m" href="https://guglhupf.com/" target="_blank" rel="noopener">
           <img src="/images/guglhupf-logo-bakery-rest.webp" alt="Guglhupf bakery, Durham NC" width="90" height="36" loading="lazy" />
-          <span>Our 72-hour dough is made with <strong>Guglhupf</strong> bakery in Durham. <span class="ext" aria-hidden="true">↗</span></span>
+          <span>Our 72-hour dough is made with <strong>Guglhupf</strong> bakery in Durham.</span>
         </a>
         <nav class="mn-cats" id="mnCats" aria-label="Menu sections">
           <div class="mn-cats-in">{cats.map(([id, label], i) => <a href={`#${id}`} class={i === 0 ? 'on' : ''} data-cat={id}>{label}</a>)}</div>
