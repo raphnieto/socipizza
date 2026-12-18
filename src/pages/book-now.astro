@@ -86,6 +86,14 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
                 <svg class="bk-helpme-arr" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
               </label>
             </div>
+            <div class="bk-pz" data-pz hidden>
+              <p class="bk-pz-q">Which pizzas would you like? <small data-pz-n></small></p>
+              <div class="bk-pz-opts">
+                {['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arugula', 'Mushroom & truffle', 'All meats'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
+                <button type="button" class="bk-pz-o bk-pz-ns" data-pz-ns aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Not sure yet, recommend your popular ones. We’ll decide later</button>
+              </div>
+              <input type="hidden" name="Pizzas" value="" />
+            </div>
           </fieldset>
 
           <fieldset class="bk-step" data-step="3">
@@ -313,13 +321,14 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
-        back.hidden = i === 0; next.hidden = i === 0 || i === 1 || i === steps.length - 1; send.hidden = i !== steps.length - 1;
+        var pkOn = !!val('Which package are you interested in?');
+        back.hidden = i === 0; next.hidden = i === 0 || (i === 1 && !pkOn) || i === steps.length - 1; send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0;
         var sec = form.closest('.bk'); sec.className = sec.className.replace(/\bst-\d\b/, 'st-' + i);
         document.querySelector('[data-mstep]').textContent = 'Step ' + (i + 1) + ' of 5 · ' + NAMES[i];
         document.querySelectorAll('.bk-mseg i').forEach(function (x, j) { x.classList.toggle('on', j <= i); });
         document.querySelector('[data-mback]').hidden = i === 0;
-        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i < 2;
+        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0 || (i === 1 && !pkOn);
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
         var top = form.getBoundingClientRect().top + window.scrollY - 120;
@@ -340,6 +349,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           else if (!el.checkValidity() || !String(el.value).trim()) bad = el;
         });
         if (i === 0 && val('Event type') === 'Public' && !form.querySelector('[name="Public event terms"]').value) { form.querySelector('.form-status').textContent = 'Pick “Yes, let’s talk” to continue with a package.'; return false; }
+        if (i === 1 && !bad && !form.querySelector('[name="Pizzas"]').value) { form.querySelector('.form-status').textContent = 'Pick your pizzas, or choose “Not sure yet”.'; form.querySelector('[data-pz]').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
         if (i === 2) { var n = parseInt(G.value, 10); if (!(n >= +G.min && n <= 2000)) bad = G; }
         if (i === 3 && !bad) {
           var t = times();
@@ -371,8 +381,26 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
           pubOpen = t.checked;
         } else if (t.name === 'Event type') pubOpen = false;
-        if (t.name === 'Which package are you interested in?') setTimeout(function () { if (cur === 1) show(2); }, 180);
+        if (t.name === 'Which package are you interested in?') { pz(); show(1); setTimeout(function () { var el = form.querySelector('[data-pz]'); if (el.getBoundingClientRect().bottom > window.innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
+        var o = t.closest && t.closest('.bk-pz-o');
+        if (o) {
+          if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
+          else if (!o.classList.contains('off')) { o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed') !== 'true')); form.querySelector('[data-pz-ns]').setAttribute('aria-pressed', 'false'); }
+          pz(); form.querySelector('.form-status').textContent = '';
+        }
       });
+      function pz() {
+        var p = val('Which package are you interested in?'), max = p === 'Chef' ? 3 : 4, box = form.querySelector('[data-pz]');
+        box.hidden = !p;
+        var picks = [].slice.call(form.querySelectorAll('.bk-pz-o[data-pz-v][aria-pressed="true"]'));
+        while (picks.length > max) picks.pop().setAttribute('aria-pressed', 'false');
+        picks = [].slice.call(form.querySelectorAll('.bk-pz-o[data-pz-v][aria-pressed="true"]'));
+        var full = picks.length >= max;
+        form.querySelectorAll('.bk-pz-o[data-pz-v]').forEach(function (x) { x.classList.toggle('off', full && x.getAttribute('aria-pressed') !== 'true'); });
+        var ns = form.querySelector('[data-pz-ns]').getAttribute('aria-pressed') === 'true';
+        form.querySelector('[data-pz-n]').textContent = 'Pick up to ' + max + (picks.length ? ' · ' + picks.length + ' of ' + max + ' picked' : '');
+        form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, recommend popular ones' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
+      }
       // jump between steps from the progress bar (forward only through valid steps)
       prog.forEach(function (b, j) { b.addEventListener('click', function () {
         if (j <= cur) { form.querySelector('.form-status').textContent = ''; return show(j); }
@@ -482,6 +510,18 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-prog .on em { color: #111; }
   .bk-prog .cur em { font-weight: 700; }
   .bk-prog-m { display: none; }
+  .bk-pz { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+  .bk-pz-q { margin: 0; font-size: 18px; font-weight: 600; }
+  .bk-pz-q small { font-weight: 400; font-size: 14px; color: #777; margin-left: 6px; }
+  .bk-pz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bk-pz-o { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; transition: background .15s, border-color .15s; }
+  .bk-pz-o svg { display: none; }
+  .bk-pz-o[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
+  .bk-pz-o[aria-pressed="true"] svg { display: block; }
+  .bk-pz-o.off { opacity: .4; cursor: not-allowed; }
+  .bk-pz-ns { border-style: dashed; border-color: #c9c2b0; }
+  @media (max-width: 767px) { .bk-pz-q small { display: block; margin: 2px 0 0; } .bk-pz-ns { text-align: left; border-radius: 16px; padding: 10px 16px; } }
+  @media (hover: hover) { .bk-pz-o:not([aria-pressed="true"]):not(.off):hover { background: #f2f2f2; } }
   .bk-step { display: none; flex-direction: column; gap: 18px; }
   .bk-step.on { display: flex; animation: bkIn .25s ease; }
   @keyframes bkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -615,10 +655,10 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .est-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b63; }
   .est-big { font-family: var(--serif); font-size: 48px; line-height: 1.05; margin: 8px 0 4px !important; }
   .est-sum { font-size: 14px; color: #555; margin-bottom: 10px !important; }
-  .est-bank { display: flex; align-items: center; gap: 8px; background: #E4EBD8; color: #27500A; border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.35; margin: 0 0 12px !important; }
+  .est-bank { display: flex; align-items: baseline; gap: 8px; background: #E4EBD8; color: #27500A; border-radius: 10px; padding: 8px 12px; font-size: 13px; line-height: 1.35; margin: 0 0 12px !important; }
   .est-bank[hidden] { display: none; }
-  .est-bank svg { flex: none; }
-  .est-bank i { flex: 1; align-self: center; border-bottom: 1.5px dotted #9fb98a; }
+  .est-bank svg { flex: none; align-self: center; }
+  .est-bank i { flex: 1; border-bottom: 1.5px dotted #9fb98a; }
   .est-bank b { font-weight: 600; }
   .est-rows { border-top: 1px solid #e2ddcf; padding-top: 6px; }
   .est-rows:empty { display: none; }
