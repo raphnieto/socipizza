@@ -46,16 +46,16 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
               ))}
             </div>
             <div class="bk-pub" data-public hidden>
-              <p><b>We only cater private events.</b> We don’t show up and sell slices at our own risk like a regular food truck.</p>
-              <p>You can still bring Soci to your event: book any package (from $499, <a href="/pricing" target="_blank" rel="noopener">see packages ↗</a>) and your guests eat on you. Want to sell by the slice on top? We can look into a temporary food permit for your date.</p>
-              <p class="bk-pub-q">Want to go ahead with a package?</p>
+              <p class="bk-pub-t">We only cater private events</p>
+              <p class="bk-pub-s">We don’t sell slices at our own risk like a regular food truck.</p>
+              <p class="bk-pub-b">You can still bring Soci: book the base cost of any package, starting at $499, and we’ll look into a temporary food permit to sell slices to any extra guests.</p>
               <div class="bk-pub-btns">
-                <button type="button" class="btn" data-pub-yes>Yes, let’s talk</button>
                 <button type="button" class="bk-back bk-ghost" data-pub-no>No thanks</button>
+                <button type="button" class="btn" data-pub-yes>Yes, continue →</button>
               </div>
               <div class="bk-pub-sub" data-pub-sub hidden>
-                <p>No problem. Leave your email and we’ll let you know if we ever start doing public events.</p>
-                <div class="bk-pub-row"><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn" data-sub-go>Keep me posted</button></div>
+                <p>No problem. Leave your email and we’ll let you know if we ever do public events.</p>
+                <div class="bk-pub-row"><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
                 <p class="bk-pub-ok" data-sub-ok hidden>Thanks! You’re on the list. ❤️</p>
               </div>
             </div>
@@ -63,8 +63,9 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           </fieldset>
 
           <fieldset class="bk-step" data-step="2">
-            <legend class="bk-q">How many guests will be eating pizza?</legend>
-            <p class="bk-help">An estimate is totally fine.</p>
+            <legend class="bk-q" data-g-q>How many guests will be eating pizza?</legend>
+            <p class="bk-help" data-g-help>An estimate is totally fine.</p>
+            <label class="bk-attend" data-attend hidden>How many people are you expecting at the event?<input type="number" inputmode="numeric" min="5" max="20000" name="Expected attendance" placeholder="e.g. 200" /></label>
             <div class="bk-count">
               <button type="button" class="bk-pm" data-d="-5" aria-label="Fewer guests">−</button>
               <input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" />
@@ -156,13 +157,25 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
       function calc(p, g) { var b = PK[p]; return b[0] + Math.max(0, g - b[1]) * 27; }
+      function rules() {
+        var g = parseInt(G.value, 10) || 0, pub = val('Event type') === 'Public';
+        var chef = form.querySelector('input[name="Which package are you interested in?"][value="Chef"]'), lab = chef.closest('label');
+        var off = g > 15; lab.classList.toggle('is-off', off); chef.disabled = off;
+        lab.querySelector('small').textContent = off ? 'Only for 15 guests or fewer' : 'Up to 15 guests · Intimate · open dates only';
+        if (off && chef.checked) chef.checked = false;
+        form.querySelector('[data-attend]').hidden = !pub;
+        form.querySelector('[name="Expected attendance"]').required = pub;
+        form.querySelector('[data-g-q]').textContent = pub ? 'How many of them will eat pizza?' : 'How many guests will be eating pizza?';
+        form.querySelector('[data-g-help]').textContent = pub ? 'With other food vendors there, usually only part of the crowd eats pizza. Your best guess is fine.' : 'An estimate is totally fine.';
+      }
       function estimate() {
+        rules();
         var g = Math.max(0, parseInt(G.value, 10) || 0), p = val('Which package are you interested in?');
         var total = '$0', sum = 'Pick a package to see your estimate.', rows = '';
         if (g && PK[p]) {
-          var b = PK[p], extra = Math.max(0, g - b[1]);
-          total = money(calc(p, g)); sum = p + ' · ' + g + ' guests';
-          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + ' extra guests <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>' : '');
+          var b = PK[p], extra = Math.max(0, g - b[1]), pub = val('Event type') === 'Public';
+          total = money(pub ? b[0] : calc(p, g)); sum = p + ' · ' + g + ' guests' + (pub ? ' · base cost' : '');
+          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? (pub ? '<div><span>' + extra + ' more guests <i>buy by the slice</i></span><span>$0</span></div>' : '<div><span>' + extra + ' extra guests <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>') : '');
         }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
@@ -233,7 +246,9 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       // public event: yes continues, no offers updates
       form.querySelector('[data-pub-yes]').addEventListener('click', function () {
         form.querySelector('[name="Public event terms"]').value = 'Public event: OK with booking a package (minimum); asked about selling by the slice with a temporary permit';
-        form.querySelector('[data-pub-sub]').hidden = true; show(1);
+        form.querySelector('[data-pub-sub]').hidden = true;
+        var r = form.querySelector('[name="What role will Soci Pizza play?"][value="Additional food vendor"]'); if (r) r.checked = true;
+        estimate(); show(1);
       });
       form.querySelector('[data-pub-no]').addEventListener('click', function () { form.querySelector('[data-pub-sub]').hidden = false; form.querySelector('[data-sub-email]').focus(); });
       form.querySelector('[data-sub-go]').addEventListener('click', function () {
@@ -290,16 +305,21 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-choice b { display: block; font-size: 16px; }
   .bk-choice small { display: block; font-size: 13px; color: #666; line-height: 1.35; margin-top: 2px; opacity: 1; }
   .bk-choice .pr { margin-left: auto; font-family: var(--serif); font-size: 26px; }
-  .bk-pub { background: #fff7f5; border: 1px solid #f1d5cf; border-radius: 16px; padding: 18px; font-size: 15px; line-height: 1.5; }
-  .bk-pub p { margin: 0 0 10px; }
-  .bk-pub a { color: var(--red); }
-  .bk-pub-q { font-weight: 700; margin-top: 4px !important; }
-  .bk-pub-btns { display: flex; gap: 10px; flex-wrap: wrap; }
-  .bk-pub .btn, .bk-pub .bk-back { min-height: 46px; width: auto; margin: 0; padding: 0 22px; font-size: 15px; }
-  .bk-pub-sub { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1d5cf; }
+  .bk-pub { border: 1px solid #e3dfd2; border-left: 4px solid var(--red); border-radius: 14px; padding: 18px 20px; font-size: 15px; line-height: 1.5; }
+  .bk-pub p { margin: 0; }
+  .bk-pub-t { font-weight: 700; font-size: 17px; }
+  .bk-pub-s { color: #666; font-size: 14px; margin-top: 2px !important; }
+  .bk-pub-b { margin-top: 12px !important; }
+  .bk-pub-btns { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
+  .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; min-height: 46px; margin: 0; padding: 0 22px; font-size: 15px; }
+  .bk-pub-sub { margin-top: 16px; padding-top: 16px; border-top: 1px solid #ebe7dc; }
+  .bk-pub-sub p { margin-bottom: 10px !important; }
   .bk-pub-row { display: flex; gap: 10px; }
   .form .bk-pub-row input { flex: 1 1 200px; min-width: 0; }
-  .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; }
+  .form .bk-pub .bk-dark { background: #111; }
+  .form .bk-pub .bk-dark:hover { background: #333; }
+  .bk-attend { display: flex; flex-direction: column; gap: 6px; }
+  .bk-choice.is-off { opacity: .45; pointer-events: none; }
   .bk-pub-ok { font-weight: 700; margin: 0 !important; }
   .bk-helpc { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2ddcf; text-decoration: none; color: inherit; }
   .bk-helpc img { border-radius: 50%; width: 44px; height: 44px; object-fit: cover; flex: none; }

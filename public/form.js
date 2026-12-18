@@ -120,6 +120,7 @@
     };
     if (d['Event type']) out['Event type'] = d['Event type'];
     if (d['Public event terms']) out['Public event terms'] = d['Public event terms'];
+    if (d['Expected attendance']) out['Expected attendance'] = d['Expected attendance'];
     if (d['Quick estimate']) out['Quick estimate shown'] = d['Quick estimate'];
     return out;
   }
