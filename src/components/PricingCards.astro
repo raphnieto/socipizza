@@ -1,17 +1,17 @@
 ---
 import { img } from '../data/images';
 const packages = [
-  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$1,950', guests: 'Up to 45 guests · $27/additional',
+  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$2,010', bank: '$1,950', guests: 'Up to 45 guests · $28/additional',
     desc: 'The star of your event. Make your own pizza while we snap the moment.', image: img.pkg2Truck,
     alt: 'Illustration of a bride and groom in the window of the red Soci vintage pizza truck.' },
-  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,650', guests: 'Up to 45 guests · $27/additional',
+  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,700', bank: '$1,650', guests: 'Up to 45 guests · $28/additional',
     desc: 'Vintage scooter & sidecar. Honk the horn, feel the breeze, get the shot.', image: img.pkg2Moto,
     alt: 'Illustration of a bride and groom sharing pizza on the red Soci scooter and sidecar.' },
-  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,350', guests: 'Up to 45 guests · $27/additional',
+  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,390', bank: '$1,350', guests: 'Up to 45 guests · $28/additional',
     desc: 'All about the food. Same Neapolitan pizza, great value for any crowd.', image: img.pkg2Tent,
     alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
-  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$499', guests: 'Up to 15 guests · 90 min · 3 pizzas',
-    desc: 'Your own pizzaiolo and oven for intimate weddings and small gatherings.', image: img.pkg2Chef,
+  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', guests: 'Up to 15 guests · $28/additional',
+    desc: 'Your own pizzaiolo and oven for intimate gatherings. 90 min, 3 pizzas, up to 25 guests.', image: img.pkg2Chef,
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
 const inc = [
@@ -51,20 +51,22 @@ const extras = [
       <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" />
       <div class="pkg-body">
         <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
+        <p class="pkg-bank">{p.bank} by bank transfer</p>
         <p class="pkg-guests">{p.guests}</p>
         <p class="pkg-desc">{p.desc}</p>
       </div>
     </a>
   ))}
 </div>
+<p class="pkg-save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer and save 3%. Cards welcome at the listed price.</p>
 <div class="addons">
   <h3 class="addons-title">Add-ons</h3>
   <div class="addons-cols">
-    <div>
+    <div class="addons-box">
       <p class="addons-k">Sides</p>
       {sides.map(([n, d, pr]) => <p class="addon"><span><b>{n}</b></span><span class="addon-p">{pr}</span></p>)}
     </div>
-    <div>
+    <div class="addons-box">
       <p class="addons-k">Service &amp; extras</p>
       {extras.map(([n, d, pr]) => <p class="addon"><span><b>{n}</b><span class="addon-d"><span class="addon-dot"> · </span>{d}</span></span><span class="addon-p">{pr}</span></p>)}
     </div>
@@ -88,13 +90,17 @@ const extras = [
   .pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .pkg-name { font-family: var(--serif); font-size: 28px; }
   .pkg-price { font-family: var(--serif); font-size: 34px; }
+  .pkg-bank { margin: -6px 0 0; font-size: 14px; color: #3B6D11; text-align: right; }
+  .pkg-save { max-width: 1220px; margin: 16px auto 0; display: flex; align-items: center; gap: 8px; background: #E4EBD8; color: #27500A; border-radius: 12px; padding: 10px 16px; font-size: 15px; }
   .pkg-guests { margin: 0; font-size: 14px; font-weight: 700; text-wrap: balance; }
   .pkg-desc { margin: 0; font-size: 15px; line-height: 1.45; }
-  .addons { max-width: 1220px; margin: 24px auto 0; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 24px 28px; }
-  .addons-title { margin: 0 0 8px; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; }
-  .addons-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-  .addons-k { margin: 10px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #4E6B2A; }
+  .addons { max-width: 1220px; margin: 32px auto 0; }
+  .addons-box { background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 18px 24px 12px; }
+  .addons-title { margin: 0 0 14px; font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1; }
+  .addons-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .addons-k { margin: 0 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #4E6B2A; }
   .addon { margin: 0; display: flex; align-items: baseline; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #d9d3c2; font-size: 15px; }
+  .addon:last-child { border-bottom: 0; }
   .addon-d { color: #555; }
   .addon-p { margin-left: auto; white-space: nowrap; }
   .pkg-foot { margin: 16px auto 0; max-width: 1220px; font-size: 13px; color: #4a4a4a; }
@@ -119,10 +125,13 @@ const extras = [
     .pkg-badge-m { display: inline-block; font-family: var(--font); background: #E4EBD8; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
     .pkg-price { font-size: 22px; }
     .pkg-guests { font-size: 12px; }
+    .pkg-bank { font-size: 12px; margin: -2px 0 0; }
+    .pkg-save { font-size: 13px; padding: 8px 12px; margin-top: 10px; }
     .pkg-desc { font-size: 12px; line-height: 1.35; }
-    .addons { margin-top: 12px; padding: 16px; border-radius: 16px; }
+    .addons { margin-top: 24px; }
+    .addons-box { padding: 14px 16px 8px; border-radius: 16px; }
     .addons-title { font-size: 26px; }
-    .addons-cols { grid-template-columns: 1fr; }
+    .addons-cols { grid-template-columns: 1fr; gap: 10px; }
     .addon { font-size: 14px; padding: 7px 0; align-items: center; }
     .addon-dot { display: none; }
     .addon-d { display: block; font-size: 12.5px; line-height: 1.3; margin-top: 0; }

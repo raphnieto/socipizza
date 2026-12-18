@@ -11,10 +11,10 @@ const EVENTS = [
   ['Public', '🏫', 'Schools, fairs, festivals, selling by the slice'],
 ];
 const PKGS = [
-  ['Truck', '$1,950', 'Up to 45 guests', 'Wow centerpiece'],
-  ['Moto', '$1,650', 'Up to 45 guests', '🔥 New & popular'],
-  ['Tent', '$1,350', 'Up to 45 guests', 'Food-focused'],
-  ['Chef', '$499', '15 guests, up to 25', 'Intimate'],
+  ['Truck', '$2,010', 'Up to 45 guests', 'Wow centerpiece'],
+  ['Moto', '$1,700', 'Up to 45 guests', '🔥 New & popular'],
+  ['Tent', '$1,390', 'Up to 45 guests', 'Food-focused'],
+  ['Chef', '$515', '15 guests, up to 25', 'Intimate'],
   ['Help me choose', '', 'We’ll recommend one', ''],
 ];
 const STEPS = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
@@ -58,7 +58,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
               <p class="bk-pub-k">Private events only</p>
               <p class="bk-pub-t">Book a package, sell the rest by the slice</p>
               <ul class="bk-pub-l">
-                <li>Cover the base cost of <a href="/pricing" target="_blank" rel="noopener">any package</a>, from $499</li>
+                <li>Cover the base cost of <a href="/pricing" target="_blank" rel="noopener">any package</a>, from $515</li>
                 <li>We get a temporary permit and sell slices to everyone else</li>
                 <li>2 hours of service included, longer events quoted separately</li>
               </ul>
@@ -152,6 +152,9 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
             <label class="bk-w-email">Email<input type="email" name="Email" required autocomplete="email" /></label>
             <label class="bk-w-phone">Phone <span class="req">(optional)</span><small>Helpful if your date is in high demand.</small><input type="tel" name="Phone" autocomplete="tel" /></label>
             <label>Anything else you’d like to share? <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Venue details, menu ideas, dietary needs…"></textarea></label>
+            <fieldset class="bk-found"><legend>How would you like to pay?</legend>
+              <div class="bk-found-opts">{[['Bank transfer', 'Bank transfer · save 3%'], ['Card', 'Card']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><span>{t}</span></label>)}</div>
+            </fieldset>
             <fieldset class="bk-found"><legend>How did you find us? <span class="req">(optional)</span></legend>
               <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><span>{t}</span></label>)}</div>
             </fieldset>
@@ -173,6 +176,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           <p class="est-k">Quick estimate</p>
           <p class="est-big" data-total>—</p>
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
+          <p class="est-bank" data-bank hidden></p>
           <div class="est-rows" data-rows></div>
           <p class="est-note">A rough number, not a quote. Your exact quote, with travel, add-ons and tax, arrives within 24 hours.</p>
           <div class="bk-incl" data-incl>
@@ -217,10 +221,11 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       var prog = [].slice.call(form.querySelectorAll('.bk-prog > button')), progM = form.querySelector('.bk-prog-m');
       var NAMES = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
       var G = form.querySelector('[name="How many guests will be eating pizza?"]');
-      var PK = { Truck: [1950, 45], Moto: [1650, 45], Tent: [1350, 45], Chef: [499, 15] };
+      var PK = { Truck: [2010, 45, 1950], Moto: [1700, 45, 1650], Tent: [1390, 45, 1350], Chef: [515, 15, 499] };
+      var PG = 28, PG_BANK = 27;
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
-      function calc(p, g) { var b = PK[p]; return b[0] + Math.max(0, g - b[1]) * 27; }
+      function calc(p, g, bank) { var b = PK[p]; return (bank ? b[2] : b[0]) + Math.max(0, g - b[1]) * (bank ? PG_BANK : PG); }
       function parseT(v) {
         var m = String(v || '').trim().toLowerCase().replace(/\./g, '').match(/^(\d{1,2})(?::?(\d{2}))?\s*(a|am|p|pm)?$/);
         if (!m) return null;
@@ -276,20 +281,22 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         form.querySelector('[data-vendors]').hidden = !vend;
         form.querySelector('[name="Other food vendors"]').disabled = !vend;
         form.querySelector('[data-g-q]').textContent = pub ? 'How many guests do you want covered?' : 'How many guests will eat pizza?';
-        form.querySelector('[data-g-help]').textContent = pub ? '45 are included in the package, $27 per extra guest. Everyone else buys by the slice.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
+        form.querySelector('[data-g-help]').textContent = pub ? '45 are included in the package, $28 per extra guest. Everyone else buys by the slice.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
       }
       function estimate() {
         rules();
         var g = Math.max(0, parseInt(G.value, 10) || 0), p = val('Which package are you interested in?');
-        var total = '$0', sum = 'Pick a package to see your estimate.', rows = '';
+        var total = '$0', sum = 'Pick a package to see your estimate.', rows = '', bankTxt = '';
+        var bk = val('How would you like to pay?') === 'Bank transfer', pg = bk ? PG_BANK : PG;
         if (g && PK[p]) {
           var b = PK[p], extra = Math.max(0, g - b[1]), pub = val('Event type') === 'Public';
-          total = money(calc(p, g)); sum = p + ' · ' + g + (pub ? ' covered guests' : ' guests');
-          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '');
+          total = money(calc(p, g, bk)); sum = p + ' · ' + g + (pub ? ' covered guests' : ' guests');
+          bankTxt = bk ? 'Bank transfer price. By card: ' + money(calc(p, g, false)) + '.' : 'Or ' + money(calc(p, g, true)) + ' by bank transfer (save 3%).';
+          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(bk ? b[2] : b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $' + pg + '</i></span><span>' + money(extra * pg) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '');
         }
         else if (g && p === 'Help me choose') {
           var pubH = val('Event type') === 'Public', list = (!pubH && g <= 25 ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']);
-          var prices = list.map(function (k) { return calc(k, g); });
+          var prices = list.map(function (k) { return calc(k, g, bk); });
           total = money(Math.min.apply(null, prices)) + '–' + money(Math.max.apply(null, prices));
           sum = g + ' guests · ' + (!pubH && g <= 25 ? 'likely fit: Chef' : 'Tent, Moto or Truck');
           rows = list.map(function (k, n) { return '<div><span>' + k + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('');
@@ -297,8 +304,9 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
         document.querySelector('[data-rows]').innerHTML = rows;
+        var bEl = document.querySelector('[data-bank]'); bEl.textContent = bankTxt; bEl.hidden = !bankTxt;
         document.querySelector('[data-bar-total]').textContent = total;
-                form.querySelector('[name="Quick estimate"]').value = (PK[p] || p === 'Help me choose') && total !== '$0' ? total + ' (' + sum + ')' : '';
+                form.querySelector('[name="Quick estimate"]').value = (PK[p] || p === 'Help me choose') && total !== '$0' ? total + ' (' + sum + ', ' + (bk ? 'bank transfer' : 'card') + ' price)' : '';
       }
       function show(i) {
         cur = i;
@@ -607,6 +615,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .est-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b63; }
   .est-big { font-family: var(--serif); font-size: 48px; line-height: 1.05; margin: 8px 0 4px !important; }
   .est-sum { font-size: 14px; color: #555; margin-bottom: 10px !important; }
+  .est-bank { font-size: 13px; color: #3B6D11; margin: -4px 0 10px !important; }
   .est-rows { border-top: 1px solid #e2ddcf; padding-top: 6px; }
   .est-rows:empty { display: none; }
   .est-rows :global(div) { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 6px 0; }
