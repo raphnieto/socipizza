@@ -138,9 +138,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             <legend class="bk-q">When and where?</legend>
             <div class="bk-date">
               <span class="bk-lbl" id="bk-date-l">Event date</span>
-              <button type="button" class="bk-date-btn" data-date-btn aria-labelledby="bk-date-l" aria-haspopup="dialog"><span data-date-txt>Select a date</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+              <p class="bk-date-sel" data-date-txt>Pick your date below</p>
               <input type="date" name="Event date" required hidden />
-              <div class="bk-cal" data-cal hidden></div>
+              <div class="bk-cal" data-cal></div>
             </div>
             <fieldset class="timef"><legend>Service time<small>2 hours included (90 min for Chef), plenty for most events.</small></legend>
               <div class="timer">
@@ -159,11 +159,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <label>First name<input name="First Name" required autocomplete="given-name" /></label>
               <label>Last name<input name="Last Name" autocomplete="family-name" /></label>
             </div>
-            <label class="bk-w-email">Email<input type="email" name="Email" required autocomplete="email" /></label>
-            <label class="bk-w-phone">Phone <span class="req">(optional)</span><small>Helpful if your date is in high demand.</small><input type="tel" name="Phone" autocomplete="tel" /></label>
+            <div class="row2 bk-contact">
+              <label>Email<input type="email" name="Email" required autocomplete="email" /></label>
+              <label>Phone <span class="req">(optional)</span><input type="tel" name="Phone" autocomplete="tel" /><small class="bk-ph-hint">Helpful if your date is in high demand.</small></label>
+            </div>
             <label>Anything else you’d like to share? <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Venue details, menu ideas, dietary needs…"></textarea></label>
-            <fieldset class="bk-found"><legend>How would you like to pay?</legend>
-              <div class="bk-found-opts">{[['Bank transfer', 'Bank transfer via Square · save 3%'], ['Card', 'Card']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><span>{t}</span></label>)}</div>
+            <fieldset class="bk-found"><legend>If we’re available, would you like to save 3% by paying by bank transfer via Square?</legend>
+              <div class="bk-found-opts">{[['Bank transfer', 'Yes'], ['Card', 'No']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How would you like to pay?" value={v} /><span>{t}</span></label>)}</div>
             </fieldset>
             <fieldset class="bk-found"><legend>How did you find us? <span class="req">(optional)</span></legend>
               <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><span>{t}</span></label>)}</div>
@@ -455,35 +457,42 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       scrim.addEventListener('click', function () { sheet(false); });
       document.querySelector('[data-sheet-x]').addEventListener('click', function () { sheet(false); });
       setInterval(function () { if (aside.classList.contains('open') || document.hidden) return; slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); }, 4500);
-      // calendar
+      // calendar: always open, 1–3 months side by side depending on width
       (function () {
-        var btn = form.querySelector('[data-date-btn]'), cal = form.querySelector('[data-cal]'), inp = form.querySelector('[name="Event date"]'), txt = form.querySelector('[data-date-txt]');
+        var cal = form.querySelector('[data-cal]'), inp = form.querySelector('[name="Event date"]'), txt = form.querySelector('[data-date-txt]');
         var today = new Date(); today.setHours(0, 0, 0, 0);
         var max = new Date(today); max.setFullYear(today.getFullYear() + 5);
-        var view = new Date(today.getFullYear(), today.getMonth(), 1);
+        var start = new Date(today.getFullYear(), today.getMonth(), 1), view = new Date(start);
         var MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
         function iso(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-        function draw() {
-          var y = view.getFullYear(), m = view.getMonth(), first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-          var h = '<div class="cal-h"><button type="button" data-cm="-1" aria-label="Previous month"' + (view <= new Date(today.getFullYear(), today.getMonth(), 1) ? ' disabled' : '') + '>‹</button><b>' + MON[m] + ' ' + y + '</b><button type="button" data-cm="1" aria-label="Next month">›</button></div><div class="cal-g">';
+        function count() { var w = cal.clientWidth || form.clientWidth; return w >= 600 ? 3 : w >= 420 ? 2 : 1; }
+        function month(y, m, first, last) {
+          var f = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+          var h = '<div class="cal-m"><div class="cal-h">' + (first ? '<button type="button" data-cm="-1" aria-label="Previous months"' + (view <= start ? ' disabled' : '') + '>‹</button>' : '<i></i>') + '<b>' + MON[m] + ' ' + y + '</b>' + (last ? '<button type="button" data-cm="1" aria-label="Next months">›</button>' : '<i></i>') + '</div><div class="cal-g">';
           'SMTWTFS'.split('').forEach(function (d) { h += '<span class="cal-w">' + d + '</span>'; });
-          for (var k = 0; k < first; k++) h += '<span></span>';
+          for (var k = 0; k < f; k++) h += '<span></span>';
           for (var d = 1; d <= days; d++) {
             var dt = new Date(y, m, d), off = dt < today || dt > max, sel = inp.value === iso(dt);
             h += '<button type="button" data-cd="' + iso(dt) + '"' + (off ? ' disabled' : '') + (sel ? ' class="sel"' : '') + (+dt === +today ? ' data-today' : '') + '>' + d + '</button>';
           }
-          cal.innerHTML = h + '</div>';
+          return h + '</div></div>';
         }
-        btn.addEventListener('click', function (e) { e.stopPropagation(); if (cal.hidden) { if (inp.value) { var p = inp.value.split('-'); view = new Date(+p[0], +p[1] - 1, 1); } draw(); } cal.hidden = !cal.hidden; });
+        var n = 1;
+        function draw() {
+          n = count(); cal.style.setProperty('--n', n); var h = '';
+          for (var i = 0; i < n; i++) { var d = new Date(view.getFullYear(), view.getMonth() + i, 1); h += month(d.getFullYear(), d.getMonth(), i === 0, i === n - 1); }
+          cal.innerHTML = h;
+        }
         cal.addEventListener('click', function (e) {
-          e.stopPropagation();
           var b = e.target.closest('button'); if (!b || b.disabled) return;
-          if (b.dataset.cm) { view.setMonth(view.getMonth() + +b.dataset.cm); draw(); return; }
+          if (b.dataset.cm) { view.setMonth(view.getMonth() + (+b.dataset.cm) * n); if (view < start) view = new Date(start); draw(); return; }
           inp.value = b.dataset.cd; var p = inp.value.split('-');
           txt.textContent = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-          btn.classList.add('has'); cal.hidden = true; inp.dispatchEvent(new Event('change', { bubbles: true }));
+          txt.classList.add('has'); draw(); inp.dispatchEvent(new Event('change', { bubbles: true }));
         });
-        document.addEventListener('click', function () { cal.hidden = true; });
+        draw();
+        var lastN = n; window.addEventListener('resize', function () { if (count() !== lastN) { lastN = count(); draw(); } });
+        new MutationObserver(function () { if (cal.offsetParent && count() !== n) draw(); }).observe(form.querySelector('[data-step="4"]'), { attributes: true, attributeFilter: ['class'] });
       })();
       // counters: +/- buttons, typing, or the slider (kept in sync)
       form.querySelectorAll('[data-counter]').forEach(function (c) {
@@ -693,20 +702,25 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-date-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; padding: 0 16px; border: 1px solid #cfcab9; border-radius: 12px; background: #fff; font: inherit; color: #777; cursor: pointer; text-align: left; transition: border-color .15s; }
   .bk-date-btn.has { color: #111; }
   .bk-date-btn:hover { border-color: #999; }
-  .bk-cal { position: absolute; z-index: 30; top: 100%; left: 0; margin-top: 8px; width: 320px; max-width: 100%; background: #fff; border-radius: 16px; box-shadow: 0 14px 36px rgba(0,0,0,.16); padding: 14px; }
-  .bk-cal[hidden] { display: none; }
-  .bk-cal :global(.cal-h) { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .bk-cal :global(.cal-h b) { font-family: var(--serif); font-weight: 400; font-size: 22px; }
-  .bk-cal :global(.cal-h button) { width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e3dfd2; background: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+  .bk-date-sel { margin: 0 0 10px; font-size: 15px; color: #777; }
+  .bk-date-sel.has { color: #111; font-weight: 600; }
+  .bk-cal { display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: 24px; border: 1px solid #e3dfd2; border-radius: 16px; padding: 16px; background: #fff; }
+  .bk-cal :global(.cal-h) { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; min-height: 32px; }
+  .bk-cal :global(.cal-h b) { font-family: var(--serif); font-weight: 400; font-size: 20px; }
+  .bk-cal :global(.cal-h i) { width: 32px; }
+  .bk-cal :global(.cal-h button) { width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e3dfd2; background: #fff; font-size: 18px; line-height: 1; cursor: pointer; color: #111; }
   .bk-cal :global(.cal-h button:hover) { background: #f2f2f2; }
   .bk-cal :global(.cal-h button:disabled) { opacity: .3; cursor: default; }
   .bk-cal :global(.cal-g) { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
   .bk-cal :global(.cal-w) { font-size: 12px; color: #999; padding: 4px 0; }
-  .bk-cal :global(.cal-g button) { aspect-ratio: 1; border: 0; background: none; border-radius: 50%; font: inherit; font-size: 15px; cursor: pointer; color: #111; }
-  .bk-cal :global(.cal-g button:hover:not(:disabled)) { background: #f2f2f2; }
+  .bk-cal :global(.cal-g button) { aspect-ratio: 1; border: 0; background: none; border-radius: 50%; font: inherit; font-size: 14px; cursor: pointer; color: #111; padding: 0; }
+  @media (hover: hover) { .bk-cal :global(.cal-g button:hover:not(:disabled):not(.sel)) { background: #f2f2f2; } }
   .bk-cal :global(.cal-g button:disabled) { color: #ccc; cursor: default; }
   .bk-cal :global(.cal-g button[data-today]) { box-shadow: inset 0 0 0 1px #cfcab9; }
-  .bk-cal :global(.cal-g button.sel) { background: var(--red); color: #fff; }
+  .bk-cal :global(.cal-g button.sel) { background: #111; color: #fff; }
+  .form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: #111; box-shadow: 0 0 0 1px #111; }
+  .bk-ph-hint { font-size: 13px; color: #777; margin-top: 2px; }
+  .bk-contact { align-items: start; }
   /* errors match the light red notes */
   .form-status:not(:empty) { padding: 12px 16px; background: #fdf1ef; border-radius: 12px; color: #111; font-size: 15px; }
   /* desktop field widths */
