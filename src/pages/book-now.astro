@@ -394,9 +394,11 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .form label.bk-choice.is-off { pointer-events: none; background: repeating-linear-gradient(135deg, #f7f7f5 0 8px, #efefec 8px 16px); border-color: #e6e6e3; color: #8f8f8b; }
   .bk-choice.is-off .bk-pkg-img { background: transparent; }
   .bk-choice.is-off .bk-pkg-img img { filter: grayscale(1); opacity: .35; mix-blend-mode: multiply; }
-  .bk-choice.is-off .pr { color: #aaa; }
-  .bk-choice.is-off .bk-x { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; }
-  .bk-choice.is-off .bk-x::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/18px no-repeat; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .bk-choice.is-off .pr { visibility: hidden; }
+  .bk-choice.is-off .bk-x { display: none; }
+  .form label.bk-choice.is-off { position: relative; }
+  .form label.bk-choice.is-off::after { content: ""; position: absolute; right: 12px; bottom: 12px; width: 32px; height: 32px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/17px no-repeat; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .bk-choice.is-off .bk-pkg-txt { padding-right: 52px; }
   .bk-pub-ok { font-weight: 700; margin: 0 !important; }
   .bk-helpc { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2ddcf; text-decoration: none; color: inherit; }
   .bk-helpc img { border-radius: 50%; width: 44px; height: 44px; object-fit: cover; flex: none; }
