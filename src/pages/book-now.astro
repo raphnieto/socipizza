@@ -201,7 +201,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           lastPkg = pk;
         }
         if (chef.checked && g > 25) { G.value = 25; g = 25; }
-        var off = pub || (touched && g > 25); lab.classList.toggle('is-off', off); chef.disabled = off;
+        var off = pub; lab.classList.toggle('is-off', off); chef.disabled = off;
         lab.querySelector('small').textContent = off ? (pub ? 'Not available for this selection' : 'Only for 25 guests or fewer') : 'Up to 15 guests'; lab.querySelector('.bk-badge').hidden = off;
         if (off && chef.checked) chef.checked = false;
         var cap = chef.checked ? 25 : 2000, rg = G.closest('[data-counter]').querySelector('.bk-range');
