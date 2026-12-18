@@ -120,11 +120,11 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
 </Base>
 
 <style>
-  .mn-intro { max-width: 1180px; margin: 0 auto; padding: 56px 40px 12px; }
+  .mn-intro { max-width: 1440px; margin: 0 auto; padding: 56px 48px 12px; }
   .mn-intro h1 { color: var(--black); margin: 0 0 14px; }
   .mn-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 60em; }
   .mn-section { padding-top: 36px; }
-  .mn-layout { max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
+  .mn-layout { max-width: 1440px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 64px; align-items: start; }
   .mn-side { position: sticky; top: 110px; }
   .side-h { font-family: var(--serif); font-size: 30px; margin: 0 0 10px; }
   .side-nav { display: flex; flex-direction: column; gap: 2px; }
@@ -162,6 +162,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   .ex-n { font-weight: 700; font-size: 15px; }
   .ex-d { font-size: 13px; color: #666; }
   .ex > span { margin-left: auto; white-space: nowrap; font-size: 15px; }
+  @media (max-width: 1100px) and (min-width: 1024px) { .mn-intro, .mn-layout { padding-left: 28px; padding-right: 28px; } }
   @media (max-width: 1023px) {
     .mn-layout { display: block; padding: 0 6vw; }
     .mn-intro { padding: 32px 6vw 0; }

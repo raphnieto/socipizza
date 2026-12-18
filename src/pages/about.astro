@@ -8,7 +8,7 @@ const build = [
   ['/images/soci-pizza-truck-piaggio-ape-farm-to-table-truck-finish.webp', 'The finished red Soci Pizza truck with Farm to Table Neapolitan Pizza lettering in North Carolina.', 'October 2025', 'Soci Pizza opens', 'Branding, testing, then our first private events around Raleigh and Pittsboro.'],
   ['/images/private-wedding-pizza-truck-raleigh-nc.webp', 'Soci Pizza truck serving Neapolitan pizza at a private wedding near Raleigh, NC.', '2026', 'Weddings across NC', 'Dozens of weddings, parties and corporate events, and a 4.9 on Google.'],
 ];
-const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New York'], ['1991', 'Piaggio Ape, rebuilt by hand'], ['4.9', 'on Google in NC']];
+const facts = [['5 years', 'running my Columbus Circle restaurant in NYC'], ['500+', 'reviews at my New York restaurant'], ['1991', 'Piaggio Ape, built solo by hand in one year, in a garage'], ['4.9', 'on Google in NC']];
 ---
 <Base
   title="About – Mobile Pizza Truck Catering in Raleigh & NC — Soci Pizza"
@@ -17,7 +17,7 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
 >
   <section class="bg-white"><div class="ab-intro">
     <h1>About Soci Pizza</h1>
-    <p class="ab-sub">From a New York restaurant to a hand-built 1991 Piaggio Ape, now serving Neapolitan pizza at weddings and private events across Raleigh and North Carolina.</p>
+    <p class="ab-sub">From a New York restaurant to a hand-built pizza truck, serving weddings and private events across Raleigh &amp; NC.</p>
   </div></section>
 
   <section class="section bg-white ab-section">
@@ -29,12 +29,12 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
           <p class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</p>
           <p>Soci means “partners” in Italian. I started it because I missed the pizza I grew up loving in New York and couldn’t find it after moving to North Carolina.</p>
           <p>Before Soci, I ran my own restaurant at Columbus Circle in New York City for five years. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>.</p>
-          <p>Here, I pair the farms around Raleigh with premium Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf</a> in Durham, for private events across Raleigh and all of North Carolina.</p>
+          <p>Here, I pair the farms around Raleigh with premium Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf<span class="ext" aria-hidden="true"> ↗&#xFE0E;</span></a> in Durham, for private events across Raleigh and all of North Carolina.</p>
           <p class="ab-sign">— Raphael Nieto, owner &amp; pizzaiolo</p>
         </div>
       </div>
 
-      <div class="ab-facts">{facts.map(([a, b]) => <div><span class="f-big">{a}</span>{a === '4.9' && <span class="f-stars" aria-label="5 stars">★★★★★</span>}<span class="f-s">{b}</span></div>)}</div>
+      <div class="ab-facts">{facts.map(([a, b]) => <div><span class="f-big">{a}{a === '4.9' && <span class="f-stars" aria-label="5 stars">★★★★★</span>}</span><span class="f-s">{b}</span></div>)}</div>
       <div class="ab-build">
         <h2 class="ab-h">From a garage build to weddings across NC</h2>
         <p class="ab-build-p">Tired of overpriced, poorly built food trucks, I designed and built my own: a 1991 Piaggio Ape, custom-engineered in my Pittsboro garage for private-only pizza catering, with an American aluminum frame and a Gozney oven mounted above the cab, a placement now <em>patent pending</em>.</p>
@@ -54,15 +54,15 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
   .ab-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 60em; }
   .ab-section { padding-top: 36px; }
   .ab-wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
-  .ab-meet { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 56px; align-items: start; }
-  .ab-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 25%; border-radius: 20px; }
+  .ab-meet { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start; }
+  .ab-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 20px; }
   .ab-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 40px); margin: 0 0 14px; }
-  .ab-quote { font-family: var(--serif); font-size: clamp(22px, 1.6vw + 8px, 28px); line-height: 1.2; margin: 0 0 18px; }
-  .ab-meet p { line-height: 1.55; }
+  .ab-quote { font-family: var(--serif); font-size: clamp(22px, 1.6vw + 8px, 28px); line-height: 1.25; margin: 0 0 28px; }
+  .ab-meet p { line-height: 1.55; max-width: 780px; }
   .ab-meet p a { color: var(--green); }
-  .ab-sign { font-family: var(--serif); font-size: 22px; margin: 6px 0 24px; }
+  .ab-sign { font-family: var(--serif); font-size: 22px; margin: 6px 0 0; }
   .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
-  .ab-facts div { background: #E4EBD8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; }
+  .ab-facts div { background: var(--cream); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; }
   .f-big { font-family: var(--serif); font-size: 32px; line-height: 1; }
   .f-s { font-size: 13px; color: #444; margin-top: 6px; }
   .ab-build { margin-top: 64px; padding-top: 40px; border-top: 1px solid #ebe7dc; }
@@ -112,5 +112,6 @@ const facts = [['5 years', 'running a NYC restaurant'], ['500+', 'reviews in New
     .tl-t { font-size: 21px; }
     .tl p { font-size: 13.5px; }
   }
-  .f-stars { display: block; color: #f2b01e; font-size: 14px; letter-spacing: 2px; line-height: 1; margin: 2px 0 4px; }
+  .f-stars { display: inline-block; vertical-align: middle; color: #f2b01e; font-family: var(--font); font-size: 14px; letter-spacing: 2px; line-height: 1; margin-left: 8px; }
+  .ext { font-family: var(--font); }
 </style>

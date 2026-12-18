@@ -17,6 +17,11 @@ const { bg = 'bg-cream', h1 = false, id } = Astro.props;
   .pricing-intro { margin: 0 auto 24px; text-align: center; }
   .pricing-intro h1, .pricing-intro h2 { margin: 0 0 10px; font-size: var(--fs-h2); line-height: 1.1; }
   .pricing-sub { margin: 0; font-size: var(--fs-body); }
+  .pricing-page .wrap { max-width: 1440px; padding: 0 48px; }
+  .pricing-page .pricing-intro { text-align: left; margin: 0 0 28px; }
+  .pricing-page .pricing-intro h1 { font-size: var(--fs-h1); line-height: 1.05; margin-bottom: 14px; }
+  .pricing-page :global(.pkgs), .pricing-page :global(.inc), .pricing-page :global(.addons), .pricing-page :global(.pkg-foot) { max-width: none; }
+  @media (max-width: 1100px) { .pricing-page .wrap { padding: 0 28px; } }
   @media (max-width: 767px) {
     .pricing { padding: 28px 0 32px; }
     .pricing .wrap { padding: 0 16px; }
