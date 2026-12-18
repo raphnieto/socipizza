@@ -184,6 +184,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
         if (off && chef.checked) chef.checked = false;
         form.querySelector('[data-attend]').hidden = !pub;
         form.querySelector('[name="Expected attendance"]').disabled = !pub;
+        var gmin = pub ? 45 : 5; G.min = gmin; if ((parseInt(G.value, 10) || 0) < gmin) G.value = gmin;
         var vend = val('What role will Soci Pizza play?') === 'Additional food vendor';
         form.querySelector('[data-vendors]').hidden = !vend;
         form.querySelector('[name="Other food vendors"]').disabled = !vend;
@@ -232,7 +233,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           else if (!el.checkValidity() || !String(el.value).trim()) bad = el;
         });
         if (i === 0 && val('Event type') === 'Public' && !form.querySelector('[name="Public event terms"]').value) { form.querySelector('.form-status').textContent = 'Pick “Yes, let’s talk” to continue with a package.'; return false; }
-        if (i === 1) { var n = parseInt(G.value, 10); if (!(n >= 5 && n <= 2000)) bad = G; }
+        if (i === 1) { var n = parseInt(G.value, 10); if (!(n >= +G.min && n <= 2000)) bad = G; }
         if (i === 3) { var s = form.querySelector('[name=time_start]'), e = form.querySelector('[name=time_end]'); if (!bad && e.selectedIndex <= s.selectedIndex) bad = e; }
         var st = form.querySelector('.form-status');
         if (bad) {
@@ -286,7 +287,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
         var num = c.querySelector('input[type=number]'), rg = c.querySelector('.bk-range');
         var lo = +num.min, hi = +num.max;
         function paint() { var v = Math.min(+rg.max, Math.max(+rg.min, parseInt(num.value, 10) || +rg.min)); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min) * 100) + '%'); }
-        c.querySelectorAll('.bk-pm').forEach(function (b) { b.addEventListener('click', function () { num.value = Math.min(hi, Math.max(lo, (parseInt(num.value, 10) || 0) + +b.dataset.d)); paint(); estimate(); }); });
+        c.querySelectorAll('.bk-pm').forEach(function (b) { b.addEventListener('click', function () { num.value = Math.min(hi, Math.max(+num.min, (parseInt(num.value, 10) || 0) + +b.dataset.d)); paint(); estimate(); }); });
         rg.addEventListener('input', function () { num.value = rg.value; paint(); estimate(); });
         num.addEventListener('input', paint);
         paint();
