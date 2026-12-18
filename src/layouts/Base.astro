@@ -4,8 +4,8 @@ import { img, sized } from '../data/images';
 import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 
-interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help'; helpAt?: string; }
-const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews', helpAt } = Astro.props;
+interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help'; helpAt?: string; focus?: boolean; }
+const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews', helpAt, focus = false } = Astro.props;
 let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = 'https://www.socipizza.com' + (path || '/');
 const fcReviews = [
@@ -105,10 +105,11 @@ const ldBusiness = {
       })();
     </script>
   </head>
-  <body class={`hdr-${header}`}>
+  <body class={`hdr-${header}${focus ? ' focus-mode' : ''}`}>
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="60" /></a>
+        {focus && <a href="/" class="focus-x" aria-label="Close and go back" onclick="if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>}
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
           <a href="/book-now" class="nav-book" aria-current={path === '/book-now' ? 'page' : undefined}>Book&nbsp;now</a>
