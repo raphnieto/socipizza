@@ -217,7 +217,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     <div class="bk-scrim" data-scrim hidden></div>
     <div class="bk-dock">
       <button type="button" class="bk-dock-info" data-dock-info aria-expanded="false" aria-label="Show estimate details">
-        <span class="dk-slide on" data-dk="est"><small>Quick estimate <svg class="dk-chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b data-bar-total>$0</b></span>
+        <span class="dk-slide on" data-dk="est"><small>Quick estimate · <span class="dk-show" data-dk-lbl>Show details</span><svg class="dk-chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b data-bar-total>$0</b></span>
         <span class="dk-slide" data-dk="help"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="32" height="32" /><span><small>Questions? Text Raphael</small><b class="dk-txt">(667) 290-4315</b></span></span>
       </button>
       <button type="button" class="bk-dock-next" data-dock-next hidden>Next <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -447,10 +447,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       function sheet(open) {
         if (open) { slides.forEach(function (x) { x.classList.toggle('on', x.dataset.dk === 'est'); }); si = 0; }
         document.querySelector('.bk-dock').classList.toggle('open', open);
-        aside.classList.toggle('open', open); scrim.hidden = !open; info.setAttribute('aria-expanded', open); document.body.classList.toggle('bk-lock', open); }
+        aside.classList.toggle('open', open); scrim.hidden = !open; info.setAttribute('aria-expanded', open); document.body.classList.toggle('bk-lock', open); var lb = document.querySelector('[data-dk-lbl]'); if (lb) lb.textContent = open ? 'Hide details' : 'Show details'; }
       info.addEventListener('click', function () {
         var help = document.querySelector('.dk-slide[data-dk="help"]').classList.contains('on') && !aside.classList.contains('open');
-        if (help) { location.href = 'sms:+16672904315'; return; }
+        if (help) return;
         sheet(!aside.classList.contains('open'));
       });
       scrim.addEventListener('click', function () { sheet(false); });
@@ -792,6 +792,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .dk-slide[data-dk="help"] img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .dk-slide[data-dk="help"] small { text-transform: none; letter-spacing: 0; font-size: 12px; }
     .dk-slide[data-dk="help"] .dk-txt { font-size: 15px; font-weight: 700; }
+    .dk-show { color: #111; text-decoration: underline; text-underline-offset: 2px; letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 600; }
+    .dk-slide[data-dk="help"] { cursor: default; }
     .bk-dock-next { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 48px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
     .bk-dock-next[hidden] { display: none; }
     .bk-est { display: none; }
