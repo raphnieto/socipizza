@@ -20,13 +20,13 @@ export const faqGroups: FaqGroup[] = [
     id: 'pricing', label: 'Pricing',
     items: [
       f('minimum', 'What is the minimum to hire you?',
-        '<p>Our smallest package is the Chef: <strong>$499 for up to 15 guests</strong>, with one pizzaiolo, 90 minutes of service and 3 signature pizzas (open dates only).</p><p>For weddings, parties and corporate events, choose the Tent ($1,350), Moto ($1,650) or Truck ($1,950). Each covers up to 45 guests with 2 hours of service, plus $27 per additional guest. Most events land between $1.4K and $4K.</p><p>See every package side by side on our <a href="/pricing">pricing page</a>.</p>'),
+        '<p>Our smallest package is the Chef: <strong>$499 for up to 15 guests</strong>, with one pizzaiolo, 90 minutes of service and 3 signature pizzas (open dates only).</p><p>For weddings, parties and corporate events, choose the Tent ($1,350), Moto ($1,650) or Truck ($1,950). Each covers up to 45 guests with 2 hours of service, plus $27 per additional guest. Prices are paid via Square ACH, with cards 3% more. Most events land between $1.4K and $4K.</p><p>See every package side by side on our <a href="/pricing">pricing page</a>.</p>'),
       f('fees', 'Are there any hidden fees?',
         '<p>No. Your price includes our staff, setup and cleanup, plates, napkins and utensils, and tables and tablecloths. Travel within 30 minutes of Pittsboro is free, and longer trips are quoted upfront, before you book.</p><p>Sales tax is added to your invoice. Tips are appreciated but always optional.</p>'),
       f('payment', 'How do the deposit and payment work?',
         '<p>We send your invoice through Square. A 50% deposit locks in your date, and the balance is due on your event day. Paying by bank transfer (ACH) through Square saves you 3% off the listed prices, and cards are welcome at the listed price. Your invoice and confirmation email serve as your booking agreement, and a written contract is available on request.</p>'),
       f('guest-count', 'What if my guest count changes?',
-        '<p>Just let us know. Adding guests is $28 each ($27 by bank transfer), subject to availability.</p>'),
+        '<p>Just let us know. Adding guests is $27 each via Square ACH ($28 by card), subject to availability.</p>'),
       f('cancel', 'Can I cancel or reschedule my pizza truck booking?',
         '<p>Deposits are non-refundable, since they hold your date and we turn other events away. You can move your date once for free with at least 14 days’ notice, subject to availability. Changes within 14 days carry a late-change fee of 25% of your event total (about $125 for a Chef event, around $500–650 for most Tent and Truck events), since crew and food are already committed.</p><p>We serve in light to moderate rain, and a covered backup spot nearby is always a good idea. If unsafe weather (like high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months.</p>'),
     ],
@@ -86,7 +86,7 @@ export const faqCount = all.length;
 // Home page: 6 questions with shorter answers. The full answers live on /faq.
 const home: [string, string][] = [
   ['advance', '<p>Weddings book 8–12 months ahead, and spring, summer and fall weekends fill up first. Parties and corporate events book 1–3 months out. Last minute? Ask anyway, we run more than one crew.</p>'],
-  ['minimum', '<p>Our Chef package is $499 for up to 15 guests, on open dates. Tent, Moto and Truck start at $1,350 for up to 45 guests, then $27 per extra guest. Most events land between $1.4K and $4K.</p>'],
+  ['minimum', '<p>Our Chef package is $499 for up to 15 guests, on open dates. Tent, Moto and Truck start at $1,350 for up to 45 guests, then $27 per extra guest, paid via Square ACH. Most events land between $1.4K and $4K.</p>'],
   ['how-much', '<p>As much as they want. Pizza is unlimited during service, and most guests eat 2–3 slices. We plan for your guest count, so there’s nothing for you to count.</p>'],
   ['space', '<p>About 9 × 18 ft of flat, firm ground fits most events up to 150 guests. We cook with propane, so we don’t need your electricity or water.</p>'],
   ['travel', '<p>Yes, anywhere in North Carolina. Travel is free within 30 minutes of Pittsboro, and longer trips are quoted upfront, before you book.</p>'],
