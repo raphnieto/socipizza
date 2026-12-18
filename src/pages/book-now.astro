@@ -57,7 +57,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
                 <button type="button" class="btn" data-pub-yes>Yes, continue →</button>
               </div>
               <div class="bk-pub-sub" data-pub-sub hidden>
-                <p>No problem. Leave your email and we’ll let you know if we ever do public events.</p>
+                <p>No problem. Want a heads-up if that changes?</p>
                 <div class="bk-pub-row"><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
                 <p class="bk-pub-ok" data-sub-ok hidden>Thanks! You’re on the list. ❤️</p>
               </div>
@@ -66,20 +66,28 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           </fieldset>
 
           <fieldset class="bk-step" data-step="2">
-            <legend class="bk-q" data-g-q>How many guests will be eating pizza?</legend>
-            <p class="bk-help" data-g-help>An estimate is totally fine.</p>
-            <label class="bk-attend" data-attend hidden>How many people are you expecting at the event?<input type="number" inputmode="numeric" min="5" max="20000" name="Expected attendance" placeholder="e.g. 200" /></label>
-            <div class="bk-count">
-              <button type="button" class="bk-pm" data-d="-5" aria-label="Fewer guests">−</button>
-              <input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" />
-              <button type="button" class="bk-pm" data-d="5" aria-label="More guests">+</button>
+            <legend class="bk-q">What role will Soci Pizza play?</legend>
+            <p class="bk-help">Some events have other food vendors. Knowing helps us quote accurately.</p>
+            <div class="bk-roles">
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><span>The main meal</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>One of several vendors</span></label>
+              <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><span>Not sure yet</span></label>
             </div>
-            <div class="bk-chips">{[['Under 15', 12], ['15–45', 45], ['46–75', 60], ['76–120', 100], ['120+', 150]].map(([t, n]) => <button type="button" class="bk-chip" data-n={n}>{t}</button>)}</div>
-            <fieldset class="radios bk-role"><legend>Pizza will be…</legend>
-              <label><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required checked /> The main meal</label>
-              <label><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /> One of several food vendors</label>
-              <label><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /> Not sure yet</label>
-            </fieldset>
+            <div class="bk-sub" data-attend hidden>
+              <p class="bk-q2">How many people are you expecting?</p>
+              <div class="bk-counter" data-counter>
+                <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer people">−</button><input name="Expected attendance" type="number" inputmode="numeric" min="5" max="5000" value="150" aria-label="Expected attendance" /><button type="button" class="bk-pm" data-d="1" aria-label="More people">+</button></div>
+                <input type="range" class="bk-range" min="5" max="500" step="1" value="150" aria-label="Expected attendance slider" />
+              </div>
+            </div>
+            <div class="bk-sub">
+              <p class="bk-q2" data-g-q>How many guests will eat pizza?</p>
+              <p class="bk-help2" data-g-help>An estimate is fine, but a good baseline makes sure everyone’s covered.</p>
+              <div class="bk-counter" data-counter>
+                <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer guests">−</button><input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" /><button type="button" class="bk-pm" data-d="1" aria-label="More guests">+</button></div>
+                <input type="range" class="bk-range" min="5" max="300" step="1" value="45" aria-label="Guests slider" />
+              </div>
+            </div>
           </fieldset>
 
           <fieldset class="bk-step" data-step="3">
@@ -167,9 +175,9 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
         lab.querySelector('small').textContent = off ? 'Only for 15 guests or fewer' : 'Up to 15 guests · Intimate · open dates only';
         if (off && chef.checked) chef.checked = false;
         form.querySelector('[data-attend]').hidden = !pub;
-        form.querySelector('[name="Expected attendance"]').required = pub;
-        form.querySelector('[data-g-q]').textContent = pub ? 'How many of them will eat pizza?' : 'How many guests will be eating pizza?';
-        form.querySelector('[data-g-help]').textContent = pub ? 'With other food vendors there, usually only part of the crowd eats pizza. Your best guess is fine.' : 'An estimate is totally fine.';
+        form.querySelector('[name="Expected attendance"]').disabled = !pub;
+        form.querySelector('[data-g-q]').textContent = pub ? 'How many of them will eat pizza?' : 'How many guests will eat pizza?';
+        form.querySelector('[data-g-help]').textContent = pub ? 'With other vendors there, usually only part of the crowd eats pizza.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
       }
       function estimate() {
         rules();
@@ -262,8 +270,16 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           .then(function () { form.querySelector('[data-sub-ok]').hidden = false; form.querySelector('.bk-pub-row').hidden = true; })
           .catch(function () { btn.disabled = false; });
       });
-      form.querySelectorAll('.bk-pm').forEach(function (b) { b.addEventListener('click', function () { G.value = Math.min(2000, Math.max(5, (parseInt(G.value, 10) || 0) + +b.dataset.d)); estimate(); }); });
-      form.querySelectorAll('.bk-chip').forEach(function (b) { b.addEventListener('click', function () { G.value = b.dataset.n; form.querySelectorAll('.bk-chip').forEach(function (c) { c.classList.toggle('on', c === b); }); estimate(); }); });
+      // counters: +/- buttons, typing, or the slider (kept in sync)
+      form.querySelectorAll('[data-counter]').forEach(function (c) {
+        var num = c.querySelector('input[type=number]'), rg = c.querySelector('.bk-range');
+        var lo = +num.min, hi = +num.max;
+        function paint() { var v = Math.min(+rg.max, Math.max(+rg.min, parseInt(num.value, 10) || +rg.min)); rg.value = v; rg.style.setProperty('--p', ((v - rg.min) / (rg.max - rg.min) * 100) + '%'); }
+        c.querySelectorAll('.bk-pm').forEach(function (b) { b.addEventListener('click', function () { num.value = Math.min(hi, Math.max(lo, (parseInt(num.value, 10) || 0) + +b.dataset.d)); paint(); estimate(); }); });
+        rg.addEventListener('input', function () { num.value = rg.value; paint(); estimate(); });
+        num.addEventListener('input', paint);
+        paint();
+      });
       // ?package=truck from the pricing cards
       var p = new URLSearchParams(location.search).get('package');
       if (p) { var v = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(), r = form.querySelector('input[name="Which package are you interested in?"][value="' + v + '"]'); if (r) r.checked = true; }
@@ -313,8 +329,8 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-pub-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); font-weight: 700; }
   .bk-pub-t { font-family: var(--serif); font-size: 28px; line-height: 1.1; margin: 6px 0 12px !important; }
   .bk-pub-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .bk-pub-l li { position: relative; padding-left: 28px; }
-  .bk-pub-l li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 14px; height: 8px; border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg); }
+  .bk-pub-l li { position: relative; padding-left: 32px; }
+  .bk-pub-l li::before { content: ""; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat; }
   .bk-pub-l a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
   .bk-pub-btns { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
   .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; min-height: 46px; margin: 0; padding: 0 22px; font-size: 15px; }
@@ -335,12 +351,21 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-note { background: #fff7f5; border: 1px solid #f1d5cf; border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.5; }
   .bk-count { display: flex; align-items: center; gap: 16px; }
   .bk-pm { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #111; background: #fff; font-size: 24px; cursor: pointer; flex: none; }
-  .form .bk-count input { width: 140px; text-align: center; font-family: var(--serif); font-size: 56px; border: 0; border-bottom: 1px solid #ddd; border-radius: 0; padding: 0; min-height: 0; -moz-appearance: textfield; }
+  .form .bk-count input { width: 110px; text-align: center; font-family: var(--serif); font-size: 56px; border: 0; border-bottom: 0; border-radius: 0; background: transparent; padding: 0; min-height: 0; -moz-appearance: textfield; }
   .bk-count input::-webkit-outer-spin-button, .bk-count input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-  .bk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .bk-chip { border: 1px solid #d9d3c2; background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; cursor: pointer; }
-  .bk-chip.on { background: #111; border-color: #111; color: #fff; }
-  .bk-role { margin-top: 8px; }
+  .bk-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .form label.bk-role-opt { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 14px; border: 1px solid #e3dfd2; border-radius: 999px; cursor: pointer; font-size: 15px; transition: border-color .15s, transform .18s, box-shadow .18s; }
+  .bk-role-opt:hover { border-color: #bbb; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.07); }
+  .bk-role-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .bk-role-opt:has(input:checked) { background: #111; border-color: #111; color: #fff; }
+  .bk-role-opt:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
+  .bk-sub { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .bk-q2 { font-family: var(--serif); font-size: 26px; line-height: 1.15; margin: 0; }
+  .bk-help2 { margin: -4px 0 0; font-size: 15px; color: #555; }
+  .bk-counter { display: flex; align-items: center; gap: 28px; }
+  .form .bk-range { width: auto; box-shadow: none; min-height: 0 !important; height: 6px !important; -webkit-appearance: none; appearance: none; flex: 1; height: 6px; border-radius: 6px; background: linear-gradient(to right, #111 var(--p, 0%), #e3dfd2 var(--p, 0%)); outline: none; min-height: 0; padding: 0; border: 0; }
+  .bk-range::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
+  .bk-range::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
   .bk-nav { display: flex; gap: 10px; margin-top: 26px; align-items: center; }
   .bk-back { border: 1.5px solid #111; background: #fff; border-radius: 999px; padding: 0 24px; min-height: 52px; font: inherit; font-weight: 700; cursor: pointer; }
   .bk-next, .form .bk-send { margin-left: auto; min-height: 52px; width: auto; padding: 0 32px; margin-top: 0; }
@@ -362,6 +387,9 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
     .bk-est { position: static; }
   }
   @media (max-width: 767px) {
+    .bk-roles { grid-template-columns: 1fr; gap: 8px; }
+    .bk-counter { flex-direction: column; align-items: stretch; gap: 14px; }
+    .bk-count { justify-content: center; }
     .bk { padding: 28px 0 110px; }
     .bk-wrap { padding: 0 6vw; }
     .bk-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
