@@ -220,7 +220,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     <div class="bk-dock">
       <button type="button" class="bk-dock-info" data-dock-info aria-expanded="false" aria-label="Show estimate details">
         <span class="dk-circ" aria-hidden="true"><svg class="dk-chev" width="16" height="16" viewBox="0 0 12 12"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <span class="dk-slide on" data-dk="est"><small>Quick estimate</small><b data-bar-total>$0</b></span>
+        <span class="dk-slide on" data-dk="est"><small>Quick estimate</small><span class="dk-row"><b data-bar-total>$0</b><i class="dk-ach" data-bar-bank hidden></i></span></span>
         <span class="dk-slide" data-dk="help"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="32" height="32" /><span><small>Questions? Text Raphael</small><b class="dk-txt">(667) 290-4315</b></span></span>
       </button>
       <button type="button" class="bk-dock-next" data-dock-next hidden>Next <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -327,6 +327,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         document.querySelector('[data-rows]').innerHTML = rows;
         var bEl = document.querySelector('[data-bank]'); if (bankTxt) { bEl.querySelector('span').textContent = bankTxt[0]; bEl.querySelector('b').textContent = bankTxt[1]; } bEl.hidden = !bankTxt;
         document.querySelector('[data-bar-total]').textContent = total;
+        var bb = document.querySelector('[data-bar-bank]'); bb.hidden = !bankTxt; if (bankTxt) bb.innerHTML = bk ? 'Square ACH price' : bankTxt[1] + ' <span class="dk-long">via Square </span>ACH';
                 form.querySelector('[name="Quick estimate"]').value = (PK[p] || p === 'Help me choose') && total !== '$0' ? total + ' (' + sum + ', ' + (bk ? 'bank transfer' : 'card') + ' price)' : '';
       }
       function show(i) {
@@ -799,6 +800,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .dk-slide[data-dk="help"] img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .dk-slide[data-dk="help"] small { text-transform: none; letter-spacing: 0; font-size: 12px; }
     .dk-slide[data-dk="help"] .dk-txt { font-size: 15px; font-weight: 700; }
+    .dk-row { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+    .dk-row b { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; white-space: nowrap; }
+    .dk-ach { font-style: normal; font-size: 12px; color: #3B6D11; background: #E4EBD8; border-radius: 999px; padding: 2px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dk-ach[hidden] { display: none; }
+    @media (max-width: 389px) { .dk-ach :global(.dk-long) { display: none; } }
     .dk-circ { position: absolute; left: 8px; top: 50%; margin-top: -17px; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid #e3dfd2; display: flex; align-items: center; justify-content: center; color: #111; z-index: 1; }
     .dk-show { color: #111; text-decoration: underline; text-underline-offset: 2px; letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 600; }
     .dk-slide[data-dk="help"] { cursor: default; }
