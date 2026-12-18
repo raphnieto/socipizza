@@ -92,7 +92,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-pz-sub"><span data-pz-lim>Pick up to 4 recipes · you can change these later</span><span class="bk-pz-cnt" data-pz-n></span></div>
               <div class="bk-pz-opts">
                 {['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arugula', 'Mushroom & truffle', 'All meats'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{POP.includes(n) && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
-                <button type="button" class="bk-pz-o bk-pz-ns" data-pz-ns aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Not sure yet, recommend your popular ones. We’ll decide later</button>
+                <button type="button" class="bk-pz-o bk-pz-ns" data-pz-ns aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Not sure yet, suggest some</button>
               </div>
               <input type="hidden" name="Pizzas" value="" />
             </div>
@@ -401,8 +401,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelectorAll('.bk-pz-o[data-pz-v]').forEach(function (x) { x.classList.toggle('off', full && x.getAttribute('aria-pressed') !== 'true'); });
         var ns = form.querySelector('[data-pz-ns]').getAttribute('aria-pressed') === 'true';
         form.querySelector('[data-pz-lim]').textContent = 'Pick up to ' + max + ' recipes · you can change these later';
-        form.querySelector('[data-pz-n]').innerHTML = '<b>' + picks.length + '</b> of ' + max;
-        form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, recommend popular ones' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
+        form.querySelector('[data-pz-n]').textContent = picks.length + ' of ' + max;
+        form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, suggest some' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
       }
       // jump between steps from the progress bar (forward only through valid steps)
       prog.forEach(function (b, j) { b.addEventListener('click', function () {
@@ -517,7 +517,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pz { margin-top: 22px; }
   .bk-pz-title { margin: 0; }
   .bk-pz-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: -8px 0 4px; font-size: 15px; color: #555; }
-  .bk-pz-cnt { flex: none; background: #f3efe4; color: #111; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .bk-pz-cnt { flex: none; background: #f2f2f2; color: #111; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
   .bk-pz-cnt b { font-weight: 700; }
   .bk-pz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
   .bk-pz-o { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; transition: background .15s, border-color .15s; }
