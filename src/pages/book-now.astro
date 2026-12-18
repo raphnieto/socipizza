@@ -161,7 +161,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           <p class="est-big" data-total>—</p>
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
           <div class="est-rows" data-rows></div>
-          <p class="est-note">A rough number to plan with, not a quote. Travel past 30 minutes, add-ons and sales tax are added in your exact quote, which we send within 24 hours.</p>
+          <p class="est-note">A rough number, not a quote. Your exact quote, with travel, add-ons and tax, arrives within 24 hours.</p>
           <div class="bk-incl" data-incl>
             <p class="est-k">Every package includes</p>
             <ul>
@@ -252,7 +252,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           var prices = list.map(function (k) { return calc(k, g); });
           total = money(Math.min.apply(null, prices)) + '–' + money(Math.max.apply(null, prices));
           sum = g + ' guests · ' + (!pubH && g <= 25 ? 'likely fit: Chef' : 'Tent, Moto or Truck');
-          rows = list.map(function (k, n) { return '<div><span>' + k + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('') + '<div><span><i>Exact price depends on the package we recommend</i></span><span></span></div>';
+          rows = list.map(function (k, n) { return '<div><span>' + k + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('');
         }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
