@@ -383,8 +383,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
           pubOpen = t.checked;
         } else if (t.name === 'Event type') pubOpen = false;
-        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; pz(); show(1); estimate(); return; }
-        if (t.name === 'Which package are you interested in?') pkWas = t.value;
+        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); show(1); estimate(); return; }
+        if (t.name === 'Which package are you interested in?') { if (pkWas && pkWas !== t.value) form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pkWas = t.value; }
         if (t.name === 'Which package are you interested in?') { pz(); show(1); setTimeout(function () { var el = form.querySelector('[data-pz]'); if (el.getBoundingClientRect().bottom > window.innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
         var o = t.closest && t.closest('.bk-pz-o');
         if (o) {
