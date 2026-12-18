@@ -162,7 +162,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
           <div class="est-rows" data-rows></div>
           <p class="est-note">A rough number to plan with, not a quote. Travel past 30 minutes, add-ons and sales tax are added in your exact quote, which we send within 24 hours.</p>
-          <div class="bk-incl" data-incl hidden>
+          <div class="bk-incl" data-incl>
             <p class="est-k">Every package includes</p>
             <ul>
               <li>2 hours of service (90 min for Chef)</li>
@@ -201,7 +201,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         var st = form.querySelector('[name=time_start]'), en = form.querySelector('[name=time_end]'), n = form.querySelector('[data-time-note]');
         var chef = val('Which package are you interested in?') === 'Chef', lim = chef ? 3 : 4, d = en.selectedIndex - st.selectedIndex;
         n.hidden = !(st.value && en.value && d > lim);
-        n.innerHTML = chef ? '<b>Over 90 minutes.</b> Extra time is added to your quote.' : '<b>Over 2 hours.</b> Extra time is added to your quote.';
+        n.innerHTML = chef ? '<b>Over 90 minutes.</b> Extra time will be added to your quote.' : '<b>Over 2 hours.</b> Extra time will be added to your quote.';
       }
       var touched = false, autoRole = '', lastPkg = '';
       function setRole(v) {
@@ -258,7 +258,6 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         cur = i;
         steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
-        form.ownerDocument.querySelector('[data-incl]').hidden = i !== 1;
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
         back.hidden = i === 0; next.hidden = i === 0 || i === 1 || i === steps.length - 1; send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0;
