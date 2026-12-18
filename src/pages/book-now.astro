@@ -254,7 +254,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         form.ownerDocument.querySelector('[data-incl]').hidden = i > 1;
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
-        back.hidden = i === 0; next.hidden = i === 0 || i === steps.length - 1; send.hidden = i !== steps.length - 1;
+        back.hidden = i === 0; next.hidden = i === 0 || i === 1 || i === steps.length - 1; send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0;
         publicCheck();
         var top = form.getBoundingClientRect().top + window.scrollY - 120;
