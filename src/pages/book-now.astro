@@ -57,7 +57,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
               </ul>
               <div class="bk-pub-btns">
                 <button type="button" class="bk-back bk-ghost" data-pub-no>No thanks</button>
-                <button type="button" class="btn" data-pub-yes>Yes, continue →</button>
+                <button type="button" class="btn" data-pub-yes>Yes, continue <svg class="bk-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
               </div>
               <div class="bk-pub-sub" data-pub-sub hidden>
                 <p>No problem. Want a heads-up if that changes?</p>
@@ -150,7 +150,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           <p class="form-status" aria-live="polite"></p>
           <div class="bk-nav" hidden>
             <button type="button" class="bk-back" hidden>Back</button>
-            <button type="button" class="btn bk-next">Continue →</button>
+            <button type="button" class="btn bk-next">Continue <svg class="bk-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             <button type="submit" class="btn form-submit bk-send" hidden>Check availability</button>
           </div>
         </form>
@@ -427,6 +427,9 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-nav { display: flex; gap: 10px; margin-top: 26px; align-items: center; }
   .bk-back { border: 1.5px solid #111; background: #fff; border-radius: 999px; padding: 0 24px; min-height: 52px; font: inherit; font-weight: 700; cursor: pointer; }
   .bk-next, .form .bk-send { margin-left: auto; min-height: 52px; width: auto; padding: 0 32px; margin-top: 0; }
+  .bk-next, .form .bk-pub [data-pub-yes] { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .bk-arr { flex: none; transition: transform .15s; }
+  .btn:hover .bk-arr { transform: translateX(3px); }
   .bk-next:disabled { opacity: .4; cursor: not-allowed; }
   .form-status { margin-top: 14px; }
   .bk-est { position: sticky; top: 110px; background: var(--cream); border-radius: 20px; padding: 22px; }
