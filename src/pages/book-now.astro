@@ -12,9 +12,9 @@ const EVENTS = [
 ];
 const PKGS = [
   ['Truck', '$1,950', 'Up to 45 guests', 'Wow centerpiece'],
-  ['Moto', '$1,650', 'Up to 45 guests', 'New & popular'],
+  ['Moto', '$1,650', 'Up to 45 guests', '🔥 New & popular'],
   ['Tent', '$1,350', 'Up to 45 guests', 'Food-focused'],
-  ['Chef', '$499', '15 guests, up to 25', 'Intimate · open dates only'],
+  ['Chef', '$499', '15 guests, up to 25', 'Intimate'],
   ['Help me choose', '', 'We’ll recommend one', ''],
 ];
 const STEPS = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
@@ -73,7 +73,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
             <p class="bk-help">Every package includes staff, plates, tables and our rain-ready tent. <a href="/pricing" target="_blank" rel="noopener">Compare packages ↗</a></p>
             <div class="bk-choices bk-pkgs">
               {PKGS.filter(([v]) => v !== 'Help me choose').map(([v, price, g, badge]) => (
-                <label class={'bk-choice bk-pkg' + (PIMG[v] ? '' : ' bk-pkg-help')}><input type="radio" name="Which package are you interested in?" value={v} required />{PIMG[v] && <span class="bk-pkg-img"><img src={PIMG[v]} alt="" width="600" height="400" loading="lazy" /><i class="bk-x" aria-hidden="true"></i></span>}<span class="bk-pkg-txt"><span class="bk-pkg-top"><b>{v}</b>{price && <span class="pr">{price}</span>}</span><small>{g}</small>{badge && <small class="bk-badge">{badge}</small>}</span></label>
+                <label class={'bk-choice bk-pkg' + (v === 'Moto' ? ' bk-hot' : '')}><input type="radio" name="Which package are you interested in?" value={v} required />{PIMG[v] && <span class="bk-pkg-img"><img src={PIMG[v]} alt="" width="600" height="400" loading="lazy" /><i class="bk-x" aria-hidden="true"></i></span>}<span class="bk-pkg-txt"><span class="bk-pkg-top"><b>{v}</b>{price && <span class="pr">{price}</span>}</span><small>{g}</small>{badge && <span class={'bk-badge' + (v === 'Moto' ? ' hot' : '')}>{badge}</span>}</span></label>
               ))}
               <label class="bk-choice bk-helpme"><input type="radio" name="Which package are you interested in?" value="Help me choose" required />
                 <span class="bk-pkg-txt"><b>Not sure yet? Help me choose</b><small>Tell us about your event, we’ll recommend one</small></span>
@@ -401,7 +401,12 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-pkg .pr { margin-left: 0; font-size: 24px; }
   .bk-pkg-help .bk-pkg-txt { padding: 14px 16px; }
   .form label.bk-pkg-help { min-height: 0; }
-  .bk-pkg .bk-badge { margin-top: 0; }
+  .bk-pkg .bk-pkg-txt { display: flex; flex-direction: column; align-self: stretch; }
+  .bk-pkg .bk-badge { align-self: flex-end; margin-top: auto; background: #E4EBD8; color: #111; border-radius: 999px; padding: 3px 10px; font-size: 12px; line-height: 1.3; }
+  .bk-pkg .bk-badge.hot { background: #f6d03e; font-weight: 700; }
+  .form label.bk-hot { border: 2px solid var(--red); }
+  .form label.bk-hot:not(:has(input:checked)) { padding: 0; }
+  .form label.bk-hot:has(input:checked) { border-color: #111; }
   .form label.bk-helpme { grid-column: 1 / -1; border-style: dashed; border-color: #c9c2b0; gap: 14px; padding: 16px 18px; }
   .bk-helpme:has(input:checked) { border-style: solid; padding: 15px 17px; }
   .bk-helpme-ic { flex: none; color: var(--red); }
