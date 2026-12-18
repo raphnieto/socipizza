@@ -169,13 +169,14 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         </form>
 
         <aside class="bk-est" aria-live="polite">
+          <button type="button" class="bk-sheet-x" data-sheet-x aria-label="Close details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <p class="est-k">Quick estimate</p>
           <p class="est-big" data-total>—</p>
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
           <div class="est-rows" data-rows></div>
           <p class="est-note">A rough number, not a quote. Your exact quote, with travel, add-ons and tax, arrives within 24 hours.</p>
           <div class="bk-incl" data-incl>
-            <p class="est-k">Every package includes <span class="bk-swipe">· swipe</span></p>
+            <p class="est-k">Every package includes</p>
             <ul>
               {INCL.map(([ic, t, sub]) => (
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E6B2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -200,7 +201,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
     <div class="bk-scrim" data-scrim hidden></div>
     <div class="bk-dock">
       <button type="button" class="bk-dock-info" data-dock-info aria-expanded="false" aria-label="Show estimate details">
-        <span class="dk-slide on" data-dk="est"><small>Quick estimate · <u data-dk-more>Show details</u> <i class="dk-pm" aria-hidden="true"></i></small><b data-bar-total>$0</b></span>
+        <span class="dk-slide on" data-dk="est"><small>Quick estimate <svg class="dk-chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></small><b data-bar-total>$0</b></span>
         <span class="dk-slide" data-dk="help"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="32" height="32" /><span><small>Questions? Text Raphael</small><b class="dk-txt">(667) 290-4315</b></span></span>
       </button>
       <button type="button" class="bk-dock-next" data-dock-next hidden>Next <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -399,7 +400,6 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
       var aside = document.querySelector('.bk-est'), scrim = document.querySelector('[data-scrim]'), info = document.querySelector('[data-dock-info]');
       function sheet(open) {
         if (open) { slides.forEach(function (x) { x.classList.toggle('on', x.dataset.dk === 'est'); }); si = 0; }
-        document.querySelector('[data-dk-more]').textContent = open ? 'Hide details' : 'Show details';
         document.querySelector('.bk-dock').classList.toggle('open', open);
         aside.classList.toggle('open', open); scrim.hidden = !open; info.setAttribute('aria-expanded', open); document.body.classList.toggle('bk-lock', open); }
       info.addEventListener('click', function () {
@@ -408,6 +408,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         sheet(!aside.classList.contains('open'));
       });
       scrim.addEventListener('click', function () { sheet(false); });
+      document.querySelector('[data-sheet-x]').addEventListener('click', function () { sheet(false); });
       setInterval(function () { if (aside.classList.contains('open') || document.hidden) return; slides[si].classList.remove('on'); si = (si + 1) % slides.length; slides[si].classList.add('on'); }, 4500);
       // calendar
       (function () {
@@ -601,6 +602,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
   .bk-incl li small { display: inline; color: #6b6b63; font-size: 13px; }
   .bk-incl li small::before { content: " · "; }
   .bk-swipe { display: none; }
+  .bk-sheet-x { display: none; }
   .bk-incl-n { font-size: 12px; color: #6b6b63; margin-top: 10px !important; }
   .est-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b63; }
   .est-big { font-family: var(--serif); font-size: 48px; line-height: 1.05; margin: 8px 0 4px !important; }
@@ -689,24 +691,17 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
     .bk-dock-next[hidden] { display: none; }
     .bk-est { display: none; }
     .bk-est.open { display: block; position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(max(12px, env(safe-area-inset-bottom) - 6px) + 64px); z-index: 71; border-radius: 18px 18px 0 0; padding: 18px 16px 6px; box-shadow: 0 -10px 26px rgba(0,0,0,.12); }
-    .bk-dock.open { border-radius: 0 0 18px 18px; box-shadow: 0 10px 26px rgba(0,0,0,.16); }
+    .bk-dock.open { border-radius: 0 0 18px 18px; box-shadow: 0 14px 20px -10px rgba(0,0,0,.25); z-index: 72; }
+    .dk-chev { transition: transform .2s; }
+    .bk-dock.open .dk-chev { transform: rotate(180deg); }
+    .bk-est.open .bk-sheet-x { display: inline-flex; position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #fff; align-items: center; justify-content: center; color: #111; }
+    .bk-est.open .bk-incl ul { gap: 7px; font-size: 14px; margin-top: 8px; }
     .bk-est.open .bk-helpc { display: none; }
     .bk-est.open .est-big { font-size: 40px; }
     .bk-est.open .est-rows :global(div) { padding: 3px 0; }
     .bk-est.open .est-note { margin-top: 6px !important; }
     .bk-est.open .bk-incl { margin-top: 12px; padding-top: 12px; }
     .bk-est.open .bk-incl-n { margin-top: 8px !important; }
-    .bk-est.open .bk-swipe { display: inline; text-transform: none; letter-spacing: 0; }
-    .bk-est.open .bk-incl ul { display: flex; overflow-x: auto; gap: 8px; margin: 8px -16px 0; padding: 0 16px 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .bk-est.open .bk-incl ul::-webkit-scrollbar { display: none; }
-    .bk-est.open .bk-incl li { flex: none; width: 128px; flex-direction: column; gap: 6px; background: #fff; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.3; scroll-snap-align: start; }
-    .bk-est.open .bk-incl li small { display: block; font-size: 12px; }
-    .bk-est.open .bk-incl li small::before { content: none; }
-    .dk-slide u { text-decoration: underline; text-underline-offset: 2px; text-transform: none; letter-spacing: 0; color: #111; }
-    .dk-pm { position: relative; width: 16px; height: 16px; border-radius: 50%; background: #111; display: inline-block; margin-left: 2px; }
-    .dk-pm::before, .dk-pm::after { content: ""; position: absolute; left: 4px; right: 4px; top: 7px; height: 2px; background: #fff; border-radius: 2px; }
-    .dk-pm::after { transform: rotate(90deg); transition: transform .2s; }
-    .bk-dock.open .dk-pm::after { transform: rotate(0); }
     .bk-roles { grid-template-columns: repeat(3, auto) !important; justify-content: start; gap: 6px !important; }
     .form label.bk-role-opt { min-height: 40px; padding: 0 12px; font-size: 13px; white-space: nowrap; }
     .bk-step { min-width: 0; }
