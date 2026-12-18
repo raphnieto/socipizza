@@ -111,18 +111,20 @@ const ldBusiness = {
         <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="60" /></a>
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+          <a href="/book-now" class="nav-book" aria-current={path === '/book-now' ? 'page' : undefined}>Book&nbsp;now</a>
         </nav>
         <nav class="m-nav" aria-label="Mobile">
           <a href="/weddings">Weddings</a>
           <a href="/parties">Parties</a>
-          <a href="/pricing">Pricing</a>
+          <a href="/corporate">Corporate</a>
           <details class="m-more">
             <summary>More <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="m-more-menu">
+              <a href="/pricing">Pricing</a>
               <a href="/catering-menu">Menu</a>
-              <a href="/corporate">Corporate</a>
               <a href="/faq">FAQ</a>
               <a href="/about">About</a>
+              <a href="/book-now" class="m-book">Book now</a>
             </div>
           </details>
         </nav>

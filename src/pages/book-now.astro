@@ -32,8 +32,8 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
 
       <div class="bk-grid">
         <form class="form bk-form" data-form="booking" data-redirect="/thank-you" data-thanks="Thank you! We received your request and will get back to you shortly. ❤️" novalidate>
-          <div class="bk-prog" aria-hidden="true">
-            {STEPS.map((s, i) => <div class={i === 0 ? 'on cur' : ''}><span></span><em>{s}</em></div>)}
+          <div class="bk-prog" aria-label="Steps">
+            {STEPS.map((s, i) => <button type="button" data-go={i} class={i === 0 ? 'on cur' : ''}><span></span><em>{s}</em></button>)}
           </div>
           <p class="bk-prog-m" aria-live="polite">Step <b>1</b> of 5 · <span>Event</span></p>
 
@@ -44,7 +44,21 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
                 <label class="bk-choice"><input type="radio" name="Event type" value={v} required /><span class="ic" aria-hidden="true">{ic}</span><span><b>{v === 'Public' ? 'Public event or vending' : v}</b><small>{sub}</small></span></label>
               ))}
             </div>
-            <div class="bk-note" data-public hidden>We only cater private events, so we don’t sell pizza by the slice to the public. Every booking is a private package, starting at $499. If you’d like to host us for your group instead, pick Wedding, Party or Corporate.</div>
+            <div class="bk-pub" data-public hidden>
+              <p><b>We only cater private events.</b> We don’t show up and sell slices at our own risk like a regular food truck.</p>
+              <p>You can still bring Soci to your event: book any package (from $499, <a href="/pricing" target="_blank" rel="noopener">see packages ↗</a>) and your guests eat on you. Want to sell by the slice on top? We can look into a temporary food permit for your date.</p>
+              <p class="bk-pub-q">Want to go ahead with a package?</p>
+              <div class="bk-pub-btns">
+                <button type="button" class="btn" data-pub-yes>Yes, let’s talk</button>
+                <button type="button" class="bk-back bk-ghost" data-pub-no>No thanks</button>
+              </div>
+              <div class="bk-pub-sub" data-pub-sub hidden>
+                <p>No problem. Leave your email and we’ll let you know if we ever start doing public events.</p>
+                <div class="bk-pub-row"><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn" data-sub-go>Keep me posted</button></div>
+                <p class="bk-pub-ok" data-sub-ok hidden>Thanks! You’re on the list. ❤️</p>
+              </div>
+            </div>
+            <input type="hidden" name="Public event terms" value="" />
           </fieldset>
 
           <fieldset class="bk-step" data-step="2">
@@ -52,10 +66,10 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
             <p class="bk-help">An estimate is totally fine.</p>
             <div class="bk-count">
               <button type="button" class="bk-pm" data-d="-5" aria-label="Fewer guests">−</button>
-              <input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="50" required aria-label="Number of guests" />
+              <input name="How many guests will be eating pizza?" type="number" inputmode="numeric" min="5" max="2000" value="45" required aria-label="Number of guests" />
               <button type="button" class="bk-pm" data-d="5" aria-label="More guests">+</button>
             </div>
-            <div class="bk-chips">{[['Under 15', 12], ['15–45', 40], ['46–75', 60], ['76–120', 100], ['120+', 150]].map(([t, n]) => <button type="button" class="bk-chip" data-n={n}>{t}</button>)}</div>
+            <div class="bk-chips">{[['Under 15', 12], ['15–45', 45], ['46–75', 60], ['76–120', 100], ['120+', 150]].map(([t, n]) => <button type="button" class="bk-chip" data-n={n}>{t}</button>)}</div>
             <fieldset class="radios bk-role"><legend>Pizza will be…</legend>
               <label><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required checked /> The main meal</label>
               <label><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /> One of several food vendors</label>
@@ -105,7 +119,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           </fieldset>
 
           <p class="form-status" aria-live="polite"></p>
-          <div class="bk-nav">
+          <div class="bk-nav" hidden>
             <button type="button" class="bk-back" hidden>Back</button>
             <button type="button" class="btn bk-next">Continue →</button>
             <button type="submit" class="btn form-submit bk-send" hidden>Check availability</button>
@@ -118,6 +132,10 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
           <div class="est-rows" data-rows></div>
           <p class="est-note">A rough number to plan with, not a quote. Travel past 30 minutes, add-ons and sales tax are added in your exact quote, which we send within 24 hours.</p>
+          <a class="bk-helpc" href="tel:6672904315">
+            <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="44" height="44" loading="lazy" />
+            <span><b>Questions along the way?</b>Call or text Raphael · (667) 290-4315</span>
+          </a>
         </aside>
       </div>
     </div>
@@ -129,8 +147,8 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
     (function () {
       var form = document.querySelector('.bk-form'); if (!form) return;
       var steps = [].slice.call(form.querySelectorAll('.bk-step')), cur = 0;
-      var back = form.querySelector('.bk-back'), next = form.querySelector('.bk-next'), send = form.querySelector('.bk-send');
-      var prog = [].slice.call(form.querySelectorAll('.bk-prog > div')), progM = form.querySelector('.bk-prog-m');
+      var back = form.querySelector('.bk-nav .bk-back'), next = form.querySelector('.bk-next'), send = form.querySelector('.bk-send');
+      var prog = [].slice.call(form.querySelectorAll('.bk-prog > button')), progM = form.querySelector('.bk-prog-m');
       var NAMES = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       var G = form.querySelector('[name="How many guests will be eating pizza?"]');
       var PK = { Truck: [1950, 45], Moto: [1650, 45], Tent: [1350, 45], Chef: [499, 15] };
@@ -139,29 +157,26 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       function calc(p, g) { var b = PK[p]; return b[0] + Math.max(0, g - b[1]) * 27; }
       function estimate() {
         var g = Math.max(0, parseInt(G.value, 10) || 0), p = val('Which package are you interested in?');
-        var total = '—', sum = 'Pick your event and guests to see a number.', rows = '';
+        var total = '$0', sum = 'Pick a package to see your estimate.', rows = '';
         if (g && PK[p]) {
           var b = PK[p], extra = Math.max(0, g - b[1]);
           total = money(calc(p, g)); sum = p + ' · ' + g + ' guests';
           rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + ' extra guests <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>' : '');
-        } else if (g) {
-          var lo = calc('Tent', g), hi = calc('Truck', g);
-          total = money(lo) + '–' + money(hi).replace('$', '$'); sum = g + ' guests · Tent to Truck';
-          rows = '<div><span>Tent <i>food-focused</i></span><span>' + money(lo) + '</span></div><div><span>Moto <i>scooter &amp; sidecar</i></span><span>' + money(calc('Moto', g)) + '</span></div><div><span>Truck <i>wow centerpiece</i></span><span>' + money(hi) + '</span></div>';
         }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
         document.querySelector('[data-rows]').innerHTML = rows;
         document.querySelector('[data-bar-total]').textContent = total;
-        document.querySelector('[data-bar-sum]').textContent = g ? 'Quick estimate · ' + sum : 'Quick estimate';
-        form.querySelector('[name="Quick estimate"]').value = total === '—' ? '' : total + ' (' + sum + ')';
+        document.querySelector('[data-bar-sum]').textContent = PK[p] ? 'Quick estimate · ' + sum : 'Quick estimate';
+        form.querySelector('[name="Quick estimate"]').value = PK[p] ? total + ' (' + sum + ')' : '';
       }
       function show(i) {
         cur = i;
         steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
-        back.hidden = i === 0; next.hidden = i === steps.length - 1; send.hidden = i !== steps.length - 1;
+        back.hidden = i === 0; next.hidden = i === 0 || i === steps.length - 1; send.hidden = i !== steps.length - 1;
+        form.querySelector('.bk-nav').hidden = i === 0;
         publicCheck();
         var top = form.getBoundingClientRect().top + window.scrollY - 120;
         if (window.scrollY > top) window.scrollTo({ top: top, behavior: 'smooth' });
@@ -170,7 +185,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       function publicCheck() {
         var pub = val('Event type') === 'Public';
         form.querySelector('[data-public]').hidden = !pub;
-        next.disabled = cur === 0 && pub;
+        if (!pub) form.querySelector('[name="Public event terms"]').value = '';
       }
       function valid(i) {
         var bad = null;
@@ -179,6 +194,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
           if (el.type === 'radio') { if (!form.querySelector('[name="' + el.name + '"]:checked')) bad = el; }
           else if (!el.checkValidity() || !String(el.value).trim()) bad = el;
         });
+        if (i === 0 && val('Event type') === 'Public' && !form.querySelector('[name="Public event terms"]').value) { form.querySelector('.form-status').textContent = 'Pick “Yes, let’s talk” to continue with a package.'; return false; }
         if (i === 1) { var n = parseInt(G.value, 10); if (!(n >= 5 && n <= 2000)) bad = G; }
         if (i === 3) { var s = form.querySelector('[name=time_start]'), e = form.querySelector('[name=time_end]'); if (!bad && e.selectedIndex <= s.selectedIndex) bad = e; }
         var st = form.querySelector('.form-status');
@@ -193,11 +209,35 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
       form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && cur < steps.length - 1) { e.preventDefault(); next.click(); } });
       form.addEventListener('submit', function (e) { if (!valid(cur)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
       form.addEventListener('change', function (e) {
-        if (e.target.name === 'Event type') { publicCheck(); if (e.target.value !== 'Public') setTimeout(function () { show(1); }, 180); }
-        if (e.target.name === 'Which package are you interested in?') setTimeout(function () { if (cur === 2) show(3); }, 180);
+        if (e.target.name === 'Event type') publicCheck();
         estimate();
       });
       form.addEventListener('input', estimate);
+      form.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t.name === 'Event type' && t.value !== 'Public') setTimeout(function () { if (cur === 0) show(1); }, 180);
+        if (t.name === 'Which package are you interested in?') setTimeout(function () { if (cur === 2) show(3); }, 180);
+      });
+      // jump between steps from the progress bar (forward only through valid steps)
+      prog.forEach(function (b, j) { b.addEventListener('click', function () {
+        if (j <= cur) { form.querySelector('.form-status').textContent = ''; return show(j); }
+        for (var k = cur; k < j; k++) { if (!valid(k)) { if (k !== cur) show(k); return; } }
+        show(j);
+      }); });
+      // public event: yes continues, no offers updates
+      form.querySelector('[data-pub-yes]').addEventListener('click', function () {
+        form.querySelector('[name="Public event terms"]').value = 'Public event: OK with booking a package (minimum); asked about selling by the slice with a temporary permit';
+        form.querySelector('[data-pub-sub]').hidden = true; show(1);
+      });
+      form.querySelector('[data-pub-no]').addEventListener('click', function () { form.querySelector('[data-pub-sub]').hidden = false; form.querySelector('[data-sub-email]').focus(); });
+      form.querySelector('[data-sub-go]').addEventListener('click', function () {
+        var em = form.querySelector('[data-sub-email]'), btn = this;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.focus(); return; }
+        btn.disabled = true;
+        fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: '0a445442-6022-4f68-a6e0-ef4ffae840a6', subject: 'Soci Pizza updates signup (public events)', from_name: 'Soci Pizza', Email: em.value.trim(), Note: 'Wants to hear if Soci ever does public events or vending.', botcheck: '' }) })
+          .then(function () { form.querySelector('[data-sub-ok]').hidden = false; form.querySelector('.bk-pub-row').hidden = true; })
+          .catch(function () { btn.disabled = false; });
+      });
       form.querySelectorAll('.bk-pm').forEach(function (b) { b.addEventListener('click', function () { G.value = Math.min(2000, Math.max(5, (parseInt(G.value, 10) || 0) + +b.dataset.d)); estimate(); }); });
       form.querySelectorAll('.bk-chip').forEach(function (b) { b.addEventListener('click', function () { G.value = b.dataset.n; form.querySelectorAll('.bk-chip').forEach(function (c) { c.classList.toggle('on', c === b); }); estimate(); }); });
       // ?package=truck from the pricing cards
@@ -216,7 +256,7 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; margin-top: 32px; }
   .form.bk-form { width: auto; margin: 0; gap: 0; }
   .bk-prog { display: flex; gap: 8px; margin-bottom: 30px; }
-  .bk-prog > div { flex: 1; }
+  .bk-prog > button { flex: 1; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
   .bk-prog span { display: block; height: 4px; border-radius: 4px; background: #e3dfd2; transition: background .2s; }
   .bk-prog em { display: block; font-style: normal; font-size: 12px; margin-top: 6px; color: #999; }
   .bk-prog .on span { background: #111; }
@@ -228,12 +268,14 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   @keyframes bkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
   .form .bk-q { font-family: var(--serif); font-size: clamp(30px, 2.4vw + 6px, 40px); line-height: 1.1; margin: 0; }
   .bk-help { margin: 0; font-size: 15px; color: #555; }
-  .bk-nav [hidden], .bk-step [hidden] { display: none !important; }
-  .form .bk-q { margin-bottom: 4px; }
+  .bk-nav[hidden], .bk-nav [hidden], .bk-step [hidden] { display: none !important; }
+  .form .bk-q { margin-bottom: 20px; }
+  .bk-help { margin-top: -14px !important; }
   .bk-help a { color: var(--green); }
   .bk-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .form label.bk-choice { display: flex; align-items: center; gap: 12px; border: 1px solid #e3dfd2; border-radius: 16px; padding: 16px; cursor: pointer; font-size: 15px; transition: border-color .15s, background .15s; }
-  .bk-choice:hover { border-color: #999; }
+  .form label.bk-choice { transition: border-color .15s, background .15s, transform .18s, box-shadow .18s; }
+  .bk-choice:hover { border-color: #bbb; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
   .bk-choice input { position: absolute; opacity: 0; pointer-events: none; }
   .bk-choice:has(input:checked) { border: 2px solid #111; padding: 15px; }
   .bk-choice:has(input[value="Public"]:checked) { border-color: var(--red); background: #fff7f5; }
@@ -242,6 +284,22 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-choice b { display: block; font-size: 16px; }
   .bk-choice small { display: block; font-size: 13px; color: #666; line-height: 1.35; margin-top: 2px; opacity: 1; }
   .bk-choice .pr { margin-left: auto; font-family: var(--serif); font-size: 26px; }
+  .bk-pub { background: #fff7f5; border: 1px solid #f1d5cf; border-radius: 16px; padding: 18px; font-size: 15px; line-height: 1.5; }
+  .bk-pub p { margin: 0 0 10px; }
+  .bk-pub a { color: var(--red); }
+  .bk-pub-q { font-weight: 700; margin-top: 4px !important; }
+  .bk-pub-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .bk-pub .btn, .bk-pub .bk-back { min-height: 46px; width: auto; margin: 0; padding: 0 22px; font-size: 15px; }
+  .bk-pub-sub { margin-top: 14px; padding-top: 14px; border-top: 1px solid #f1d5cf; }
+  .bk-pub-row { display: flex; gap: 10px; }
+  .form .bk-pub-row input { flex: 1 1 200px; min-width: 0; }
+  .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; }
+  .bk-pub-ok { font-weight: 700; margin: 0 !important; }
+  .bk-helpc { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #e2ddcf; text-decoration: none; color: inherit; }
+  .bk-helpc img { border-radius: 50%; width: 44px; height: 44px; object-fit: cover; flex: none; }
+  .bk-helpc span { font-size: 13px; color: #555; line-height: 1.4; }
+  .bk-helpc b { display: block; color: #111; font-size: 14px; }
+  .bk-helpc:hover b { text-decoration: underline; }
   .bk-note { background: #fff7f5; border: 1px solid #f1d5cf; border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.5; }
   .bk-count { display: flex; align-items: center; gap: 16px; }
   .bk-pm { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid #111; background: #fff; font-size: 24px; cursor: pointer; flex: none; }
