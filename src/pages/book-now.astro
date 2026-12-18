@@ -247,12 +247,19 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
           total = money(calc(p, g)); sum = p + ' · ' + g + (pub ? ' covered guests' : ' guests');
           rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '');
         }
+        else if (g && p === 'Help me choose') {
+          var pubH = val('Event type') === 'Public', list = (!pubH && g <= 25 ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']);
+          var prices = list.map(function (k) { return calc(k, g); });
+          total = money(Math.min.apply(null, prices)) + '–' + money(Math.max.apply(null, prices));
+          sum = g + ' guests · ' + (!pubH && g <= 25 ? 'likely fit: Chef' : 'Tent, Moto or Truck');
+          rows = list.map(function (k, n) { return '<div><span>' + k + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('') + '<div><span><i>Exact price depends on the package we recommend</i></span><span></span></div>';
+        }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
         document.querySelector('[data-rows]').innerHTML = rows;
         document.querySelector('[data-bar-total]').textContent = total;
-        document.querySelector('[data-bar-sum]').textContent = PK[p] ? 'Quick estimate · ' + sum : 'Quick estimate';
-        form.querySelector('[name="Quick estimate"]').value = PK[p] ? total + ' (' + sum + ')' : '';
+        document.querySelector('[data-bar-sum]').textContent = (PK[p] || p === 'Help me choose') ? 'Quick estimate · ' + sum : 'Quick estimate';
+        form.querySelector('[name="Quick estimate"]').value = (PK[p] || p === 'Help me choose') && total !== '$0' ? total + ' (' + sum + ')' : '';
       }
       function show(i) {
         cur = i;
