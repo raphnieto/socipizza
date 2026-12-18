@@ -442,3 +442,5 @@ body.scrolled.hdr-dark .site-header { background: #000; }
 .focus-x:hover { background: #f5f3eb; transform: rotate(90deg); }
 html:has(body.focus-mode), body.focus-mode { background: #fff; }
 .focus-mode main, .focus-mode .bk { min-height: calc(100vh - 100px); }
+.focus-mode .site-header .logo { display: none !important; }
+.focus-mode .header-inner { justify-content: flex-end; }
