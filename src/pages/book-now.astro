@@ -14,7 +14,7 @@ const PKGS = [
   ['Truck', '$1,950', 'Up to 45 guests', 'Wow centerpiece'],
   ['Moto', '$1,650', 'Up to 45 guests', 'New & popular'],
   ['Tent', '$1,350', 'Up to 45 guests', 'Food-focused'],
-  ['Chef', '$499', 'Up to 15 guests', 'Intimate · open dates only'],
+  ['Chef', '$499', '15 guests, up to 25', 'Intimate · open dates only'],
   ['Help me choose', '', 'We’ll recommend one', ''],
 ];
 const STEPS = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
@@ -202,7 +202,7 @@ const PIMG = { Truck: img.pkg2Truck, Moto: img.pkg2Moto, Tent: img.pkg2Tent, Che
         }
         if (chef.checked && g > 25) { G.value = 25; g = 25; }
         var off = pub; lab.classList.toggle('is-off', off); chef.disabled = off;
-        lab.querySelector('small').textContent = off ? (pub ? 'Not available for this selection' : 'Only for 25 guests or fewer') : 'Up to 15 guests'; lab.querySelector('.bk-badge').hidden = off;
+        lab.querySelector('small').textContent = off ? (pub ? 'Not available for this selection' : 'Only for 25 guests or fewer') : '15 guests, up to 25'; lab.querySelector('.bk-badge').hidden = off;
         if (off && chef.checked) chef.checked = false;
         var cap = chef.checked ? 25 : 2000, rg = G.closest('[data-counter]').querySelector('.bk-range');
         G.max = cap; rg.max = chef.checked ? 25 : 300;
