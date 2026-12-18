@@ -49,8 +49,9 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
               <p class="bk-pub-k">Private events only</p>
               <p class="bk-pub-t">Book a package, sell the rest by the slice</p>
               <ul class="bk-pub-l">
-                <li>Cover the base cost of <a href="/pricing" target="_blank" rel="noopener">any package</a>, starting at $499</li>
-                <li>We look into a temporary permit to sell slices to extra guests</li>
+                <li>Cover the base cost of <a href="/pricing" target="_blank" rel="noopener">any package</a>, from $499</li>
+                <li>We get a temporary permit and sell slices to everyone else</li>
+                <li>2 hours of service included, longer events quoted separately</li>
               </ul>
               <div class="bk-pub-btns">
                 <button type="button" class="bk-back bk-ghost" data-pub-no>No thanks</button>
@@ -72,6 +73,13 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
               <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Main meal" required /><span>The main meal</span></label>
               <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Additional food vendor" /><span>One of several vendors</span></label>
               <label class="bk-role-opt"><input type="radio" name="What role will Soci Pizza play?" value="Not sure" /><span>Not sure yet</span></label>
+            </div>
+            <div class="bk-sub" data-vendors hidden>
+              <p class="bk-q2">How many other food vendors?</p>
+              <div class="bk-counter" data-counter>
+                <div class="bk-count"><button type="button" class="bk-pm" data-d="-1" aria-label="Fewer vendors">−</button><input name="Other food vendors" type="number" inputmode="numeric" min="1" max="30" value="2" aria-label="Other food vendors" /><button type="button" class="bk-pm" data-d="1" aria-label="More vendors">+</button></div>
+                <input type="range" class="bk-range" min="1" max="15" step="1" value="2" aria-label="Other food vendors slider" />
+              </div>
             </div>
             <div class="bk-sub" data-attend hidden>
               <p class="bk-q2">How many people are you expecting?</p>
@@ -176,8 +184,11 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
         if (off && chef.checked) chef.checked = false;
         form.querySelector('[data-attend]').hidden = !pub;
         form.querySelector('[name="Expected attendance"]').disabled = !pub;
-        form.querySelector('[data-g-q]').textContent = pub ? 'How many of them will eat pizza?' : 'How many guests will eat pizza?';
-        form.querySelector('[data-g-help]').textContent = pub ? 'With other vendors there, usually only part of the crowd eats pizza.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
+        var vend = val('What role will Soci Pizza play?') === 'Additional food vendor';
+        form.querySelector('[data-vendors]').hidden = !vend;
+        form.querySelector('[name="Other food vendors"]').disabled = !vend;
+        form.querySelector('[data-g-q]').textContent = pub ? 'How many guests do you want covered?' : 'How many guests will eat pizza?';
+        form.querySelector('[data-g-help]').textContent = pub ? '45 are included in the package, $27 per extra guest. Everyone else buys by the slice.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
       }
       function estimate() {
         rules();
@@ -185,8 +196,8 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
         var total = '$0', sum = 'Pick a package to see your estimate.', rows = '';
         if (g && PK[p]) {
           var b = PK[p], extra = Math.max(0, g - b[1]), pub = val('Event type') === 'Public';
-          total = money(pub ? b[0] : calc(p, g)); sum = p + ' · ' + g + ' guests' + (pub ? ' · base cost' : '');
-          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? (pub ? '<div><span>' + extra + ' more guests <i>buy by the slice</i></span><span>$0</span></div>' : '<div><span>' + extra + ' extra guests <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>') : '');
+          total = money(calc(p, g)); sum = p + ' · ' + g + (pub ? ' covered guests' : ' guests');
+          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $27</i></span><span>' + money(extra * 27) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '');
         }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
@@ -329,8 +340,8 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .bk-pub-k { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); font-weight: 700; }
   .bk-pub-t { font-family: var(--serif); font-size: 28px; line-height: 1.1; margin: 6px 0 12px !important; }
   .bk-pub-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .bk-pub-l li { position: relative; padding-left: 32px; }
-  .bk-pub-l li::before { content: ""; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .bk-pub-l li { position: relative; padding-left: 28px; }
+  .bk-pub-l li::before { content: ""; position: absolute; left: 0; top: 3px; width: 18px; height: 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat; }
   .bk-pub-l a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
   .bk-pub-btns { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
   .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; min-height: 46px; margin: 0; padding: 0 22px; font-size: 15px; }
@@ -354,8 +365,11 @@ const STEPS = ['Event', 'Guests', 'Package', 'Date & place', 'You'];
   .form .bk-count input { width: 110px; text-align: center; font-family: var(--serif); font-size: 56px; border: 0; border-bottom: 0; border-radius: 0; background: transparent; padding: 0; min-height: 0; -moz-appearance: textfield; }
   .bk-count input::-webkit-outer-spin-button, .bk-count input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
   .bk-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .form label.bk-role-opt { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 14px; border: 1px solid #e3dfd2; border-radius: 999px; cursor: pointer; font-size: 15px; transition: border-color .15s, transform .18s, box-shadow .18s; }
-  .bk-role-opt:hover { border-color: #bbb; transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.07); }
+  .form label.bk-role-opt { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 52px; padding: 8px 14px; border: 1px solid #e3dfd2; border-radius: 999px; cursor: pointer; font-size: 15px; transition: background .15s, border-color .15s; }
+  .bk-role-opt:hover { background: #f5f3eb; }
+  .bk-role-opt:has(input:checked):hover { background: #333; }
+  .bk-pm:hover, .bk-back:hover { background: #f5f3eb; }
+  .bk-pm, .bk-back { transition: background .15s; }
   .bk-role-opt input { position: absolute; opacity: 0; pointer-events: none; }
   .bk-role-opt:has(input:checked) { background: #111; border-color: #111; color: #fff; }
   .bk-role-opt:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
