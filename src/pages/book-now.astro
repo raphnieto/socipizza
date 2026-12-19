@@ -331,7 +331,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 form.querySelector('[name="Quick estimate"]').value = (PK[p] || p === 'Help me choose') && total !== '$0' ? total + ' (' + sum + ', ' + (bk ? 'bank transfer' : 'card') + ' price)' : '';
       }
       function show(i) {
-        cur = i;
+        var moved = i !== cur; cur = i;
         steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
@@ -345,8 +345,17 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0; dn.classList.toggle('is-dis', next.classList.contains('is-dis'));
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
-        if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (moved && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.gtag) gtag('event', 'booking_step', { step: i + 1, name: NAMES[i] });
+      }
+      // bring newly shown content into view, above the phone dock
+      function reveal(el) {
+        setTimeout(function () {
+          if (!el || el.hidden || !el.getClientRects().length) return;
+          var r = el.getBoundingClientRect(), dock = document.querySelector('.bk-dock'), bottomPad = dock && dock.getClientRects().length ? dock.offsetHeight + 36 : 32;
+          var over = r.bottom - (window.innerHeight - bottomPad);
+          if (over > 0) window.scrollBy({ top: Math.min(over, r.top - 16), behavior: 'smooth' });
+        }, 280);
       }
       var pubOpen = false;
       function publicCheck() {
@@ -392,11 +401,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (t.name === 'Event type' && t.value !== 'Public') setTimeout(function () { if (cur === 0) show(1); }, 180);
         if (t.name === 'Event type' && t.value === 'Public') {
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
-          pubOpen = t.checked;
+          pubOpen = t.checked; if (pubOpen) reveal(form.querySelector('[data-public]'));
         } else if (t.name === 'Event type') pubOpen = false;
         if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); show(1); estimate(); return; }
         if (t.name === 'Which package are you interested in?') { if (pkWas && pkWas !== t.value) form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pkWas = t.value; }
-        if (t.name === 'Which package are you interested in?') { pz(); show(1); setTimeout(function () { var el = form.querySelector('[data-pz]'); if (el.getBoundingClientRect().bottom > window.innerHeight - 90) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
+        if (t.name === 'Which package are you interested in?') { pz(); show(1); reveal(form.querySelector('[data-pz]')); }
+        if (t.name === 'What role will Soci Pizza play?') reveal(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
         var o = t.closest && t.closest('.bk-pz-o');
         if (o) {
           if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
@@ -431,7 +441,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         setRole('Additional food vendor');
         estimate(); show(1);
       });
-      form.querySelector('[data-pub-no]').addEventListener('click', function () { form.querySelector('[data-pub-sub]').hidden = false; form.querySelector('[data-sub-email]').focus(); });
+      form.querySelector('[data-pub-no]').addEventListener('click', function () { var sb = form.querySelector('[data-pub-sub]'); sb.hidden = false; form.querySelector('[data-sub-email]').focus({ preventScroll: true }); reveal(sb); });
       form.querySelector('[data-sub-go]').addEventListener('click', function () {
         var em = form.querySelector('[data-sub-email]'), btn = this;
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.focus(); return; }
@@ -540,6 +550,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-prog-m { display: none; }
   .bk-pz { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
   .bk-pz { margin-top: 22px; }
+  @media (max-width: 767px) { .form.bk-form { padding-bottom: 72px; } }
   .bk-vns { margin-top: 10px; }
   .bk-counter.is-off { opacity: .35; pointer-events: none; }
   .bk-found-opt:has(input[type=checkbox]:checked) { background: #111; border-color: #111; color: #fff; }
