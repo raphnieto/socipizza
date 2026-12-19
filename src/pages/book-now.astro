@@ -541,6 +541,18 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       // ?package=truck from the pricing cards
       var p = new URLSearchParams(location.search).get('package');
       if (p) { var v = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(), r = form.querySelector('input[name="Which package are you interested in?"][value="' + v + '"]'); if (r) { r.checked = true; pkWas = v; pz(); } }
+      // last step: after each pill answer, bring the next thing into view (Other opens its text box)
+      form.addEventListener('change', function (e) {
+        var t = e.target; if (t.type !== 'radio' || !t.closest('.bk-found')) return;
+        setTimeout(function () {
+          var other = form.querySelector('[data-other-for="' + t.name + '"]');
+          if (other && !other.hidden && t.value === 'Other') { other.focus(); reveal(other); return; }
+          var n = t.closest('.bk-found').nextElementSibling;
+          while (n && (n.hidden || !n.getClientRects().length)) n = n.nextElementSibling;
+          if (!n) n = form.querySelector('.bk-nav:not([hidden])') || form.querySelector('.form-status');
+          reveal(n);
+        }, 30);
+      });
       // service time: once start and end are set, move on to the location
       var ts = form.querySelector('[name="time_start"]'), te = form.querySelector('[name="time_end"]');
       te.addEventListener('change', function () { var t = times(); if (t.a != null && t.b != null && t.b > t.a) guide(form.querySelector('label.addr')); });
