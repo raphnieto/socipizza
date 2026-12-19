@@ -218,28 +218,32 @@ const ldBusiness = {
       </div>
     </footer>
     <script is:inline>
-      // phones: keep the field you're typing in (and its button) above the keyboard
+      // phones: keep the field you're typing in (and its button) above the keyboard and the iOS AutoFill bar
       (function () {
         var vv = window.visualViewport; if (!vv) return;
-        var cur = null, t;
+        var touch = matchMedia('(hover: none)').matches, cur = null, timers = [];
         function fit() {
           if (!cur || document.activeElement !== cur) return;
           var box = cur.closest('[data-keep-visible]') || cur, r = box.getBoundingClientRect();
-          var top = r.top - vv.offsetTop, bottom = r.bottom - vv.offsetTop, head = 88, room = vv.height - 16;
-          if (cur.hasAttribute('data-keep-top') && matchMedia('(max-width: 767px)').matches) { if (Math.abs(top - head) > 12) window.scrollBy({ top: top - head, behavior: 'smooth' }); return; }
-          if (bottom > room) window.scrollBy({ top: Math.min(bottom - room, top - head), behavior: 'smooth' });
-          else if (top < head) window.scrollBy({ top: top - head, behavior: 'smooth' });
+          var top = r.top - vv.offsetTop, bottom = r.bottom - vv.offsetTop;
+          var head = touch ? 24 : 88, room = vv.height - (touch ? 84 : 16); // 84 = iOS AutoFill/password bar + gap
+          var d = 0;
+          if (cur.hasAttribute('data-keep-top') && touch) d = top - head;
+          else if (bottom > room) d = Math.min(bottom - room, top - head);
+          else if (top < head) d = top - head;
+          if (Math.abs(d) > 4) window.scrollBy(0, d);
         }
+        function later() { timers.forEach(clearTimeout); timers = [150, 350, 650, 1000].map(function (ms) { return setTimeout(fit, ms); }); }
         document.addEventListener('focusin', function (e) {
           var el = e.target;
           if (!el.matches || !el.matches('input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]), textarea, select')) return;
-          cur = el; clearTimeout(t); t = setTimeout(fit, 320);
-          if (matchMedia('(hover: none)').matches && el.tagName !== 'SELECT') document.documentElement.classList.add('kb-open');
+          cur = el; later();
+          if (touch && el.tagName !== 'SELECT') document.documentElement.classList.add('kb-open');
         });
         document.addEventListener('focusout', function () {
-          setTimeout(function () { var a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea')) document.documentElement.classList.remove('kb-open'); }, 60);
+          setTimeout(function () { var a = document.activeElement; if (!a || !a.matches || !a.matches('input, textarea')) { cur = null; document.documentElement.classList.remove('kb-open'); } }, 60);
         });
-        vv.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 120); });
+        vv.addEventListener('resize', later);
       })();
     </script>
   </body>
