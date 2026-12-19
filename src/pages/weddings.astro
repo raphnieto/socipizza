@@ -19,14 +19,21 @@ const faqs: [string, string][] = [
   ['How far in advance should we book wedding pizza catering?', '<p>Most couples book our wedding pizza truck 8–12 months ahead, especially for Saturdays and spring, summer and fall dates in Raleigh and all of North Carolina. Rehearsal dinners and welcome parties often book a few months later. Already have a date? Reach out anytime. We run more than one crew, so if one package is booked, another may still be open. Your deposit locks in your date.</p>'],
   ['What happens if it rains on our wedding day?', '<p>We serve in light to moderate rain using our tent, and we recommend having a covered backup area nearby. If unsafe weather (like heavy rain, high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months, subject to availability.</p>'],
 ];
+const stripTags = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const pageLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: stripTags(q), acceptedAnswer: { '@type': 'Answer', text: stripTags(a) } })) },
+  { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Wedding pizza catering', provider: { '@id': 'https://www.socipizza.com/#business' }, areaServed: [{ '@type': 'City', name: 'Raleigh, NC' }, { '@type': 'State', name: 'North Carolina' }] },
+];
 ---
 <Base
   title="Wedding Pizza Truck Catering in Raleigh & NC — Soci Pizza"
-  description="Mobile wedding pizza catering with a vintage Italian pizza truck. Authentic Neapolitan pizzas made with 72-hour dough for weddings in Raleigh, Durham, Chapel Hill & all of North Carolina."
+  description="Pizza trucks for weddings, rehearsal dinners and welcome parties. Neapolitan wedding pizza catering made fresh on site for 50–150+ guests in Raleigh & all of NC."
+  ogImage="/images/weddings.webp"
+  extraLd={pageLd}
 
   helpAt="#home-faq">
   <Landing
-    hero={{ img: '/images/weddings.webp', alt: '', tall: true, wide: true,
+    hero={{ img: '/images/weddings.webp', alt: 'Bride and groom kissing in front of the red Soci Pizza truck at their wedding in North Carolina.', tall: true, wide: true,
       h1: '<span class="red"><strong>Neapolitan wedding pizza</strong></span><strong> inspired by what you love.</strong>',
       h4: 'Fresh Neapolitan pizza for weddings, rehearsal dinners and welcome parties. 50–150+ guests across Raleigh &amp; all of North Carolina.',
       btn: 'Start the conversation', note: '✓ Chill, not chaotic ✓ No lines, no stress' }}

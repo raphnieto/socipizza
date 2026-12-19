@@ -20,14 +20,21 @@ const faqs: [string, string][] = [
   ['What happens if it rains during a corporate event?', '<p>We serve in light to moderate rain using our tent, and we recommend having a covered backup area nearby. If unsafe weather (like heavy rain, high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months, subject to availability.</p>'],
   ['How far in advance should we book corporate pizza catering?', '<p>Most companies book 4–8 weeks ahead for team lunches and client events in Raleigh and across North Carolina. Weekday dates are the easiest to get, and your deposit locks in your date.</p>'],
 ];
+const stripTags = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const pageLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: stripTags(q), acceptedAnswer: { '@type': 'Answer', text: stripTags(a) } })) },
+  { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Corporate pizza catering', provider: { '@id': 'https://www.socipizza.com/#business' }, areaServed: [{ '@type': 'City', name: 'Raleigh, NC' }, { '@type': 'State', name: 'North Carolina' }] },
+];
 ---
 <Base
   title="Corporate Pizza Catering for Office Events in Raleigh & NC — Soci Pizza"
-  description="Mobile pizza truck catering for office lunches, team events, and company gatherings in Raleigh, Durham, Chapel Hill & all of North Carolina."
+  description="Corporate pizza catering for team lunches, client events and holiday parties. A mobile Neapolitan pizza truck for 15–150+ people in Raleigh & all of NC."
+  ogImage="/images/corporate-pizza-catering-soci-raleigh-nc.webp"
+  extraLd={pageLd}
 
   helpAt="#home-faq">
   <Landing
-    hero={{ img: '/images/corporate-pizza-catering-soci-raleigh-nc.webp', alt: '',
+    hero={{ img: '/images/corporate-pizza-catering-soci-raleigh-nc.webp', alt: 'A Soci pizzaiolo drizzling hot honey on a pepperoni pizza at a corporate event in Raleigh, NC.',
       h1: '<span class="red"><strong>Corporate pizza catering</strong></span><strong> your team will love.</strong>',
       h4: 'Team lunches, client events, open houses and holiday parties, served fresh for 15–150+ people across Raleigh &amp; all of North Carolina.',
       btn: 'Request a quote  🤝', note: '✓ Invoice-ready ✓ On time, every time' }}
