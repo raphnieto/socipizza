@@ -254,7 +254,7 @@ const ldBusiness = {
           var el = tEl; tEl = null;
           if (!el || document.activeElement === el) return;
           var t = e.changedTouches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) return; // it was a scroll, not a tap
-          root.classList.add('kb-open'); // adds room below the form so even the last field can move up
+          root.classList.add('kb-room'); // adds room below the form so even the last field can move up
           var box = el.closest('[data-keep-visible]') || el.closest('label') || el;
           var bar = document.querySelector('.bk-mtop'), head = (bar && bar.getClientRects().length ? bar.getBoundingClientRect().bottom : 0) + 12;
           var d = box.getBoundingClientRect().top - head;
@@ -264,12 +264,17 @@ const ldBusiness = {
             el.focus({ preventScroll: true });
           }
         }, { passive: false });
-        document.addEventListener('focusin', function (e) {
-          if (e.target.matches && e.target.matches(SEL)) root.classList.add('kb-open');
-        });
-        document.addEventListener('focusout', function () {
-          setTimeout(function () { var a = document.activeElement; if (!a || !a.matches || !a.matches(SEL)) root.classList.remove('kb-open'); }, 60);
-        });
+        // hide the bottom bar only while the keyboard is really on screen (a focused field with no keyboard keeps it)
+        var vv = window.visualViewport;
+        function kb() {
+          var a = document.activeElement, typing = a && a.matches && a.matches(SEL);
+          var open = typing && vv && vv.height < document.documentElement.clientHeight - 120;
+          root.classList.toggle('kb-open', !!open);
+          if (!typing) root.classList.remove('kb-room');
+        }
+        if (vv) vv.addEventListener('resize', kb);
+        document.addEventListener('focusin', function () { setTimeout(kb, 400); });
+        document.addEventListener('focusout', function () { setTimeout(kb, 60); });
       })()
     </script>
   </body>

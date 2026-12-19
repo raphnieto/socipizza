@@ -551,7 +551,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var t = e.target; if (t.type !== 'radio' || !t.closest('.bk-found')) return;
         setTimeout(function () {
           var other = form.querySelector('[data-other-for="' + t.name + '"]');
-          if (other && !other.hidden && t.value === 'Other') { other.focus(); reveal(other); return; }
+          if (other && !other.hidden && t.value === 'Other') { reveal(other); return; }
           var n = t.closest('.bk-found').nextElementSibling;
           while (n && (n.hidden || !n.getClientRects().length)) n = n.nextElementSibling;
           if (!n) n = form.querySelector('.bk-nav:not([hidden])') || form.querySelector('.form-status');
@@ -892,5 +892,5 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   }
   :global(html.kb-open) .bk-dock, :global(html.kb-open) .bk-sheet { display: none !important; }
   /* room to scroll the field up while the phone keyboard is open, even at the bottom of a step */
-  :global(html.kb-open) .form.bk-form { padding-bottom: 600px !important; }
+  :global(html.kb-room) .form.bk-form { padding-bottom: 600px !important; }
 </style>
