@@ -27,7 +27,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   description="Our Neapolitan pizza catering menu: Margherita, pepperoni & hot honey, Bianca and more, made with 72-hour Guglhupf dough. Sides, drinks and extras for events in Raleigh & all of NC."
   header="white"
 >
-  <section class="bg-white"><div class="mn-intro">
+  <div id="mv" class="v-b"><section class="bg-white"><div class="mn-intro">
     <h1>Pizza catering menu</h1>
     <p class="mn-sub">Neapolitan pizza made fresh at your event: pick 4 signature pizzas (3 with Chef), then add sides and drinks.</p>
   </div></section>
@@ -46,6 +46,11 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
       </aside>
 
       <div class="mn-main">
+        <a class="gug-x" href="https://guglhupf.com/" target="_blank" rel="noopener">
+          <span class="gx-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <img src="/images/guglhupf-logo-bakery-rest.webp" alt="Guglhupf bakery, Durham NC" width="120" height="48" loading="lazy" />
+          <span class="gx-t">Our 72-hour dough is made in an exclusive partnership with <strong>Guglhupf</strong>, the Durham bakery.</span>
+        </a>
         <a class="gug gug-m" href="https://guglhupf.com/" target="_blank" rel="noopener">
           <img src="/images/guglhupf-logo-bakery-rest.webp" alt="Guglhupf bakery, Durham NC" width="90" height="36" loading="lazy" />
           <span>Our 72-hour dough is made with <strong>Guglhupf</strong> bakery in Durham.</span>
@@ -117,6 +122,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
       window.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); setInterval(sync, 400); sync();
     })();
   </script>
+  </div>
 </Base>
 
 <style>
@@ -186,5 +192,46 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
     .mn-card img { width: 100px; height: 100px; }
     .mn-txt h3 { font-size: 16px; }
     .mn-txt p { font-size: 13px; }
+  }
+</style>
+
+<style>
+  .gug-x { display: none; }
+  /* shared by all options: one column, no side nav, desktop gets the sticky pill bar too */
+  #mv .mn-layout { display: block; }
+  #mv .mn-side, #mv .gug-m { display: none; }
+  #mv .mn-cats { display: block; position: fixed; left: 0; right: 0; z-index: 40; background: #fff; opacity: 0; transform: translateY(-8px); pointer-events: none; transition: top .3s ease, opacity .2s ease, transform .2s ease; }
+  #mv .mn-cats.show { opacity: 1; transform: none; pointer-events: auto; }
+  #mv .mn-cats-in { display: flex; gap: 8px; padding: 10px 48px; max-width: 1440px; margin: 0 auto; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
+  #mv .mn-cats a { flex: none; padding: 7px 14px; border-radius: 999px; border: 1px solid #d9d3c2; color: #111; text-decoration: none; font-size: 14px; white-space: nowrap; }
+  #mv .mn-cats a.on { background: #111; border-color: #111; color: #fff; }
+  #mv .gug-x { position: relative; display: flex; align-items: center; gap: 20px; background: var(--cream); border-radius: 18px; padding: 18px 64px 18px 22px; margin: 0 0 40px; color: #111; text-decoration: none; transition: transform .2s ease; }
+  #mv .gug-x:hover { transform: translateY(-2px); }
+  #mv .gug-x img { height: 44px; width: auto; flex: none; }
+  #mv .gx-t { font-size: 15px; line-height: 1.45; }
+  #mv .gx-arrow { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #E2552B; color: #fff; display: grid; place-items: center; }
+
+  /* B: photo-on-top cards, wide rectangle photos, three across */
+  .v-b .mn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .v-b .mn-card { flex-direction: column-reverse; padding: 0; overflow: hidden; gap: 0; }
+  .v-b .mn-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
+  .v-b .mn-txt { padding: 16px 18px 18px; }
+  .v-b .mn-extras { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .v-b .ex:nth-last-child(2) { border-bottom: 0; }
+
+  @media (max-width: 1023px) {
+    #mv .mn-cats-in { padding: 10px 6vw; }
+    .v-b .mn-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    #mv .gug-x { gap: 12px; padding: 14px 56px 14px 14px; margin-bottom: 28px; }
+    #mv .gug-x img { height: 34px; } #mv .gx-t { font-size: 13px; line-height: 1.35; }
+    #mv .gx-arrow { width: 30px; height: 30px; top: 50%; margin-top: -15px; }
+    /* phones: side-by-side list cards with a rectangle photo */
+    .v-b .mn-grid { grid-template-columns: 1fr; gap: 10px; }
+    .v-b .mn-card { flex-direction: row; padding: 12px; gap: 14px; overflow: visible; }
+    .v-b .mn-card img { width: 120px; height: 100px; aspect-ratio: auto; border-radius: 12px; }
+    .v-b .mn-txt { padding: 0; }
+    .v-b .mn-extras { display: block; }
   }
 </style>
