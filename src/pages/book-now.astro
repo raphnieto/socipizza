@@ -339,13 +339,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
         progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
         var pkOn = !!val('Which package are you interested in?');
-        back.hidden = i === 0; next.hidden = i === 0 || i === steps.length - 1; next.classList.toggle('is-dis', (i === 1 && !pkOn) || (i === 2 && !form.querySelector('[data-roleblk]').hidden && !val('What role will Soci Pizza play?'))); send.hidden = i !== steps.length - 1;
-        form.querySelector('.bk-nav').hidden = i === 0;
+        var ev0 = i === 0 && val('Event type') && val('Event type') !== 'Public';
+        back.hidden = i === 0; next.hidden = (i === 0 && !ev0) || i === steps.length - 1; next.classList.toggle('is-dis', (i === 1 && !pkOn) || (i === 2 && !form.querySelector('[data-roleblk]').hidden && !val('What role will Soci Pizza play?'))); send.hidden = i !== steps.length - 1;
+        form.querySelector('.bk-nav').hidden = i === 0 && !ev0;
         var sec = form.closest('.bk'); sec.className = sec.className.replace(/\bst-\d\b/, 'st-' + i);
         document.querySelector('[data-mstep]').textContent = 'Step ' + (i + 1) + ' of 5 · ' + NAMES[i];
         document.querySelectorAll('.bk-mseg i').forEach(function (x, j) { x.classList.toggle('on', j <= i); });
         document.querySelector('[data-mback]').hidden = i === 0;
-        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0; dn.classList.toggle('is-dis', next.classList.contains('is-dis'));
+        var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0 && !ev0; dn.classList.toggle('is-dis', next.classList.contains('is-dis'));
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
         if (moved && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -540,7 +541,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       });
       // ?event=wedding from the Weddings / Parties / Corporate pages: pick it and skip ahead
       var ev = new URLSearchParams(location.search).get('event');
-      if (ev) { var evv = ev.charAt(0).toUpperCase() + ev.slice(1).toLowerCase(), er = form.querySelector('input[name="Event type"][value="' + evv + '"]'); if (er && evv !== 'Public') { er.checked = true; er.dispatchEvent(new Event('change', { bubbles: true })); show(1); } }
+      if (ev) { var evv = ev.charAt(0).toUpperCase() + ev.slice(1).toLowerCase(), er = form.querySelector('input[name="Event type"][value="' + evv + '"]'); if (er && evv !== 'Public') { er.checked = true; er.dispatchEvent(new Event('change', { bubbles: true })); show(0); } }
       // ?package=truck from the pricing cards
       var p = new URLSearchParams(location.search).get('package');
       if (p) { var v = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(), r = form.querySelector('input[name="Which package are you interested in?"][value="' + v + '"]'); if (r) { r.checked = true; pkWas = v; pz(); } }
@@ -620,8 +621,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .form label.bk-choice { transition: border-color .15s, background .15s, transform .18s, box-shadow .18s; }
   .bk-choice:hover { border-color: #bbb; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
   .bk-choice input { position: absolute; opacity: 0; pointer-events: none; }
-  .bk-choice:has(input:checked) { border: 2px solid #111; padding: 15px; }
-  .bk-choice:has(input[value="Public"]:checked) { border-color: var(--red); background: #fff7f5; }
+  .form label.bk-choice:has(input:checked) { border: 2px solid #111; padding: 15px; }
+  .form label.bk-choice:has(input[value="Public"]:checked) { border-color: var(--red); background: #fff7f5; }
   .bk-choice:has(input:focus-visible) { outline: 2px solid var(--green); outline-offset: 2px; }
   .bk-choice .ic { font-size: 24px; }
   .bk-choice b { display: block; font-size: 16px; }
