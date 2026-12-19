@@ -160,6 +160,16 @@
       var it = items[i]; if (!it) return;
       inp.value = it.name && it.full && it.full.indexOf(it.name) !== 0 ? it.name + ', ' + it.full : (it.full || it.name);
       close();
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      // phones: address chosen, so put the keyboard away and show the field again
+      if (window.matchMedia('(hover: none)').matches) {
+        inp.blur();
+        setTimeout(function () {
+          var r = inp.getBoundingClientRect(), dock = document.querySelector('.bk-dock'), pad = dock && dock.getClientRects().length ? dock.offsetHeight + 40 : 40;
+          var over = r.bottom - (window.innerHeight - pad);
+          if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+        }, 350);
+      }
       fetch('https://api.mapbox.com/search/searchbox/v1/retrieve/' + it.id + '?session_token=' + session + '&access_token=' + MAPBOX).catch(function () {});
     }
     function render() {
