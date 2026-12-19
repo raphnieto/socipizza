@@ -360,6 +360,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (over > 0) window.scrollBy({ top: Math.min(over, r.top - 16), behavior: 'smooth' });
         }, 280);
       }
+      // after an answer, nudge the next question up under the sticky header (a mini "next")
+      function guide(el) {
+        setTimeout(function () {
+          if (!el || !el.getClientRects().length) return;
+          var top = document.querySelector('.bk-mtop'), head = (top && top.getClientRects().length ? top.getBoundingClientRect().bottom : 0) + 16;
+          var d = el.getBoundingClientRect().top - head;
+          if (d > 8) window.scrollBy({ top: d, behavior: 'smooth' });
+        }, 250);
+      }
       var pubOpen = false;
       function publicCheck() {
         var pub = val('Event type') === 'Public';
@@ -510,6 +519,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           inp.value = b.dataset.cd; var p = inp.value.split('-');
           txt.textContent = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
           txt.classList.add('has'); draw(); inp.dispatchEvent(new Event('change', { bubbles: true }));
+          guide(form.querySelector('.timef'));
         });
         var tx = null;
         cal.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
@@ -531,6 +541,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       // ?package=truck from the pricing cards
       var p = new URLSearchParams(location.search).get('package');
       if (p) { var v = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(), r = form.querySelector('input[name="Which package are you interested in?"][value="' + v + '"]'); if (r) { r.checked = true; pkWas = v; pz(); } }
+      // service time: once start and end are set, move on to the location
+      var ts = form.querySelector('[name="time_start"]'), te = form.querySelector('[name="time_end"]');
+      te.addEventListener('change', function () { var t = times(); if (t.a != null && t.b != null && t.b > t.a) guide(form.querySelector('label.addr')); });
       estimate();
     })();
   </script>
