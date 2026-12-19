@@ -27,7 +27,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   description="Our Neapolitan pizza catering menu: Margherita, pepperoni & hot honey, Bianca and more, made with 72-hour Guglhupf dough. Sides, drinks and extras for events in Raleigh & all of NC."
   header="white"
 >
-  <div id="mv" class="v-b"><section class="bg-white"><div class="mn-intro">
+  <div id="mv" class="v-c"><section class="bg-white"><div class="mn-intro">
     <h1>Pizza catering menu</h1>
     <p class="mn-sub">Neapolitan pizza made fresh at your event: pick 4 signature pizzas (3 with Chef), then add sides and drinks.</p>
   </div></section>
@@ -210,27 +210,23 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   #mv .gx-t { font-size: 15px; line-height: 1.45; }
   #mv .gx-arrow { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border-radius: 50%; background: #E2552B; color: #fff; display: grid; place-items: center; }
 
-  /* B: photo-on-top cards, wide rectangle photos, three across */
-  .v-b .mn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .v-b .mn-card { flex-direction: column-reverse; padding: 0; overflow: hidden; gap: 0; }
-  .v-b .mn-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0; }
-  .v-b .mn-txt { padding: 16px 18px 18px; }
-  .v-b .mn-extras { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-  .v-b .ex:nth-last-child(2) { border-bottom: 0; }
-
+  /* two wide cards per row with a rectangle photo */
+  .v-c .mn-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .v-c .mn-card { padding: 16px; gap: 18px; }
+  .v-c .mn-card img { width: 190px; height: 130px; }
+  .v-c .mn-txt h3 { font-size: 19px; }
+  .v-c .mn-txt p { font-size: 15px; }
   @media (max-width: 1023px) {
     #mv .mn-cats-in { padding: 10px 6vw; }
-    .v-b .mn-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 767px) {
     #mv .gug-x { gap: 12px; padding: 14px 56px 14px 14px; margin-bottom: 28px; }
     #mv .gug-x img { height: 34px; } #mv .gx-t { font-size: 13px; line-height: 1.35; }
     #mv .gx-arrow { width: 30px; height: 30px; top: 50%; margin-top: -15px; }
     /* phones: side-by-side list cards with a rectangle photo */
-    .v-b .mn-grid { grid-template-columns: 1fr; gap: 10px; }
-    .v-b .mn-card { flex-direction: row; padding: 12px; gap: 14px; overflow: visible; }
-    .v-b .mn-card img { width: 120px; height: 100px; aspect-ratio: auto; border-radius: 12px; }
-    .v-b .mn-txt { padding: 0; }
-    .v-b .mn-extras { display: block; }
+    .v-c .mn-grid { grid-template-columns: 1fr; gap: 10px; }
+    .v-c .mn-card { padding: 12px; gap: 14px; }
+    .v-c .mn-card img { width: 120px; height: 100px; }
+    .v-c .mn-txt h3 { font-size: 16px; } .v-c .mn-txt p { font-size: 13px; }
   }
 </style>

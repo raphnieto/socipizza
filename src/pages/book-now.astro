@@ -99,6 +99,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               </div>
               <input type="hidden" name="Pizzas" value="" />
             </div>
+            <div class="bk-pz bk-ao" data-ao hidden>
+              <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks or bartending?</p>
+              <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
+              <div class="bk-pz-opts">
+                {[['Caesar salad', true], ['Caprese skewers'], ['Cannoli'], ['Soft drinks', true], ['Beer & wine bartending', true], ['Server help'], ['Photo package']].map(([n, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
+                <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
+              </div>
+              <input type="hidden" name="Add-ons" value="" />
+            </div>
           </fieldset>
 
           <fieldset class="bk-step" data-step="3">
@@ -422,6 +431,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (t.name === 'Which package are you interested in?') { pz(); show(1); reveal(form.querySelector('[data-pz]')); }
         if (t.name === 'What role will Soci Pizza play?') guide(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
         if (t.matches && t.matches('[data-vend-ns]') && t.checked) { var nx = form.querySelector('[data-vendors]').nextElementSibling; while (nx && nx.hidden) nx = nx.nextElementSibling; guide(nx); }
+        var a = t.closest && t.closest('.bk-ao-o');
+        if (a) {
+          var pressed = a.getAttribute('aria-pressed') !== 'true';
+          if (a.hasAttribute('data-ao-none')) form.querySelectorAll('.bk-ao-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+          else form.querySelector('[data-ao-none]').setAttribute('aria-pressed', 'false');
+          a.setAttribute('aria-pressed', String(pressed)); aoSync();
+        }
         var o = t.closest && t.closest('.bk-pz-o');
         if (o) {
           if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
@@ -441,6 +457,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelector('[data-pz-lim]').textContent = 'Pick up to ' + max + ' recipes · you can change these later';
         form.querySelector('[data-pz-n]').textContent = picks.length + ' of ' + max;
         form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, suggest some' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
+        var ao = form.querySelector('[data-ao]'), wasHidden = ao.hidden;
+        ao.hidden = !p || !(full || ns);
+        if (wasHidden && !ao.hidden) reveal(ao);
+      }
+      function aoSync() {
+        var on = [].slice.call(form.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); });
+        var none = form.querySelector('[data-ao-none]').getAttribute('aria-pressed') === 'true';
+        form.querySelector('[name="Add-ons"]').value = none ? 'None' : on.join(', ');
       }
       var pkWas = '';
       // jump between steps from the progress bar (forward only through valid steps)
@@ -600,14 +624,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pz-cnt { flex: none; background: #f2f2f2; color: #111; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
   .bk-pz-cnt b { font-weight: 700; }
   .bk-pz-opts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .bk-pz-o { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; transition: background .15s, border-color .15s; }
-  .bk-pz-o svg { display: none; }
-  .bk-pz-o[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
-  .bk-pz-o[aria-pressed="true"] svg { display: block; }
+  .bk-ao-o, .bk-pz-o { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; transition: background .15s, border-color .15s; }
+  .bk-pz-o svg, .bk-ao-o svg { display: none; }
+  .bk-pz-o[aria-pressed="true"], .bk-ao-o[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
+  .bk-pz-o[aria-pressed="true"] svg, .bk-ao-o[aria-pressed="true"] svg { display: block; }
   .bk-pz-o.off { opacity: .4; cursor: not-allowed; }
   .bk-pz-ns { border-style: dashed; border-color: #c9c2b0; }
   @media (max-width: 767px) { .bk-pz-sub { font-size: 14px; } .bk-pz-ns { text-align: left; border-radius: 16px; padding: 10px 16px; } }
-  @media (hover: hover) { .bk-pz-o:not([aria-pressed="true"]):not(.off):hover { background: #f2f2f2; } }
+  @media (hover: hover) { .bk-pz-o:not([aria-pressed="true"]):not(.off):hover, .bk-ao-o:not([aria-pressed="true"]):hover { background: #f2f2f2; } }
+  .bk-ao { margin-top: 28px; }
   .bk-step { display: none; flex-direction: column; gap: 18px; }
   .bk-step.on { display: flex; animation: bkIn .25s ease; }
   @keyframes bkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
