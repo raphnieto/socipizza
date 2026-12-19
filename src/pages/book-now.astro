@@ -874,4 +874,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .bk-choices { grid-template-columns: 1fr; }
   }
   :global(html.kb-open) .bk-dock, :global(html.kb-open) .bk-sheet { display: none !important; }
+  /* room to scroll the field up while the phone keyboard is open, even at the bottom of a step */
+  :global(html.kb-open) .form.bk-form { padding-bottom: 75vh !important; }
 </style>

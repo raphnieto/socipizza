@@ -224,9 +224,10 @@ const ldBusiness = {
         var touch = matchMedia('(hover: none)').matches, cur = null, timers = [];
         function fit() {
           if (!cur || document.activeElement !== cur) return;
-          var box = cur.closest('[data-keep-visible]') || cur, r = box.getBoundingClientRect();
+          var box = cur.closest('[data-keep-visible]') || cur.closest('label') || cur, r = box.getBoundingClientRect();
           var top = r.top - vv.offsetTop, bottom = r.bottom - vv.offsetTop;
-          var head = touch ? 24 : 88, room = vv.height - (touch ? 84 : 16); // 84 = iOS AutoFill/password bar + gap
+          var bar = document.querySelector('.bk-mtop'), hb = bar && bar.getClientRects().length ? Math.max(0, bar.getBoundingClientRect().bottom - vv.offsetTop) : 0;
+          var head = touch ? hb + 16 : 88, room = vv.height - (touch ? 84 : 16); // 84 = iOS AutoFill/password bar + gap
           var d = 0;
           if (cur.hasAttribute('data-keep-top') && touch) d = top - head;
           else if (bottom > room) d = Math.min(bottom - room, top - head);
