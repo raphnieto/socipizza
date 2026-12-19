@@ -22,7 +22,7 @@ const build = [
       <p class="ab-by">⁓ Raphael Nieto, owner and pizzaiolo</p>
 
       <div class="ab-story">
-        <img class="ab-pic" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" fetchpriority="high" style="object-position: center 25%" />
+        <img class="ab-pic" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" data-sizes="(max-width: 767px) 90vw, 380px" fetchpriority="high" style="object-position: center 25%" />
         <div class="ab-txt">
           <p class="ab-ey">Our story</p>
           <h2 class="ab-h">From Columbus Circle to a Pittsboro garage</h2>
@@ -41,7 +41,7 @@ const build = [
             <li>
               <span class="tl-mark" aria-hidden="true">{i === build.length - 1 ? <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg> : <i></i>}</span>
               <span class="tl-when">{when}</span>
-              <div class="tl-card"><img src={src} alt={alt} loading="lazy" width="600" height="450" /><div><h3 class="tl-t">{title}</h3><p>{txt}</p></div></div>
+              <div class="tl-card"><img src={src} alt={alt} loading="lazy" width="600" height="450" data-sizes="(max-width: 767px) 104px, 220px" /><div><h3 class="tl-t">{title}</h3><p>{txt}</p></div></div>
             </li>
           ))}
         </ol>

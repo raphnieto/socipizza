@@ -28,12 +28,12 @@ const icons: Record<string, string> = {
 <section class="w-hero bg-cream">
   <div class="wrap w-hero-grid">
     <div class="w-hero-img">
-      <img src={hero.img} alt={hero.alt} fetchpriority="high" class={hero.tall ? 'tall' : ''} />
+      <img src={hero.img} alt={hero.alt} fetchpriority="high" width="1000" height="1000" class={hero.tall ? 'tall' : ''} />
     </div>
     <div class="w-hero-text">
       <Rating />
       <h1 class={hero.wide ? 'wide' : ''} set:html={hero.h1} />
-      <h4 set:html={hero.h4} />
+      <p class="w-sub" set:html={hero.h4} />
       <div class="w-cta">
         <a href="/book-now" class="btn btn-lg">{hero.btn}</a>
         <p class="btn-note">{hero.note}</p>
@@ -72,7 +72,7 @@ const icons: Record<string, string> = {
   .w-hero-img img { width: 100%; height: calc(18.3vw + 327px); object-fit: cover; border-radius: 16px; }
   .w-hero-img img.tall { height: calc(18.3vw + 361px); }
   .w-hero:has(img.tall) { padding: 70px 0 8.7vw; }
-  .w-hero-text :global(.rating), .w-hero-text h4 { max-width: 34vw; }
+  .w-hero-text :global(.rating), .w-hero-text .w-sub { max-width: 34vw; }
   .w-hero-text h1 { margin-bottom: 0.35em; max-width: 37.8vw; }
   .w-hero-text h1.wide { max-width: none; }
   .w-cta { display: flex; flex-direction: column; width: 22.5vw; margin-top: 10px; }
@@ -117,7 +117,7 @@ const icons: Record<string, string> = {
     .w-hero-text { display: contents; }
     .w-hero-text :global(.rating) { order: 1; margin: 0 0 8px; max-width: none; font-size: 14px; }
     .w-hero-text h1 { order: 2; margin: 0 0 10px; max-width: none; font-size: var(--fs-h1); line-height: 1.1; text-wrap: pretty; }
-    .w-hero-text h4 { order: 3; margin: 0 0 14px; max-width: none; font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.4; }
+    .w-hero-text .w-sub { order: 3; margin: 0 0 14px; max-width: none; font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.4; }
     .w-hero-img { order: 4; width: 100%; flex: 1 1 0; min-height: 190px; display: flex; }
     .w-hero-img img, .w-hero-img img.tall { width: 100%; height: 100%; flex: 1; aspect-ratio: auto; object-fit: cover; border-radius: 16px; }
     .w-cta { order: 5; width: 100%; min-width: 0; margin-top: 14px; }
@@ -147,7 +147,7 @@ const icons: Record<string, string> = {
   .w-hero-text { max-width: 560px; }
   .w-hero-text :global(.rating) { font-size: var(--fs-small); margin: 0 0 14px; max-width: none; }
   .w-hero-text h1 { color: var(--black); margin: 0 0 22px; max-width: none; text-wrap: pretty; }
-  .w-hero-text h4 { font-family: var(--font); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; margin: 0 0 28px; max-width: 30em; }
+  .w-hero-text .w-sub { font-family: var(--font); font-weight: 400; font-size: var(--fs-body); line-height: 1.45; margin: 0 0 28px; max-width: 30em; }
   .w-cta { display: flex; flex-direction: column; align-items: flex-start; width: auto; margin-top: 0; }
   .w-cta .btn { width: 300px; min-height: 56px; font-weight: 700; font-size: var(--fs-body); letter-spacing: 0; padding: 0 1em; }
   .w-cta .btn-note { margin: 10px 0 0; font-size: var(--fs-small); white-space: nowrap; width: 300px; text-align: center; }
@@ -157,7 +157,7 @@ const icons: Record<string, string> = {
     .w-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 40px; min-height: 0; padding: 48px 32px 64px; align-items: stretch; }
     .w-hero-text { display: block; max-width: none; align-self: center; }
     .w-hero-text h1 { font-size: clamp(32px, 2.9vw + 10px, 46px); margin-bottom: 16px; }
-    .w-hero-text h4 { font-size: 16px; margin-bottom: 22px; }
+    .w-hero-text .w-sub { font-size: 16px; margin-bottom: 22px; }
     .w-cta { width: 100%; max-width: 320px; margin-top: 0; }
     .w-cta .btn { width: 100%; min-height: 52px; }
     .w-cta .btn-note { width: 100%; }
@@ -169,7 +169,7 @@ const icons: Record<string, string> = {
     .w-hero-text { display: contents; }
     .w-hero-text :global(.rating) { order: 1; margin: 0 0 8px; font-size: 14px; }
     .w-hero-text h1 { order: 2; margin: 0 0 10px; font-size: var(--fs-h1); line-height: 1.1; }
-    .w-hero-text h4 { order: 3; margin: 0 0 14px; font-size: 16px; line-height: 1.4; max-width: none; }
+    .w-hero-text .w-sub { order: 3; margin: 0 0 14px; font-size: 16px; line-height: 1.4; max-width: none; }
     .w-hero-img { order: 4; width: 100%; flex: 1 1 0; min-height: 190px; display: flex; }
     .w-hero-img img, .w-hero-img img.tall { height: 100%; flex: 1; aspect-ratio: auto; object-position: 50% 45%; }
     .w-cta { order: 5; display: flex; width: 100%; margin-top: 14px; }

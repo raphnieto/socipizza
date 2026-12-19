@@ -46,9 +46,9 @@ const extras = [
 </div>
 <div class="pkgs">
   {packages.map((p) => (
-    <a class={`pkg${p.hot ? ' pkg-hot' : ''}`} href={`/book-now?package=${p.key}`} aria-label={`${p.name} package, ${p.price.replace('*', '')}`}>
+    <a class={`pkg${p.hot ? ' pkg-hot' : ''}`} href={`/book-now?package=${p.key}`}>
       <span class={`pkg-badge${p.hot ? ' hot' : ''}`}>{p.badge}</span>
-      <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" />
+      <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" data-sizes="(max-width: 767px) 45vw, 300px" />
       <div class="pkg-body">
         <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
         <p class="pkg-bank"><span>Pay via Square ACH</span><i aria-hidden="true"></i><b>{p.bank}</b></p>
@@ -60,7 +60,7 @@ const extras = [
 </div>
 <p class="pkg-save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer (ACH) through Square and save 3%. Cards welcome at the listed price.</p>
 <div class="addons">
-  <h3 class="addons-title">Add-ons</h3>
+  <p class="addons-title">Add-ons</p>
   <div class="addons-cols">
     <div class="addons-box">
       <p class="addons-k">Sides</p>

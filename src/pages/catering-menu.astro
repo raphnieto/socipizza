@@ -70,7 +70,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
                   <p>{x.desc}</p>
                   {x.tags.length > 0 && <div class="tags">{x.tags.map((t) => <span class={t === 'Popular' ? 'tag pop' : 'tag veg'}>{t === 'Popular' && <span aria-hidden="true">🔥 </span>}{t}</span>)}</div>}
                 </div>
-                <img src={x.img} alt={x.alt} loading="lazy" width="120" height="120" />
+                <img src={x.img} alt={x.alt} loading="lazy" width="190" height="130" data-sizes="(max-width: 767px) 120px, 190px" />
               </div>
             ))}
           </div>
@@ -86,7 +86,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
                   <p>{x.desc}</p>
                   <div class="tags">{x.tags.map((t) => <span class={t === 'Popular' ? 'tag pop' : 'tag veg'}>{t === 'Popular' && <span aria-hidden="true">🔥 </span>}{t}</span>)}</div>
                 </div>
-                <img src={x.img} alt={x.alt} loading="lazy" width="120" height="120" />
+                <img src={x.img} alt={x.alt} loading="lazy" width="190" height="130" data-sizes="(max-width: 767px) 120px, 190px" />
               </div>
             ))}
           </div>
@@ -149,7 +149,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   .mn-group { scroll-margin-top: 130px; }
   .mn-group + .mn-group { margin-top: 48px; }
   .mn-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 40px); margin: 0 0 16px; display: flex; align-items: baseline; gap: 12px; }
-  .mn-h span { font-family: var(--font); font-size: 14px; color: #777; }
+  .mn-h span { font-family: var(--font); font-size: 14px; color: #666; }
   .mn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .mn-card { display: flex; gap: 14px; border: 1px solid #ebe7dc; border-radius: 16px; padding: 14px; background: #fff; }
   .mn-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }

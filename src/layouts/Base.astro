@@ -109,7 +109,7 @@ const ldBusiness = {
   <body class={`hdr-${header}${focus ? ' focus-mode' : ''}`}>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="60" /></a>
+        <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="70" data-sizes="120px" /></a>
         {focus && <a href="/" class="focus-x" aria-label="Close and go back" onclick="if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>}
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
@@ -136,7 +136,7 @@ const ldBusiness = {
       <slot />
     </main>
     {floater === 'help' ? (
-    <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true">
+    <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true" inert>
       <div class="fc-rv"><a class="fc-rv-item" href="tel:6672904315" aria-label="Call or text Raphael at (667) 290-4315">
         <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" />
         <span class="fc-rv-text">
@@ -147,7 +147,7 @@ const ldBusiness = {
       <a href="/book-now" class="btn btn-sm fc-book" aria-label="Book now">Book<span class="fc-arrow" aria-hidden="true">→</span></a>
     </div>
     ) : (
-    <div class="float-cta fc2" id="floatCta" aria-hidden="true" data-help-at={helpAt}>
+    <div class="float-cta fc2" id="floatCta" aria-hidden="true" inert data-help-at={helpAt}>
       <div class="fc-rv" aria-label="Google reviews">
         <span class="fc-rv-track">
           {fcReviews.map((r) => (
@@ -176,7 +176,7 @@ const ldBusiness = {
         var el = document.getElementById('floatCta'); if (!el || location.pathname.indexOf('/book-now') === 0) return;
         var mq = window.matchMedia('(max-width: 767px)'), last = window.scrollY, b = document.body;
         function limit() { var hero = document.querySelector('.hero'); return (hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600) - 80; }
-        function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); }
+        function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); el.inert = !on; }
         var helpSec = el.dataset.helpAt && document.querySelector(el.dataset.helpAt);
         function help() { if (helpSec) el.classList.toggle('fc-help', helpSec.getBoundingClientRect().top < window.innerHeight * 0.6); }
         function check() {
