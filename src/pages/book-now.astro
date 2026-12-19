@@ -74,7 +74,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 <p class="bk-pub-d">Add your email and we’ll let you know if we start doing public events.</p>
                 <div class="bk-pub-row" data-keep-visible><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
                 <p class="bk-pub-ok" data-sub-ok hidden>Thanks! You’re on the list. ❤️</p>
-                <button type="button" class="bk-pub-undo" data-pub-undo>← Back</button>
               </div>
             </div>
             <input type="hidden" name="Public event terms" value="" />
@@ -446,7 +445,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         setRole('Additional food vendor');
         estimate(); show(1);
       });
-      form.querySelector('[data-pub-undo]').addEventListener('click', function () { form.querySelector('[data-pub-sub]').hidden = true; form.querySelector('[data-pub-main]').hidden = false; });
       form.querySelector('[data-pub-no]').addEventListener('click', function () { var sb = form.querySelector('[data-pub-sub]'); form.querySelector('[data-pub-main]').hidden = true; sb.hidden = false; if (!matchMedia('(hover: none)').matches) form.querySelector('[data-sub-email]').focus({ preventScroll: true }); reveal(sb); });
       form.querySelector('[data-sub-go]').addEventListener('click', function () {
         var em = form.querySelector('[data-sub-email]'), btn = this;
@@ -611,13 +609,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pub-l a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
   .bk-pub-btns { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; }
   .form .bk-pub .btn, .form .bk-pub .bk-back { width: auto !important; flex: none; min-height: 46px; margin: 0; padding: 0 22px; font-size: 15px; }
-  .form .bk-pub .bk-back, .bk-pub-undo, .form .bk-back { color: #111; -webkit-text-fill-color: #111; }
+  .form .bk-pub .bk-back, .form .bk-back { color: #111; -webkit-text-fill-color: #111; }
   .bk-pub-main[hidden], .bk-pub-sub[hidden] { display: none; }
   .bk-pub-d { margin: 0 0 14px !important; }
   .bk-pub-row { display: flex; flex-direction: column; gap: 10px; }
   .form .bk-pub-row input { width: 100%; min-width: 0; background: #fff; }
   .form .bk-pub .bk-pub-row .btn { width: 100% !important; }
-  .bk-pub-undo { background: none; border: 0; padding: 0; margin-top: 12px; font: inherit; font-size: 14px; color: #111; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .form .bk-pub .bk-dark { background: #111; }
   .form .bk-pub .bk-dark:hover { background: #333; }
   .bk-attend { display: flex; flex-direction: column; gap: 6px; }
