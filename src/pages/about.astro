@@ -20,23 +20,16 @@ const build = [
       <h1 class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</h1>
       <p class="ab-by">⁓ Raphael Nieto, owner and pizzaiolo</p>
 
-      <div class="ab-row">
+      <div class="ab-story">
         <img class="ab-pic" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" fetchpriority="high" style="object-position: center 25%" />
         <div class="ab-txt">
-          <p class="ab-ey">The restaurant</p>
-          <h2 class="ab-h">Five years at Columbus Circle</h2>
-          <p>Before Soci, I ran my own restaurant in New York City. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>. I moved to North Carolina and missed that pizza, so I started Soci, which means “partners” in Italian.</p>
-          <div class="ab-stats"><div><span class="f-big">5 years</span><span class="f-s">in New York</span></div><div><span class="f-big">500+</span><span class="f-s">reviews</span></div></div>
-        </div>
-      </div>
-
-      <div class="ab-row ab-flip">
-        <img class="ab-pic" src="/images/vintage-piaggio-ape-mini-food-truck-build-garage.webp" alt="Raphael Nieto building the Soci Pizza truck in his Pittsboro garage." width="600" height="450" loading="lazy" />
-        <div class="ab-txt">
-          <p class="ab-ey">The truck</p>
-          <h2 class="ab-h">Built by hand in a Pittsboro garage</h2>
-          <p>A 1991 Piaggio Ape with an American aluminum frame and a Gozney oven above the cab, now <em>patent pending</em>. Farm produce from around Raleigh and North Carolina, Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf<span class="ext" aria-hidden="true"> ↗&#xFE0E;</span></a> in Durham.</p>
-          <div class="ab-stats"><div><span class="f-big">1991</span><span class="f-s">Piaggio Ape</span></div><div><span class="f-big">4.9<span class="f-stars" aria-label="5 stars">★★★★★</span></span><span class="f-s">on Google</span></div></div>
+          <p class="ab-ey">Our story</p>
+          <h2 class="ab-h">From Columbus Circle to a Pittsboro garage</h2>
+          <div class="ab-cols">
+            <p>Before Soci, I ran my own restaurant in New York City for five years. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>. I moved to North Carolina and missed that pizza, so I started Soci, which means “partners” in Italian.</p>
+            <p>I built the truck by hand in my Pittsboro garage: a 1991 Piaggio Ape with an American aluminum frame and a Gozney oven above the cab, now <em>patent pending</em>. Farm produce from around Raleigh and North Carolina, Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf<span class="ext" aria-hidden="true"> ↗&#xFE0E;</span></a> in Durham.</p>
+          </div>
+          <div class="ab-stats ab-stats4"><div><span class="f-big">5 years</span><span class="f-s">in New York</span></div><div><span class="f-big">500+</span><span class="f-s">reviews</span></div><div><span class="f-big">1991</span><span class="f-s">Piaggio Ape</span></div><div><span class="f-big">4.9<span class="f-stars" aria-label="5 stars">★★★★★</span></span><span class="f-s">on Google</span></div></div>
         </div>
       </div>
 
@@ -76,7 +69,12 @@ const build = [
   .f-s { font-size: 14px; color: #3a4a22; margin-top: 6px; }
   .f-stars { display: inline-block; vertical-align: middle; color: #f2b01e; font-family: var(--font); font-size: 16px; letter-spacing: 2px; line-height: 1; margin-left: 8px; }
   .ext { font-family: var(--font); }
-  .ab-build { margin-top: 112px; }
+  .ab-story { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 72px; }
+  .ab-story .ab-pic { aspect-ratio: 4 / 5; }
+  .ab-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .ab-cols p { margin: 0; }
+  .ab-stats4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 12px; }
+  .ab-build { margin-top: 96px; }
   .ab-build .ab-h { margin-bottom: 28px; }
   .tl { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: #d6d1c4; }
@@ -91,6 +89,7 @@ const build = [
   .tl-t { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.1; margin: 0 0 6px; color: #111; }
   .tl p { margin: 0; font-size: 15px; line-height: 1.45; color: #444; }
   @media (max-width: 1023px) {
+    .ab-story { grid-template-columns: 300px minmax(0, 1fr); gap: 36px; } .ab-cols { grid-template-columns: 1fr; gap: 14px; } .ab-stats4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ab-in { padding: 0 6vw; }
     .ab-row, .ab-flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
     .ab-flip .ab-pic { order: 0; }
@@ -98,6 +97,7 @@ const build = [
     .tl::before { display: none; }
   }
   @media (max-width: 767px) {
+    .ab-story { grid-template-columns: 1fr; gap: 20px; margin-top: 40px; } .f-big { white-space: nowrap; } .f-stars { font-size: 12px; letter-spacing: 1px; margin-left: 6px; } .ab-story .ab-pic { aspect-ratio: 1 / 1; }
     .ab { padding: 36px 0 72px; }
     .ab-by { font-size: 21px; margin-top: 14px; }
     .ab-row, .ab-flip { grid-template-columns: 1fr; gap: 20px; margin-top: 48px; }

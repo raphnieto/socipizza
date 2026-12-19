@@ -27,7 +27,7 @@ const extras = [
 ];
 ---
 <div class="inc">
-  <p class="inc-title"><span>Every</span> <span>package</span> <span>includes</span><svg class="inc-arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+  <p class="inc-title"><span class="inc-w"><span>Every</span> <span>package</span> <span>includes</span></span><svg class="inc-arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
   <div class="inc-items">
     {inc.map(([icon, label]) => (
       <span class="inc-item">
@@ -75,9 +75,9 @@ const extras = [
 <p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
 <style>
   .inc { max-width: 1220px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 6fr); gap: 12px; }
-  .inc-title { margin: 0; background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 16px; font-family: var(--serif); font-size: 26px; line-height: 1.05; display: flex; flex-direction: column; justify-content: center; }
-  .inc-title span { display: block; }
-  .inc-arr { color: #4E6B2A; margin-top: 8px; }
+  .inc-title { margin: 0; background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 16px; font-family: var(--serif); font-size: 26px; line-height: 1.05; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .inc-w span { display: block; }
+  .inc-arr { color: #4E6B2A; flex: none; }
   .inc-items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
   .inc-item { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; background: var(--cream); border-radius: 16px; padding: 16px; font-size: 15px; line-height: 1.3; }
   .pkgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1220px; margin: 0 auto; }
@@ -115,7 +115,7 @@ const extras = [
     .inc { margin-bottom: 14px; }
     .inc { display: flex; gap: 8px; overflow-x: auto; padding: 0 0 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .inc::-webkit-scrollbar { display: none; }
-    .inc-title { flex: none; width: 118px; font-size: 22px; padding: 14px; box-sizing: border-box; scroll-snap-align: start; }
+    .inc-title { flex: none; width: 132px; font-size: 22px; padding: 14px; box-sizing: border-box; scroll-snap-align: start; }
     .inc-items { display: contents; }
     .inc-item { flex: none; width: 132px; font-size: 14px; padding: 14px; scroll-snap-align: start; }
     .inc-item svg { width: 22px; height: 22px; }

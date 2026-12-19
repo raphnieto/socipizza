@@ -445,3 +445,7 @@ html:has(body.focus-mode), body.focus-mode { background: #fff; }
 .focus-mode .site-header .logo { display: none !important; }
 .focus-mode .header-inner { justify-content: flex-end; }
 @media (max-width: 767px) { .focus-mode main, .focus-mode .bk { min-height: 0; } }
+/* footer edges line up with the nav */
+.site-footer .wrap.ft { max-width: 1440px; padding: 0 48px; box-sizing: border-box; }
+@media (max-width: 1100px) { .site-footer .wrap.ft { padding: 0 28px; } }
+@media (max-width: 767px) { .site-footer .wrap.ft { padding: 0 6vw; } }
