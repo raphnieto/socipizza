@@ -92,7 +92,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             </div>
             <div class="bk-pz" data-pz hidden>
               <p class="bk-q bk-pz-title">Which pizzas would you like?</p>
-              <div class="bk-pz-sub"><span data-pz-lim>Pick up to 4 recipes · you can change these later</span><span class="bk-pz-cnt" data-pz-n></span></div>
+              <div class="bk-pz-sub"><span data-pz-lim>Pick 1 to 4 recipes · you can change these later</span><span class="bk-pz-cnt" data-pz-n></span></div>
               <div class="bk-pz-opts">
                 {['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arugula', 'Mushroom & truffle', 'All meats'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{POP.includes(n) && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
                 <button type="button" class="bk-pz-o bk-pz-ns" data-pz-ns aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Not sure yet, suggest some</button>
@@ -103,9 +103,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks or bartending?</p>
               <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
               <div class="bk-pz-opts">
-                {[['Caesar salad', true], ['Caprese skewers'], ['Cannoli'], ['Soft drinks', true], ['Beer & wine bartending', true], ['Server help'], ['Photo package']].map(([n, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
+                {[['Caesar salad', '$5/guest', true], ['Caprese skewers', '$5/guest'], ['Cannoli', '$6/guest'], ['Soft drinks', '$3/guest', true], ['Beer & wine bartending', '$350', true], ['Server help', '$55/hr'], ['Photo package', '$99']].map(([n, pr, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>)}
                 <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
               </div>
+              <p class="bk-ao-warn" data-ao-bar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>You bring the beer and wine, we pour it. That’s how we keep it legal in NC.</span></p>
+              <label class="bk-ao-note">Anything about sides, drinks or services? <span class="req">(optional)</span><textarea name="Add-on details" rows="2" placeholder="e.g. Caesar salad for 30 of the 60 guests, sweet tea, two red wines"></textarea></label>
               <input type="hidden" name="Add-ons" value="" />
             </div>
           </fieldset>
@@ -204,7 +206,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           <p class="est-sum" data-sum>Pick your event and guests to see a number.</p>
           <p class="est-bank" data-bank hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg><span></span><i aria-hidden="true"></i><b></b></p>
           <div class="est-rows" data-rows></div>
-          <p class="est-note">A rough number, not a quote. Your exact quote, with travel, add-ons and tax, arrives within 24 hours.</p>
+          <p class="est-note">A rough number, not a quote. Your exact quote, with travel and tax, arrives within 24 hours.</p>
           <div class="bk-incl" data-incl>
             <p class="est-k">Every package includes</p>
             <ul>
@@ -252,7 +254,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var PG = 28, PG_BANK = 27;
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
-      function calc(p, g, bank) { var b = PK[p]; return (bank ? b[2] : b[0]) + Math.max(0, g - b[1]) * (bank ? PG_BANK : PG); }
+      var AO = { 'Caesar salad': [5, 1], 'Caprese skewers': [5, 1], 'Cannoli': [6, 1], 'Soft drinks': [3, 1], 'Beer & wine bartending': [350, 0], 'Server help': [110, 0], 'Photo package': [99, 0] };
+      function aoList() { return [].slice.call(document.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); }); }
+      function aoCost(k, g, bank) { var a = AO[k], v = a[1] ? a[0] * g : a[0]; return bank ? Math.round(v * 0.97) : v; }
+      function aoSum(g, bank) { return aoList().reduce(function (t, k) { return t + aoCost(k, g, bank); }, 0); }
+      function calc(p, g, bank) { return base(p, g, bank) + aoSum(g, bank); }
+      function base(p, g, bank) { var b = PK[p]; return (bank ? b[2] : b[0]) + Math.max(0, g - b[1]) * (bank ? PG_BANK : PG); }
       function parseT(v) {
         var m = String(v || '').trim().toLowerCase().replace(/\./g, '').match(/^(\d{1,2})(?::?(\d{2}))?\s*(a|am|p|pm)?$/);
         if (!m) return null;
@@ -316,6 +323,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelector('[data-g-q]').textContent = pub ? 'How many guests do you want covered?' : 'How many guests will eat pizza?';
         form.querySelector('[data-g-help]').textContent = pub ? '45 are included in the package, $28 per extra guest. Everyone else buys by the slice.' : 'An estimate is fine, but a good baseline makes sure everyone’s covered.';
       }
+      function aoRows(g, bk) {
+        return aoList().map(function (k) { var a = AO[k]; return '<div><span>' + k + ' <i>' + (a[1] ? '× ' + g + ' guests' : k === 'Server help' ? '2 hrs × $55' : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
+      }
       function estimate() {
         rules();
         var g = Math.max(0, parseInt(G.value, 10) || 0), p = val('Which package are you interested in?');
@@ -325,14 +335,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           var b = PK[p], extra = Math.max(0, g - b[1]), pub = val('Event type') === 'Public';
           total = money(calc(p, g, bk)); sum = p + ' · ' + g + (pub ? ' covered guests' : ' guests');
           bankTxt = bk ? ['Square ACH price · by card', money(calc(p, g, false))] : ['Save 3% via Square ACH', money(calc(p, g, true))];
-          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(bk ? b[2] : b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $' + pg + '</i></span><span>' + money(extra * pg) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '');
+          rows = '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(bk ? b[2] : b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $' + pg + '</i></span><span>' + money(extra * pg) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '') + aoRows(g, bk);
         }
         else if (g && p === 'Help me choose') {
           var pubH = val('Event type') === 'Public', list = (!pubH && g <= 25 ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']);
           var prices = list.map(function (k) { return calc(k, g, bk); });
           total = money(Math.min.apply(null, prices)) + '–' + money(Math.max.apply(null, prices));
           sum = g + ' guests · ' + (!pubH && g <= 25 ? 'likely fit: Chef' : 'Tent, Moto or Truck');
-          rows = list.map(function (k, n) { return '<div><span>' + k + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('');
+          rows = list.map(function (k, n) { return '<div><span>' + k + (aoList().length ? ' <i>with add-ons</i>' : '') + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('');
         }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
@@ -454,17 +464,19 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var full = picks.length >= max;
         form.querySelectorAll('.bk-pz-o[data-pz-v]').forEach(function (x) { x.classList.toggle('off', full && x.getAttribute('aria-pressed') !== 'true'); });
         var ns = form.querySelector('[data-pz-ns]').getAttribute('aria-pressed') === 'true';
-        form.querySelector('[data-pz-lim]').textContent = 'Pick up to ' + max + ' recipes · you can change these later';
+        form.querySelector('[data-pz-lim]').textContent = 'Pick 1 to ' + max + ' recipes · you can change these later';
         form.querySelector('[data-pz-n]').textContent = picks.length + ' of ' + max;
         form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, suggest some' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
         var ao = form.querySelector('[data-ao]'), wasHidden = ao.hidden;
-        ao.hidden = !p || !(full || ns);
+        ao.hidden = !p || !(picks.length || ns);
         if (wasHidden && !ao.hidden) reveal(ao);
       }
       function aoSync() {
         var on = [].slice.call(form.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); });
         var none = form.querySelector('[data-ao-none]').getAttribute('aria-pressed') === 'true';
         form.querySelector('[name="Add-ons"]').value = none ? 'None' : on.join(', ');
+        form.querySelector('[data-ao-bar]').hidden = on.indexOf('Beer & wine bartending') < 0;
+        estimate();
       }
       var pkWas = '';
       // jump between steps from the progress bar (forward only through valid steps)
@@ -633,6 +645,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   @media (max-width: 767px) { .bk-pz-sub { font-size: 14px; } .bk-pz-ns { text-align: left; border-radius: 16px; padding: 10px 16px; } }
   @media (hover: hover) { .bk-pz-o:not([aria-pressed="true"]):not(.off):hover, .bk-ao-o:not([aria-pressed="true"]):hover { background: #f2f2f2; } }
   .bk-ao { margin-top: 28px; }
+  .bk-ao-pr { margin-left: 4px; font-size: 13px; color: #666; }
+  .bk-ao-o[aria-pressed="true"] .bk-ao-pr { color: #d9d9d9; }
+  .bk-ao-warn { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fbeceb; color: #a1251c; font-size: 14px; line-height: 1.4; }
+  .bk-ao-warn svg { flex: none; margin-top: 1px; }
+  .form label.bk-ao-note { margin-top: 16px; }
   .bk-step { display: none; flex-direction: column; gap: 18px; }
   .bk-step.on { display: flex; animation: bkIn .25s ease; }
   @keyframes bkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

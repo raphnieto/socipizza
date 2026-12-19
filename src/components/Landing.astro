@@ -28,7 +28,7 @@ const icons: Record<string, string> = {
 <section class="w-hero bg-cream">
   <div class="wrap w-hero-grid">
     <div class="w-hero-img">
-      <img src={hero.img} alt={hero.alt} fetchpriority="high" width="1000" height="1000" class={hero.tall ? 'tall' : ''} />
+      <img src={hero.img} alt={hero.alt} fetchpriority="high" width="1000" height="1000" data-sizes="(max-width: 767px) calc(100vw - 32px), 45vw" class={hero.tall ? 'tall' : ''} />
     </div>
     <div class="w-hero-text">
       <Rating />

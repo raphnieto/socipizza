@@ -63,21 +63,27 @@ const ldBusiness = {
     <script type="application/ld+json" set:html={JSON.stringify(ldBusiness)} />
     {extraLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
     <!-- Google Ads (same account as the Squarespace site) -->
-    <!-- Microsoft Clarity -->
-    <script is:inline>
-      (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-      })(window, document, "clarity", "script", "ts98ld6h67");
-    </script>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17667807917"></script>
+    <!-- Microsoft Clarity + Google tag: queued now, scripts load after first interaction or ~3s (right away on the thank-you page, so conversions always send) -->
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'AW-17667807917');
       gtag('config', 'G-0P88MP71XM');
+      window.clarity = window.clarity || function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+      (function () {
+        var done = false;
+        function add(src) { var t = document.createElement('script'); t.async = 1; t.src = src; document.head.appendChild(t); }
+        function load() {
+          if (done) return; done = true;
+          add('https://www.googletagmanager.com/gtag/js?id=AW-17667807917');
+          add('https://www.clarity.ms/tag/ts98ld6h67');
+          ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) { removeEventListener(e, load, true); });
+        }
+        if (location.pathname.indexOf('/thank-you') === 0) return load();
+        ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (e) { addEventListener(e, load, { capture: true, passive: true, once: true }); });
+        addEventListener('load', function () { setTimeout(load, 3000); });
+      })();
     </script>
     <script is:inline>
       // Remember where a visitor first came from (kept 90 days) so booking emails show the source.

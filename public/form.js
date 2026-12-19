@@ -128,6 +128,7 @@
     if (d['Other food vendors']) out['Other food vendors'] = d['Other food vendors'];
     if (d['Pizzas']) out['Pizzas'] = d['Pizzas'];
     if (d['Add-ons']) out['Add-ons'] = d['Add-ons'];
+    if (d['Add-on details']) out['Add-on details'] = d['Add-on details'];
     if (d['How would you like to pay?']) out['Payment'] = d['How would you like to pay?'];
     if (d['Quick estimate']) out['Quick estimate shown'] = d['Quick estimate'];
     return out;
