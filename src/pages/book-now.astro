@@ -420,7 +420,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); show(1); estimate(); return; }
         if (t.name === 'Which package are you interested in?') { if (pkWas && pkWas !== t.value) form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pkWas = t.value; }
         if (t.name === 'Which package are you interested in?') { pz(); show(1); reveal(form.querySelector('[data-pz]')); }
-        if (t.name === 'What role will Soci Pizza play?') reveal(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
+        if (t.name === 'What role will Soci Pizza play?') guide(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
+        if (t.matches && t.matches('[data-vend-ns]') && t.checked) { var nx = form.querySelector('[data-vendors]').nextElementSibling; while (nx && nx.hidden) nx = nx.nextElementSibling; guide(nx); }
         var o = t.closest && t.closest('.bk-pz-o');
         if (o) {
           if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
