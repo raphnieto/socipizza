@@ -218,6 +218,17 @@ const ldBusiness = {
       </div>
     </footer>
     <script is:inline>
+      // mobile "More" menu: close it when a link inside is tapped, when tapping outside, and when coming back to the page
+      (function () {
+        function shut() { document.querySelectorAll('details.m-more[open]').forEach(function (d) { d.open = false; }); }
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('.m-more-menu a')) { setTimeout(shut, 0); return; }
+          if (!e.target.closest('details.m-more')) shut();
+        });
+        window.addEventListener('pageshow', shut);
+      })();
+    </script>
+    <script is:inline>
       // phones: keep the field you're typing in (and its button) above the keyboard and the iOS AutoFill bar
       (function () {
         var vv = window.visualViewport; if (!vv) return;
