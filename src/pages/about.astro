@@ -8,7 +8,6 @@ const build = [
   ['/images/soci-pizza-truck-piaggio-ape-farm-to-table-truck-finish.webp', 'The finished red Soci Pizza truck with Farm to Table Neapolitan Pizza lettering in North Carolina.', 'October 2025', 'Soci Pizza opens', 'Branding, testing, then our first private events around Raleigh and Pittsboro.'],
   ['/images/private-wedding-pizza-truck-raleigh-nc.webp', 'Soci Pizza truck serving Neapolitan pizza at a private wedding near Raleigh, NC.', '2026', 'Weddings across NC', 'Dozens of weddings, parties and corporate events, and a 4.9 on Google.'],
 ];
-const facts = [['5 years', 'running my Columbus Circle restaurant in NYC'], ['500+', 'reviews at my New York restaurant'], ['1991', 'Piaggio Ape, built solo by hand in one year, in a garage'], ['4.9', 'on Google in NC']];
 ---
 <Base
   title="About – Mobile Pizza Truck Catering in Raleigh & NC — Soci Pizza"
@@ -16,28 +15,36 @@ const facts = [['5 years', 'running my Columbus Circle restaurant in NYC'], ['50
   header="white"
 >
   <section class="bg-white"><div class="ab-intro">
-    <h1>About Soci Pizza</h1>
-    <p class="ab-sub">From a New York restaurant to a hand-built pizza truck, serving weddings and private events across Raleigh &amp; NC.</p>
+    <p class="ab-ey">About Soci Pizza</p>
+    <h1 class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</h1>
+    <div class="ab-by"><img src="/images/raphael-nieto-soci-pizza-owner-pizzaiolo.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza" width="64" height="64" /><div><b>Raphael Nieto</b><span>Owner and pizzaiolo</span></div></div>
   </div></section>
 
   <section class="section bg-white ab-section">
     <div class="ab-wrap">
-      <div class="ab-meet">
-        <img class="ab-photo" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" fetchpriority="high" />
-        <div>
-          <div class="ab-mh"><img class="ab-av" src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="" width="560" height="700" /><div class="ab-mh-t"><h2 class="ab-h">Meet Raphael</h2><span class="ab-role">Owner and pizzaiolo · Pittsboro, NC</span></div></div>
-          <p class="ab-quote">“Life gives you but a few chances. It’s a dream come true to bring about special moments through Neapolitan pizza.”</p>
-          <p>Soci means “partners” in Italian. I started it because I missed the pizza I grew up loving in New York and couldn’t find it after moving to North Carolina.</p>
-          <p>Before Soci, I ran my own restaurant at Columbus Circle in New York City for five years. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>.</p>
-          <p>Here, I pair the farms around Raleigh with premium Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf<span class="ext" aria-hidden="true"> ↗&#xFE0E;</span></a> in Durham, for private events across Raleigh and all of North Carolina.</p>
-          <p class="ab-sign">— Raphael Nieto, owner &amp; pizzaiolo</p>
-        </div>
+      <div class="ab-two">
+        <article class="ab-card">
+          <img src="/images/raphael-nieto-soci-pizza-owner-portrait.webp" alt="Raphael Nieto, owner and pizzaiolo of Soci Pizza, at a wedding in North Carolina." width="560" height="700" fetchpriority="high" style="object-position: center 25%" />
+          <div class="ab-cb">
+            <p class="ab-ey">The restaurant</p>
+            <h2 class="ab-h">Five years at Columbus Circle</h2>
+            <p>Before Soci, I ran my own restaurant in New York City. It earned 500+ reviews and press from <em>The New York Times</em>, <em>Time Out</em> and <em>Eater</em>. I moved to North Carolina and missed that pizza, so I started Soci, which means “partners” in Italian.</p>
+            <div class="ab-stats"><div><span class="f-big">5 years</span><span class="f-s">in New York</span></div><div><span class="f-big">500+</span><span class="f-s">reviews</span></div></div>
+          </div>
+        </article>
+        <article class="ab-card">
+          <img src="/images/soci-pizza-truck-wedding-lavender-oaks-farm-chapel-hill-nc.webp" alt="Bridesmaids holding Neapolitan pizzas in front of the red Soci Pizza truck at Lavender Oaks Farm in Chapel Hill, NC." width="970" height="1300" loading="lazy" style="object-position: center 62%" />
+          <div class="ab-cb">
+            <p class="ab-ey">The truck</p>
+            <h2 class="ab-h">Built by hand in a Pittsboro garage</h2>
+            <p>A 1991 Piaggio Ape with an American aluminum frame and a Gozney oven above the cab, now <em>patent pending</em>. Farm produce from around Raleigh, Italian imports and a 72-hour dough made with <a href="https://guglhupf.com/" target="_blank" rel="noopener">Guglhupf<span class="ext" aria-hidden="true"> ↗&#xFE0E;</span></a> in Durham.</p>
+            <div class="ab-stats"><div><span class="f-big">1991</span><span class="f-s">Piaggio Ape</span></div><div><span class="f-big">4.9<span class="f-stars" aria-label="5 stars">★★★★★</span></span><span class="f-s">on Google</span></div></div>
+          </div>
+        </article>
       </div>
 
-      <div class="ab-facts">{facts.map(([a, b]) => <div><span class="f-big">{a}{a === '4.9' && <span class="f-stars" aria-label="5 stars">★★★★★</span>}</span><span class="f-s">{b}</span></div>)}</div>
       <div class="ab-build">
-        <h2 class="ab-h">From a garage build to weddings across NC</h2>
-        <p class="ab-build-p">Tired of overpriced, poorly built food trucks, I designed and built my own: a 1991 Piaggio Ape, custom-engineered in my Pittsboro garage for private-only pizza catering, with an American aluminum frame and a Gozney oven mounted above the cab, a placement now <em>patent pending</em>.</p>
+        <h2 class="ab-h">How the truck came together</h2>
         <ol class="tl">
           {build.map(([src, alt, when, title, txt]) => (
             <li><span class="tl-dot" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg></span><div class="tl-card"><img src={src} alt={alt} loading="lazy" width="600" height="450" /><div><span class="tl-when">{when}</span><h3 class="tl-t">{title}</h3><p>{txt}</p></div></div></li>
@@ -49,26 +56,28 @@ const facts = [['5 years', 'running my Columbus Circle restaurant in NYC'], ['50
 </Base>
 
 <style>
-  .ab-intro { max-width: 1440px; margin: 0 auto; padding: 56px 48px 12px; }
-  .ab-intro h1 { color: var(--black); margin: 0 0 14px; }
-  .ab-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 60em; }
-  .ab-section { padding-top: 36px; }
+  .ab-intro { max-width: 1440px; margin: 0 auto; padding: 64px 48px 8px; }
+  .ab-ey { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #6b6b63; margin: 0; }
+  .ab-intro .ab-quote { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw + 12px, 64px); line-height: 1.08; color: var(--black); margin: 14px 0 0; max-width: 1100px; }
+  .ab-by { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+  .ab-by img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+  .ab-by b { display: block; }
+  .ab-by span { display: block; font-size: 15px; color: #6b6b63; }
+  .ab-section { padding-top: 40px; }
   .ab-wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; }
-  .ab-meet { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 56px; align-items: start; }
-  .ab-photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 25%; border-radius: 20px; }
-  .ab-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 40px); margin: 0 0 14px; }
-  .ab-quote { font-family: var(--serif); font-size: clamp(22px, 1.6vw + 8px, 28px); line-height: 1.25; margin: 0 0 28px; }
-  .ab-meet p { line-height: 1.55; max-width: 780px; }
-  .ab-meet p a { color: var(--green); }
-  .ab-sign { font-family: var(--serif); font-size: 22px; margin: 6px 0 0; }
-  .ab-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
-  .ab-facts div { background: var(--cream); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; }
-  .f-big { font-family: var(--serif); font-size: 32px; line-height: 1; }
-  .f-s { font-size: 13px; color: #444; margin-top: 6px; }
-  .ab-build { margin-top: 64px; padding-top: 40px; border-top: 1px solid #ebe7dc; }
-  .ab-build-p { max-width: 780px; line-height: 1.55; margin: 0 0 22px; }
-  .ab-av { display: none; }
-  .ab-role { display: none; }
+  .ab-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+  .ab-card { background: var(--cream); border-radius: 24px; padding: 14px 14px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .ab-card > img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; border-radius: 16px; display: block; }
+  .ab-cb { padding: 0 14px; display: flex; flex-direction: column; gap: 12px; }
+  .ab-cb p { margin: 0; line-height: 1.55; }
+  .ab-cb p a { color: var(--green); }
+  .ab-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.4vw + 6px, 40px); line-height: 1.05; margin: 0; }
+  .ab-stats { display: flex; gap: 40px; margin-top: 6px; }
+  .ab-stats div { display: flex; flex-direction: column; }
+  .f-big { font-family: var(--serif); font-size: 40px; line-height: 1; }
+  .f-s { font-size: 14px; color: #444; margin-top: 6px; }
+  .ab-build { margin-top: 80px; }
+  .ab-build .ab-h { margin-bottom: 24px; }
   .tl { list-style: none; margin: 8px 0 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
   .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: #e3dfd2; }
   .tl li { position: relative; padding-top: 32px; display: flex; }
@@ -85,23 +94,20 @@ const facts = [['5 years', 'running my Columbus Circle restaurant in NYC'], ['50
   @media (max-width: 1023px) {
     .ab-intro { padding: 32px 6vw 0; }
     .ab-wrap { padding: 0 6vw; }
-    .ab-meet { grid-template-columns: 1fr; gap: 24px; }
-    .ab-photo { position: static; aspect-ratio: 1 / 1; max-width: 560px; }
+    .ab-two { grid-template-columns: 1fr; }
     .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 28px; }
     .tl::before { display: none; }
-    .ab-facts { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 767px) {
-    .ab-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
-    .ab-sub { font-size: 16px; line-height: 1.4; }
-    .ab-section { padding-top: 24px; }
-    .ab-build { margin-top: 44px; padding-top: 32px; }
-    .ab-photo { display: none; }
-    .ab-mh { display: block; background: var(--cream); border-radius: 18px; overflow: hidden; margin-bottom: 18px; }
-    .ab-av { display: block; width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; object-position: center 22%; }
-    .ab-mh-t { padding: 14px 16px 16px; }
-    .ab-mh .ab-h { margin: 0; }
-    .ab-role { display: block; font-size: 14px; color: #666; margin-top: 2px; }
+    .ab-intro .ab-quote { font-size: clamp(30px, 8vw, 38px); }
+    .ab-by { margin-top: 18px; }
+    .ab-section { padding-top: 28px; }
+    .ab-two { gap: 16px; }
+    .ab-card { border-radius: 20px; padding: 10px 10px 22px; }
+    .ab-card > img { aspect-ratio: 4 / 3; border-radius: 12px; }
+    .ab-cb { padding: 0 8px; }
+    .f-big { font-size: 34px; }
+    .ab-build { margin-top: 48px; }
     .tl { display: flex; flex-direction: column; gap: 12px; padding-left: 26px; }
     .tl::before { display: block; left: 8px; right: auto; top: 20px; bottom: 20px; width: 2px; height: auto; }
     .tl li { padding-top: 0; }
