@@ -72,7 +72,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-pub-sub" data-pub-sub hidden>
                 <p class="bk-pub-t">No problem</p>
                 <p class="bk-pub-d">Add your email and we’ll let you know if we start doing public events.</p>
-                <div class="bk-pub-row"><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
+                <div class="bk-pub-row" data-keep-visible><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
                 <p class="bk-pub-ok" data-sub-ok hidden>Thanks! You’re on the list. ❤️</p>
                 <button type="button" class="bk-pub-undo" data-pub-undo>← Back</button>
               </div>
@@ -156,7 +156,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               </div>
               <p class="bk-time-note" data-time-note hidden></p>
             </fieldset>
-            <label class="addr">Event location<input name="Event location" required data-address autocomplete="off" placeholder="Start typing address or venue" /></label>
+            <label class="addr">Event location<input name="Event location" required data-keep-top data-address autocomplete="off" placeholder="Start typing address or venue" /></label>
           </fieldset>
 
           <fieldset class="bk-step" data-step="5">
@@ -447,7 +447,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         estimate(); show(1);
       });
       form.querySelector('[data-pub-undo]').addEventListener('click', function () { form.querySelector('[data-pub-sub]').hidden = true; form.querySelector('[data-pub-main]').hidden = false; });
-      form.querySelector('[data-pub-no]').addEventListener('click', function () { var sb = form.querySelector('[data-pub-sub]'); form.querySelector('[data-pub-main]').hidden = true; sb.hidden = false; form.querySelector('[data-sub-email]').focus({ preventScroll: true }); reveal(sb); });
+      form.querySelector('[data-pub-no]').addEventListener('click', function () { var sb = form.querySelector('[data-pub-sub]'); form.querySelector('[data-pub-main]').hidden = true; sb.hidden = false; if (!matchMedia('(hover: none)').matches) form.querySelector('[data-sub-email]').focus({ preventScroll: true }); reveal(sb); });
       form.querySelector('[data-sub-go]').addEventListener('click', function () {
         var em = form.querySelector('[data-sub-email]'), btn = this;
         if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value.trim())) { em.focus(); return; }
@@ -863,4 +863,5 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .form.bk-form { padding: 0; }
     .bk-choices { grid-template-columns: 1fr; }
   }
+  :global(html.kb-open) .bk-dock, :global(html.kb-open) .bk-sheet { display: none !important; }
 </style>
