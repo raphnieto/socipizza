@@ -538,6 +538,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         num.addEventListener('input', paint);
         paint();
       });
+      // ?event=wedding from the Weddings / Parties / Corporate pages: pick it and skip ahead
+      var ev = new URLSearchParams(location.search).get('event');
+      if (ev) { var evv = ev.charAt(0).toUpperCase() + ev.slice(1).toLowerCase(), er = form.querySelector('input[name="Event type"][value="' + evv + '"]'); if (er && evv !== 'Public') { er.checked = true; er.dispatchEvent(new Event('change', { bubbles: true })); show(1); } }
       // ?package=truck from the pricing cards
       var p = new URLSearchParams(location.search).get('package');
       if (p) { var v = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(), r = form.querySelector('input[name="Which package are you interested in?"][value="' + v + '"]'); if (r) { r.checked = true; pkWas = v; pz(); } }

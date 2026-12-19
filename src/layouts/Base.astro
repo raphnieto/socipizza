@@ -218,6 +218,17 @@ const ldBusiness = {
       </div>
     </footer>
     <script is:inline>
+      // on the Weddings / Parties / Corporate pages, booking links carry the event type so the form skips that question
+      (function () {
+        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate' }[location.pathname.replace(/\/$/, '')];
+        if (!ev) return;
+        document.querySelectorAll('a[href^="/book-now"]').forEach(function (a) {
+          var u = new URL(a.getAttribute('href'), location.origin);
+          if (!u.searchParams.has('event')) { u.searchParams.set('event', ev); a.setAttribute('href', u.pathname + u.search + u.hash); }
+        });
+      })();
+    </script>
+    <script is:inline>
       // mobile "More" menu: close it when a link inside is tapped, when tapping outside, and when coming back to the page
       (function () {
         function shut() { document.querySelectorAll('details.m-more[open]').forEach(function (d) { d.open = false; }); }
