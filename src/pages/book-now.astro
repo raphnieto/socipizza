@@ -474,7 +474,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var on = [].slice.call(form.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); });
         var none = form.querySelector('[data-ao-none]').getAttribute('aria-pressed') === 'true';
         form.querySelector('[name="Add-ons"]').value = none ? 'None' : on.join(', ');
-        form.querySelector('[data-ao-bar]').hidden = on.indexOf('Beer & wine bartending') < 0;
+        var bar = form.querySelector('[data-ao-bar]'), barWas = bar.hidden; bar.hidden = on.indexOf('Beer & wine bartending') < 0;
+        if (barWas && !bar.hidden) reveal(bar);
         estimate();
       }
       var pkWas = '';
