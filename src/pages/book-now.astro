@@ -368,6 +368,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send request ' : 'Next ';
         publicCheck();
         if (moved && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
+        // iOS browsers sometimes leave fixed bars stranded mid-screen after a step gets shorter; nudge the dock to re-anchor
+        if (moved) { var dk = document.querySelector('.bk-dock'); if (dk) setTimeout(function () { dk.style.transform = 'translateZ(0)'; requestAnimationFrame(function () { dk.style.transform = ''; }); }, 700); }
         if (window.gtag) gtag('event', 'booking_step', { step: i + 1, name: NAMES[i] });
       }
       // bring newly shown content into view, above the phone dock
@@ -934,4 +936,5 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   :global(html.kb-open) .bk-dock, :global(html.kb-open) .bk-sheet { display: none !important; }
   /* room to scroll the field up while the phone keyboard is open, even at the bottom of a step */
   :global(html.kb-room) .form.bk-form { padding-bottom: 600px !important; }
+  @media (max-width: 1023px) { .bk { min-height: 100lvh; } }
 </style>
