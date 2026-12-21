@@ -101,6 +101,33 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 <span class="bk-helpme-rad" aria-hidden="true"></span>
               </label>
             </div>
+            <div class="bk-pz bk-dn" data-dn hidden>
+              <p class="bk-q bk-pz-title">Add a dancer to the party?</p>
+              <div class="bk-pz-sub"><span>A male dancer for one hour, booked through a trusted local partner · +$350</span></div>
+              <div class="bk-pz-opts">
+                <button type="button" class="bk-pz-o" data-dn-yes aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Yes, add a dancer 🔥</button>
+                <button type="button" class="bk-pz-o" data-dn-no aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No thanks</button>
+              </div>
+              <div class="bk-dn-more" data-dn-more hidden>
+                <p class="bk-q bk-pz-title bk-dn-q">How spicy should the show be?</p>
+                <div class="bk-dn-lv" role="radiogroup" aria-label="How spicy should the show be?">
+                  <button type="button" role="radio" aria-checked="false" data-dn-lv="Fun & flirty"><b>🌶 Fun &amp; flirty</b><span>Fully dressed in a costume, playful dancing, games and photos with the bride. Hands-off apart from high-fives and posing for pictures.</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-dn-lv="Cheeky"><b>🌶🌶 Cheeky</b><span>The shirt comes off, more dancing around the bride, light contact on arms and shoulders, and a little innuendo in the games.</span></button>
+                  <button type="button" role="radio" aria-checked="false" data-dn-lv="Extra spicy"><b>🌶🌶🌶 Extra spicy</b><span>Down to athletic shorts at most, a chair dance for the bride if she’s up for it, and bolder flirting and contact within the limits you set.</span></button>
+                </div>
+                <p class="bk-ao-info bk-dn-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Nobody ever dances nude. The show stays within what you pick here, guests must be 21+, and the bride or anyone in the group can say stop at any time, no questions asked.</span></p>
+                <p class="bk-q bk-pz-title bk-dn-q">Who’s in on it?</p>
+                <div class="bk-pz-opts">
+                  <button type="button" class="bk-pz-o" data-dn-who="Bride only" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The bride only</button>
+                  <button type="button" class="bk-pz-o" data-dn-who="Whole group" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The whole group</button>
+                </div>
+                <p class="bk-q bk-pz-title bk-dn-q">Add some fun <span class="bk-dn-opt">(optional)</span></p>
+                <div class="bk-pz-opts">
+                  {['Champagne pour', 'Body oil moment', 'Chair dance', 'Party games', 'Costume: Firefighter', 'Costume: Cowboy', 'Costume: Italian chef', 'Costume: Surprise us'].map((n) => <button type="button" class="bk-pz-o" data-dn-x={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
+                </div>
+              </div>
+              <input type="hidden" name="Dancer" value="" />
+            </div>
             <div class="bk-pz" data-pz hidden>
               <p class="bk-q bk-pz-title">Which pizzas would you like?</p>
               <div class="bk-pz-sub"><span data-pz-lim>Pick up to 4 · change anytime</span><span class="bk-pz-cnt" data-pz-n></span></div>
@@ -114,7 +141,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks or bartending?</p>
               <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
               <div class="bk-pz-opts">
-                {[['Pizza dinner after class', '$21/guest', true], ['Dancer, 1 hour (Extra spicy)', '$360'], ['Caesar salad', '$5.25/guest', true], ['Caprese skewers', '$5.25/guest'], ['Cannoli', '$6.25/guest'], ['Soft drinks', '$3.25/guest', true], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr'], ['Photo pack', '$205', true]].map(([n, pr, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false" hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>)}
+                {[['Pizza dinner after class', '$21/guest', true], ['Dancer, 1 hour', '$360'], ['Caesar salad', '$5.25/guest', true], ['Caprese skewers', '$5.25/guest'], ['Cannoli', '$6.25/guest'], ['Soft drinks', '$3.25/guest', true], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr'], ['Photo pack', '$205', true]].map(([n, pr, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false" hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>)}
                 <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
               </div>
               <p class="bk-ao-warn" data-ao-bar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>You bring the beer and wine. We bring a professional bartender and bar setup for 2 hours. Served free to guests 21+, so no cash bar or ticketed entry.</span></p>
@@ -271,7 +298,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
       // [card price, per guest?, bank transfer price]
-      var AO = { 'Pizza dinner after class': [21, 1, 20], 'Dancer, 1 hour (Extra spicy)': [360, 0, 350], 'Caesar salad': [5.25, 1, 5], 'Caprese skewers': [5.25, 1, 5], 'Cannoli': [6.25, 1, 6], 'Soft drinks': [3.25, 1, 3], 'Beer & wine bartending': [360, 0, 350], 'Server help': [114, 0, 110], 'Photo pack': [205, 0, 199] };
+      var AO = { 'Pizza dinner after class': [21, 1, 20], 'Dancer, 1 hour': [360, 0, 350], 'Caesar salad': [5.25, 1, 5], 'Caprese skewers': [5.25, 1, 5], 'Cannoli': [6.25, 1, 6], 'Soft drinks': [3.25, 1, 3], 'Beer & wine bartending': [360, 0, 350], 'Server help': [114, 0, 110], 'Photo pack': [205, 0, 199] };
       function aoList() { return [].slice.call(document.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); }); }
       function aoCost(k, g, bank) { var a = AO[k], u = bank ? a[2] : a[0]; return Math.round(a[1] ? u * g : u); }
       function aoSum(g, bank) { return aoList().reduce(function (t, k) { return t + aoCost(k, g, bank); }, 0); }
@@ -498,9 +525,32 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (pk && (!!(PK[pk.value] && PK[pk.value][3]) !== cls || (cls && pk.value === 'Help me choose'))) { pk.checked = false; pz && pz(); }
         var inc = form.querySelector('[data-incl]'); if (inc) inc.hidden = cls;
         var din = form.querySelector('[data-ao-v="Pizza dinner after class"]'); if (din) { din.hidden = !cls; if (!cls && din.getAttribute('aria-pressed') === 'true') din.click(); }
-        var dan = form.querySelector('[data-ao-v="Dancer, 1 hour (Extra spicy)"]'); if (dan) { var bch = ev === 'Bachelorette'; dan.hidden = !bch; if (!bch && dan.getAttribute('aria-pressed') === 'true') dan.click(); }
+        var dan = form.querySelector('[data-ao-v="Dancer, 1 hour"]'); if (dan) { dan.hidden = true; if (ev !== 'Bachelorette' && dan.getAttribute('aria-pressed') === 'true') { dan.setAttribute('aria-pressed', 'false'); aoSync(); } } dnShow();
         publicCheck(); estimate();
       }
+      // bachelorette dancer: Yes/No, spice level, who's involved, optional fun; saved as one line and priced as the hidden dancer add-on
+      var DN = form.querySelector('[data-dn]');
+      function dnShow() { if (!DN) return; var on = val('Event type') === 'Bachelorette' && !!val('Which package are you interested in?'), was = DN.hidden; DN.hidden = !on; if (on && was) reveal(DN); }
+      function dnSave() {
+        var yes = DN.querySelector('[data-dn-yes]').getAttribute('aria-pressed') === 'true', no = DN.querySelector('[data-dn-no]').getAttribute('aria-pressed') === 'true';
+        var lv = DN.querySelector('[data-dn-lv][aria-checked="true"]'), who = DN.querySelector('[data-dn-who][aria-pressed="true"]');
+        var xs = [].slice.call(DN.querySelectorAll('[data-dn-x][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-dn-x'); });
+        form.querySelector('[name="Dancer"]').value = yes ? ['Yes', lv && lv.getAttribute('data-dn-lv'), who && who.getAttribute('data-dn-who')].concat(xs).filter(Boolean).join(' · ') : (no ? 'No' : '');
+        var dan = form.querySelector('[data-ao-v="Dancer, 1 hour"]'); if (dan && (dan.getAttribute('aria-pressed') === 'true') !== yes) { dan.setAttribute('aria-pressed', yes ? 'true' : 'false'); aoSync(); }
+      }
+      DN.addEventListener('click', function (e) {
+        var y = e.target.closest('[data-dn-yes], [data-dn-no]'), l = e.target.closest('[data-dn-lv]'), w = e.target.closest('[data-dn-who]'), x = e.target.closest('[data-dn-x]');
+        if (y) {
+          var isYes = y.hasAttribute('data-dn-yes'), now = y.getAttribute('aria-pressed') !== 'true';
+          DN.querySelector('[data-dn-yes]').setAttribute('aria-pressed', isYes && now ? 'true' : 'false');
+          DN.querySelector('[data-dn-no]').setAttribute('aria-pressed', !isYes && now ? 'true' : 'false');
+          var more = DN.querySelector('[data-dn-more]'), was = more.hidden; more.hidden = !(isYes && now); if (!more.hidden && was) reveal(more);
+        }
+        if (l) DN.querySelectorAll('[data-dn-lv]').forEach(function (o) { o.setAttribute('aria-checked', o === l && l.getAttribute('aria-checked') !== 'true' ? 'true' : 'false'); });
+        if (w) DN.querySelectorAll('[data-dn-who]').forEach(function (o) { o.setAttribute('aria-pressed', o === w && w.getAttribute('aria-pressed') !== 'true' ? 'true' : 'false'); });
+        if (x) x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        if (y || l || w || x) dnSave();
+      });
       var pubOpen = false;
       function publicCheck() {
         var pub = val('Event type') === 'Public';
@@ -548,9 +598,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
           pubOpen = t.checked; if (pubOpen) reveal(form.querySelector('[data-public]'));
         } else if (t.name === 'Event type') pubOpen = false;
-        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); show(1); estimate(); return; }
-        if (t.name === 'Which package are you interested in?') { if (pkWas && pkWas !== t.value) form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pkWas = t.value; }
-        if (t.name === 'Which package are you interested in?') { pz(); show(1); reveal(form.querySelector('[data-pz]')); }
+        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); show(1); estimate(); return; }
+        if (t.name === 'Which package are you interested in?') { if (pkWas && pkWas !== t.value) form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pkWas = t.value; }
+        if (t.name === 'Which package are you interested in?') { pz(); dnShow(); show(1); reveal(form.querySelector('[data-pz]')); }
         if (t.name === 'What role will Soci Pizza play?') guide(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
         if (t.matches && t.matches('[data-vend-ns]') && t.checked) { var nx = form.querySelector('[data-vendors]').nextElementSibling; while (nx && nx.hidden) nx = nx.nextElementSibling; guide(nx); }
         var a = t.closest && t.closest('.bk-ao-o');
@@ -560,9 +610,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           else form.querySelector('[data-ao-none]').setAttribute('aria-pressed', 'false');
           a.setAttribute('aria-pressed', String(pressed)); aoSync();
         }
-        var o = t.closest && t.closest('.bk-pz-o');
+        var o = t.closest && !t.closest('[data-dn]') && t.closest('.bk-pz-o');
         if (o) {
-          if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('.bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
+          if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
           else if (!o.classList.contains('off')) { o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed') !== 'true')); form.querySelector('[data-pz-ns]').setAttribute('aria-pressed', 'false'); }
           pz(); form.querySelector('.form-status').textContent = '';
         }
@@ -780,6 +830,17 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-ao-o[aria-pressed="true"] .bk-ao-pr { color: #d9d9d9; }
   .bk-ao-warn { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fbeceb; color: #a1251c; font-size: 14px; line-height: 1.4; }
   .bk-ao-warn svg { flex: none; margin-top: 1px; }
+  /* bachelorette dancer question */
+  .bk-dn-q { margin-top: 22px !important; }
+  .bk-dn-opt { font-family: var(--font); font-size: 15px; color: #777; }
+  .bk-dn-lv { display: grid; gap: 8px; margin-top: 10px; }
+  .bk-dn-lv button { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid #e3dfd2; border-radius: 14px; background: #fff; font-size: 14px; line-height: 1.4; color: #555; }
+  .bk-dn-lv button b { color: #111; font-size: 15px; }
+  .bk-dn-lv button { position: relative; }
+  .bk-dn-lv button[aria-checked="true"] { border-color: transparent; }
+  .bk-dn-lv button[aria-checked="true"]::before { content: ''; position: absolute; inset: -1px; border: 2px solid #111; border-radius: 15px; pointer-events: none; }
+  .bk-dn-lv button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  .bk-dn-note { margin-top: 16px !important; }
   .bk-ao-info { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: #fff6d9; color: #5c4a14; font-size: 14px; line-height: 1.4; }
   .bk-ao-info[hidden] { display: none; }
   .bk-ao-info svg { flex: none; margin-top: 1px; }
@@ -857,7 +918,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pkg-img[data-pk="Private class"] img, .bk-pkg-img[data-pk="Team building"] img { object-fit: cover; object-position: center 85%; padding: 0; }
   form[data-ev="Pizza class"] label.bk-cls { display: flex; }
   form[data-ev="Pizza class"] label.bk-pkg:not(.bk-cls), form[data-ev="Pizza class"] label.bk-helpme { display: none; }
-  [data-ao-v="Pizza dinner after class"][hidden], [data-ao-v="Dancer, 1 hour (Extra spicy)"][hidden] { display: none !important; }
+  [data-ao-v="Pizza dinner after class"][hidden], [data-ao-v="Dancer, 1 hour"][hidden] { display: none !important; }
   .form label.bk-helpme { grid-column: 1 / -1; border-style: dashed; border-color: #c9c2b0; gap: 14px; padding: 16px 18px; }
   .form label.bk-helpme:has(input:checked) { border: 2px solid #111; padding: 15px 17px; background: #fff; }
   .bk-helpme-ic { flex: none; color: var(--red); }
