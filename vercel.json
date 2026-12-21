@@ -36,6 +36,16 @@
       "source": "/blog/tag/:slug*",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/bachelorette-parties",
+      "destination": "/parties",
+      "permanent": false
+    },
+    {
+      "source": "/pizza-classes",
+      "destination": "/parties",
+      "permanent": false
     }
   ]
 }

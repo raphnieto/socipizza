@@ -40,7 +40,7 @@ const nav = [['Pricing', '/pricing'], ['Menu', '/catering-menu'], ['FAQ', '/faq'
 // "Services" dropdown: the kinds of events we do, a divider, then the newer experiences
 const more = [
   ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'],
-  ['Bachelorette parties', '/bachelorette-parties'], ['Pizza classes', '/pizza-classes'],
+  // paused: ['Bachelorette parties', '/bachelorette-parties'], ['Pizza classes', '/pizza-classes'] (pages live at *-preview)
 ];
 const moreOn = more.some(([, h]) => h === path);
 const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
@@ -161,9 +161,6 @@ const ldBusiness = {
               <a href="/weddings">Weddings</a>
               <a href="/parties">Parties</a>
               <a href="/corporate">Corporate</a>
-              <span class="m-sep" aria-hidden="true"></span>
-              <a href="/bachelorette-parties">Bachelorette parties</a>
-              <a href="/pizza-classes">Pizza classes</a>
               <a href="/book-now" class="m-book">Book now</a>
             </div>
           </details>
@@ -241,7 +238,7 @@ const ldBusiness = {
             return o;
           };
           var w = by('wedding'), pa = by('party'), co = by('corporate'), pth = location.pathname.replace(/\/$/, ''), out;
-          var focus = { '/weddings': 'wedding', '/parties': 'party', '/bachelorette-parties': 'party', '/pizza-classes': 'party', '/corporate': 'corporate' }[pth];
+          var focus = { '/weddings': 'wedding', '/parties': 'party', '/bachelorette-parties-preview': 'party', '/pizza-classes-preview': 'party', '/corporate': 'corporate' }[pth];
           if (focus === 'wedding') out = w.concat(pa, co);
           else if (focus === 'party') out = pa.concat(w, co);
           else if (focus === 'corporate') out = co.concat(pa, w);
@@ -279,9 +276,9 @@ const ldBusiness = {
       <div class="wrap ft">
         <div class="ft-brand"><p>Neapolitan pizza catering in NC, made fresh at your event. <span class="ft-heart" aria-hidden="true">❤️</span></p></div>
         <nav class="ft-cols" aria-label="Footer">
-          <div><p class="ft-h">Catering</p><a href="/weddings">Weddings</a><a href="/parties">Parties</a><a href="/corporate">Corporate</a><a href="/bachelorette-parties">Bachelorette</a></div>
+          <div><p class="ft-h">Catering</p><a href="/weddings">Weddings</a><a href="/parties">Parties</a><a href="/corporate">Corporate</a></div>
           <div><p class="ft-h">Plan</p><a href="/pricing">Pricing</a><a href="/catering-menu">Menu</a><a href="/faq">FAQ</a><a href="/book-now">Book now</a></div>
-          <div><p class="ft-h">Soci</p><a href="/about">About</a><a href="/pizza-classes">Pizza classes</a><a href="/blog">Blog</a><a href="/terms-conditions">Terms &amp; Conditions</a></div>
+          <div><p class="ft-h">Soci</p><a href="/about">About</a><a href="/blog">Blog</a><a href="/terms-conditions">Terms &amp; Conditions</a></div>
           <div><p class="ft-h">Contact</p><a href="tel:6672904315">(667) 290-4315</a><a href="mailto:book@socipizza.com">book@socipizza.com</a><span>Pittsboro, NC</span></div>
         </nav>
         <div class="ft-bottom">
@@ -294,7 +291,7 @@ const ldBusiness = {
       // on the Weddings / Parties / Corporate pages, booking links carry the event type so the form skips that question
       (function () {
         var pth = location.pathname.replace(/\/$/, '');
-        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate', '/bachelorette-parties': 'bachelorette', '/pizza-classes': 'pizza class' }[pth];
+        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate', '/bachelorette-parties-preview': 'bachelorette', '/pizza-classes-preview': 'pizza class' }[pth];
         var note = null;
         if (!ev && !note) return;
         document.querySelectorAll('a[href^="/book-now"]').forEach(function (a) {
