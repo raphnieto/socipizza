@@ -131,7 +131,8 @@ const extras = [
     .pkg-body { gap: 2px; min-width: 0; flex: 1; }
     .pkg-top { align-items: center; gap: 6px; }
     .pkg-name { font-size: 22px; display: flex; align-items: center; gap: 8px; }
-    .pkg-badge-m { display: inline-block; font-family: var(--font); background: #E4EBD8; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+    .pkg-badge-m { display: inline-block; font-family: var(--font); background: #E4EBD8; border-radius: 999px; padding: 2px 8px; font-size: 11px; white-space: nowrap; }
+    @media (max-width: 389px) { .pkg-badge-m { padding: 2px 6px; font-size: 10px; letter-spacing: -.01em; } }
     .pkg-price { font-size: 22px; }
     .pkg-guests { font-size: 12px; }
     .pkg-bank { font-size: 12px; margin: -2px 0 0; }
