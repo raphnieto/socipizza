@@ -595,6 +595,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       // ?event=wedding from the Weddings / Parties / Corporate pages: pick it and skip ahead
       var ev = new URLSearchParams(location.search).get('event');
       if (ev) { var evv = ev.charAt(0).toUpperCase() + ev.slice(1).toLowerCase(), er = form.querySelector('input[name="Event type"][value="' + evv + '"]'); if (er && evv !== 'Public') { er.checked = true; er.dispatchEvent(new Event('change', { bubbles: true })); show(0); } }
+      // desktop: drag the "Every package includes" row sideways with the mouse
+      (function () { var u = document.querySelector('.bk-incl ul'); if (!u) return; var x0, s0, on = false;
+        u.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; on = true; x0 = e.clientX; s0 = u.scrollLeft; u.classList.add('drag'); });
+        window.addEventListener('pointermove', function (e) { if (on) u.scrollLeft = s0 - (e.clientX - x0); });
+        window.addEventListener('pointerup', function () { if (on) { on = false; u.classList.remove('drag'); } });
+      })();
       // ?note=Bachelorette party from the Bachelorette / Pizza classes pages: start the venue-details box with it
       var nt = new URLSearchParams(location.search).get('note'), ta = form.querySelector('textarea[name="Anything else you\'d like to share?"]');
       if (nt && ta && !ta.value) ta.value = nt.slice(0, 60) + ': ';
@@ -802,11 +808,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-est p { margin: 0; }
   .bk-incl { margin-top: 16px; }
   /* same cards as the pricing section: green title card first, then one card per item */
-  .bk-incl ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; }
-  .bk-incl li { flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e3dfd2; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.3; }
+  /* one sideways row on every screen, so the estimate box stays short as more lines get added */
+  .bk-incl ul { display: flex !important; flex-direction: row; overflow-x: auto; gap: 8px !important; margin: 10px -22px 0 !important; padding: 0 22px 4px !important; scroll-padding-left: 22px; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab; }
+  .bk-incl ul::-webkit-scrollbar { display: none; }
+  .bk-incl ul.drag { cursor: grabbing; scroll-snap-type: none; }
+  .bk-incl li { flex: none; width: 140px; scroll-snap-align: start; flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e3dfd2; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.3; user-select: none; }
   .bk-incl li small { display: block !important; margin: 2px 0 0; }
   .bk-incl li small::before { content: none !important; }
-  .bk-incl li.incl-t { grid-column: 1 / -1; display: block; background: #E4EBD8; border-color: #E4EBD8; color: #2f4418; font-family: var(--serif); font-size: 22px; line-height: 1.05; padding: 12px; }
+  .bk-incl li.incl-t { width: 124px; display: flex; flex-direction: column; justify-content: center; gap: 0; background: #E4EBD8; border-color: #E4EBD8; color: #2f4418; font-family: var(--serif); font-size: 22px; line-height: 1.05; padding: 12px; }
+  .bk-incl li.incl-t span { display: block; }
   .bk-incl[hidden] { display: none; }
   .bk-incl ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
   .bk-incl li { display: flex; align-items: flex-start; gap: 10px; }
