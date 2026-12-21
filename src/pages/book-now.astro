@@ -399,6 +399,19 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (d > 8) window.scrollBy({ top: d, behavior: 'smooth' });
         }, 250);
       }
+      // after tapping any answer button low on the screen, ease the page up a little so the next options show
+      form.addEventListener('click', function (e) {
+        var b = e.target.closest('.bk-pz-o, .bk-ao-o, .bk-choice, .bk-found label, .bk-pkg, [data-role-v], [data-vendor-v], button[aria-pressed]');
+        if (!b || !form.contains(b)) return;
+        var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && !/radio|checkbox/.test(ae.type)) return;
+        setTimeout(function () {
+          if (!b.getClientRects().length || document.documentElement.classList.contains('kb-open')) return;
+          var dock = document.querySelector('.bk-dock'), pad = (dock && dock.getClientRects().length && getComputedStyle(dock).display !== 'none' ? dock.offsetHeight + 24 : 24) + 150;
+          var top = document.querySelector('.bk-mtop'), head = (top && top.getClientRects().length ? top.getBoundingClientRect().bottom : 0) + 16;
+          var r = b.getBoundingClientRect(), over = r.bottom - (window.innerHeight - pad);
+          if (over > 12) window.scrollBy({ top: Math.min(over, r.top - head), behavior: 'smooth' });
+        }, 420);
+      });
       var pubOpen = false;
       function publicCheck() {
         var pub = val('Event type') === 'Public';
@@ -806,8 +819,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-est .bk-incl ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; }
   .bk-est .bk-incl li { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 10px; border-radius: 10px; background: #fff; border: 1px solid #e3dfd2; font-size: 12.5px; line-height: 1.2; color: #111; }
   .bk-est .bk-incl li svg { flex: none; width: 16px; height: 16px; margin: 0; }
-  .bk-est .bk-incl li.incl-t { background: #E6DCC6; border-color: #E6DCC6; color: #5C4A2E; font-family: var(--serif); font-size: 18px; padding: 6px 12px; grid-column: 1 / -1; justify-content: space-between; }
-  .bk-est .bk-incl li.incl-t .incl-arr { color: #5C4A2E; }
+  .bk-est .bk-incl li.incl-t { background: #E4EBD8; border-color: #E4EBD8; color: #2f4418; font-family: var(--serif); font-size: 18px; padding: 6px 12px; grid-column: 1 / -1; justify-content: space-between; }
+  .bk-est .bk-incl li.incl-t .incl-arr { color: #4E6B2A; }
   .bk-incl[hidden] { display: none; }
   .bk-swipe { display: none; }
   .bk-sheet-x { display: none; }
