@@ -21,6 +21,19 @@ const fcReviews = [
   { name: 'Rebekka S.', href: 'https://www.google.com/maps/contrib/102343994054220829837/reviews', event: 'Wedding', img: 'rebekka-stephen', quote: 'Loved working with Soci Pizza for our wedding! Highly recommend.' },
   { name: 'Anna P.', href: 'https://www.google.com/maps/contrib/112988546968711355035/reviews', event: 'Private event', img: 'anna-louise-pickens', quote: '10/10 communication, and the pizza was delicious!' },
   { name: 'Sanctuary Farm', href: 'https://www.google.com/maps/contrib/115215301165180244883/reviews', event: 'Wedding venue', img: 'sanctuary-farm-host', quote: 'Their simple, efficient setup made it easy to serve a large group quickly.' },
+  // more verified Google review excerpts (no profile link saved, so they open the Soci Google reviews)
+  { name: 'Barbara B.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Wedding, 200 guests', initial: 'B', quote: 'Soci Pizza did an amazing job serving up fresh authentic Italian pizza at our daughter’s wedding.' },
+  { name: 'Jonathan G.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Wedding', initial: 'J', quote: 'The main star for me was the 72-hour fermented dough.' },
+  { name: 'Marielys L.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Rehearsal dinner', initial: 'M', quote: 'They helped make such a special evening even more memorable for us.' },
+  { name: 'Regan R.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Backyard wedding', initial: 'R', quote: 'Truly one of the best decisions we made for our wedding.' },
+  { name: 'JP H.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Wedding reception', initial: 'J', quote: 'The pizza is probably the best we ever had.' },
+  { name: 'Tucker O.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Rehearsal dinner', initial: 'T', quote: 'There was also ZERO STRESS in terms of coordination. They’ve got a great system!' },
+  { name: 'Ann J.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Engagement party', initial: 'A', quote: 'Truly reminded us of sitting in a piazza in Italy enjoying the real thing!' },
+  { name: 'Hiram M.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Baby shower', initial: 'H', quote: 'Our guests kept talking about how good everything was.' },
+  { name: 'Gregory H.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Birthday party', initial: 'G', quote: 'They came thru with excellent service, food, and communication.' },
+  { name: 'Isaac W.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Birthday party', initial: 'I', quote: 'Best margherita pizza I’ve had in a while. 10/10 would recommend.' },
+  { name: 'Annmarie K.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'New Year’s Eve party', initial: 'A', quote: 'From start to finish, the process was effortless. The team handled everything seamlessly.' },
+  { name: 'East Coast Towing', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Team luncheon', img: 'east-coast-towing', quote: 'This was our first time hosting a luncheon for our team, and we were thoroughly impressed!' },
 ];
 const nav = [
   ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'], ['Pricing', '/pricing'],
@@ -196,7 +209,9 @@ const ldBusiness = {
           last = y;
         }
         window.addEventListener('scroll', check, { passive: true }); check();
-        var tr = el.querySelector('.fc-rv-track'), items = tr ? tr.children : [], i = 0, paused = false;
+        var tr = el.querySelector('.fc-rv-track');
+        if (tr) { var arr = [].slice.call(tr.children); for (var k = arr.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = arr[k]; arr[k] = arr[j]; arr[j] = t; } arr.forEach(function (n) { tr.appendChild(n); }); }
+        var items = tr ? tr.children : [], i = 0, paused = false;
         if (tr && items.length > 1) {
           tr.appendChild(items[0].cloneNode(true));
           el.addEventListener('mouseenter', function () { paused = true; });

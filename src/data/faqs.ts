@@ -35,7 +35,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'menu', label: 'Menu',
     items: [
       f('included', 'What’s included in your pizza catering?',
-        '<p>Every package includes:</p><ul><li>2 hours of service (Chef: 90 min)</li><li>4 signature pizzas (Chef: 3)</li><li>Plates, napkins &amp; utensils</li><li>Tables &amp; tablecloths</li><li>Our rain-ready tent, when the forecast calls for it</li><li>Free travel within 30 minutes</li></ul><p>Our staff also handles full setup and cleanup. Add-ons include Caesar salad, caprese skewers, cannoli, soft drinks, beer &amp; wine bartending, server help and a photo package. See them all on our <a href="/pricing">pricing page</a>.</p>'),
+        '<p>Every package includes:</p><ul><li>2 hours of service (Chef: 90 min)</li><li>4 signature pizzas (Chef: 3)</li><li>Plates, napkins &amp; utensils</li><li>Tables &amp; tablecloths</li><li>Our rain-ready tent, when the forecast calls for it</li><li>Free travel within 30 minutes</li></ul><p>Our staff also handles full setup and cleanup. Add-ons include Caesar salad, caprese skewers, cannoli, soft drinks, beer &amp; wine bartending, server help and a hand-edited photo set. See them all on our <a href="/pricing">pricing page</a>.</p>'),
       f('how-much', 'How much pizza do guests get?',
         '<p>As much as they want. Pizza is unlimited during service, and we make sure every guest is fed well. Most guests eat 2–3 slices, though appetites vary, and a few have been known to eat two whole pizzas. Either way, there’s nothing for you to count or worry about. We plan for your guest count and take care of everyone.</p>'),
       f('pizzas', 'Which pizzas can we choose?',
@@ -45,7 +45,7 @@ export const faqGroups: FaqGroup[] = [
       f('dietary', 'Can you accommodate vegetarian, vegan or gluten-free guests?',
         '<p>Yes for vegetarians: several of our pizzas are meat-free. We can also prepare vegan Margherita pizzas for a limited number of guests.</p><p>Unfortunately, we are unable to offer gluten-free pizzas due to the high risk of cross-contamination with wheat flour. If you have a few guests who need gluten-free options, we recommend ordering a few pizzas from a local pizzeria that specializes in gluten-free preparation.</p>'),
       f('drinks', 'Do you provide drinks?',
-        '<p>Yes, as add-ons: soft drinks (iced tea, lemonade and sodas) for $3 per guest, and beer &amp; wine bartending for $350 (2 hours of service, you bring the beer and wine).</p>'),
+        '<p>Yes, as add-ons: soft drinks (iced tea, lemonade and sodas) for $3 per guest, and beer &amp; wine bartending for $350: a professional bartender and full bar setup for 2 hours. You supply the beer and wine, served free to guests 21+.</p>'),
       f('leftovers', 'Can guests take leftovers home?',
         '<p>Yes. We bring 1–3 to-go boxes, so any pizza left on the table when service ends is yours to keep. Leftovers are whatever remains from your event; we don’t bake extra pizzas to take home.</p>'),
     ],

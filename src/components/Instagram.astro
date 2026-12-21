@@ -5,7 +5,7 @@ const { page, title = 'Real events, real reviews' } = Astro.props as { page?: 'w
 type Item = { kind: 'post'; href: string; src: string; alt: string; loc: string; rv?: string; by?: string; ev?: string; cap?: string } | { kind: 'quote'; quote: string; by: string; ev: string; av?: string; initial?: string };
 const byCode = (c: string) => img.insta.find((p: any) => p.href.includes(`/p/${c}/`)) as any;
 const order: Record<string, string[]> = {
-  weddings: ['DdkM5EXFYBX', 'DgdopPzmIqK', 'Dgykc-hjUtQ', 'DW6_muRlSjn', 'De9owAAjRJ0', 'DatWKcLFe7C', 'DaBLVhuFXD2', 'DgiPSSfoM7Q', 'DadS79WFbXr', 'DXFjITUFeo6'],
+  weddings: ['Dgykc-hjUtQ', 'De9owAAjRJ0', 'DadS79WFbXr', 'DatWKcLFe7C', 'DW6_muRlSjn', 'DYfiwDiPXnM', 'DdkM5EXFYBX', 'DgdopPzmIqK', 'DXFjITUFeo6', 'DgiPSSfoM7Q', 'DaBLVhuFXD2'],
   parties: ['DQZ6R3qEXbg', 'DYPsjmKjbSX', 'DaBLVhuFXD2', 'DT6U9DejZ61', 'DeNmNkYDQm4', 'DYfiwDiPXnM', 'DTEbmcUDUS-', 'DVUrYnzDSza'],
   corporate: ['DeNmNkYDQm4', 'DYPsjmKjbSX', 'DTEbmcUDUS-', 'DadS79WFbXr', 'DQZ6R3qEXbg', 'DYfiwDiPXnM', 'DVUrYnzDSza', 'DT6U9DejZ61'],
 };
