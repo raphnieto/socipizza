@@ -16,7 +16,7 @@ const packages = [
 ];
 const inc = [
   ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas**'], ['plate', 'Plates, napkins & utensils'],
-  ['table', 'Tables & tablecloths'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel*'],
+  ['table', 'Tables & tablecloths'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel within 30 minutes*'],
 ];
 const sides = [['Caesar salad', '', '$5/guest'], ['Caprese skewers', '', '$5/guest'], ['Cannoli', '', '$6/guest']];
 const extras = [
@@ -58,7 +58,7 @@ const extras = [
     </a>
   ))}
 </div>
-<p class="pkg-save"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer (ACH) through Square and save 3%. Cards welcome at the listed price.</p>
+<p class="pkg-save"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer (ACH) through Square and save 3%. Cards welcome at the listed price.</p>
 <div class="addons">
   <p class="addons-title">Add-ons</p>
   <div class="addons-cols">
@@ -117,7 +117,8 @@ const extras = [
     .inc::-webkit-scrollbar { display: none; }
     .inc-title { flex: none; width: 132px; font-size: 22px; padding: 14px; box-sizing: border-box; scroll-snap-align: start; }
     .inc-items { display: contents; }
-    .inc-item { flex: none; width: 132px; font-size: 14px; padding: 14px; scroll-snap-align: start; }
+    .inc-item { flex: none; width: 150px; font-size: 14px; padding: 14px; scroll-snap-align: start; border: 1px solid #e3dfd2; }
+    .pkg-save svg { flex: none; }
     .inc-item svg { width: 22px; height: 22px; }
     .pkgs { grid-template-columns: 1fr; gap: 8px; }
     .pkg { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
