@@ -365,10 +365,19 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           var prices = list.map(function (k) { return calc(k, g, bk); });
           total = money(Math.min.apply(null, prices)) + '–' + money(Math.max.apply(null, prices));
           sum = g + ' guests · ' + (!pubH && g <= 25 ? 'likely fit: Chef' : 'Tent, Moto or Truck');
-          rows = list.map(function (k, n) { return '<div><span>' + k + (aoList().length ? ' <i>with add-ons</i>' : '') + '</span><span>' + money(prices[n]) + '</span></div>'; }).join('');
+          // package prices first, then a divider and the add-ons (same rows and folding as a picked package)
+          rows = list.map(function (k) { return '<div><span>' + k + ' <i>' + g + ' guests</i></span><span>' + money(base(k, g, bk)) + '</span></div>'; }).join('') + (aoList().length ? '<div class="est-sep"></div>' + aoRows(g, bk) : '');
         }
         var sv = document.querySelector('[data-save]');
-        if (sv) { var cardT = PK[p] && g ? calc(p, g, false) : 0, save = cardT ? cardT - calc(p, g, true) : 0; sv.textContent = save > 0 ? 'save ' + money(save) : 'save 3%'; }
+        if (sv) {
+          var saveTxt = 'save 3%';
+          if (PK[p] && g) { var sd = calc(p, g, false) - calc(p, g, true); if (sd > 0) saveTxt = 'save ' + money(sd); }
+          else if (p === 'Help me choose' && g) {
+            var sl = ((val('Event type') !== 'Public' && g <= 25) ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']).map(function (k) { return calc(k, g, false) - calc(k, g, true); });
+            var lo = Math.min.apply(null, sl), hi = Math.max.apply(null, sl); if (hi > 0) saveTxt = 'save ' + (lo === hi ? money(lo) : money(lo) + '–' + money(hi));
+          }
+          sv.textContent = saveTxt;
+        }
         document.querySelector('[data-total]').textContent = total;
         document.querySelector('[data-sum]').textContent = sum;
         document.querySelector('[data-rows]').innerHTML = rows;
@@ -435,6 +444,26 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (over > 12) window.scrollBy({ top: Math.min(over, r.top - head), behavior: 'smooth' });
         }, 420);
       });
+      // phone autofill (name, email, phone filled at once): bring the next questions into view
+      (function () {
+        var seen = [], t0 = 0, tm;
+        function onFill(e) {
+          var el = e.target; if (!el.matches || !el.matches('.bk-step.on input[type=text], .bk-step.on input[type=email], .bk-step.on input[type=tel]')) return;
+          // autofill fills several different fields at once; normal typing only touches one
+          var now = Date.now(); if (now - t0 > 400) seen = []; t0 = now; if (seen.indexOf(el) < 0) seen.push(el);
+          if (seen.length < 2) return;
+          clearTimeout(tm);
+          tm = setTimeout(function () {
+            if (document.activeElement && document.activeElement.blur && window.matchMedia('(max-width: 767px)').matches) document.activeElement.blur();
+            var target = form.querySelector('.bk-step.on .bk-pay-yes'), fs = target && target.closest('fieldset');
+            var el2 = fs || form.querySelector('.bk-step.on textarea'); if (!el2) return;
+            var dock = document.querySelector('.bk-dock'), pad = dock && dock.getClientRects().length && getComputedStyle(dock).display !== 'none' ? dock.offsetHeight + 24 : 24;
+            var r = el2.getBoundingClientRect(), over = r.bottom - (window.innerHeight - pad);
+            if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
+          }, 450);
+        }
+        form.addEventListener('input', onFill); form.addEventListener('change', onFill);
+      })();
       var pubOpen = false;
       function publicCheck() {
         var pub = val('Event type') === 'Public';
@@ -870,6 +899,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .bk-est .est-rows :global(div) { padding: 2px 0; font-size: 13.5px; }
   }
   .bk-incl[hidden] { display: none; }
+  .est-rows :global(div.est-sep) { display: block !important; height: 0; padding: 0 !important; border-top: 1px solid #e2ddcf; margin: 5px 0; }
   .est-rows :global(.ao-sum button) { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-decoration-color: #cfc8b6; text-underline-offset: 3px; }
   .est-rows :global(.ao-sum button svg) { transition: transform .15s; }
   .est-rows :global(.ao-sum button[aria-expanded="true"] svg) { transform: rotate(180deg); }
