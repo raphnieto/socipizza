@@ -87,7 +87,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 <label class={'bk-choice bk-pkg' + (v === 'Moto' ? ' bk-hot' : '')}><input type="radio" name="Which package are you interested in?" value={v} required />{PIMG[v] && <span class="bk-pkg-img"><img src={PIMG[v]} alt="" width="600" height="400" loading="lazy" data-sizes="(max-width: 767px) 50vw, 200px" />{badge && <span class={'bk-badge' + (v === 'Moto' ? ' hot' : '')}>{badge}</span>}<i class="bk-x" aria-hidden="true"></i></span>}<span class="bk-pkg-txt"><span class="bk-pkg-top"><b>{v}</b>{price && <span class="pr">{price}</span>}</span><small>{g}</small></span></label>
               ))}
               <label class="bk-choice bk-helpme"><input type="radio" name="Which package are you interested in?" value="Help me choose" required />
-                <span class="bk-pkg-txt"><b>Not sure yet? Help me choose</b><small>We’ll recommend the right one</small></span>
+                <span class="bk-pkg-txt"><b>Not sure yet? Help me choose</b><small>Tell us more, we’ll recommend one</small></span>
                 <span class="bk-helpme-rad" aria-hidden="true"></span>
               </label>
             </div>
