@@ -35,6 +35,8 @@ const fcReviews = [
   { name: 'Annmarie K.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'New Year’s Eve party', initial: 'A', quote: 'From start to finish, the process was effortless. The team handled everything seamlessly.' },
   { name: 'East Coast Towing', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Team luncheon', img: 'east-coast-towing', quote: 'This was our first time hosting a luncheon for our team, and we were thoroughly impressed!' },
 ];
+// Review category for the bottom review ticker: the page's own type comes first
+const cat = (e: string) => /wedding|rehearsal|engagement/i.test(e) ? 'wedding' : /team|corporate|office|luncheon/i.test(e) ? 'corporate' : 'party';
 const nav = [['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate']];
 const more = [
   ['Pricing', '/pricing'], ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
@@ -182,7 +184,7 @@ const ldBusiness = {
       <div class="fc-rv" aria-label="Google reviews">
         <span class="fc-rv-track">
           {fcReviews.map((r) => (
-            <a class="fc-rv-item" href={r.href} target="_blank" rel="noopener" aria-label={`Read ${r.name}'s Google review`}>
+            <a class="fc-rv-item" data-cat={cat(r.event)} href={r.href} target="_blank" rel="noopener" aria-label={`Read ${r.name}'s Google review`}>
               {r.img ? <img src={`/images/reviews/avatars/${r.img}.webp`} alt="" width="56" height="56" loading="lazy" /> : <span class="fc-initial" aria-hidden="true">{r.initial}</span>}
               <span class="fc-rv-text">
                 <span class="fc-rv-q">“{r.quote}”</span>
@@ -222,7 +224,19 @@ const ldBusiness = {
         }
         window.addEventListener('scroll', check, { passive: true }); check();
         var tr = el.querySelector('.fc-rv-track');
-        if (tr) { var arr = [].slice.call(tr.children); for (var k = arr.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = arr[k]; arr[k] = arr[j]; arr[j] = t; } arr.forEach(function (n) { tr.appendChild(n); }); }
+        if (tr) {
+          // shuffle, then order by the page: its own category first (Weddings / Parties / Corporate),
+          // everywhere else about 2 wedding reviews for every 1 party or corporate review
+          var mix = function (a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; };
+          var all = [].slice.call(tr.children), by = function (c) { return mix(all.filter(function (n) { return n.dataset.cat === c; })); };
+          var w = by('wedding'), pa = by('party'), co = by('corporate'), pth = location.pathname.replace(/\/$/, ''), out;
+          var focus = { '/weddings': 'wedding', '/parties': 'party', '/bachelorette-parties': 'party', '/pizza-classes': 'party', '/corporate': 'corporate', '/soci-retail': 'corporate' }[pth];
+          if (focus === 'wedding') out = w.concat(mix(pa.concat(co)));
+          else if (focus === 'party') out = pa.concat(mix(w.concat(co)));
+          else if (focus === 'corporate') out = co.concat(pa, w);
+          else { var rest = mix(pa.concat(co)); out = []; while (w.length || rest.length) { if (w.length) out.push(w.shift()); if (w.length) out.push(w.shift()); if (rest.length) out.push(rest.shift()); } }
+          out.forEach(function (n) { tr.appendChild(n); });
+        }
         var items = tr ? tr.children : [], i = 0, paused = false;
         if (tr && items.length > 1) {
           tr.appendChild(items[0].cloneNode(true));
