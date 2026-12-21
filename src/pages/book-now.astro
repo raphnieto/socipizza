@@ -806,8 +806,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-est .bk-incl ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; }
   .bk-est .bk-incl li { display: flex; align-items: center; gap: 7px; min-height: 38px; padding: 6px 10px; border-radius: 10px; background: #fff; border: 1px solid #e3dfd2; font-size: 12.5px; line-height: 1.2; color: #111; }
   .bk-est .bk-incl li svg { flex: none; width: 16px; height: 16px; margin: 0; }
-  .bk-est .bk-incl li.incl-t { background: #E4EBD8; border-color: #E4EBD8; color: #2f4418; font-family: var(--serif); font-size: 18px; padding: 6px 12px; grid-column: 1 / -1; justify-content: space-between; }
-  .bk-est .bk-incl li.incl-t .incl-arr { color: #4E6B2A; }
+  .bk-est .bk-incl li.incl-t { background: #E6DCC6; border-color: #E6DCC6; color: #5C4A2E; font-family: var(--serif); font-size: 18px; padding: 6px 12px; grid-column: 1 / -1; justify-content: space-between; }
+  .bk-est .bk-incl li.incl-t .incl-arr { color: #5C4A2E; }
   .bk-incl[hidden] { display: none; }
   .bk-swipe { display: none; }
   .bk-sheet-x { display: none; }
@@ -936,8 +936,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .bk-dock.open .dk-chev { transform: rotate(180deg); }
     .bk-est.open .bk-sheet-x { display: inline-flex; position: absolute; top: 12px; right: 12px; height: 34px; padding: 0 12px 0 14px; gap: 4px; border-radius: 999px; border: 1px solid #e3dfd2; background: #fff; align-items: center; justify-content: center; color: #111; font: inherit; font-size: 13px; font-weight: 600; }
     .bk-est.open .bk-helpc { display: none; }
-    .bk-est.open .est-big { font-size: 40px; }
-    .bk-est.open .est-rows :global(div) { padding: 3px 0; }
+    .bk-est.open .est-big { font-size: 36px; margin: 2px 0 0 !important; }
+    .bk-est.open .est-sum { margin-bottom: 8px !important; }
+    .bk-est.open .est-bank { margin-bottom: 8px !important; padding: 6px 12px; }
+    .bk-est.open .est-rows :global(div) { padding: 2px 0; font-size: 13.5px; }
     .bk-est.open .est-note { margin-top: 6px !important; }
     .bk-est.open .bk-incl { margin-top: 12px; padding-top: 12px; }
     .bk-est.open .bk-incl-n { margin-top: 8px !important; }
@@ -965,7 +967,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   @media (max-width: 1023px) { :global(.focus-mode) .bk { min-height: 100lvh; } }
   @media (max-width: 1023px) {
     /* expanded estimate: never taller than the visible screen, scrolls inside; includes swipe sideways */
-    .bk-est.open { max-height: calc(100svh - 77px - 66px - max(12px, env(safe-area-inset-bottom))); overflow-y: auto; overscroll-behavior: contain; }
+    .bk-est.open { max-height: calc(100svh - 77px - 14px - max(12px, env(safe-area-inset-bottom))); overflow-y: auto; overscroll-behavior: contain; }
     .bk-est.open .bk-incl { border-top: 0 !important; padding-top: 0 !important; }
     /* mobile panel: one sideways row of the same short cards, title card with arrow first */
     .bk-est.open .bk-incl ul { display: flex; overflow-x: auto; gap: 6px; margin: 0 -16px; padding: 0 16px 4px; scroll-padding-left: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
