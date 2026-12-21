@@ -103,6 +103,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 <span class="bk-helpme-rad" aria-hidden="true"></span>
               </label>
             </div>
+            <div class="bk-pz bk-bu" data-bu hidden>
+              <p class="bk-q bk-pz-title" data-bu-q>If the Truck is booked that day, what’s your backup?</p>
+              <div class="bk-pz-sub"><span>Just in case · it won’t change your estimate</span></div>
+              <div class="bk-pz-opts">
+                {['Truck', 'Moto', 'Tent', 'Chef'].map((n) => <button type="button" class="bk-pz-o" data-bu-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
+                <button type="button" class="bk-pz-o bk-pz-ns" data-bu-v="No backup" data-bu-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span data-bu-none-t>No backup, Truck only</span></button>
+              </div>
+              <input type="hidden" name="Backup package" value="" />
+            </div>
             <div class="bk-pz bk-dn" data-dn hidden>
               <p class="bk-q bk-pz-title">Add a dancer to the party?</p>
               <div class="bk-pz-sub"><span>A male dancer for one hour, booked through a trusted local partner. He brings his own speaker and music.</span></div>
@@ -535,6 +544,26 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var dan = form.querySelector('[data-ao-v="Dancer, 1 hour"]'); if (dan) { dan.hidden = true; if (ev !== 'Bachelorette' && dan.getAttribute('aria-pressed') === 'true') { dan.setAttribute('aria-pressed', 'false'); aoSync(); } } dnShow();
         publicCheck(); estimate();
       }
+      // Truck or Moto: ask for a backup package in case it's booked that day (not part of the estimate)
+      var BU = form.querySelector('[data-bu]');
+      function buShow() {
+        var p = val('Which package are you interested in?'), on = p === 'Truck' || p === 'Moto', was = BU.hidden, g = parseInt(G.value, 10) || 0;
+        if (BU.dataset.for !== p) { BU.querySelectorAll('[data-bu-v]').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); form.querySelector('[name="Backup package"]').value = ''; BU.dataset.for = p || ''; }
+        BU.hidden = !on; if (!on) return;
+        BU.querySelector('[data-bu-q]').textContent = 'If the ' + p + ' is booked that day, what’s your backup?';
+        BU.querySelector('[data-bu-none-t]').textContent = 'No backup, ' + p + ' only';
+        BU.querySelectorAll('[data-bu-v]').forEach(function (o) { var v = o.getAttribute('data-bu-v'); o.hidden = v === p || (v === 'Chef' && g > 25); });
+        if (was) reveal(BU);
+      }
+      G.addEventListener('input', function () { if (!BU.hidden) buShow(); });
+      G.addEventListener('change', function () { if (!BU.hidden) buShow(); });
+      BU.addEventListener('click', function (e) {
+        var o = e.target.closest('[data-bu-v]'); if (!o) return;
+        var on = o.getAttribute('aria-pressed') !== 'true';
+        BU.querySelectorAll('[data-bu-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === o && on ? 'true' : 'false'); });
+        form.querySelector('[name="Backup package"]').value = on ? o.getAttribute('data-bu-v') : '';
+        if (on) { var nx = !DN.hidden ? DN : form.querySelector('[data-pz]'); guide(nx); }
+      });
       // bachelorette dancer: Yes/No, spice level, who's involved, optional fun; saved as one line and priced as the hidden dancer add-on
       var DN = form.querySelector('[data-dn]');
       function dnShow() { if (!DN) return; var on = val('Event type') === 'Bachelorette' && !!val('Which package are you interested in?'), was = DN.hidden; DN.hidden = !on; if (on && was) reveal(DN); }
@@ -635,9 +664,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
           pubOpen = t.checked; if (pubOpen) reveal(form.querySelector('[data-public]'));
         } else if (t.name === 'Event type') pubOpen = false;
-        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); show(1); estimate(); return; }
+        if (t.name === 'Which package are you interested in?' && pkWas === t.value) { t.checked = false; pkWas = ''; form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pz(); buShow(); dnShow(); show(1); estimate(); return; }
         if (t.name === 'Which package are you interested in?') { if (pkWas && pkWas !== t.value) form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); pkWas = t.value; }
-        if (t.name === 'Which package are you interested in?') { pz(); dnShow(); show(1); reveal(form.querySelector('[data-pz]')); }
+        if (t.name === 'Which package are you interested in?') { pz(); buShow(); dnShow(); show(1); reveal(form.querySelector('[data-pz]')); }
         if (t.name === 'What role will Soci Pizza play?') guide(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
         if (t.matches && t.matches('[data-vend-ns]') && t.checked) { var nx = form.querySelector('[data-vendors]').nextElementSibling; while (nx && nx.hidden) nx = nx.nextElementSibling; guide(nx); }
         var a = t.closest && t.closest('.bk-ao-o');
@@ -647,7 +676,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           else form.querySelector('[data-ao-none]').setAttribute('aria-pressed', 'false');
           a.setAttribute('aria-pressed', String(pressed)); aoSync();
         }
-        var o = t.closest && !t.closest('[data-dn]') && t.closest('.bk-pz-o');
+        var o = t.closest && !t.closest('[data-dn], [data-bu]') && t.closest('.bk-pz-o');
         if (o) {
           if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
           else if (!o.classList.contains('off')) { o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed') !== 'true')); form.querySelector('[data-pz-ns]').setAttribute('aria-pressed', 'false'); }
@@ -880,7 +909,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-dn-lv button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
   .bk-dn-note { margin-top: 16px !important; }
   .bk-dn-sal { margin-top: 12px !important; }
-  .bk-dn-sal[hidden], label.bk-choice[hidden] { display: none !important; }
+  .bk-dn-sal[hidden], label.bk-choice[hidden], .bk-bu [data-bu-v][hidden] { display: none !important; }
   .bk-dn-txt { display: block; width: 100%; box-sizing: border-box; margin-top: 12px; padding: 12px 16px; border: 1px solid #e3dfd2; border-radius: 14px; font: inherit; font-size: 16px; resize: vertical; }
   .bk-dn-txt[hidden] { display: none; }
   .bk-ao-info { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: #fff6d9; color: #5c4a14; font-size: 14px; line-height: 1.4; }
