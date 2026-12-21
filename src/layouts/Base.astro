@@ -128,6 +128,7 @@ const ldBusiness = {
         } catch (e) {}
       })();
     </script>
+    <script is:inline>(function(){try{var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).format(new Date())%24;if(h>=11&&h<18)document.documentElement.classList.add('is-live');}catch(e){}})();</script>
   </head>
   <body class={`hdr-${header}${focus ? ' focus-mode' : ''}`}>
     {!focus && <a href="/book-now" class="dates-bar" aria-hidden="true" tabindex="-1">2027 &amp; 2028 dates are filling up. <span>Book now <span aria-hidden="true">→</span></span></a>}
@@ -171,7 +172,7 @@ const ldBusiness = {
     {floater === 'help' ? (
     <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true" inert>
       <div class="fc-rv"><a class="fc-rv-item" href="tel:6672904315" aria-label="Call or text Raphael at (667) 290-4315">
-        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" />
+        <span class="live-av"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" /></span>
         <span class="fc-rv-text">
           <span class="fc-rv-q"><strong>Questions? Call or text</strong></span>
           <span class="fc-tel">(667) 290-4315</span>
@@ -195,7 +196,7 @@ const ldBusiness = {
         </span>
       </div>
       {helpAt && <div class="fc-rv fc-rv-help"><a class="fc-rv-item" href="tel:6672904315" aria-label="Call or text Raphael at (667) 290-4315">
-        <img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" />
+        <span class="live-av"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" /></span>
         <span class="fc-rv-text">
           <span class="fc-rv-q"><strong>Questions? Call or text</strong></span>
           <span class="fc-tel">(667) 290-4315</span>

@@ -475,3 +475,8 @@ html:has(body.focus-mode), body.focus-mode { background: #fff; }
 .dates-bar span span { text-decoration: none; }
 body.nav-hide .dates-bar { transform: none; }
 @media (prefers-reduced-motion: reduce) { .dates-bar { transition: none; } }
+
+/* "Raphael is online" dot on his avatar, 11am–6pm Eastern */
+.live-av { position: relative; display: inline-flex; flex: none; }
+.live-av::after { content: ''; display: none; position: absolute; top: 0; right: 0; width: 22%; height: 22%; min-width: 9px; min-height: 9px; box-sizing: border-box; border-radius: 50%; background: #34C759; border: 1px solid var(--live-bd, #fff); }
+html.is-live .live-av::after { display: block; }
