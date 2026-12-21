@@ -377,6 +377,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       // add-ons show one by one; they fold into one 'Add-ons' line only when the estimate box would overflow the screen
       var aoOpen = false, aoFold = false, fitting = false;
       function fitCheck() {
+        if (window.matchMedia('(max-width: 767px)').matches) { if (aoFold) { aoFold = false; estimate(); } return; } // phones: always list every add-on; the sheet scrolls
         if (fitting || !aside || !aside.getClientRects().length) return;
         fitting = true;
         if (aoList().length > 1 && !aoOpen) { aoFold = false; estimate(); if (aside.scrollHeight > aside.clientHeight + 2) { aoFold = true; estimate(); } }
