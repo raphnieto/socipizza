@@ -109,7 +109,8 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
       var pills = [].slice.call(bar.querySelectorAll('a')), side = [].slice.call(document.querySelectorAll('.side-nav a')), hdr = document.querySelector('.site-header');
       var groups = pills.map(function (a) { return document.getElementById(a.dataset.cat); });
       var firstCard = document.querySelector('#pizzas .mn-card');
-      function top() { return Math.max(0, hdr ? hdr.getBoundingClientRect().bottom : 0); }
+      var dbar = document.querySelector('.dates-bar');
+      function top() { return Math.max(0, hdr ? hdr.getBoundingClientRect().bottom : 0, dbar ? dbar.getBoundingClientRect().bottom : 0); }
       function sync() {
         bar.style.top = top() + 'px';
         if (firstCard) { var r = firstCard.getBoundingClientRect(); bar.classList.toggle('show', r.top + r.height / 2 < top()); }

@@ -269,7 +269,7 @@ const ldBusiness = {
         setTimeout(function () {
           var r = d.getBoundingClientRect(), fc = document.getElementById('floatCta');
           var pad = (fc && fc.classList.contains('on') ? fc.offsetHeight + 24 : 24);
-          var hdr = document.querySelector('.site-header'), top = hdr && !document.body.classList.contains('nav-hide') ? hdr.getBoundingClientRect().bottom : 0;
+          var hdr = document.querySelector('.site-header'), db = document.querySelector('.dates-bar'), top = Math.max(hdr && !document.body.classList.contains('nav-hide') ? hdr.getBoundingClientRect().bottom : 0, db ? db.getBoundingClientRect().bottom : 0);
           var over = r.bottom - (window.innerHeight - pad);
           if (over > 0) window.scrollBy({ top: Math.min(over, r.top - top - 12), behavior: 'smooth' });
         }, 60);
