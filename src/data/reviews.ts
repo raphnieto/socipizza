@@ -34,7 +34,6 @@ export const reviewsByPage: Record<'weddings' | 'parties' | 'corporate', Review[
     { name: 'Catherine D.', ev: 'Private event', av: 'catherine-davidge', quote: 'I’ve had NY, Chicago, homemade, frozen… Soci is far and away the best.' },
   ],
   corporate: [
-    { name: 'East Coast Towing', ev: 'Team luncheon', av: 'east-coast-towing', quote: 'This was our first time hosting a luncheon for our team, and we were thoroughly impressed!' },
     { name: 'Tucker O.', ev: 'Rehearsal dinner', post: 'De9owAAjRJ0', quote: 'There was also ZERO STRESS in terms of coordination. They’ve got a great system!' },
     { name: 'Annmarie K.', ev: 'New Year’s Eve party', initial: 'A', quote: 'From start to finish, the process was effortless. The team handled everything seamlessly.' },
     { name: 'Arsalan D.', ev: 'Private party', post: 'DYPsjmKjbSX', quote: 'Best pizza in town! Not just in the catering or food truck category but across the board!' },

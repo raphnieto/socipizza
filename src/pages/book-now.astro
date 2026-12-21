@@ -14,7 +14,7 @@ const PKGS = [
   ['Truck', '$2,010', 'Up to 45 guests', 'Wow centerpiece'],
   ['Moto', '$1,700', 'Up to 45 guests', '🔥 New & popular'],
   ['Tent', '$1,390', 'Up to 45 guests', 'Food-focused'],
-  ['Chef', '$515', '15 guests, up to 25', 'Intimate'],
+  ['Chef', '$515', 'Up to 15 guests', 'Intimate'],
   ['Help me choose', '', 'We’ll recommend one', ''],
 ];
 const STEPS = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
@@ -104,10 +104,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks or bartending?</p>
               <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
               <div class="bk-pz-opts">
-                {[['Caesar salad', '$5.25/guest', true], ['Caprese skewers', '$5.25/guest'], ['Cannoli', '$6.25/guest'], ['Soft drinks', '$3.25/guest', true], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr'], ['Photo set', '$102']].map(([n, pr, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>)}
+                {[['Caesar salad', '$5.25/guest', true], ['Caprese skewers', '$5.25/guest'], ['Cannoli', '$6.25/guest'], ['Soft drinks', '$3.25/guest', true], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr'], ['Photo pack', '$102', true]].map(([n, pr, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>)}
                 <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
               </div>
               <p class="bk-ao-warn" data-ao-bar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>You bring the beer and wine. We bring a professional bartender and bar setup for 2 hours. Served free to guests 21+, so no cash bar or ticketed entry.</span></p>
+              <p class="bk-ao-info" data-ao-photo hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>We shoot high-resolution photos during your event and edit them in Lightroom: 15–20 of the best moments. You get 5 sneak peeks the next morning, and the full set within 7 days.</span></p>
               <input type="hidden" name="Add-ons" value="" />
             </div>
           </fieldset>
@@ -259,7 +260,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
       // [card price, per guest?, bank transfer price]
-      var AO = { 'Caesar salad': [5.25, 1, 5], 'Caprese skewers': [5.25, 1, 5], 'Cannoli': [6.25, 1, 6], 'Soft drinks': [3.25, 1, 3], 'Beer & wine bartending': [360, 0, 350], 'Server help': [114, 0, 110], 'Photo set': [102, 0, 99] };
+      var AO = { 'Caesar salad': [5.25, 1, 5], 'Caprese skewers': [5.25, 1, 5], 'Cannoli': [6.25, 1, 6], 'Soft drinks': [3.25, 1, 3], 'Beer & wine bartending': [360, 0, 350], 'Server help': [114, 0, 110], 'Photo pack': [102, 0, 99] };
       function aoList() { return [].slice.call(document.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); }); }
       function aoCost(k, g, bank) { var a = AO[k], u = bank ? a[2] : a[0]; return Math.round(a[1] ? u * g : u); }
       function aoSum(g, bank) { return aoList().reduce(function (t, k) { return t + aoCost(k, g, bank); }, 0); }
@@ -431,6 +432,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       form.addEventListener('click', function (e) {
         var b = e.target.closest('.bk-pz-o, .bk-ao-o, .bk-choice, .bk-found label, .bk-pkg, [data-role-v], [data-vendor-v], button[aria-pressed]');
         if (!b || !form.contains(b)) return;
+        if (b.closest('.bk-pkgs')) return; // packages have their own scroll (to the pizza question); two scrolls made it jump
         var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA)$/.test(ae.tagName) && !/radio|checkbox/.test(ae.type)) return;
         setTimeout(function () {
           if (!b.getClientRects().length || document.documentElement.classList.contains('kb-open')) return;
@@ -558,6 +560,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelector('[name="Add-ons"]').value = none ? 'None' : on.join(', ');
         var bar = form.querySelector('[data-ao-bar]'), barWas = bar.hidden; bar.hidden = on.indexOf('Beer & wine bartending') < 0;
         if (barWas && !bar.hidden) reveal(bar);
+        var ph = form.querySelector('[data-ao-photo]'), phWas = ph.hidden; ph.hidden = on.indexOf('Photo pack') < 0;
+        if (phWas && !ph.hidden) reveal(ph);
         estimate();
       }
       var pkWas = '';
@@ -741,6 +745,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-ao-o[aria-pressed="true"] .bk-ao-pr { color: #d9d9d9; }
   .bk-ao-warn { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fbeceb; color: #a1251c; font-size: 14px; line-height: 1.4; }
   .bk-ao-warn svg { flex: none; margin-top: 1px; }
+  .bk-ao-info { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: #fff6d9; color: #5c4a14; font-size: 14px; line-height: 1.4; }
+  .bk-ao-info[hidden] { display: none; }
+  .bk-ao-info svg { flex: none; margin-top: 1px; }
   .bk-step { display: none; flex-direction: column; gap: 18px; }
   .bk-step.on { display: flex; animation: bkIn .25s ease; }
   @keyframes bkIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

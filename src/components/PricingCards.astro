@@ -11,8 +11,8 @@ const packages = [
   { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,390', bank: '$1,350', guests: 'Up to 45 guests · $28/additional',
     desc: 'All about the food. Same Neapolitan pizza, great value for any crowd.', image: img.pkg2Tent,
     alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
-  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', guests: 'Up to 15 guests · $28/additional',
-    desc: 'Your own pizzaiolo and oven for intimate gatherings. 90 min, 3 pizzas, up to 25 guests.', image: img.pkg2Chef,
+  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', guests: 'Up to 15 guests · $28/additional, max 25',
+    desc: 'Your own pizzaiolo and oven for intimate gatherings. 90 min, 3 pizzas.', image: img.pkg2Chef,
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
 const inc = [
@@ -22,9 +22,9 @@ const inc = [
 const sides = [[ADDON.caesar.name, '', priceHtml(ADDON.caesar)], [ADDON.caprese.name, '', priceHtml(ADDON.caprese)], [ADDON.cannoli.name, '', priceHtml(ADDON.cannoli)]];
 const extras = [
   ['Server help', 'Serving, bussing, cleanup', priceHtml(ADDON.server)],
-  ['Beer & wine bartending', 'A pro bartender and full bar setup for 2 hrs. You supply the beer and wine', priceHtml(ADDON.bar)],
+  ['Beer & wine bartending', 'A bartender and full bar setup for 2 hrs. You supply the beer and wine', priceHtml(ADDON.bar)],
   ['Soft drinks', 'Iced tea, lemonade, sodas', priceHtml(ADDON.drinks)],
-  ['Pizza moments photo set', '20 hand-edited photos of your event by Raphael, 5 sneak peeks the next morning', priceHtml(ADDON.photo)],
+  ['Professional photo pack', '15–20 high-res photos edited in Lightroom, 5 sneak peeks the next morning', priceHtml(ADDON.photo)],
 ];
 ---
 <div class="inc">
@@ -68,7 +68,7 @@ const extras = [
       {sides.map(([n, d, pr]) => <p class="addon"><span><b>{n}</b></span><span class="addon-p" set:html={pr} /></p>)}
     </div>
     <div class="addons-box">
-      <p class="addons-k">Drinks &amp; extras</p>
+      <p class="addons-k">Drinks, server &amp; photos</p>
       {extras.map(([n, d, pr]) => <p class="addon"><span><b>{n}</b><span class="addon-d"><span class="addon-dot"> · </span>{d}</span></span><span class="addon-p" set:html={pr} /></p>)}
     </div>
   </div>
@@ -108,7 +108,7 @@ const extras = [
   .addon:last-child { border-bottom: 0; }
   .addon-d { color: #555; }
   .addon-p { margin-left: auto; white-space: nowrap; text-align: right; line-height: 1.25; }
-  .addon-p :global(.ach-p) { display: block; font-size: 12px; font-weight: 600; color: #4E6B2A; }
+  .addon-p :global(.ach-p) { display: block; font-size: 12px; font-weight: 400; color: #4E6B2A; }
   .pkg-foot { margin: 16px auto 0; max-width: 1220px; font-size: 13px; color: #4a4a4a; }
   .pkg-foot a { color: inherit; }
   @media (prefers-reduced-motion: reduce) { .pkg { transition: none; } .pkg:hover { transform: none; } }

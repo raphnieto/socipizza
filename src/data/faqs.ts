@@ -20,7 +20,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'pricing', label: 'Pricing',
     items: [
       f('minimum', 'What is the minimum to hire you?',
-        '<p>Our smallest package is the Chef: <strong>$499 for up to 15 guests</strong>, with one pizzaiolo, 90 minutes of service and 3 signature pizzas (open dates only).</p><p>For weddings, parties and corporate events, choose the Tent ($1,350), Moto ($1,650) or Truck ($1,950). Each covers up to 45 guests with 2 hours of service, plus $27 per additional guest. Prices are paid via Square ACH, with cards 3% more. Most events land between $1.4K and $4K.</p><p>See every package side by side on our <a href="/pricing">pricing page</a>.</p>'),
+        '<p>Our smallest package is the Chef: <strong>$499 for up to 15 guests</strong> (max 25), with one pizzaiolo, 90 minutes of service and 3 signature pizzas (open dates only).</p><p>For weddings, parties and corporate events, our Truck package starts at $1,950, the Moto at $1,650 and the Tent (our most food-focused setup) at $1,350. Each covers up to 45 guests with 2 hours of service, plus $27 per additional guest. Prices are paid via Square ACH, with cards 3% more. Most events land between $1.4K and $4K.</p><p>See every package side by side on our <a href="/pricing">pricing page</a>.</p>'),
       f('fees', 'Are there any hidden fees?',
         '<p>No. Your price includes our staff, setup and cleanup, plates, napkins and utensils, and tables and tablecloths. Travel within 30 minutes of Pittsboro is free, and longer trips are quoted upfront, before you book.</p><p>Sales tax is added to your invoice. Tips are appreciated but always optional.</p>'),
       f('payment', 'How do the deposit and payment work?',
@@ -35,7 +35,7 @@ export const faqGroups: FaqGroup[] = [
     id: 'menu', label: 'Menu',
     items: [
       f('included', 'What’s included in your pizza catering?',
-        '<p>Every package includes:</p><ul><li>2 hours of service (Chef: 90 min)</li><li>4 signature pizzas (Chef: 3)</li><li>Plates, napkins &amp; utensils</li><li>Tables &amp; tablecloths</li><li>Our rain-ready tent, when the forecast calls for it</li><li>Free travel within 30 minutes</li></ul><p>Our staff also handles full setup and cleanup. Add-ons include Caesar salad, caprese skewers, cannoli, soft drinks, beer &amp; wine bartending, server help and a hand-edited photo set. See them all on our <a href="/pricing">pricing page</a>.</p>'),
+        '<p>Every package includes:</p><ul><li>2 hours of service (Chef: 90 min)</li><li>4 signature pizzas (Chef: 3)</li><li>Plates, napkins &amp; utensils</li><li>Tables &amp; tablecloths</li><li>Our rain-ready tent, when the forecast calls for it</li><li>Free travel within 30 minutes</li></ul><p>Our staff also handles full setup and cleanup. Add-ons include Caesar salad, caprese skewers, cannoli, soft drinks, beer &amp; wine bartending, server help and a photo pack of high-quality shots edited in Lightroom. See them all on our <a href="/pricing">pricing page</a>.</p>'),
       f('dietary', 'Can you accommodate vegetarian, vegan or gluten-free guests?',
         '<p>Yes for vegetarians: several of our pizzas are meat-free. We can also prepare vegan Margherita pizzas for a limited number of guests.</p><p>Unfortunately, we are unable to offer gluten-free pizzas due to the high risk of cross-contamination with wheat flour. If you have a few guests who need gluten-free options, we recommend ordering a few pizzas from a local pizzeria that specializes in gluten-free preparation.</p>'),
       f('pizzas', 'Which pizzas can we choose?',
@@ -56,11 +56,11 @@ export const faqGroups: FaqGroup[] = [
       f('setup', 'What’s the setup process for your pizza food truck?',
         '<p>Our crew arrives about 1–2 hours before service (a little earlier for large events) to set up tables, ovens and the tent, and to start baking. Every event is a little different, so once you book, we put together a detailed, step-by-step itinerary with you, so you know exactly what happens on your special day. We do most of the planning; all it takes from you is a quick review.</p><p>Service is buffet-style. Pizzas come out of the oven in small batches and go straight to the serving table, so they’re always hot. Guests help themselves while our staff keeps the table full and fresh. In the last 15 minutes of service we start packing up, and we leave your space clean.</p>'),
       f('power', 'Do you need access to electricity or water?',
-        '<p>No. We cook with propane and keep ingredients cold in food-safe insulated carriers. For events that need it, we bring our own silent generator to power our lights. The only thing we ask is access to a restroom for our staff during the event.</p>'),
+        '<p>No. We cook with propane and keep ingredients cold in food-safe insulated carriers. For evening events, we bring our own Jackery power station when needed. All we ask for is access to a restroom.</p>'),
       f('space', 'How much space do you need?',
         '<p>Most packages fit in about one parking space (roughly 9 × 18 ft) on flat, firm ground. Our tent is 10 × 10 ft and the Truck is about 5 × 10 ft, so the tent and vehicle together fit in roughly 10 × 15 ft.</p><ul><li><strong>Tent, Truck or Moto:</strong> about 1 parking space, for up to about 150 guests</li><li><strong>150+ guests:</strong> add room for a second 10 × 10 ft tent</li><li><strong>Chef:</strong> about half a parking space, very compact</li></ul><p>The Truck needs a level spot that a tow truck can reach.</p>'),
       f('rain', 'What if it rains or weather is bad?',
-        '<p>We serve in light to moderate rain using our tent. A safe, covered backup spot nearby, like an open garage, is always a good idea, and we look at those case by case.</p><p>If unsafe weather (like high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months.</p>'),
+        '<p>We serve in light to moderate rain using our tent, and we’ll work with you on a plan B. It’s always good to have a covered backup spot in mind, like a garage, porch or indoor space.</p><p>If unsafe weather (like high winds or lightning) means we can’t serve, your deposit becomes a credit toward a new date within 12 months.</p>'),
       f('staff', 'Do you provide staff for serving and slicing?',
         '<p>Yes. Our staff handles pizza cooking, slicing, and guest service. Larger events may include additional staff to help manage lines and cleanup.</p>'),
       f('speed', 'How fast do you serve? Will guests wait in line?',
@@ -86,11 +86,11 @@ export const faqCount = all.length;
 // Home page: 6 questions with shorter answers. The full answers live on /faq.
 const home: [string, string][] = [
   ['advance', '<p>Weddings book 8–12 months ahead, and spring, summer and fall weekends fill up first. Parties and corporate events book 1–3 months out. Last minute? Ask anyway, we run more than one crew.</p>'],
-  ['minimum', '<p>Our Chef package is $499 for up to 15 guests, on open dates. Tent, Moto and Truck start at $1,350 for up to 45 guests, then $27 per extra guest, paid via Square ACH. Most events land between $1.4K and $4K.</p>'],
+  ['minimum', '<p>Our Chef package is $499 for up to 15 guests, on open dates. The Truck starts at $1,950, the Moto at $1,650 and the Tent at $1,350, each for up to 45 guests, then $27 per extra guest, paid via Square ACH. Most events land between $1.4K and $4K.</p>'],
   ['how-much', '<p>As much as they want. Pizza is unlimited during service, and most guests eat 2–3 slices. We plan for your guest count, so there’s nothing for you to count.</p>'],
   ['space', '<p>About 9 × 18 ft of flat, firm ground fits most events up to 150 guests. We cook with propane, so we don’t need your electricity or water.</p>'],
   ['travel', '<p>Yes, anywhere in North Carolina. Travel is free within 30 minutes of Pittsboro, and longer trips are quoted upfront, before you book.</p>'],
-  ['rain', '<p>We serve in light to moderate rain with our tent. If unsafe weather stops service, your deposit becomes a credit toward a new date within 12 months.</p>'],
+  ['rain', '<p>We serve in light to moderate rain with our tent, and we’ll work with you on a plan B. If unsafe weather stops service, your deposit becomes a credit toward a new date within 12 months.</p>'],
 ];
 export const homeFaqs: Faq[] = home.map(([id, a]) => ({ ...faqById(id), a }));
 

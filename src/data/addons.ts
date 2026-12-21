@@ -7,7 +7,7 @@ export const ADDON: Record<string, Addon> = {
   drinks: { name: 'Soft drinks', card: '$3.25', ach: '$3', unit: '/guest' },
   bar: { name: 'Beer & wine bartending', card: '$360', ach: '$350', unit: '' },
   server: { name: 'Server help', card: '$57', ach: '$55', unit: '/hr' },
-  photo: { name: 'Pizza moments photo set', card: '$102', ach: '$99', unit: '' },
+  photo: { name: 'Professional photo pack', card: '$102', ach: '$99', unit: '' },
 };
 export const cardP = (a: Addon) => a.card + a.unit;
 export const achP = (a: Addon) => a.ach + a.unit;

@@ -33,7 +33,6 @@ const fcReviews = [
   { name: 'Gregory H.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Birthday party', initial: 'G', quote: 'They came thru with excellent service, food, and communication.' },
   { name: 'Isaac W.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Birthday party', initial: 'I', quote: 'Best margherita pizza I’ve had in a while. 10/10 would recommend.' },
   { name: 'Annmarie K.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'New Year’s Eve party', initial: 'A', quote: 'From start to finish, the process was effortless. The team handled everything seamlessly.' },
-  { name: 'East Coast Towing', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Team luncheon', img: 'east-coast-towing', quote: 'This was our first time hosting a luncheon for our team, and we were thoroughly impressed!' },
 ];
 // Review category for the bottom review ticker: the page's own type comes first
 const cat = (e: string) => /wedding|rehearsal|engagement/i.test(e) ? 'wedding' : /team|corporate|office|luncheon/i.test(e) ? 'corporate' : 'party';
@@ -228,20 +227,27 @@ const ldBusiness = {
           // shuffle, then order by the page: its own category first (Weddings / Parties / Corporate),
           // everywhere else about 2 wedding reviews for every 1 party or corporate review
           var mix = function (a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; };
-          var all = [].slice.call(tr.children), by = function (c) { return mix(all.filter(function (n) { return n.dataset.cat === c; })); };
+          var all = [].slice.call(tr.children);
+          // within a group: mostly reviews with a photo, about 2 photo reviews for every 1 without
+          var by = function (c) {
+            var g = all.filter(function (n) { return n.dataset.cat === c; }), ph = mix(g.filter(function (n) { return n.querySelector('img'); })), no = mix(g.filter(function (n) { return !n.querySelector('img'); })), o = [];
+            while (ph.length || no.length) { if (ph.length) o.push(ph.shift()); if (ph.length) o.push(ph.shift()); if (no.length) o.push(no.shift()); }
+            return o;
+          };
           var w = by('wedding'), pa = by('party'), co = by('corporate'), pth = location.pathname.replace(/\/$/, ''), out;
           var focus = { '/weddings': 'wedding', '/parties': 'party', '/bachelorette-parties': 'party', '/pizza-classes': 'party', '/corporate': 'corporate' }[pth];
-          if (focus === 'wedding') out = w.concat(mix(pa.concat(co)));
-          else if (focus === 'party') out = pa.concat(mix(w.concat(co)));
+          if (focus === 'wedding') out = w.concat(pa, co);
+          else if (focus === 'party') out = pa.concat(w, co);
           else if (focus === 'corporate') out = co.concat(pa, w);
-          else { var rest = mix(pa.concat(co)); out = []; while (w.length || rest.length) { if (w.length) out.push(w.shift()); if (w.length) out.push(w.shift()); if (rest.length) out.push(rest.shift()); } }
+          else { var rest = pa.concat(co); out = []; while (w.length || rest.length) { if (w.length) out.push(w.shift()); if (w.length) out.push(w.shift()); if (rest.length) out.push(rest.shift()); } }
           out.forEach(function (n) { tr.appendChild(n); });
         }
         var items = tr ? tr.children : [], i = 0, paused = false;
         if (tr && items.length > 1) {
           tr.appendChild(items[0].cloneNode(true));
-          el.addEventListener('mouseenter', function () { paused = true; });
-          el.addEventListener('mouseleave', function () { paused = false; });
+          // pause on hover only with a real mouse (a tap on a phone fires mouseenter and never mouseleave, which froze it)
+          el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') paused = true; });
+          el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') paused = false; });
           setInterval(function () {
             if (paused || !el.classList.contains('on') || document.hidden) return;
             i++; tr.style.transition = ''; tr.style.transform = 'translateY(' + (items[0].offsetTop - items[i].offsetTop) + 'px)';
@@ -249,6 +255,19 @@ const ldBusiness = {
           }, 4500);
         }
       })();
+    </script>
+    <script is:inline>
+      // FAQ answers: when one opens, scroll just enough to read the whole answer
+      document.addEventListener('toggle', function (e) {
+        var d = e.target; if (!d.open || d.classList.contains('m-more') || !d.closest('main, section')) return;
+        setTimeout(function () {
+          var r = d.getBoundingClientRect(), fc = document.getElementById('floatCta');
+          var pad = (fc && fc.classList.contains('on') ? fc.offsetHeight + 24 : 24);
+          var hdr = document.querySelector('.site-header'), top = hdr && !document.body.classList.contains('nav-hide') ? hdr.getBoundingClientRect().bottom : 0;
+          var over = r.bottom - (window.innerHeight - pad);
+          if (over > 0) window.scrollBy({ top: Math.min(over, r.top - top - 12), behavior: 'smooth' });
+        }, 60);
+      }, true);
     </script>
     <footer class="site-footer">
       <div class="wrap ft">
