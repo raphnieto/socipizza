@@ -122,11 +122,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                   <button type="button" class="bk-pz-o" data-dn-who="Whole group" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The whole group</button>
                 </div>
                 <p class="bk-q bk-pz-title bk-dn-q">Add some fun</p>
-                <div class="bk-pz-sub"><span>Pick any that sound good, or let us suggest a few</span></div>
+                <div class="bk-pz-sub"><span>Pick up to 3 for the hour, or let us suggest a few</span></div>
                 <div class="bk-pz-opts">
                   {['Champagne pour', 'Olive oil body moment', 'Chair dance', 'Party games', 'Hand-fed salami', 'Add your own', 'Not sure yet, suggest some'].map((n) => <button type="button" class={n.startsWith('Not sure') ? 'bk-pz-o bk-pz-ns' : 'bk-pz-o'} data-dn-x={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
                 </div>
-                <p class="bk-ao-info bk-dn-sal" data-dn-sal hidden><span>Hand-fed salami: he slices Italian salami by hand, has some fun with it, and feeds it to the bride, and to the group if they’re up for it.</span></p>
+                <p class="bk-ao-info bk-dn-sal" data-dn-sal hidden><span data-dn-sal-t></span></p>
                 <textarea class="bk-dn-txt" data-dn-txt rows="3" placeholder="Tell us what you have in mind" hidden></textarea>
               </div>
               <input type="hidden" name="Dancer" value="" />
@@ -534,12 +534,23 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       // bachelorette dancer: Yes/No, spice level, who's involved, optional fun; saved as one line and priced as the hidden dancer add-on
       var DN = form.querySelector('[data-dn]');
       function dnShow() { if (!DN) return; var on = val('Event type') === 'Bachelorette' && !!val('Which package are you interested in?'), was = DN.hidden; DN.hidden = !on; if (on && was) reveal(DN); }
+      var dnLast = '', DNX = {
+        'Champagne pour': 'He pops the bottle and pours the bride a glass, then she gets to pour a little champagne down his chest.',
+        'Olive oil body moment': 'The bride drizzles olive oil over his chest, and he pours a little taste onto her tongue.',
+        'Chair dance': 'The bride takes the chair in the middle of the room and he dances just for her, as spicy as the level you picked.',
+        'Party games': 'He hosts a few rounds: bride trivia, how well she knows the groom, and a dare for every wrong answer.',
+        'Hand-fed salami': 'He slices Italian salami by hand and feeds it to the bride, and to the group if they’re up for it.',
+        'Not sure yet, suggest some': 'No problem, we’ll suggest a mix that fits your group.'
+      };
       function dnSave() {
         var yes = DN.querySelector('[data-dn-yes]').getAttribute('aria-pressed') === 'true', no = DN.querySelector('[data-dn-no]').getAttribute('aria-pressed') === 'true';
         var lv = DN.querySelector('[data-dn-lv][aria-checked="true"]'), who = DN.querySelector('[data-dn-who][aria-pressed="true"]');
         var xs = [].slice.call(DN.querySelectorAll('[data-dn-x][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-dn-x'); });
-        var txt = DN.querySelector('[data-dn-txt]'), custom = xs.indexOf('Add your own') > -1, salami = xs.indexOf('Hand-fed salami') > -1;
-        DN.querySelector('[data-dn-sal]').hidden = !salami;
+        var txt = DN.querySelector('[data-dn-txt]'), custom = xs.indexOf('Add your own') > -1;
+        var full = xs.filter(function (n) { return n.indexOf('Not sure') !== 0; }).length >= 3;
+        DN.querySelectorAll('[data-dn-x]').forEach(function (o) { o.classList.toggle('off', full && o.getAttribute('aria-pressed') !== 'true' && o.getAttribute('data-dn-x').indexOf('Not sure') !== 0); });
+        if (dnLast && xs.indexOf(dnLast) < 0) dnLast = xs.filter(function (n) { return DNX[n]; }).pop() || '';
+        DN.querySelector('[data-dn-sal]').hidden = !DNX[dnLast]; DN.querySelector('[data-dn-sal-t]').textContent = DNX[dnLast] || '';
         if (txt.hidden === custom) { txt.hidden = !custom; if (custom) txt.focus({ preventScroll: true }); }
         if (custom && txt.value.trim()) xs[xs.indexOf('Add your own')] = 'Add your own: ' + txt.value.trim();
         form.querySelector('[name="Dancer"]').value = yes ? ['Yes', lv && lv.getAttribute('data-dn-lv'), who && who.getAttribute('data-dn-who')].concat(xs).filter(Boolean).join(' · ') : (no ? 'No' : '');
@@ -557,8 +568,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (w) DN.querySelectorAll('[data-dn-who]').forEach(function (o) { o.setAttribute('aria-pressed', o === w && w.getAttribute('aria-pressed') !== 'true' ? 'true' : 'false'); });
         if (x) {
           var xOn = x.getAttribute('aria-pressed') !== 'true', ns = x.getAttribute('data-dn-x').indexOf('Not sure') === 0;
+          if (xOn && x.classList.contains('off')) return;
           if (xOn) DN.querySelectorAll('[data-dn-x]').forEach(function (o) { if (ns || o.getAttribute('data-dn-x').indexOf('Not sure') === 0) o.setAttribute('aria-pressed', 'false'); });
           x.setAttribute('aria-pressed', String(xOn));
+          if (xOn) dnLast = x.getAttribute('data-dn-x');
         }
         if (y || l || w || x) dnSave();
       });
