@@ -1,4 +1,5 @@
 ---
+import { ADDON, priceHtml } from '../data/addons';
 import Base from '../layouts/Base.astro';
 type Item = { name: string; desc: string; img: string; alt: string; tags: string[]; price?: string };
 const pizzas: Item[] = [
@@ -10,15 +11,15 @@ const pizzas: Item[] = [
   { name: 'All meats', desc: 'San Marzano tomatoes, fior di latte, pepperoni, sausage, pancetta.', img: '/images/all-meats.webp', alt: 'All meats Neapolitan pizza with pepperoni, sausage and pancetta by Soci Pizza.', tags: [] },
 ];
 const sides: Item[] = [
-  { name: 'Caesar salad', desc: 'Romaine, baby greens, croutons, vegetarian house dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Popular', 'Vegetarian'], price: '$5/guest' },
-  { name: 'Caprese skewers', desc: 'Cherry tomatoes, mozzarella, local basil, balsamic glaze.', img: '/images/caprese-skewers-by-soci-pizza-durham-nc.webp', alt: 'Caprese skewers by Soci Pizza catering in Durham, NC.', tags: ['Vegetarian'], price: '$5/guest' },
-  { name: 'Cannoli', desc: 'Homemade filling with dark chocolate or crushed pistachios.', img: '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', alt: 'Fresh cannoli with Sicilian shells by Soci Pizza in NC.', tags: ['Vegetarian'], price: '$6/guest' },
+  { name: 'Caesar salad', desc: 'Romaine, baby greens, croutons, vegetarian house dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Popular', 'Vegetarian'], price: priceHtml(ADDON.caesar) },
+  { name: 'Caprese skewers', desc: 'Cherry tomatoes, mozzarella, local basil, balsamic glaze.', img: '/images/caprese-skewers-by-soci-pizza-durham-nc.webp', alt: 'Caprese skewers by Soci Pizza catering in Durham, NC.', tags: ['Vegetarian'], price: priceHtml(ADDON.caprese) },
+  { name: 'Cannoli', desc: 'Homemade filling with dark chocolate or crushed pistachios.', img: '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', alt: 'Fresh cannoli with Sicilian shells by Soci Pizza in NC.', tags: ['Vegetarian'], price: priceHtml(ADDON.cannoli) },
 ];
 const extras = [
-  ['Soft drinks', 'Iced tea, lemonade, sodas', '$3/guest'],
-  ['Beer & wine bartending', 'A pro bartender and full bar setup for 2 hrs. You supply the beer and wine', '$350'],
-  ['Server help', 'Serving, bussing, cleanup', '$55/hr'],
-  ['Pizza moments photo set', '20 hand-edited photos of your event by Raphael, 5 sneak peeks the next morning', '$99'],
+  ['Soft drinks', 'Iced tea, lemonade, sodas', priceHtml(ADDON.drinks)],
+  ['Beer & wine bartending', 'A pro bartender and full bar setup for 2 hrs. You supply the beer and wine', priceHtml(ADDON.bar)],
+  ['Server help', 'Serving, bussing, cleanup', priceHtml(ADDON.server)],
+  ['Pizza moments photo set', '20 hand-edited photos of your event by Raphael, 5 sneak peeks the next morning', priceHtml(ADDON.photo)],
 ];
 const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Drinks & extras']];
 ---
@@ -82,7 +83,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
             {sides.map((x) => (
               <div class="mn-card">
                 <div class="mn-txt">
-                  <h3>{x.name} <span class="h-price">· {x.price}</span></h3>
+                  <h3>{x.name} <span class="h-price"><span class="h-dot">· </span><Fragment set:html={x.price} /></span></h3>
                   <p>{x.desc}</p>
                   <div class="tags">{x.tags.map((t) => <span class={t === 'Popular' ? 'tag pop' : 'tag veg'}>{t === 'Popular' && <span aria-hidden="true">🔥 </span>}{t}</span>)}</div>
                 </div>
@@ -95,7 +96,7 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
         <div class="mn-group" id="extras">
           <h2 class="mn-h">Drinks &amp; extras</h2>
           <div class="mn-extras">
-            {extras.map(([n, d, p]) => <div class="ex"><div><p class="ex-n">{n}</p><p class="ex-d">{d}</p></div><span>{p}</span></div>)}
+            {extras.map(([n, d, p]) => <div class="ex"><div><p class="ex-n">{n}</p><p class="ex-d">{d}</p></div><span class="ex-p" set:html={p} /></div>)}
           </div>
         </div>
       </div>
@@ -159,6 +160,11 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: auto; padding-top: 4px; }
   .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
   .tag.pop { background: #f6d03e; color: #111; }
+  .h-price :global(.ach-p), .ex-p :global(.ach-p) { color: #4E6B2A; font-weight: 600; font-size: 12.5px; }
+  .h-price :global(.ach-p) { margin-left: 6px; }
+  @media (max-width: 767px) { .h-price { display: block; margin-top: 2px; } .h-dot { display: none; } .h-price :global(.ach-p) { margin-left: 8px; } }
+  .ex-p { text-align: right; white-space: nowrap; line-height: 1.25; }
+  .ex-p :global(.ach-p) { display: block; }
   .h-price { font-family: var(--font); font-size: 15px; font-weight: 400; color: #444; white-space: nowrap; }
   .tag.veg { background: #E4EBD8; color: #3a4a22; }
   .price { font-size: 15px; font-weight: 700; margin-left: auto; }
