@@ -466,3 +466,5 @@ html:has(body.focus-mode), body.focus-mode { background: #fff; }
 @media (max-width: 1100px) { .main-nav .d-more summary { font-size: 19px !important; } }
 .hdr-green .main-nav .d-more summary, .hdr-dark .main-nav .d-more summary { color: var(--white) !important; }
 .main-nav .d-more-menu a { font-family: var(--font) !important; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 16px; }
+
+.m-sep { display: block; height: 1px; background: #ebe7dc; margin: 6px 0; }

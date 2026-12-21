@@ -37,10 +37,11 @@ const fcReviews = [
 ];
 // Review category for the bottom review ticker: the page's own type comes first
 const cat = (e: string) => /wedding|rehearsal|engagement/i.test(e) ? 'wedding' : /team|corporate|office|luncheon/i.test(e) ? 'corporate' : 'party';
-const nav = [['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate']];
+const nav = [['Pricing', '/pricing'], ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about']];
+// "Services" dropdown: the kinds of events we do, a divider, then the newer experiences
 const more = [
-  ['Pricing', '/pricing'], ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
-  ['Bachelorette parties', '/bachelorette-parties'], ['Pizza classes', '/pizza-classes'], ['Soci Retail', '/soci-retail'], ['Partners', '/partners'],
+  ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'],
+  ['Bachelorette parties', '/bachelorette-parties'], ['Pizza classes', '/pizza-classes'],
 ];
 const moreOn = more.some(([, h]) => h === path);
 const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
@@ -137,28 +138,28 @@ const ldBusiness = {
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
           <details class="m-more d-more">
-            <summary class={moreOn ? 'active' : undefined}>More <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary class={moreOn ? 'active' : undefined}>Services <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="d-more-menu">
-              {more.map(([label, href], i) => <>{i === 4 && <span class="d-sep" aria-hidden="true"></span>}<a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></>)}
+              {more.map(([label, href], i) => <>{i === 3 && <span class="d-sep" aria-hidden="true"></span>}<a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></>)}
             </div>
           </details>
           <a href="/book-now" class="nav-book" aria-current={path === '/book-now' ? 'page' : undefined}>Book&nbsp;now</a>
         </nav>
         <nav class="m-nav" aria-label="Mobile">
           <a href="/pricing">Pricing</a>
-          <a href="/catering-menu">Menu</a>
           <a href="/faq">FAQ</a>
+          <a href="/about">About</a>
           <details class="m-more">
-            <summary>More <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary>Services <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="m-more-menu">
               <a href="/weddings">Weddings</a>
               <a href="/parties">Parties</a>
               <a href="/corporate">Corporate</a>
+              <span class="m-sep" aria-hidden="true"></span>
               <a href="/bachelorette-parties">Bachelorette parties</a>
               <a href="/pizza-classes">Pizza classes</a>
-              <a href="/about">About</a>
-              <a href="/soci-retail">Soci Retail</a>
-              <a href="/partners">Partners</a>
+              <span class="m-sep" aria-hidden="true"></span>
+              <a href="/catering-menu">Menu</a>
               <a href="/book-now" class="m-book">Book now</a>
             </div>
           </details>
@@ -230,7 +231,7 @@ const ldBusiness = {
           var mix = function (a) { for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; } return a; };
           var all = [].slice.call(tr.children), by = function (c) { return mix(all.filter(function (n) { return n.dataset.cat === c; })); };
           var w = by('wedding'), pa = by('party'), co = by('corporate'), pth = location.pathname.replace(/\/$/, ''), out;
-          var focus = { '/weddings': 'wedding', '/parties': 'party', '/bachelorette-parties': 'party', '/pizza-classes': 'party', '/corporate': 'corporate', '/soci-retail': 'corporate' }[pth];
+          var focus = { '/weddings': 'wedding', '/parties': 'party', '/bachelorette-parties': 'party', '/pizza-classes': 'party', '/corporate': 'corporate' }[pth];
           if (focus === 'wedding') out = w.concat(mix(pa.concat(co)));
           else if (focus === 'party') out = pa.concat(mix(w.concat(co)));
           else if (focus === 'corporate') out = co.concat(pa, w);
@@ -256,7 +257,7 @@ const ldBusiness = {
         <nav class="ft-cols" aria-label="Footer">
           <div><p class="ft-h">Catering</p><a href="/weddings">Weddings</a><a href="/parties">Parties</a><a href="/corporate">Corporate</a><a href="/bachelorette-parties">Bachelorette</a></div>
           <div><p class="ft-h">Plan</p><a href="/pricing">Pricing</a><a href="/catering-menu">Menu</a><a href="/faq">FAQ</a><a href="/book-now">Book now</a></div>
-          <div><p class="ft-h">Soci</p><a href="/about">About</a><a href="/pizza-classes">Pizza classes</a><a href="/soci-retail">Soci Retail</a><a href="/partners">Partners</a><a href="/blog">Blog</a><a href="/terms-conditions">Terms &amp; Conditions</a></div>
+          <div><p class="ft-h">Soci</p><a href="/about">About</a><a href="/pizza-classes">Pizza classes</a><a href="/blog">Blog</a><a href="/terms-conditions">Terms &amp; Conditions</a></div>
           <div><p class="ft-h">Contact</p><a href="tel:6672904315">(667) 290-4315</a><a href="mailto:book@socipizza.com">book@socipizza.com</a><span>Pittsboro, NC</span></div>
         </nav>
         <div class="ft-bottom">
