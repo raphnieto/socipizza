@@ -153,7 +153,8 @@ const extras = [
   .inc-title .inc-w span { display: inline; }
   .inc-arr { display: none; }
   .inc-items { gap: 10px 18px !important; grid-template-columns: repeat(6, max-content) !important; justify-content: space-between; }
-  @media (max-width: 1359px) and (min-width: 768px) { .inc-items { grid-template-columns: repeat(3, max-content) !important; justify-content: start; column-gap: 28px !important; } }
+  /* in-between widths: flow like pills, as many per row as fit, then wrap left */
+  @media (min-width: 768px) { .inc-items { display: flex !important; flex-wrap: wrap; justify-content: flex-start; gap: 10px 18px !important; } .inc-items .inc-item { font-size: 14px; gap: 7px !important; } }
   .inc-item svg.inc-chk { width: 15px !important; height: 15px !important; }
   .inc-item { background: none !important; border: 0 !important; padding: 0 !important; flex-direction: row !important; align-items: center; gap: 8px !important; color: #2f4418; font-size: 15px; width: auto !important; }
   .inc-item > svg:first-child { display: none; }
