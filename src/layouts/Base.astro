@@ -54,7 +54,7 @@ const ldBusiness = {
   servesCuisine: ['Pizza', 'Italian'], priceRange: '$$', currenciesAccepted: 'USD',
   address: { '@type': 'PostalAddress', addressLocality: 'Pittsboro', addressRegion: 'NC', postalCode: '27312', addressCountry: 'US' },
   areaServed: ['Raleigh', 'Durham', 'Chapel Hill', 'Cary', 'Pittsboro', 'Apex', 'Carrboro', 'Hillsborough', 'Wake Forest'].map((n) => ({ '@type': 'City', name: n + ', NC' })).concat([{ '@type': 'State', name: 'North Carolina' }]),
-  sameAs: ['https://www.instagram.com/socipizza', 'https://www.facebook.com/socipizza', 'https://www.youtube.com/@socipizza', 'https://www.tiktok.com/@socipizza']
+  sameAs: ['https://www.instagram.com/socipizza', 'https://www.facebook.com/socipizza', 'https://www.youtube.com/@socipizza', 'https://www.tiktok.com/@socipizza', 'https://www.theknot.com/marketplace/soci-pizza-pittsboro-nc-2100831', 'https://www.weddingwire.com/biz/soci-pizza/41228df34283e38b.html']
 };
 ---
 <!doctype html>
@@ -130,6 +130,7 @@ const ldBusiness = {
     </script>
   </head>
   <body class={`hdr-${header}${focus ? ' focus-mode' : ''}`}>
+    {!focus && <a href="/book-now" class="dates-bar" aria-hidden="true" tabindex="-1">2027 &amp; 2028 dates are filling up. <span>Book now <span aria-hidden="true">→</span></span></a>}
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="70" data-sizes="120px" /></a>

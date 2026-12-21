@@ -468,3 +468,10 @@ html:has(body.focus-mode), body.focus-mode { background: #fff; }
 .main-nav .d-more-menu a { font-family: var(--font) !important; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 16px; }
 
 .m-sep { display: block; height: 1px; background: #ebe7dc; margin: 6px 0; }
+
+/* when the nav hides on scroll, a slim 'dates filling up' bar takes its place */
+.dates-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 55; display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: #4E6B2A; color: #fff !important; font-family: var(--font); font-size: 14px; line-height: 1.3; text-decoration: none; transform: translateY(-100%); transition: transform .25s ease; }
+.dates-bar span { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }
+.dates-bar span span { text-decoration: none; }
+body.nav-hide .dates-bar { transform: none; }
+@media (prefers-reduced-motion: reduce) { .dates-bar { transition: none; } }
