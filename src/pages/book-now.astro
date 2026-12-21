@@ -213,7 +213,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           <p class="est-note">A rough number, not a quote. Your exact quote, with travel and tax, arrives within 24 hours.</p>
           <div class="bk-incl" data-incl>
             <ul>
-              <li class="incl-t">Every package includes<svg class="incl-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
+              <li class="incl-t">Every package includes<svg class="incl-chk" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="incl-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></li>
               {INCL.map(([ic, t, sub]) => (
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E6B2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {ic === 'clock' && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
@@ -222,7 +222,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                   {ic === 'table' && <><path d="M3 8.5h18l-1.2 5.5q-2 1.6-3.9 0q-2 1.6-3.9 0q-2 1.6-3.9 0q-2 1.6-3.9 0z" /><path d="M6.5 14.6V20M17.5 14.6V20" /></>}
                   {ic === 'tent' && <><path d="M2.5 10L12 3.5L21.5 10z" /><path d="M2.5 10v1.6h19V10" /><path d="M4 11.6V21M20 11.6V21M8.5 11.6V18.5M15.5 11.6V18.5" /></>}
                   {ic === 'van' && <><path d="M3 16V8h11v8" /><path d="M14 11h4l3 3v2h-7" /><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>}
-                </svg><span>{t}{sub && <small>{sub}</small>}</span></li>
+                </svg><Fragment set:html={'<svg class="incl-c" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#4E6B2A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'} /><span>{t}{sub && <small>{sub}</small>}</span></li>
               ))}
             </ul>
             <p class="bk-incl-n">*Tent when rain is expected. Travel over 30 min quoted upfront. **Chef: 3 pizzas.</p>
@@ -821,6 +821,18 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-est .bk-incl li svg { flex: none; width: 16px; height: 16px; margin: 0; }
   .bk-est .bk-incl li.incl-t { background: #E4EBD8; border-color: #E4EBD8; color: #2f4418; font-family: var(--serif); font-size: 18px; padding: 6px 12px; grid-column: 1 / -1; justify-content: space-between; }
   .bk-est .bk-incl li.incl-t .incl-arr { color: #4E6B2A; }
+  .bk-est .bk-incl .incl-chk, .bk-est .bk-incl :global(.incl-c) { display: none; }
+  /* desktop & tablet (side box): one green card, big check top-right, a small check by each item */
+  @media (min-width: 768px) {
+    .bk-est:not(.open) .bk-incl ul { background: #E4EBD8; border-radius: 14px; padding: 14px 16px 12px; gap: 6px 12px; }
+    .bk-est:not(.open) .bk-incl li { background: none; border: 0; min-height: 0; padding: 0; border-radius: 0; gap: 7px; font-size: 13px; color: #2f4418; }
+    .bk-est:not(.open) .bk-incl li > svg:first-child { display: none; }
+    .bk-est:not(.open) .bk-incl :global(.incl-c) { display: block; width: 14px; height: 14px; flex: none; }
+    .bk-est:not(.open) .bk-incl li.incl-t { padding: 0 0 4px; font-size: 20px; align-items: flex-start; }
+    .bk-est:not(.open) .bk-incl li.incl-t .incl-arr { display: none; }
+    .bk-est:not(.open) .bk-incl li.incl-t .incl-chk { display: block; width: 22px; height: 22px; flex: none; }
+    .bk-est:not(.open) .est-rows :global(div) { padding: 3px 0; font-size: 13.5px; }
+  }
   .bk-incl[hidden] { display: none; }
   .bk-swipe { display: none; }
   .bk-sheet-x { display: none; }
