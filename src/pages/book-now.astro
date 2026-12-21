@@ -116,14 +116,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                   <button type="button" role="radio" aria-checked="false" data-dn-lv="Extra spicy"><b>🌶🌶🌶 Extra spicy</b><span>Down to a leopard Speedo, a chair dance for the bride if she’s up for it, and bolder flirting and contact within the limits you set.</span></button>
                 </div>
                 <p class="bk-ao-info bk-dn-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Nobody ever dances nude. The show stays within what you pick here, everyone watching must be 18+, and the bride or anyone in the group can say stop at any time, no questions asked.</span></p>
-                <p class="bk-q bk-pz-title bk-dn-q">Who should he dance with?</p>
+                <p class="bk-q bk-pz-title bk-dn-q">Who should he dance for?</p>
                 <div class="bk-pz-opts">
-                  <button type="button" class="bk-pz-o" data-dn-who="Bride only" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Just the bride</button>
-                  <button type="button" class="bk-pz-o" data-dn-who="Whole group" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The whole group too</button>
+                  <button type="button" class="bk-pz-o" data-dn-who="Bride only" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The bride</button>
+                  <button type="button" class="bk-pz-o" data-dn-who="Whole group" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The whole group</button>
                 </div>
-                <p class="bk-q bk-pz-title bk-dn-q">Add some fun <span class="bk-dn-opt">(optional)</span></p>
+                <p class="bk-q bk-pz-title bk-dn-q">Add some fun</p>
+                <div class="bk-pz-sub"><span>Pick any that sound good, or let us suggest a few</span></div>
                 <div class="bk-pz-opts">
-                  {['Champagne pour', 'Body oil moment', 'Chair dance', 'Party games', 'Hand-fed salami', 'Something else'].map((n) => <button type="button" class="bk-pz-o" data-dn-x={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
+                  {['Champagne pour', 'Body oil moment', 'Chair dance', 'Party games', 'Hand-fed salami', 'Something else', 'Not sure, suggest some'].map((n) => <button type="button" class={n.startsWith('Not sure') ? 'bk-pz-o bk-pz-ns' : 'bk-pz-o'} data-dn-x={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
                 </div>
                 <p class="bk-ao-info bk-dn-sal" data-dn-sal hidden><span>Hand-fed salami: he slices Italian salami by hand, has some fun with it, and feeds it to the bride, and to the group if they’re up for it.</span></p>
                 <textarea class="bk-dn-txt" data-dn-txt rows="3" placeholder="Tell us what you have in mind" hidden></textarea>
@@ -554,7 +555,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         }
         if (l) DN.querySelectorAll('[data-dn-lv]').forEach(function (o) { o.setAttribute('aria-checked', o === l && l.getAttribute('aria-checked') !== 'true' ? 'true' : 'false'); });
         if (w) DN.querySelectorAll('[data-dn-who]').forEach(function (o) { o.setAttribute('aria-pressed', o === w && w.getAttribute('aria-pressed') !== 'true' ? 'true' : 'false'); });
-        if (x) x.setAttribute('aria-pressed', x.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+        if (x) {
+          var xOn = x.getAttribute('aria-pressed') !== 'true', ns = x.getAttribute('data-dn-x').indexOf('Not sure') === 0;
+          if (xOn) DN.querySelectorAll('[data-dn-x]').forEach(function (o) { if (ns || o.getAttribute('data-dn-x').indexOf('Not sure') === 0) o.setAttribute('aria-pressed', 'false'); });
+          x.setAttribute('aria-pressed', String(xOn));
+        }
         if (y || l || w || x) dnSave();
       });
       DN.querySelector('[data-dn-txt]').addEventListener('input', dnSave);
