@@ -211,8 +211,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           <div class="est-rows" data-rows></div>
           <p class="est-note">A rough number, not a quote. Your exact quote, with travel and tax, arrives within 24 hours.</p>
           <div class="bk-incl" data-incl>
-            <p class="est-k">Every package includes</p>
             <ul>
+              <li class="incl-t"><span>Every</span> <span>package</span> <span>includes</span></li>
               {INCL.map(([ic, t, sub]) => (
                 <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4E6B2A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   {ic === 'clock' && <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>}
@@ -800,7 +800,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .form-status { margin-top: 14px; }
   .bk-est { position: sticky; top: 110px; background: var(--cream); border-radius: 20px; padding: 22px; }
   .bk-est p { margin: 0; }
-  .bk-incl { padding-top: 16px; margin-top: 16px; border-top: 1px solid #e2ddcf; }
+  .bk-incl { margin-top: 16px; }
+  /* same cards as the pricing section: green title card first, then one card per item */
+  .bk-incl ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; }
+  .bk-incl li { flex-direction: column; gap: 6px; background: #fff; border: 1px solid #e3dfd2; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.3; }
+  .bk-incl li small { display: block !important; margin: 2px 0 0; }
+  .bk-incl li small::before { content: none !important; }
+  .bk-incl li.incl-t { grid-column: 1 / -1; display: block; background: #E4EBD8; border-color: #E4EBD8; color: #2f4418; font-family: var(--serif); font-size: 22px; line-height: 1.05; padding: 12px; }
   .bk-incl[hidden] { display: none; }
   .bk-incl ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
   .bk-incl li { display: flex; align-items: flex-start; gap: 10px; }
@@ -969,6 +975,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     .bk-est.open .bk-incl ul::-webkit-scrollbar { display: none; }
     .bk-est.open .bk-incl li { flex: none; width: 128px; flex-direction: column; align-items: flex-start; gap: 6px; background: #fff; border-radius: 12px; padding: 10px 12px; scroll-snap-align: start; font-size: 13px; line-height: 1.3; }
     .bk-est.open .bk-incl li small { display: block; margin: 2px 0 0; }
+    .bk-est.open .bk-incl li { width: 150px; border: 1px solid #e3dfd2; }
+    .bk-est.open .bk-incl ul { scroll-padding-left: 16px; }
+    .bk-est.open .bk-incl li.incl-t { background: #E4EBD8; border-color: #E4EBD8; width: 132px; font-size: 22px; padding: 12px; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+    .bk-est.open .bk-incl li.incl-t span { display: block; }
+    .bk-est.open .bk-incl { border-top: 0 !important; padding-top: 0 !important; }
     .bk-est.open .bk-incl li small::before { content: none; }
     .bk-dock.last .bk-dock-next { padding: 0 16px; }
     .bk-dock.last .dk-ach :global(.dk-long) { display: none; }
