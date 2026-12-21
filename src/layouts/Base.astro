@@ -128,7 +128,11 @@ const ldBusiness = {
         } catch (e) {}
       })();
     </script>
-    <script is:inline>(function(){try{var h=+new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).format(new Date())%24;if(h>=11&&h<18)document.documentElement.classList.add('is-live');}catch(e){}})();</script>
+    <script is:inline>(function(){try{
+      // green "online" dot: 10am–6pm Eastern, every day except New Year's Day, July 4, Thanksgiving, Christmas Eve and Christmas
+      var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false,month:'numeric',day:'numeric',weekday:'short'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+      var h=+p.hour%24,m=+p.month,d=+p.day,md=m+'/'+d,off=['1/1','7/4','12/24','12/25'].indexOf(md)>-1||(m===11&&p.weekday==='Thu'&&d>=22&&d<=28);
+      if(!off&&h>=10&&h<18)document.documentElement.classList.add('is-live');}catch(e){}})();</script>
   </head>
   <body class={`hdr-${header}${focus ? ' focus-mode' : ''}`}>
     {!focus && <a href="/book-now" class="dates-bar" aria-hidden="true" tabindex="-1">2027 &amp; 2028 dates are filling up. <span>Book now <span aria-hidden="true">→</span></span></a>}
