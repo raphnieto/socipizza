@@ -88,7 +88,7 @@
           // Analytics: one event per real submission (not per thank-you page view)
           var evName = kind === 'booking' ? 'booking_submitted' : kind + '_submitted';
           if (go) {
-            var done = false, leave = function () { if (!done) { done = true; location.href = go; } };
+            var done = false, leave = function () { if (!done) { done = true; try { sessionStorage.setItem('soci_sent', '1'); } catch (e) {} location.href = go; } };
             if (window.gtag) { gtag('event', evName, { form: kind, event_callback: leave, event_timeout: 1500 }); setTimeout(leave, 1600); } else leave();
             return;
           }
@@ -214,3 +214,7 @@
     d.addEventListener('input', sync); d.addEventListener('change', sync); sync();
   });
 })();
+// coming back (Back button) after a request was sent: start with a fresh form, not the frozen "Sending…" page
+window.addEventListener('pageshow', function (e) {
+  try { if (sessionStorage.getItem('soci_sent') && document.querySelector('form[data-redirect]')) { sessionStorage.removeItem('soci_sent'); if (e.persisted) location.reload(); } } catch (err) {}
+});
