@@ -2,20 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Landing from '../components/Landing.astro';
 
-const tones = [
-  { key: 'chic', label: 'Italian chic',
-    h1: '<span class="red"><strong>Let’s plan a bachelorette party</strong></span><strong> worth remembering.</strong>',
-    h4: 'Neapolitan pizza made fresh in front of you, a vintage Italian truck for the photos, and an evening that feels like Italy. Raleigh &amp; all of NC.',
-    note: '✓ Aperitivo vibes ✓ Upfront pricing' },
-  { key: 'playful', label: 'Playful',
-    h1: '<strong>Pizza, bubbly and your favorite people.</strong> <span class="red"><strong>Bachelorette, done right.</strong></span>',
-    h4: 'Fresh pies straight from our oven, your playlist, and zero dishes for the maid of honor. Raleigh &amp; all of NC.',
-    note: '✓ Zero dishes ✓ Easy to split' },
-  { key: 'spicy', label: 'Extra spicy',
-    h1: '<strong>Hot honey, hotter company.</strong> <span class="red"><strong>Let’s turn up the heat.</strong></span>',
-    h4: 'Spicy pies, a bar setup for the beer and wine you bring, and a late-night slice before the next stop. Raleigh &amp; all of NC.',
-    note: '✓ Late-night friendly ✓ Upfront pricing' },
-];
+const levels = {
+  h2: 'Pick your spice level',
+  sub: 'Same pizza, same price. You choose the vibe.',
+  items: [
+    { tag: '🌶 Mild', title: 'Girls’ night in', img: '/images/soci-pizza-truck-wedding-lavender-oaks-farm-chapel-hill-nc.webp', alt: 'Bridesmaids holding Neapolitan pizzas in front of the Soci Pizza truck.',
+      text: 'A relaxed Italian dinner with your favorite people. Fresh Neapolitan pizza, the wine you bring, and a hands-on pizza-making moment if you’d like.' },
+    { tag: '🌶🌶 Playful', title: 'A little cheeky', img: '/images/instagram-17811104.webp', alt: 'Hot honey drizzled over a pepperoni pizza by Soci Pizza.',
+      text: 'Cheeky pizza shapes, a pie named after the bride and a playlist that gets everyone going. Flirty and fun, still group-chat friendly.' },
+    { tag: '🌶🌶🌶 Extra spicy', title: 'Turn up the heat', img: '/images/instagram-17807727.webp', alt: 'Soci Pizza truck at a celebration in North Carolina.',
+      text: 'Hot-honey pies and late-night slices for a crew going all out. You bring the outfits and the extras, we keep the party fed.' },
+  ],
+};
 
 const reasons: [string, string, string][] = [
   ['tag', 'Easy on the maid of honor', 'One clear total and one invoice through Square, so it’s simple to split with the group. Gratuity is always optional and there are no surprise fees.'],
@@ -48,7 +46,10 @@ const pageLd = [
   helpAt="#home-faq">
   <Landing
     hero={{ img: '/images/soci-pizza-truck-wedding-lavender-oaks-farm-chapel-hill-nc.webp', alt: 'Three bridesmaids in blue dresses holding Neapolitan pizzas in front of the red Soci Pizza truck in Chapel Hill, NC.',
-      h1: tones[0].h1, h4: tones[0].h4, btn: 'Check availability', note: tones[0].note, tones, tall: false }}
+      h1: '<span class="red"><strong>Let’s plan an Italian pizza</strong></span><strong> bachelorette party.</strong>',
+      h4: 'Neapolitan pizza made fresh at your rental or venue, a vintage Italian truck for the photos, and zero dishes. Raleigh &amp; all of North Carolina.',
+      btn: 'Check availability', note: '✓ Your favorite people ✓ Upfront pricing' }}
+    levels={levels}
     reviews={{ page: 'parties', title: 'Real celebrations, real reviews' }}
     five={{ h2: '5 reasons bridal parties choose Soci Pizza', h3: 'A pizza night the whole crew will talk about.', reasons }}
     instaSub="Real events, fresh pies and behind the scenes across North Carolina."
