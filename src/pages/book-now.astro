@@ -967,6 +967,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
     /* expanded estimate: never taller than the visible screen, scrolls inside; includes swipe sideways */
     .bk-est.open { max-height: calc(100svh - 77px - 40px - max(12px, env(safe-area-inset-bottom))); overflow-y: auto; overscroll-behavior: contain; }
     .bk-est.open .bk-incl { border-top: 0 !important; padding-top: 0 !important; }
+    /* mobile panel: one sideways row of the same short cards, title card with arrow first */
+    .bk-est.open .bk-incl ul { display: flex; overflow-x: auto; gap: 6px; margin: 0 -16px; padding: 0 16px 4px; scroll-padding-left: 16px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .bk-est.open .bk-incl ul::-webkit-scrollbar { display: none; }
+    .bk-est.open .bk-incl li { flex: none; width: 142px; min-height: 50px; scroll-snap-align: start; }
+    .bk-est.open .bk-incl li.incl-t { width: 124px; font-size: 17px; line-height: 1.05; gap: 6px; }
     .bk-dock.last .bk-dock-next { padding: 0 16px; }
     .bk-dock.last .dk-ach :global(.dk-long) { display: none; }
   }
