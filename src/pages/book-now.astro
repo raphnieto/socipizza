@@ -594,6 +594,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       // ?event=wedding from the Weddings / Parties / Corporate pages: pick it and skip ahead
       var ev = new URLSearchParams(location.search).get('event');
       if (ev) { var evv = ev.charAt(0).toUpperCase() + ev.slice(1).toLowerCase(), er = form.querySelector('input[name="Event type"][value="' + evv + '"]'); if (er && evv !== 'Public') { er.checked = true; er.dispatchEvent(new Event('change', { bubbles: true })); show(0); } }
+      // ?note=Bachelorette party from the Bachelorette / Pizza classes pages: start the venue-details box with it
+      var nt = new URLSearchParams(location.search).get('note'), ta = form.querySelector('textarea[name="Anything else you\'d like to share?"]');
+      if (nt && ta && !ta.value) ta.value = nt.slice(0, 60) + ': ';
       // ?package=truck from the pricing cards
       var p = new URLSearchParams(location.search).get('package');
       if (p) { var v = p.charAt(0).toUpperCase() + p.slice(1).toLowerCase(), r = form.querySelector('input[name="Which package are you interested in?"][value="' + v + '"]'); if (r) { r.checked = true; pkWas = v; pz(); } }

@@ -6,7 +6,7 @@ import Instagram from './Instagram.astro';
 import HomeFaq from './HomeFaq.astro';
 
 interface P {
-  hero: { img: string; alt: string; h1: string; h4: string; btn: string; note: string; wide?: boolean; tall?: boolean };
+  hero: { img: string; alt: string; h1: string; h4: string; btn: string; note: string; wide?: boolean; tall?: boolean; tones?: { key: string; label: string; h1: string; h4: string; note: string }[] };
   reviews: { page: 'weddings' | 'parties' | 'corporate'; title: string };
   five: { h2: string; h3: string; img?: string; alt?: string; narrow?: boolean; aspect?: string; reasons: [string, string, string][] };
   instaSub: string;
@@ -32,14 +32,35 @@ const icons: Record<string, string> = {
     </div>
     <div class="w-hero-text">
       <Rating />
-      <h1 class={hero.wide ? 'wide' : ''} set:html={hero.h1} />
-      <p class="w-sub" set:html={hero.h4} />
+      {hero.tones && (
+        <div class="w-tones" role="radiogroup" aria-label="Pick the vibe">
+          <span class="w-tones-l">Pick the vibe:</span>
+          {hero.tones.map((t, i) => <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-tone={t.key}>{t.label}</button>)}
+        </div>
+      )}
+      <h1 class={hero.wide ? 'wide' : ''} set:html={hero.h1} data-tone-h1 />
+      <p class="w-sub" set:html={hero.h4} data-tone-h4 />
       <div class="w-cta">
         <a href="/book-now" class="btn btn-lg">{hero.btn}</a>
-        <p class="btn-note">{hero.note}</p>
+        <p class="btn-note" data-tone-note>{hero.note}</p>
       </div>
     </div>
   </div>
+  {hero.tones && <script is:inline type="application/json" id="tone-data" set:html={JSON.stringify(hero.tones)} />}
+  {hero.tones && <script is:inline>
+    (function () {
+      var d = JSON.parse(document.getElementById('tone-data').textContent);
+      var h1 = document.querySelector('[data-tone-h1]'), h4 = document.querySelector('[data-tone-h4]'), nt = document.querySelector('[data-tone-note]');
+      document.querySelectorAll('[data-tone]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = d.find(function (x) { return x.key === b.dataset.tone; });
+          document.querySelectorAll('[data-tone]').forEach(function (o) { o.setAttribute('aria-checked', o === b ? 'true' : 'false'); });
+          h1.innerHTML = t.h1; h4.innerHTML = t.h4; nt.textContent = t.note;
+          document.documentElement.dataset.tone = t.key;
+        });
+      });
+    })();
+  </script>}
 </section>
 
 <Instagram page={reviews.page} title={reviews.title} />
@@ -78,6 +99,10 @@ const icons: Record<string, string> = {
   .w-cta { display: flex; flex-direction: column; width: 22.5vw; margin-top: 10px; }
   .w-cta .btn { width: 100%; }
   .w-cta .btn-note { text-align: center; }
+  .w-tones { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 16px; }
+  .w-tones-l { font-size: 14px; color: #555; margin-right: 4px; }
+  .w-tones button { font: inherit; font-size: 14px; line-height: 1; padding: 9px 14px; border-radius: 999px; border: 1px solid #d9d4c5; background: #fff; color: #111; cursor: pointer; min-height: 36px; }
+  .w-tones button[aria-checked="true"] { background: #111; border-color: #111; color: #fff; }
 
   .rv-intro { max-width: 45.3vw; margin: 0 auto 56px; }
   .rv-intro h2 { margin-bottom: 0.2em; }
@@ -115,7 +140,9 @@ const icons: Record<string, string> = {
     .w-hero, .w-hero:has(img.tall) { padding: 0; }
     .w-hero-grid { display: flex; flex-direction: column; align-items: stretch; min-height: calc(100svh - 64px); padding: 16px 16px 20px; }
     .w-hero-text { display: contents; }
-    .w-hero-text :global(.rating) { order: 1; margin: 0 0 8px; max-width: none; font-size: 14px; }
+    .w-tones { order: 1; margin: 0 0 12px; }
+    .w-tones-l { width: 100%; }
+    .w-hero-text :global(.rating) { order: 0; margin: 0 0 8px; max-width: none; font-size: 14px; }
     .w-hero-text h1 { order: 2; margin: 0 0 10px; max-width: none; font-size: var(--fs-h1); line-height: 1.1; text-wrap: pretty; }
     .w-hero-text .w-sub { order: 3; margin: 0 0 14px; max-width: none; font-family: var(--font); font-size: 16px; font-weight: 400; line-height: 1.4; }
     .w-hero-img { order: 4; width: 100%; flex: 1 1 0; min-height: 190px; display: flex; }

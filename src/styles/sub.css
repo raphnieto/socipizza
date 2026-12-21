@@ -1,0 +1,33 @@
+/* Shared blocks for the newer pages (Pizza classes, Soci Retail, Partners). Same tokens as the landing pages. */
+.sp { max-width: 1220px; margin: 0 auto; padding: 0 var(--gutter, 40px); }
+.sp-head { text-align: center; max-width: 760px; margin: 0 auto 32px; }
+.sp-head h2 { margin: 0 0 8px; font-size: var(--fs-h2); line-height: 1.1; }
+.sp-head p { margin: 0; }
+.sp-ey { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0 0 10px; font-weight: 700; }
+.sp-grid { display: grid; gap: 14px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.sp-card { background: #fff; border: 1px solid #e3dfd2; border-radius: 18px; padding: 24px 22px; display: flex; flex-direction: column; gap: 8px; }
+.bg-white .sp-card { background: var(--cream); border-color: #ebe7dc; }
+.sp-card h3 { margin: 0; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 25px; line-height: 1.1; }
+.sp-card p { margin: 0; font-size: 15px; line-height: 1.5; color: #333; }
+.sp-card ul { margin: 4px 0 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: #333; }
+.sp-num { font-family: var(--serif, Georgia, serif); font-size: 40px; line-height: 1; color: var(--red); }
+.sp-tag { align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: #E4EBD8; color: #2f4418; border-radius: 999px; padding: 5px 10px; }
+.sp-cta { text-align: center; margin-top: 36px; }
+.sp-cta .btn { min-width: 280px; }
+.sp-note { font-size: 13px; color: #666; line-height: 1.5; margin-top: 18px; }
+.sp-band { background: var(--green); color: #fff; border-radius: 22px; padding: 40px 32px; text-align: center; max-width: 980px; margin: 0 auto; }
+.sp-band h2 { margin: 0 0 10px; font-size: var(--fs-h2); line-height: 1.12; }
+.sp-band p { margin: 0 auto 22px; max-width: 620px; }
+.sp-band .btn { background: #fff; color: #111; }
+.sp-band .sp-links { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-top: 16px; font-size: 15px; }
+.sp-band .sp-links a { color: #fff; min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 1023px) { .sp-grid { --cols: 2; } }
+@media (max-width: 767px) {
+  .sp { padding: 0 16px; }
+  .sp-head { margin-bottom: 20px; }
+  .sp-grid { grid-template-columns: 1fr; gap: 10px; }
+  .sp-card { padding: 20px 18px; border-radius: 16px; }
+  .sp-card h3 { font-size: 23px; }
+  .sp-cta .btn { width: 100%; min-width: 0; min-height: 50px; }
+  .sp-band { border-radius: 18px; padding: 30px 20px; }
+}

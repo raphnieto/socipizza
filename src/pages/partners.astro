@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import '../styles/sub.css';
+
+// Only relationships confirmed in Soci's own bookings and emails. "Partner" = an ongoing, agreed partnership.
+const venues = [
+  ['Heights House Hotel', 'Raleigh', 'A pizza showcase with The Gathering Co. and a late-night wedding snack.'],
+  ['Lavender Oaks Farm', 'Chapel Hill', 'Wedding cocktail hour for 200 guests.'],
+  ['Sanctuary Farm', 'North Carolina', 'Catered events at the farm.'],
+  ['Oakland Farm', 'North Carolina', 'An 80th birthday celebration for 90 guests.'],
+];
+const pros = [
+  ['The Gathering Co.', 'Event planning &amp; design', 'Weddings and a pizza showcase at Heights House.', 'https://www.thegatheringco.us'],
+];
+---
+<Base
+  title="Partners, Venues & Wedding Pros — Soci Pizza"
+  description="The Raleigh-area venues, wedding planners and food partners Soci Pizza has worked with, including our dough partner Guglhupf in Durham."
+  ogImage="/images/soci-pizza-truck-for-weddings-carrboro-nc.webp">
+  <PageHero img="/images/soci-pizza-truck-for-weddings-carrboro-nc.webp" alt="The Soci Pizza truck set up for a wedding in Carrboro, NC." rating={false}
+    h1='<strong>Good events are a team effort.</strong>'
+    sub="The venues, planners and food partners we’ve worked with around Raleigh &amp; North Carolina. Thank you for making every event better." />
+
+  <section class="section bg-white">
+    <div class="sp pt">
+      <div class="pt-block">
+        <h2>Venues we’ve catered</h2>
+        <ul class="pt-list">
+          {venues.map(([n, c, d]) => <li><div><b>{n}</b><span class="pt-c">{c}</span></div><p>{d}</p></li>)}
+        </ul>
+      </div>
+      <div class="pt-block">
+        <h2>Wedding &amp; event pros</h2>
+        <ul class="pt-list">
+          {pros.map(([n, c, d, u]) => <li><div><b><a href={u} target="_blank" rel="noopener">{n}</a></b><span class="pt-c" set:html={c} /></div><p>{d}</p></li>)}
+        </ul>
+      </div>
+      <div class="pt-block">
+        <h2>Food partners</h2>
+        <ul class="pt-list">
+          <li><div><b><a href="https://www.guglhupf.com" target="_blank" rel="noopener">Guglhupf Bakery &amp; Restaurant</a></b><span class="pt-c">Durham</span><span class="sp-tag">Partner</span></div><p>Our 72-hour Neapolitan dough is made with Guglhupf’s bread team, in an exclusive partnership.</p></li>
+        </ul>
+      </div>
+      <p class="sp-note">We list a venue or pro here when we’ve served an event there or with them. It isn’t an endorsement or a formal partnership unless it’s marked Partner.</p>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="sp">
+      <div class="sp-band">
+        <h2>Planners and venues: let’s work together</h2>
+        <p>We send our COI, plan load-in with your team and keep the timeline. Happy to join your preferred vendor list or bring pizza to your next showcase.</p>
+        <a class="btn btn-lg" href="mailto:book@socipizza.com?subject=Working%20together%20with%20Soci%20Pizza">Email Raphael</a>
+        <div class="sp-links"><a href="tel:6672904315">Call (667) 290-4315</a><a href="/soci-retail">Own a shop? See Soci Retail</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .pt { max-width: 880px; }
+  .pt-block + .pt-block { margin-top: 48px; }
+  .pt-block h2 { font-size: var(--fs-h3); margin: 0 0 12px; }
+  .pt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #000; }
+  .pt-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #ebe7dc; }
+  .pt-list li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .pt-list b { font-weight: 600; }
+  .pt-list a { color: inherit; text-underline-offset: 3px; }
+  .pt-c { color: #666; font-size: 14px; }
+  .pt-list p { margin: 0; font-size: 15px; color: #333; line-height: 1.5; }
+  @media (max-width: 767px) { .pt-list li { grid-template-columns: 1fr; } .pt-block + .pt-block { margin-top: 36px; } }
+</style>

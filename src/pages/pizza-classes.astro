@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import HomeFaq from '../components/HomeFaq.astro';
+import '../styles/sub.css';
+
+const ways = [
+  ['Private classes', 'For birthdays, date nights, family reunions and bachelorette parties, at your home, backyard or rental.', ['Small groups, usually 6 to 20 people', 'Everyone stretches, tops and bakes their own pie', 'Great for kids and adults together']],
+  ['Corporate &amp; team building', 'A hands-on break from the usual team lunch, at your office, campus or retreat.', ['Groups of about 10 to 40, bigger on request', 'Friendly team bake-off option', 'Lunch is the pizza your team makes']],
+];
+const steps = [
+  ['The dough story', 'Raphael walks through how great Neapolitan dough is made: flour, water, salt, yeast and 72 hours of patience.'],
+  ['Stretch your own', 'Everyone gets a ball of our 72-hour dough and learns to open it by hand, the Neapolitan way. No rolling pins.'],
+  ['Top it your way', 'San Marzano tomato, fior di latte, basil, local toppings and a few house favorites like hot honey.'],
+  ['Bake in 90 seconds', 'Slide it into an oven at about 900°F and watch the crust puff and char. Then eat it while it’s hot.'],
+];
+const incl = ['A pizzaiolo instructor (Raphael or a lead from our crew)', 'Ovens, peels and all the tools', 'Our 72-hour dough, one ball per person', 'Sauce, cheese and toppings', 'Plates, napkins and tables', 'Recipe card to take home', 'Setup and cleanup'];
+
+const faqs: [string, string][] = [
+  ['How long is a pizza class?', '<p>About 2 hours, from the dough talk to the last slice. We arrive early to set up the ovens and stations, so you just show up hungry.</p>'],
+  ['How many people can join?', '<p>Most private classes are 6 to 20 people, and corporate groups are usually 10 to 40. For bigger teams we add pizzaioli and stations, or split into rounds. Tell us your headcount and we’ll plan it.</p>'],
+  ['Do we make the dough from scratch?', '<p>We show you how it’s made and send you home with the recipe. The dough you stretch in class is our 72-hour dough, because great Neapolitan dough needs days of slow fermentation, not minutes.</p>'],
+  ['Where does the class happen?', '<p>At your place: a home, backyard, office, campus or venue across Raleigh &amp; all of NC. Our ovens run outdoors, so we need a flat outdoor spot about the size of a parking space, plus a table area for the group.</p>'],
+  ['Can kids join?', '<p>Yes. Kids love stretching their own pie. Little ones should have an adult with them near the ovens.</p>'],
+  ['How much does a pizza class cost?', '<p>It depends on group size, location and the experience you want, so every class is quoted for you. Send your date and headcount and we’ll reply within 24 hours with a clear, all-in price.</p>'],
+];
+const stripTags = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const pageLd = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: stripTags(q), acceptedAnswer: { '@type': 'Answer', text: stripTags(a) } })) },
+  { '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Neapolitan pizza making class', provider: { '@id': 'https://www.socipizza.com/#business' }, areaServed: [{ '@type': 'City', name: 'Raleigh' }, { '@type': 'State', name: 'North Carolina' }] },
+];
+---
+<Base
+  title="Pizza Making Classes in Raleigh & NC | Private & Team Building — Soci Pizza"
+  description="Private and corporate Neapolitan pizza making classes in Raleigh & all of NC. Stretch, top and bake your own pie with Soci Pizza at your home or office."
+  ogImage="/images/instagram-17790700.webp"
+  extraLd={pageLd}
+  helpAt="#home-faq">
+  <PageHero img="/images/instagram-17790700.webp" alt="Raphael Nieto of Soci Pizza teaching a guest to top a Neapolitan pizza in North Carolina." pos="center 30%"
+    h1='<span class="red"><strong>More than a pizza party.</strong></span><strong> Learn the craft behind great Neapolitan pizza.</strong>'
+    sub="Private and team building pizza classes at your home or office, led by a former New York restaurant owner. Raleigh &amp; all of NC."
+    btn="Request a class" note="✓ Hands-on ✓ We bring everything" />
+
+  <section class="section bg-white">
+    <div class="sp">
+      <div class="sp-head"><h2>Two ways to learn</h2><p>Same craft, sized for your crowd.</p></div>
+      <div class="sp-grid" style="--cols:2">
+        {ways.map(([t, d, li]) => (
+          <div class="sp-card"><h3 set:html={t} /><p>{d}</p><ul>{(li as string[]).map((x) => <li>{x}</li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="sp">
+      <div class="sp-head"><h2>How a class goes</h2><p>About 2 hours, start to last slice.</p></div>
+      <div class="sp-grid" style="--cols:4">
+        {steps.map(([t, d], i) => (
+          <div class="sp-card"><span class="sp-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}.</span><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="sp">
+      <div class="sp-head"><h2>What’s included</h2><p>You bring the people. We bring the rest.</p></div>
+      <ul class="pc-incl">{incl.map((x) => <li>{x}</li>)}</ul>
+      <div class="sp-cta"><a href="/book-now" class="btn btn-lg">Request a class</a><p class="sp-note">Every class is quoted for your group. We reply within 24 hours.</p></div>
+    </div>
+  </section>
+
+  <HomeFaq title="Pizza class FAQ" sub="What hosts and teams ask before booking a pizza class in Raleigh &amp; NC." items={faqs} />
+</Base>
+<style>
+  .pc-incl { list-style: none; margin: 0 auto; padding: 0; max-width: 880px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+  .pc-incl li { position: relative; padding: 10px 0 10px 34px; border-bottom: 1px solid #ebe7dc; }
+  .pc-incl li::before { content: ''; position: absolute; left: 0; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: #E4EBD8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%234E6B2A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+  @media (max-width: 767px) { .pc-incl { grid-template-columns: 1fr; gap: 0; } }
+</style>

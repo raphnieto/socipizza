@@ -449,3 +449,20 @@ html:has(body.focus-mode), body.focus-mode { background: #fff; }
 .site-footer .wrap.ft { max-width: 1440px; padding: 0 48px; box-sizing: border-box; }
 @media (max-width: 1100px) { .site-footer .wrap.ft { padding: 0 28px; } }
 @media (max-width: 767px) { .site-footer .wrap.ft { padding: 0 6vw; } }
+
+/* Desktop "More" dropdown */
+.d-more { position: relative; }
+.d-more summary { list-style: none; cursor: pointer; }
+.d-more summary::-webkit-details-marker { display: none; }
+.d-more summary .chev { transition: transform .15s; }
+.d-more[open] summary .chev { transform: rotate(180deg); }
+.d-more summary.active { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.d-more-menu { position: absolute; left: 50%; transform: translateX(-50%); top: calc(100% + 14px); background: var(--white); border-radius: 14px; padding: 8px 0; min-width: 230px; z-index: 60; box-shadow: 0 12px 32px rgba(0,0,0,.16); }
+.d-more-menu a { display: block; padding: 10px 20px; color: var(--black) !important; text-decoration: none; font-size: 16px; line-height: 1.3; }
+.d-more-menu a:hover, .d-more-menu a[aria-current] { background: var(--cream); }
+.d-sep { display: block; height: 1px; background: #ebe7dc; margin: 6px 0; }
+@media (max-width: 1023px) { .d-more { display: none; } }
+.main-nav .d-more summary { font-size: 21px !important; color: var(--black) !important; }
+@media (max-width: 1100px) { .main-nav .d-more summary { font-size: 19px !important; } }
+.hdr-green .main-nav .d-more summary, .hdr-dark .main-nav .d-more summary { color: var(--white) !important; }
+.main-nav .d-more-menu a { font-family: var(--font) !important; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 16px; }

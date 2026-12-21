@@ -35,10 +35,12 @@ const fcReviews = [
   { name: 'Annmarie K.', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'New Year’s Eve party', initial: 'A', quote: 'From start to finish, the process was effortless. The team handled everything seamlessly.' },
   { name: 'East Coast Towing', href: 'https://share.google/VZ2poGUfvyTA4J0fn', event: 'Team luncheon', img: 'east-coast-towing', quote: 'This was our first time hosting a luncheon for our team, and we were thoroughly impressed!' },
 ];
-const nav = [
-  ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'], ['Pricing', '/pricing'],
-  ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
+const nav = [['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate']];
+const more = [
+  ['Pricing', '/pricing'], ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about'],
+  ['Bachelorette parties', '/bachelorette-parties'], ['Pizza classes', '/pizza-classes'], ['Soci Retail', '/soci-retail'], ['Partners', '/partners'],
 ];
+const moreOn = more.some(([, h]) => h === path);
 const ldWebsite = { '@context': 'https://schema.org', '@type': 'WebSite', url: 'https://www.socipizza.com', name: 'Soci Pizza', description: 'Neapolitan pizza truck catering for weddings, parties and corporate events in Raleigh and across North Carolina.', image: 'https://www.socipizza.com' + img.logo };
 // Business facts for Google (service-area business: no street address, like the Business Profile)
 const ldBusiness = {
@@ -132,6 +134,12 @@ const ldBusiness = {
         {focus && <a href="/" class="focus-x" aria-label="Close and go back" onclick="if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>}
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+          <details class="m-more d-more">
+            <summary class={moreOn ? 'active' : undefined}>More <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="d-more-menu">
+              {more.map(([label, href], i) => <>{i === 4 && <span class="d-sep" aria-hidden="true"></span>}<a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></>)}
+            </div>
+          </details>
           <a href="/book-now" class="nav-book" aria-current={path === '/book-now' ? 'page' : undefined}>Book&nbsp;now</a>
         </nav>
         <nav class="m-nav" aria-label="Mobile">
@@ -144,7 +152,11 @@ const ldBusiness = {
               <a href="/weddings">Weddings</a>
               <a href="/parties">Parties</a>
               <a href="/corporate">Corporate</a>
+              <a href="/bachelorette-parties">Bachelorette parties</a>
+              <a href="/pizza-classes">Pizza classes</a>
               <a href="/about">About</a>
+              <a href="/soci-retail">Soci Retail</a>
+              <a href="/partners">Partners</a>
               <a href="/book-now" class="m-book">Book now</a>
             </div>
           </details>
@@ -228,9 +240,9 @@ const ldBusiness = {
       <div class="wrap ft">
         <div class="ft-brand"><p>Neapolitan pizza catering in NC, made fresh at your event. <span class="ft-heart" aria-hidden="true">❤️</span></p></div>
         <nav class="ft-cols" aria-label="Footer">
-          <div><p class="ft-h">Catering</p><a href="/weddings">Weddings</a><a href="/parties">Parties</a><a href="/corporate">Corporate</a></div>
+          <div><p class="ft-h">Catering</p><a href="/weddings">Weddings</a><a href="/parties">Parties</a><a href="/corporate">Corporate</a><a href="/bachelorette-parties">Bachelorette</a></div>
           <div><p class="ft-h">Plan</p><a href="/pricing">Pricing</a><a href="/catering-menu">Menu</a><a href="/faq">FAQ</a><a href="/book-now">Book now</a></div>
-          <div><p class="ft-h">Soci</p><a href="/about">About</a><a href="/blog">Blog</a><a href="/terms-conditions">Terms &amp; Conditions</a></div>
+          <div><p class="ft-h">Soci</p><a href="/about">About</a><a href="/pizza-classes">Pizza classes</a><a href="/soci-retail">Soci Retail</a><a href="/partners">Partners</a><a href="/blog">Blog</a><a href="/terms-conditions">Terms &amp; Conditions</a></div>
           <div><p class="ft-h">Contact</p><a href="tel:6672904315">(667) 290-4315</a><a href="mailto:book@socipizza.com">book@socipizza.com</a><span>Pittsboro, NC</span></div>
         </nav>
         <div class="ft-bottom">
@@ -242,11 +254,15 @@ const ldBusiness = {
     <script is:inline>
       // on the Weddings / Parties / Corporate pages, booking links carry the event type so the form skips that question
       (function () {
-        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate' }[location.pathname.replace(/\/$/, '')];
-        if (!ev) return;
+        var pth = location.pathname.replace(/\/$/, '');
+        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate', '/bachelorette-parties': 'party' }[pth];
+        var note = { '/bachelorette-parties': 'Bachelorette party', '/pizza-classes': 'Pizza class' }[pth];
+        if (!ev && !note) return;
         document.querySelectorAll('a[href^="/book-now"]').forEach(function (a) {
           var u = new URL(a.getAttribute('href'), location.origin);
-          if (!u.searchParams.has('event')) { u.searchParams.set('event', ev); a.setAttribute('href', u.pathname + u.search + u.hash); }
+          if (ev && !u.searchParams.has('event')) u.searchParams.set('event', ev);
+          if (note && !u.searchParams.has('note')) u.searchParams.set('note', note);
+          a.setAttribute('href', u.pathname + u.search + u.hash);
         });
       })();
     </script>

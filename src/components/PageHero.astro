@@ -1,0 +1,47 @@
+---
+// Hero for the newer pages (Pizza classes, Soci Retail, Partners): same look as the Weddings / Parties / Corporate hero.
+import Rating from './Rating.astro';
+interface P { img: string; alt: string; h1: string; sub: string; btn?: string; href?: string; note?: string; btn2?: string; href2?: string; rating?: boolean; pos?: string }
+const { img, alt, h1, sub, btn, href = '/book-now', note, btn2, href2, rating = true, pos = 'center' } = Astro.props as P;
+---
+<section class="ph bg-cream">
+  <div class="wrap ph-grid">
+    <div class="ph-img"><img src={img} alt={alt} fetchpriority="high" width="1000" height="1000" style={`object-position:${pos}`} data-sizes="(max-width: 767px) calc(100vw - 32px), 45vw" /></div>
+    <div class="ph-text">
+      {rating && <Rating />}
+      <h1 set:html={h1} />
+      <p class="ph-sub" set:html={sub} />
+      {btn && (
+        <div class="ph-cta">
+          <a href={href} class="btn btn-lg">{btn}</a>
+          {btn2 && <a href={href2} class="ph-2">{btn2}</a>}
+          {note && <p class="btn-note">{note}</p>}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+<style>
+  .ph { padding: 40px 0; }
+  .ph-grid { display: grid; grid-template-columns: 41.75vw 41.8vw; column-gap: 4.65vw; align-items: center; }
+  .ph-img img { width: 100%; height: calc(18.3vw + 327px); object-fit: cover; border-radius: 16px; }
+  .ph-text h1 { margin-bottom: 0.35em; max-width: 37.8vw; }
+  .ph-sub { max-width: 34vw; }
+  .ph-cta { display: flex; flex-direction: column; width: 22.5vw; margin-top: 10px; }
+  .ph-cta .btn { width: 100%; }
+  .ph-cta .btn-note { text-align: center; }
+  .ph-2 { text-align: center; margin-top: 12px; color: #56683a; text-underline-offset: 3px; min-height: 32px; }
+  @media (max-width: 767px) {
+    .ph { padding: 0; }
+    .ph-grid { display: flex; flex-direction: column; align-items: stretch; padding: 16px 16px 24px; }
+    .ph-text { display: contents; }
+    .ph-text :global(.rating) { order: 1; margin: 0 0 8px; font-size: 14px; }
+    .ph-text h1 { order: 2; margin: 0 0 10px; max-width: none; font-size: var(--fs-h1); line-height: 1.1; text-wrap: pretty; }
+    .ph-sub { order: 3; margin: 0 0 14px; max-width: none; font-size: 16px; line-height: 1.4; }
+    .ph-img { order: 4; }
+    .ph-img img { height: 46svh; min-height: 220px; }
+    .ph-cta { order: 5; width: 100%; margin-top: 14px; }
+    .ph-cta .btn { min-height: 50px; letter-spacing: 0; font-size: var(--fs-body); }
+    .ph-cta .btn-note { margin: 8px 0 0; font-size: 14px; }
+  }
+</style>
