@@ -11,6 +11,11 @@ import Base from '../layouts/Base.astro';
     <h1>Thank you ❤️</h1>
     <h4>Thanks for reaching out. We will get back to you in the next 24 hours. Just giving your message a little time to proof, like any good dough!</h4>
   </section>
+  <script is:inline>
+    // booking request sent: one GA4 "generate_lead" per request (mark it as a key event in GA, then import into Google Ads)
+    (function () { try { if (sessionStorage.getItem('soci_lead_sent')) return; sessionStorage.setItem('soci_lead_sent', '1'); } catch (e) {}
+      if (window.gtag) gtag('event', 'generate_lead', { form: 'booking', page_referrer: document.referrer || '' }); })();
+  </script>
 </Base>
 <style>
   .ty { padding: 48px 6vw 160px; background: #fff; }
