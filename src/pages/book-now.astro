@@ -103,7 +103,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             </div>
             <div class="bk-pz bk-dn" data-dn hidden>
               <p class="bk-q bk-pz-title">Add a dancer to the party?</p>
-              <div class="bk-pz-sub"><span>A male dancer for one hour, booked through a trusted local partner · +$350</span></div>
+              <div class="bk-pz-sub"><span>A male dancer for one hour, booked through a trusted local partner. He brings his own speaker and music · +$350</span></div>
               <div class="bk-pz-opts">
                 <button type="button" class="bk-pz-o" data-dn-yes aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Yes, add a dancer 🔥</button>
                 <button type="button" class="bk-pz-o" data-dn-no aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No thanks</button>
@@ -117,14 +117,15 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 </div>
                 <p class="bk-ao-info bk-dn-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>Nobody ever dances nude. The show stays within what you pick here, everyone watching must be 18+, and the bride or anyone in the group can say stop at any time, no questions asked.</span></p>
                 <p class="bk-q bk-pz-title bk-dn-q">Who should he dance for?</p>
+                <div class="bk-pz-sub"><span>Tip: soft clothes for whoever he dances for, no jeans or sequins</span></div>
                 <div class="bk-pz-opts">
                   <button type="button" class="bk-pz-o" data-dn-who="Bride only" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The bride</button>
                   <button type="button" class="bk-pz-o" data-dn-who="Whole group" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>The whole group</button>
                 </div>
-                <p class="bk-q bk-pz-title bk-dn-q">Add some fun</p>
+                <p class="bk-q bk-pz-title bk-dn-q">Pick your fun</p>
                 <div class="bk-pz-sub"><span>Pick up to 3 for the hour, or let us suggest a few</span></div>
                 <div class="bk-pz-opts">
-                  {['Champagne pour', 'Olive oil body moment', 'Chair dance', 'Party games', 'Hand-fed salami', 'Add your own', 'Not sure yet, suggest some'].map((n) => <button type="button" class={n.startsWith('Not sure') ? 'bk-pz-o bk-pz-ns' : 'bk-pz-o'} data-dn-x={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
+                  {['Champagne pour', 'Olive oil body moment', 'Chair dance', 'Party games', 'Hand-fed salami', 'Add your own', 'Just the show, from a distance', 'Not sure yet, suggest some'].map((n) => <button type="button" class={n.startsWith('Not sure') || n.startsWith('Just the show') ? 'bk-pz-o bk-pz-ns' : 'bk-pz-o'} data-dn-x={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}
                 </div>
                 <p class="bk-ao-info bk-dn-sal" data-dn-sal hidden><span data-dn-sal-t></span></p>
                 <textarea class="bk-dn-txt" data-dn-txt rows="3" placeholder="Tell us what you have in mind" hidden></textarea>
@@ -513,7 +514,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       })();
       // occasion: classes show class cards instead of packages; bachelorettes get their own wording
       var OCC = {
-        'Bachelorette': ['Plan your bachelorette', 'Which package fits your bachelorette?', 'Pizza for the bride and her crew: tell us about the weekend and we’ll hold your date.'],
+        'Bachelorette': ['Plan your bachelorette', 'Which package fits your bachelorette?', 'Pizza for the bride and her whole crew.'],
         'Pizza class': ['Book a pizza class', 'Which class is for you?', 'A hands-on Neapolitan pizza class at your home or office. Tell us about your group.']
       };
       var H1 = document.querySelector('.bk-head h1, h1'), H1d = H1 ? H1.textContent : '', LEAD = H1 && H1.nextElementSibling, LEADd = LEAD ? LEAD.textContent : '';
@@ -540,6 +541,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         'Chair dance': 'The bride takes the chair in the middle of the room and he dances just for her, as spicy as the level you picked.',
         'Party games': 'He hosts a few rounds: bride trivia, how well she knows the groom, and a dare for every wrong answer.',
         'Hand-fed salami': 'He slices Italian salami by hand and feeds it to the bride, and to the group if they’re up for it.',
+        'Just the show, from a distance': 'He performs for the group without touching anyone. Great if some of the crew would rather just watch.',
         'Not sure yet, suggest some': 'No problem, we’ll suggest a mix that fits your group.'
       };
       function dnSave() {
@@ -547,8 +549,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var lv = DN.querySelector('[data-dn-lv][aria-checked="true"]'), who = DN.querySelector('[data-dn-who][aria-pressed="true"]');
         var xs = [].slice.call(DN.querySelectorAll('[data-dn-x][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-dn-x'); });
         var txt = DN.querySelector('[data-dn-txt]'), custom = xs.indexOf('Add your own') > -1;
-        var full = xs.filter(function (n) { return n.indexOf('Not sure') !== 0; }).length >= 3;
-        DN.querySelectorAll('[data-dn-x]').forEach(function (o) { o.classList.toggle('off', full && o.getAttribute('aria-pressed') !== 'true' && o.getAttribute('data-dn-x').indexOf('Not sure') !== 0); });
+        var full = xs.filter(function (n) { return !/^(Not sure|Just the show)/.test(n); }).length >= 3;
+        DN.querySelectorAll('[data-dn-x]').forEach(function (o) { o.classList.toggle('off', full && o.getAttribute('aria-pressed') !== 'true' && !/^(Not sure|Just the show)/.test(o.getAttribute('data-dn-x'))); });
         if (dnLast && xs.indexOf(dnLast) < 0) dnLast = xs.filter(function (n) { return DNX[n]; }).pop() || '';
         DN.querySelector('[data-dn-sal]').hidden = !DNX[dnLast]; DN.querySelector('[data-dn-sal-t]').textContent = DNX[dnLast] || '';
         if (txt.hidden === custom) { txt.hidden = !custom; if (custom) txt.focus({ preventScroll: true }); }
@@ -567,9 +569,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (l) DN.querySelectorAll('[data-dn-lv]').forEach(function (o) { o.setAttribute('aria-checked', o === l && l.getAttribute('aria-checked') !== 'true' ? 'true' : 'false'); });
         if (w) DN.querySelectorAll('[data-dn-who]').forEach(function (o) { o.setAttribute('aria-pressed', o === w && w.getAttribute('aria-pressed') !== 'true' ? 'true' : 'false'); });
         if (x) {
-          var xOn = x.getAttribute('aria-pressed') !== 'true', ns = x.getAttribute('data-dn-x').indexOf('Not sure') === 0;
+          var xOn = x.getAttribute('aria-pressed') !== 'true', ns = /^(Not sure|Just the show)/.test(x.getAttribute('data-dn-x'));
           if (xOn && x.classList.contains('off')) return;
-          if (xOn) DN.querySelectorAll('[data-dn-x]').forEach(function (o) { if (ns || o.getAttribute('data-dn-x').indexOf('Not sure') === 0) o.setAttribute('aria-pressed', 'false'); });
+          if (xOn) DN.querySelectorAll('[data-dn-x]').forEach(function (o) { if (o !== x && (ns || /^(Not sure|Just the show)/.test(o.getAttribute('data-dn-x')))) o.setAttribute('aria-pressed', 'false'); });
           x.setAttribute('aria-pressed', String(xOn));
           if (xOn) dnLast = x.getAttribute('data-dn-x');
         }
