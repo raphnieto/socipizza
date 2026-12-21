@@ -728,6 +728,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-choice input { position: absolute; opacity: 0; pointer-events: none; }
   /* every selected card: one 2px ring on the outer edge (same everywhere, no double line) */
   .form label.bk-choice { position: relative; }
+  /* step 1 event cards: same radio as the package cards, top-right */
+  .bk-step[data-step="1"] label.bk-choice::after { content: ''; position: absolute; right: 12px; top: 12px; z-index: 4; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #bbb; background: #fff; box-sizing: border-box; pointer-events: none; }
+  .bk-step[data-step="1"] label.bk-choice:has(input:checked)::after { border: 0; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .bk-step[data-step="1"] label.bk-choice:has(input[value="Public"]:checked)::after { background-color: var(--red); }
+  .bk-step[data-step="1"] label.bk-choice { padding-right: 48px; }
   .form label.bk-choice:has(input:checked) { border-color: transparent; box-shadow: none; }
   .form label.bk-choice:not(.bk-helpme):has(input:checked)::before { content: ''; position: absolute; inset: -1px; z-index: 3; border-radius: 16px; border: 2px solid #111; pointer-events: none; }
   .form label.bk-choice:has(input[value="Public"]:checked) { background: #fff7f5; }
