@@ -5,8 +5,8 @@ import HomeFaq from '../components/HomeFaq.astro';
 import '../styles/sub.css';
 
 const ways = [
-  ['Private classes', 'For birthdays, date nights, family reunions and bachelorette parties, at your home, backyard or rental.', ['Small groups, usually 6 to 20 people', 'Everyone stretches, tops and bakes their own pie', 'Great for kids and adults together']],
-  ['Corporate &amp; team building', 'A hands-on break from the usual team lunch, at your office, campus or retreat.', ['Groups of about 10 to 40, bigger on request', 'Friendly team bake-off option', 'Lunch is the pizza your team makes']],
+  ['Private classes', 'For birthdays, date nights, family reunions and bachelorette parties, at your home, backyard or rental.', ['$99 per person, minimum 8 guests', 'Everyone stretches, tops and bakes their own pie', 'Great for kids and adults together']],
+  ['Corporate &amp; team building', 'A hands-on break from the usual team lunch, at your office, campus or retreat.', ['$129 per person, minimum 10 guests', 'Friendly team bake-off option', 'Lunch is the pizza your team makes']],
 ];
 const steps = [
   ['The dough story', 'Raphael walks through how great Neapolitan dough is made: flour, water, salt, yeast and 72 hours of patience.'],
@@ -20,9 +20,9 @@ const faqs: [string, string][] = [
   ['How long is a pizza class?', '<p>About 2 hours, from the dough talk to the last slice. We arrive early to set up the ovens and stations, so you just show up hungry.</p>'],
   ['How many people can join?', '<p>Most private classes are 6 to 20 people, and corporate groups are usually 10 to 40. For bigger teams we add pizzaioli and stations, or split into rounds. Tell us your headcount and we’ll plan it.</p>'],
   ['Do we make the dough from scratch?', '<p>We show you how it’s made and send you home with the recipe. The dough you stretch in class is our 72-hour dough, because great Neapolitan dough needs days of slow fermentation, not minutes.</p>'],
-  ['Where does the class happen?', '<p>At your place: a home, backyard, office, campus or venue across Raleigh &amp; all of NC. Our ovens run outdoors, so we need a flat outdoor spot about the size of a parking space, plus a table area for the group.</p>'],
+  ['Where does the class happen?', '<p>At your place: we come to you, at a home, backyard, office, campus or venue across Raleigh &amp; all of NC. Our ovens run outdoors, so we need a flat outdoor spot about the size of a parking space, plus a table area for the group.</p>'],
   ['Can kids join?', '<p>Yes. Kids love stretching their own pie. Little ones should have an adult with them near the ovens.</p>'],
-  ['How much does a pizza class cost?', '<p>It depends on group size, location and the experience you want, so every class is quoted for you. Send your date and headcount and we’ll reply within 24 hours with a clear, all-in price.</p>'],
+  ['How much does a pizza class cost?', '<p>Private classes are $99 per person (minimum 8 guests) and team building classes are $129 per person (minimum 10), paid via Square ACH, cards 3% more. Add a pizza dinner after class for $20 per person. Travel within 30 minutes of Pittsboro is free.</p>'],
 ];
 const stripTags = (h: string) => h.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const pageLd = [
@@ -67,7 +67,7 @@ const pageLd = [
     <div class="sp">
       <div class="sp-head"><h2>What’s included</h2><p>You bring the people. We bring the rest.</p></div>
       <ul class="pc-incl">{incl.map((x) => <li>{x}</li>)}</ul>
-      <div class="sp-cta"><a href="/book-now" class="btn btn-lg">Request a class</a><p class="sp-note">Every class is quoted for your group. We reply within 24 hours.</p></div>
+      <div class="sp-cta"><a href="/book-now" class="btn btn-lg">Request a class</a><p class="sp-note">Private classes from $99 per person · team building from $129 per person (via Square ACH).</p></div>
     </div>
   </section>
 

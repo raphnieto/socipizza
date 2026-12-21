@@ -289,8 +289,8 @@ const ldBusiness = {
       // on the Weddings / Parties / Corporate pages, booking links carry the event type so the form skips that question
       (function () {
         var pth = location.pathname.replace(/\/$/, '');
-        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate', '/bachelorette-parties': 'party' }[pth];
-        var note = { '/bachelorette-parties': 'Bachelorette party', '/pizza-classes': 'Pizza class' }[pth];
+        var ev = { '/weddings': 'wedding', '/parties': 'party', '/corporate': 'corporate', '/bachelorette-parties': 'bachelorette', '/pizza-classes': 'pizza class' }[pth];
+        var note = null;
         if (!ev && !note) return;
         document.querySelectorAll('a[href^="/book-now"]').forEach(function (a) {
           var u = new URL(a.getAttribute('href'), location.origin);
