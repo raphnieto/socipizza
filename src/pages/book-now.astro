@@ -103,9 +103,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             </div>
             <div class="bk-pz bk-dn" data-dn hidden>
               <p class="bk-q bk-pz-title">Add a dancer to the party?</p>
-              <div class="bk-pz-sub"><span>A male dancer for one hour, booked through a trusted local partner. He brings his own speaker and music · +$350</span></div>
+              <div class="bk-pz-sub"><span>A male dancer for one hour, booked through a trusted local partner. He brings his own speaker and music.</span></div>
               <div class="bk-pz-opts">
-                <button type="button" class="bk-pz-o" data-dn-yes aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Yes, add a dancer 🔥</button>
+                <button type="button" class="bk-pz-o" data-dn-yes aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Yes, add a dancer<span class="bk-pz-pop" aria-hidden="true"> 🔥</span><span class="bk-ao-pr">+$360</span></button>
                 <button type="button" class="bk-pz-o" data-dn-no aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No thanks</button>
               </div>
               <div class="bk-dn-more" data-dn-more hidden>
@@ -859,7 +859,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   @media (hover: hover) { .bk-pz-o:not([aria-pressed="true"]):not(.off):hover, .bk-ao-o:not([aria-pressed="true"]):hover { background: #f2f2f2; } }
   .bk-ao { margin-top: 28px; }
   .bk-ao-pr { margin-left: 4px; font-size: 13px; color: #666; }
-  .bk-ao-o[aria-pressed="true"] .bk-ao-pr { color: #d9d9d9; }
+  .bk-ao-o[aria-pressed="true"] .bk-ao-pr, .bk-pz-o[aria-pressed="true"] .bk-ao-pr { color: #d9d9d9; }
   .bk-ao-warn { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fbeceb; color: #a1251c; font-size: 14px; line-height: 1.4; }
   .bk-ao-warn svg { flex: none; margin-top: 1px; }
   /* bachelorette dancer question */
