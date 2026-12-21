@@ -513,7 +513,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       })();
       // occasion: classes show class cards instead of packages; bachelorettes get their own wording
       var OCC = {
-        'Bachelorette': ['Plan your bachelorette pizza party', 'Which package fits your bachelorette?', 'Pizza for the bride and her crew: tell us about the weekend and we’ll hold your date.'],
+        'Bachelorette': ['Plan your bachelorette', 'Which package fits your bachelorette?', 'Pizza for the bride and her crew: tell us about the weekend and we’ll hold your date.'],
         'Pizza class': ['Book a pizza class', 'Which class is for you?', 'A hands-on Neapolitan pizza class at your home or office. Tell us about your group.']
       };
       var H1 = document.querySelector('.bk-head h1, h1'), H1d = H1 ? H1.textContent : '', LEAD = H1 && H1.nextElementSibling, LEADd = LEAD ? LEAD.textContent : '';
@@ -616,8 +616,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         estimate();
       });
       form.addEventListener('input', estimate);
+      // tapping the occasion that's already picked unselects it and stays on step 1
+      var evDown = '';
+      form.addEventListener('pointerdown', function (e) { var l = e.target.closest('.bk-step[data-step="1"] label.bk-choice'); if (l) evDown = val('Event type'); }, true);
       form.addEventListener('click', function (e) {
         var t = e.target;
+        if (t.name === 'Event type' && t.value !== 'Public' && evDown === t.value) { t.checked = false; evDown = ''; occasion(); estimate(); return; }
+        if (t.name === 'Event type') evDown = t.value;
         if (t.name === 'Event type' && t.value !== 'Public') setTimeout(function () { if (cur === 0) show(1); }, 180);
         if (t.name === 'Event type' && t.value === 'Public') {
           if (pubOpen) { t.checked = false; publicCheck(); estimate(); }
