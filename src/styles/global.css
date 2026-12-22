@@ -585,3 +585,4 @@ html.is-live .live-av::after { display: block; }
 }
 .float-cta.fcp.fcp-f .fcp-line { display: none; }
 .float-cta.fcp.fcp-e .fcp-rot { display: none; }
+@media (min-width: 768px) { body.focus-mode:has(.pa) .site-header, body.focus-mode:has(.pa) .header-inner { background: transparent !important; box-shadow: none !important; border: 0 !important; pointer-events: none; } body.focus-mode:has(.pa) .focus-x { pointer-events: auto; } }
