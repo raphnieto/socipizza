@@ -511,3 +511,5 @@ html.is-live .live-av::after { display: block; }
 .fc-partner .fc-pq .fc-pi { padding-top: 2px; }
 @media (min-width: 768px) { .float-cta.fc2.fc-partner { width: 500px; } }
 @media (max-width: 767px) { .fc-partner .fc-rv-q { font-size: 13px; } .fc-partner .fc-pq { gap: 6px; } .float-cta.fc2.fc-partner .fc-book { padding: 0 12px; } }
+@media (min-width: 768px) { .float-cta.fc2.fc-partner { width: 450px; } }
+@media (max-width: 767px) { .float-cta.fc2.fc-partner .fc-rv-q { white-space: normal; overflow: visible; display: block; line-height: 1.2; } .fc-partner .fc-pq .fc-pi { padding-top: 1px; } }
