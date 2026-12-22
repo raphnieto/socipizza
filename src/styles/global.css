@@ -481,11 +481,18 @@ body.nav-hide .dates-bar { transform: none; }
 .live-av::after { content: ''; display: none; position: absolute; top: 0; right: 0; width: 22%; height: 22%; min-width: 9px; min-height: 9px; box-sizing: border-box; border-radius: 50%; background: #34C759; border: 1px solid var(--live-bd, #fff); }
 html.is-live .live-av::after { display: block; }
 
-/* partners page floater: perks instead of reviews (variants: ?fc=a logos, b Raphael, c check icon) */
-.fc-partner .fc-pa, .fc-partner .fc-pi { display: none; }
-.fc-partner.fc-v-b .fc-pl, .fc-partner.fc-v-c .fc-pl { display: none; }
-.fc-partner.fc-v-b .fc-pa { display: inline-flex; }
-.fc-partner.fc-v-c .fc-pi { display: inline-flex; }
-.fc-partner .fc-pl { border-radius: 10px !important; }
-.fc-partner .fc-pi { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16); align-items: center; justify-content: center; flex-shrink: 0; }
-.fc-partner .fc-rv-q strong { font-weight: 600; }
+/* partners page floater: one-line benefits with a green check (variants ?fc=1-4) */
+.fc-partner .fc-rv-item { gap: 10px; }
+.fc-partner .fc-rv-q { font-weight: 600; font-size: 15px; -webkit-line-clamp: 1; display: block; white-space: nowrap; }
+.fc-partner .fc-pi { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #4E6B2A; }
+.fc-partner .fc-pi svg { width: 18px; height: 18px; }
+.fc-partner.fc-v-1 .fc-pi { width: 30px; height: 30px; border-radius: 50%; background: #4E6B2A; color: #fff; }
+.fc-partner.fc-v-1 .fc-pi svg { width: 17px; height: 17px; }
+.fc-partner.fc-v-2 .fc-pi { width: 20px; height: 20px; }
+.fc-partner.fc-v-2 .fc-pi svg { width: 20px; height: 20px; }
+.fc-partner.fc-v-3 .fc-pi { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #4E6B2A; }
+.fc-partner.fc-v-3 .fc-pi svg { width: 15px; height: 15px; }
+.fc-partner.fc-v-4 .fc-pi { width: 32px; height: 32px; border-radius: 50%; background: #e6eddc; }
+.fc-partner.fc-v-4 .fc-pi svg { width: 17px; height: 17px; }
+.float-cta.fc2.fc-partner .fc-book { padding: 0 22px; }
+@media (max-width: 767px) { .fc-partner .fc-rv-q { font-size: 13.5px; } .float-cta.fc2.fc-partner .fc-book { padding: 0 14px; font-size: 14px; } .fc-partner .fc-arrow { display: none; } }
