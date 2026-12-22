@@ -188,7 +188,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   .pt-links a { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 600; color: #111; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c9c4b8; }
   .pt-links a:hover { text-decoration-color: #111; }
   .pt-mapwrap { position: sticky; top: 110px; }
-  .pt-map { height: min(620px, calc(100vh - 140px)); border-radius: 16px; overflow: hidden; background: #eef0ec; position: relative; z-index: 0; }
+  .pt-map { height: clamp(300px, calc(100vh - 240px), 520px); border-radius: 16px; overflow: hidden; background: #eef0ec; position: relative; z-index: 0; }
   .pt-map-load { margin: 0; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px; }
   :global(.pt-pin span) { display: block; width: 18px; height: 18px; border-radius: 50% 50% 50% 0; background: var(--red); border: 2px solid #fff; transform: rotate(-45deg); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
   :global(.leaflet-popup-content) { font-family: var(--font); font-size: 14px; line-height: 1.5; }

@@ -222,19 +222,22 @@ const ldBusiness = {
     <script is:inline>
       (function () {
         var el = document.getElementById('floatCta'); if (!el || location.pathname.indexOf('/book-now') === 0) return;
-        try { var fv = (location.search.match(/[?&]fc=([1-4])/) || [])[1] || '4'; if (el.classList.contains('fcp')) el.classList.add('fcp-' + (((location.search.match(/[?&]fc=([a-f])/) || [])[1]) || 'a')); var ri = el.querySelectorAll('.fcp-ri'), rk = 0; if (ri.length) setInterval(function () { if (!el.classList.contains('on') || document.hidden) return; ri[rk].classList.remove('on'); rk = (rk + 1) % ri.length; ri[rk].classList.add('on'); }, 2600); } catch (e) {}
+        try { var fv = (location.search.match(/[?&]fc=([1-4])/) || [])[1] || '4'; if (el.classList.contains('fcp')) el.classList.add('fcp-' + (((location.search.match(/[?&]fc=([a-f])/) || [])[1]) || 'e')); var ri = el.querySelectorAll('.fcp-ri'), rk = 0; if (ri.length) setInterval(function () { if (!el.classList.contains('on') || document.hidden) return; ri[rk].classList.remove('on'); rk = (rk + 1) % ri.length; ri[rk].classList.add('on'); }, 2600); } catch (e) {}
         var mq = window.matchMedia('(max-width: 767px)'), last = window.scrollY, b = document.body;
         function limit() { var hero = document.querySelector('.hero'); return (hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600) - 80; }
         function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); el.inert = !on; }
         var helpSec = el.dataset.helpAt && document.querySelector(el.dataset.helpAt);
         function help() { if (helpSec) el.classList.toggle('fc-help', helpSec.getBoundingClientRect().top < window.innerHeight * 0.6); }
+        var foot = el.classList.contains('fcp') && document.querySelector('.site-footer');
+        function nearFoot() { return foot && foot.getBoundingClientRect().top < window.innerHeight - 10; }
         function check() {
           help();
           var y = window.scrollY, dy = y - last;
           b.classList.toggle('scrolled', y > 40);
           if (y < 120) { b.classList.remove('nav-hide'); show(false); last = y; return; }
+          if (nearFoot()) { show(false); last = y; return; }
           if (Math.abs(dy) < 6) return;
-          if (dy > 0) { b.classList.add('nav-hide'); show(y > limit()); }
+          if (dy > 0) { b.classList.add('nav-hide'); show(y > limit() && !nearFoot()); }
           else { b.classList.remove('nav-hide'); show(false); }
           last = y;
         }

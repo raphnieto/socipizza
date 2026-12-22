@@ -10,11 +10,11 @@ const SOCIAL = [
 <Base title="Thank You for Applying — Soci Pizza" description="Thanks for applying to become a Soci Pizza partner." header="cream" focus>
   <section class="ty-p">
     <div class="ty-in">
-      <h1>Thank you for applying</h1>
+      <h1><span class="ty-l">Thank you</span><span class="ty-s">Thanks</span> for applying&nbsp;❤️</h1>
       <p class="ty-sub">We’ll review your application and be in touch within a few days.</p>
       <figure class="ty-note">
         <span class="ty-av"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="Raphael Nieto" width="88" height="88" /></span>
-        <blockquote>“Thank you, sincerely, for reaching out. The best events happen when great local people work together, and I can’t wait to find ways to send couples your way.”</blockquote>
+        <blockquote>“Thank you, sincerely, for reaching out. I can’t wait to connect with you so we can grow together.”</blockquote>
         <figcaption><b>Raphael Nieto</b><span>Owner, Soci Pizza</span></figcaption>
       </figure>
       <p class="ty-k">Connect in the meantime</p>
@@ -44,6 +44,9 @@ const SOCIAL = [
   .ty-soc { display: flex; justify-content: center; gap: 12px; }
   .ty-soc a { width: 48px; height: 48px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #4E6B2A; background: #fff; border: 1px solid #e3dfd2; transition: background .15s, color .15s; }
   .ty-soc a:hover { background: #4E6B2A; color: #fff; border-color: #4E6B2A; }
+  .ty-s { display: none; }
+  @media (max-width: 767px) { .ty-l { display: none; } .ty-s { display: inline; } h1 { font-size: clamp(34px, 9.5vw, 44px); }
+  }
   @media (max-width: 767px) { .ty-p { min-height: calc(100svh - 80px); padding: 24px 6vw 48px; } .ty-sub { font-size: 16px; margin-bottom: 28px; } blockquote { font-size: 16px; } }
 </style>
 <script is:inline>
