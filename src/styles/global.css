@@ -583,3 +583,5 @@ html.is-live .live-av::after { display: block; }
   .fcp-d .fcp-bs, .fcp-e .fcp-bs, .fcp-f .fcp-bs { display: inline; }
   .fcp-d .fcp-btn, .fcp-e .fcp-btn, .fcp-f .fcp-btn { padding: 0 16px !important; }
 }
+.float-cta.fcp.fcp-f .fcp-line { display: none; }
+.float-cta.fcp.fcp-e .fcp-rot { display: none; }
