@@ -40,7 +40,7 @@ const build = [
         <ol class="tl">
           {build.map(([src, alt, when, title, txt], i) => (
             <li>
-              <span class="tl-mark" aria-hidden="true">{i === build.length - 1 ? <svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg> : <i></i>}</span>
+              <span class="tl-mark" aria-hidden="true">{i === build.length - 1 ? <svg viewBox="0 0 24 24" width="12" height="12"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.5 1.1 5 3 1.5-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></svg> : <i></i>}</span>
               <span class="tl-when">{when}</span>
               <div class="tl-card"><img src={src} alt={alt} loading="lazy" width="600" height="450" data-sizes="(max-width: 767px) 104px, 220px" /><div><h3 class="tl-t">{title}</h3><p>{txt}</p></div></div>
             </li>
@@ -85,8 +85,8 @@ const build = [
   .tl::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: #d6d1c4; }
   .tl li { position: relative; display: flex; flex-direction: column; gap: 10px; }
   .tl-mark { height: 16px; display: flex; align-items: center; }
-  .tl-mark i { width: 10px; height: 10px; border-radius: 50%; background: #bdb7aa; box-shadow: 0 0 0 4px #fff; }
-  .tl-mark svg { color: #bdb7aa; background: #fff; box-shadow: 0 0 0 3px #fff; border-radius: 4px; }
+  .tl-mark i { width: 7px; height: 7px; border-radius: 50%; background: #f3f3f3; box-shadow: 0 0 0 4px #fff; }
+  .tl-mark svg { color: #f3f3f3; background: #fff; box-shadow: 0 0 0 3px #fff; border-radius: 4px; }
   .tl-when { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .tl-card { display: flex; flex-direction: column; gap: 14px; background: #f3f3f3; border-radius: 16px; padding: 10px 10px 20px; flex: 1; }
   .tl-card img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; border-radius: 10px; display: block; }
@@ -113,7 +113,7 @@ const build = [
     .tl { display: flex; flex-direction: column; gap: 14px; padding-left: 26px; }
     .tl::before { display: block; left: 7px; right: auto; top: 12px; bottom: 0; width: 1px; height: auto; }
     .tl li { gap: 6px; }
-    .tl-mark { position: absolute; left: -26px; top: 0; width: 16px; justify-content: center; }
+    .tl-mark { position: absolute; left: -26px; top: 2px; width: 16px; justify-content: center; }
     .tl-card { flex-direction: row; align-items: center; gap: 12px; padding: 8px; }
     .tl-card img { width: 104px; flex: none; }
     .tl-card > div { padding: 0; }
