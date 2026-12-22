@@ -552,3 +552,34 @@ html.is-live .live-av::after { display: block; }
 .float-cta.fcp .fcp-t { font-size: 24px !important; line-height: 1.1 !important; margin: 0 0 2px !important; }
 .float-cta.fcp .fcp-d { font-size: 13.5px !important; }
 @media (max-width: 767px) { .float-cta.fcp .fcp-t { font-size: 21px !important; } }
+
+/* partners floater: mobile slide-in like the booking floater */
+@media (max-width: 767px) {
+  .float-cta.fcp { left: 20px; right: 20px; bottom: max(20px, calc(env(safe-area-inset-bottom) - 14px)); transform: translateY(calc(100% + 80px)); opacity: 0; transition: transform .3s ease, opacity .2s ease; }
+  .float-cta.fcp.on { transform: none; opacity: 1; }
+}
+.fcp-mini, .fcp-bs { display: none; }
+/* D, E, F: compact pills */
+.fcp-d, .fcp-e, .fcp-f { flex-direction: row !important; align-items: center; border-radius: 999px !important; padding: 6px 6px 6px 18px !important; gap: 12px; width: auto; }
+.fcp-d .fcp-hd, .fcp-e .fcp-hd, .fcp-f .fcp-hd, .fcp-e .fcp-list, .fcp-f .fcp-list { display: none !important; }
+.fcp-d .fcp-list { grid-template-columns: auto auto; gap: 3px 14px; }
+.fcp-d .fcp-list li { font-size: 12.5px; }
+.fcp-d .fcp-list svg { width: 14px; height: 14px; }
+.fcp-e .fcp-mini, .fcp-f .fcp-mini { display: block; min-width: 0; flex: 1; }
+.float-cta.fcp .fcp-mt { margin: 0 0 3px; font-family: var(--serif); font-size: 19px !important; line-height: 1.05; color: #111 !important; }
+.float-cta.fcp .fcp-line { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px !important; color: #333 !important; font-weight: 400; white-space: nowrap; }
+.fcp-e .fcp-rot, .fcp-f .fcp-line { display: none; }
+.fcp-f .fcp-rot { display: block; position: relative; height: 18px; overflow: hidden; }
+.fcp-ri { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #333; white-space: nowrap; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+.fcp-ri.on { opacity: 1; transform: none; }
+.fcp-d .fcp-btn, .fcp-e .fcp-btn, .fcp-f .fcp-btn { min-height: 44px !important; padding: 0 18px !important; }
+@media (max-width: 767px) {
+  .fcp-d, .fcp-e, .fcp-f { padding: 6px 6px 6px 16px !important; gap: 8px; }
+  .fcp-d .fcp-list { gap: 3px 10px; }
+  .fcp-d .fcp-list li { font-size: 12px; }
+  .float-cta.fcp .fcp-line { font-size: 12px !important; }
+  .float-cta.fcp .fcp-line span { overflow: hidden; text-overflow: ellipsis; }
+  .fcp-d .fcp-bl, .fcp-e .fcp-bl, .fcp-f .fcp-bl { display: none; }
+  .fcp-d .fcp-bs, .fcp-e .fcp-bs, .fcp-f .fcp-bs { display: inline; }
+  .fcp-d .fcp-btn, .fcp-e .fcp-btn, .fcp-f .fcp-btn { padding: 0 16px !important; }
+}
