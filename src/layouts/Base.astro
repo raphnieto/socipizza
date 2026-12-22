@@ -174,15 +174,15 @@ const ldBusiness = {
     <div class="float-cta fc2 fc-partner" id="floatCta" aria-hidden="true" inert>
       <div class="fc-rv" aria-label="Why partner with Soci Pizza">
         <span class="fc-rv-track">
-          {['A link back to your website', 'Couples referred your way', 'A spot on our partners map', 'Pizza for your showcases'].map((q) => (
-            <a class="fc-rv-item" href="#become">
+          {['A backlink that boosts your SEO', 'Couples referred straight to you', 'Featured on our partners map', 'Grow your local vendor network'].map((q) => (
+            <a class="fc-rv-item" href="/become-a-partner">
               <span class="fc-pi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
               <span class="fc-rv-q">{q}</span>
             </a>
           ))}
         </span>
       </div>
-      <a href="#become" class="btn btn-sm fc-book" aria-label="Become a partner">Become a partner<span class="fc-arrow" aria-hidden="true">→</span></a>
+      <a href="/become-a-partner" class="btn btn-sm fc-book" aria-label="Become a partner">Become a partner<span class="fc-arrow" aria-hidden="true">→</span></a>
     </div>
     ) : floater === 'help' ? (
     <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true" inert>
@@ -223,7 +223,7 @@ const ldBusiness = {
     <script is:inline>
       (function () {
         var el = document.getElementById('floatCta'); if (!el || location.pathname.indexOf('/book-now') === 0) return;
-        try { var fv = (location.search.match(/[?&]fc=([1-4])/) || [])[1] || '1'; if (fv && el.classList.contains('fc-partner')) el.classList.add('fc-v-' + fv); } catch (e) {}
+        try { var fv = (location.search.match(/[?&]fc=([1-4])/) || [])[1] || '4'; if (fv && el.classList.contains('fc-partner')) el.classList.add('fc-v-' + fv); } catch (e) {}
         var mq = window.matchMedia('(max-width: 767px)'), last = window.scrollY, b = document.body;
         function limit() { var hero = document.querySelector('.hero'); return (hero ? hero.getBoundingClientRect().bottom + window.scrollY : 600) - 80; }
         function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); el.inert = !on; }

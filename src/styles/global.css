@@ -483,7 +483,7 @@ html.is-live .live-av::after { display: block; }
 
 /* partners page floater: one-line benefits with a green check (variants ?fc=1-4) */
 .fc-partner .fc-rv-item { gap: 10px; }
-.fc-partner .fc-rv-q { font-weight: 600; font-size: 15px; -webkit-line-clamp: 1; display: block; white-space: nowrap; }
+.fc-partner .fc-rv-q { font-weight: 400; font-size: 15px; -webkit-line-clamp: 1; display: block; white-space: nowrap; }
 .fc-partner .fc-pi { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: #4E6B2A; }
 .fc-partner .fc-pi svg { width: 18px; height: 18px; }
 .fc-partner.fc-v-1 .fc-pi { width: 30px; height: 30px; border-radius: 50%; background: #4E6B2A; color: #fff; }
@@ -496,3 +496,5 @@ html.is-live .live-av::after { display: block; }
 .fc-partner.fc-v-4 .fc-pi svg { width: 17px; height: 17px; }
 .float-cta.fc2.fc-partner .fc-book { padding: 0 22px; }
 @media (max-width: 767px) { .fc-partner .fc-rv-q { font-size: 13.5px; } .float-cta.fc2.fc-partner .fc-book { padding: 0 14px; font-size: 14px; } .fc-partner .fc-arrow { display: none; } }
+
+.float-cta.fc2.fc-partner .fc-rv-q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }

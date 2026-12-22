@@ -95,34 +95,21 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   </section>
 
   <section class="section bg-cream" id="become">
-    <div class="pt-apply">
+    <div class="pt-apply pt-apply-cta">
       <div>
         <h2 class="pt-h">Become a partner</h2>
-        <p class="pt-sub">Venues, planners, photographers, florists and makers around Raleigh: we love sending couples to people we trust. Tell us about you and we’ll be in touch.</p>
+        <p class="pt-sub">Venues, planners, photographers, florists and makers around Raleigh: we love sending couples to people we trust.</p>
         <ul class="pt-perks">
-          <li>Listed in our partners directory, with links to your website and Google profile</li>
-          <li>Recommended to our couples and event hosts</li>
-          <li>Pizza for your next showcase or open house</li>
+          <li>A backlink that boosts your SEO</li>
+          <li>Couples referred straight to you</li>
+          <li>Featured on our partners map</li>
+          <li>Grow your local vendor network</li>
         </ul>
+        <a href="/become-a-partner" class="btn btn-lg">Become a partner <span aria-hidden="true">→</span></a>
       </div>
-      <form class="pt-form" data-form="partner" data-thanks="Thank you! We’ll be in touch soon. ❤️" novalidate>
-        <input type="hidden" name="subject" value="Partner application from the Soci Pizza website" />
-        <input type="checkbox" name="botcheck" class="pt-hp" tabindex="-1" autocomplete="off" />
-        <div class="pt-types" role="group" aria-label="What do you do?">
-          {['Venue', 'Planner', 'Photo & video', 'Florist', 'Rentals', 'Other'].map((t, i) => <label><input type="radio" name="Partner type" value={t} required={i === 0} /><span>{t}</span></label>)}
-        </div>
-        <label class="pt-f"><span>Business name</span><input name="Business" required autocomplete="organization" /></label>
-        <label class="pt-f"><span>Your name</span><input name="Name" required autocomplete="name" /></label>
-        <label class="pt-f"><span>Email</span><input name="Email" type="email" required autocomplete="email" /></label>
-        <label class="pt-f"><span>Website or Instagram</span><input name="Website" autocomplete="url" /></label>
-        <label class="pt-f pt-f-wide"><span>Anything we should know?</span><textarea name="Message" rows="3"></textarea></label>
-        <button type="submit" class="btn btn-lg">Apply to become a partner</button>
-        <p class="form-status" aria-live="polite"></p>
-      </form>
     </div>
   </section>
 </Base>
-<script is:inline src="/form.js" defer></script>
 <script is:inline>
   (function () {
     var sec = document.querySelector('.pt-sec');
