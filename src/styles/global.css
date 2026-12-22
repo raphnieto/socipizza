@@ -549,3 +549,6 @@ html.is-live .live-av::after { display: block; }
 .float-cta.fcp .fcp-t { color: #111 !important; opacity: 1; }
 .float-cta.fcp .fcp-d { color: #666 !important; opacity: 1; }
 .float-cta.fcp .fcp-list li { color: #111; }
+.float-cta.fcp .fcp-t { font-size: 24px !important; line-height: 1.1 !important; margin: 0 0 2px !important; }
+.float-cta.fcp .fcp-d { font-size: 13.5px !important; }
+@media (max-width: 767px) { .float-cta.fcp .fcp-t { font-size: 21px !important; } }
