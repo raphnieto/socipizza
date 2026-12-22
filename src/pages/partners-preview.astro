@@ -5,23 +5,23 @@ import 'leaflet/dist/leaflet.css';
 // Partners directory. Everyone here is someone Soci has worked with. "pin" = map location (service-area businesses have none).
 type P = { n: string; cat: 'venue' | 'planner' | 'photo' | 'food'; type: string; city: string; addr?: string; pin?: [number, number]; site?: string; blurb: string; tag?: string; photo?: string; icon: string };
 const partners: P[] = [
-  { n: 'Heights House Hotel', cat: 'venue', type: 'Historic venue & boutique hotel', city: 'Raleigh', addr: '308 S Boylan Ave, Raleigh, NC', pin: [35.776606, -78.651076], site: 'https://www.heightshousenc.com', blurb: 'A restored 1858 Italianate mansion in Boylan Heights, full of classic, historic charm.', photo: '/images/instagram-17807727.webp', icon: 'castle' },
-  { n: 'Lavender Oaks Farm', cat: 'venue', type: 'Farm wedding venue', city: 'Chapel Hill', addr: '3833 Millard Whitley Rd, Chapel Hill, NC', pin: [35.889916, -79.148708], site: 'https://lavenderoaks.farm', blurb: 'Lavender fields, historic barns and 60 acres of forest just outside Chapel Hill.', photo: '/images/soci-pizza-truck-wedding-lavender-oaks-farm-chapel-hill-nc.webp', icon: 'flower' },
-  { n: 'Sanctuary Farm', cat: 'venue', type: 'Eco-friendly farm venue', city: 'Chapel Hill', addr: '8519 Pickards Meadow Rd, Chapel Hill, NC', pin: [35.950097, -79.153376], site: 'https://sanctuaryfarmnc.com', blurb: 'A solar-powered farm with a lake, gardens and the warmest hosts around.', photo: '/images/soci-pizza-truck-for-weddings-carrboro-nc.webp', icon: 'tree' },
-  { n: 'Oakland Farm', cat: 'venue', type: 'Barn & farm venue', city: 'Bear Creek', addr: '3355 Rosser Rd, Bear Creek, NC', pin: [35.58244, -79.23789], site: 'https://www.oaklandfarmvenue.com', blurb: 'A rustic-elegant barn on wooded acres in the heart of Chatham County.', photo: '/images/backyard-engagement-party-soci-pizza-nc.webp', icon: 'barn' },
-  { n: 'The Distillery', cat: 'venue', type: 'Modern industrial venue', city: 'Garner', addr: '101 Rand Mill Rd, Garner, NC', pin: [35.706275, -78.605106], site: 'https://www.thedistillerync.com', blurb: 'A refined industrial-chic venue just outside Raleigh, made for weddings and celebrations.', icon: 'building' },
-  { n: 'Cape Fear Botanical Garden', cat: 'venue', type: 'Botanical garden venue', city: 'Fayetteville', addr: '536 N Eastern Blvd, Fayetteville, NC', pin: [35.055918, -78.859222], site: 'https://capefearbg.org', blurb: 'Acres of gardens along the Cape Fear River, with indoor and outdoor spaces for every size of celebration.', icon: 'leaf' },
-  { n: '313.Space', cat: 'venue', type: 'Design hub & event space', city: 'High Point', addr: '313 S Centennial St, High Point, NC', pin: [35.953274, -79.999004], site: 'https://www.313.space', blurb: 'A huge, beautifully restored mill turned design hub in the heart of High Point.', icon: 'building' },
+  { n: 'Heights House Hotel', cat: 'venue', type: 'Historic venue & boutique hotel', city: 'Raleigh', addr: '308 S Boylan Ave, Raleigh, NC', pin: [35.776606, -78.651076], site: 'https://www.heightshousenc.com', blurb: 'A restored 1858 Italianate mansion in Boylan Heights, full of classic, historic charm.', photo: '/images/partners/heights-house.webp', icon: 'castle' },
+  { n: 'Lavender Oaks Farm', cat: 'venue', type: 'Farm wedding venue', city: 'Chapel Hill', addr: '3833 Millard Whitley Rd, Chapel Hill, NC', pin: [35.889916, -79.148708], site: 'https://lavenderoaks.farm', blurb: 'Lavender fields, historic barns and 60 acres of forest just outside Chapel Hill.', photo: '/images/partners/lavender-oaks.webp', icon: 'flower' },
+  { n: 'Sanctuary Farm', cat: 'venue', type: 'Eco-friendly farm venue', city: 'Chapel Hill', addr: '8519 Pickards Meadow Rd, Chapel Hill, NC', pin: [35.950097, -79.153376], site: 'https://sanctuaryfarmnc.com', blurb: 'A solar-powered farm with a lake, gardens and the warmest hosts around.', icon: 'tree' },
+  { n: 'Oakland Farm', cat: 'venue', type: 'Barn & farm venue', city: 'Bear Creek', addr: '3355 Rosser Rd, Bear Creek, NC', pin: [35.58244, -79.23789], site: 'https://www.oaklandfarmvenue.com', blurb: 'A rustic-elegant barn on wooded acres in the heart of Chatham County.', photo: '/images/partners/oakland-farm.webp', icon: 'barn' },
+  { n: 'The Distillery', cat: 'venue', type: 'Modern industrial venue', city: 'Garner', addr: '101 Rand Mill Rd, Garner, NC', pin: [35.706275, -78.605106], site: 'https://www.thedistillerync.com', blurb: 'A refined industrial-chic venue just outside Raleigh, made for weddings and celebrations.', photo: '/images/partners/the-distillery.webp', icon: 'building' },
+  { n: 'Cape Fear Botanical Garden', cat: 'venue', type: 'Botanical garden venue', city: 'Fayetteville', addr: '536 N Eastern Blvd, Fayetteville, NC', pin: [35.055918, -78.859222], site: 'https://capefearbg.org', blurb: 'Acres of gardens along the Cape Fear River, with indoor and outdoor spaces for every size of celebration.', photo: '/images/partners/cape-fear-botanical-garden.webp', icon: 'leaf' },
+  { n: '313.Space', cat: 'venue', type: 'Design hub & event space', city: 'High Point', addr: '313 S Centennial St, High Point, NC', pin: [35.953274, -79.999004], site: 'https://www.313.space', blurb: 'A huge, beautifully restored mill turned design hub in the heart of High Point.', photo: '/images/partners/313-space.webp', icon: 'building' },
   { n: 'The Glen', cat: 'venue', type: 'Event venue', city: 'Durham', addr: '4026 Glenn Rd, Durham, NC', pin: [36.04849, -78.83529], blurb: 'A relaxed, green setting in north Durham for laid-back weddings and gatherings.', icon: 'tree' },
-  { n: 'The Cornealius Properties', cat: 'venue', type: 'Chapel & farm venue', city: 'Goldsboro', addr: '1536 Old Smithfield Rd, Goldsboro, NC', pin: [35.39026, -78.08409], blurb: 'An open-air woodland chapel, an all-white carriage hall and farmhouses for the whole wedding weekend.', icon: 'barn' },
+  { n: 'The Cornealius Properties', cat: 'venue', type: 'Chapel & farm venue', city: 'Goldsboro', addr: '1536 Old Smithfield Rd, Goldsboro, NC', pin: [35.39026, -78.08409], blurb: 'An open-air woodland chapel, an all-white carriage hall and farmhouses for the whole wedding weekend.', photo: '/images/partners/cornealius-properties.webp', icon: 'barn' },
   { n: 'The Magnolia Inn', cat: 'venue', type: 'Historic inn & boutique venue', city: 'Clayton', addr: '507 E Second St, Clayton, NC', pin: [35.647546, -78.454715], site: 'https://www.claytonmagnolia.com', blurb: 'A restored Victorian inn in downtown Clayton, made for intimate weddings, showers and parties.', icon: 'castle' },
   { n: 'Morehead Planetarium', cat: 'venue', type: 'Science center & event host', city: 'Chapel Hill', addr: '250 E Franklin St, Chapel Hill, NC', pin: [35.914009, -79.050638], site: 'https://moreheadplanetarium.org', blurb: 'A Chapel Hill landmark on Franklin Street that hosts community food truck nights.', icon: 'star' },
-  { n: 'The Gathering Co.', cat: 'planner', type: 'Wedding planning & design', city: 'Raleigh area', site: 'https://www.thegatheringco.us', blurb: 'Intentional, beautifully organized weddings, from full planning to event management.', photo: '/images/pizza-truck-wedding-raleigh-durham-nc-by-soci-pizza.webp', icon: 'spark' },
-  { n: 'Chad Biggs Event Planning & Design', cat: 'planner', type: 'Wedding planning & design', city: 'Garner', site: 'https://www.chadbiggs.com', blurb: 'A boutique planning and design team known for elegant, seamless weddings, and the team behind The Distillery.', icon: 'spark' },
+  { n: 'The Gathering Co.', cat: 'planner', type: 'Wedding planning & design', city: 'Raleigh area', site: 'https://www.thegatheringco.us', blurb: 'Intentional, beautifully organized weddings, from full planning to event management.', photo: '/images/partners/the-gathering-co.webp', icon: 'spark' },
+  { n: 'Chad Biggs Event Planning & Design', cat: 'planner', type: 'Wedding planning & design', city: 'Garner', site: 'https://www.chadbiggs.com', blurb: 'A boutique planning and design team known for elegant, seamless weddings, and the team behind The Distillery.', photo: '/images/partners/chad-biggs.webp', icon: 'spark' },
   { n: 'Gina Myers Weddings & Events', cat: 'planner', type: 'Luxury wedding planning', city: 'Raleigh', blurb: 'High-touch planning and design for couples who want every detail handled, in NC and beyond.', icon: 'spark' },
   { n: 'Brianna Star Photography', cat: 'photo', type: 'Wedding & event photography', city: 'Raleigh area', site: 'https://www.briannastarphotography.com', blurb: 'Bright, joyful wedding and event photos. She shot our Heights House showcase.', icon: 'camera' },
   { n: 'Guglhupf', cat: 'food', type: 'Bakery & restaurant', city: 'Durham', addr: '2706 Durham-Chapel Hill Blvd, Durham, NC', pin: [35.974513, -78.932371], site: 'https://www.guglhupf.com', blurb: 'Durham’s beloved German bakery, and the bread team behind our 72-hour dough.', tag: 'Dough partner', photo: '/images/guglhupf-logo-bakery-rest.webp', icon: 'bread' },
-  { n: 'Open Eye Cafe', cat: 'food', type: 'Coffee shop & roaster', city: 'Carrboro', addr: '101 S Greensboro St, Carrboro, NC', pin: [35.90983, -79.072008], blurb: 'Carrboro’s longest-running coffee shop, with a private room for small parties and celebrations.', icon: 'cup' },
+  { n: 'Open Eye Cafe', cat: 'food', type: 'Coffee shop & roaster', city: 'Carrboro', addr: '101 S Greensboro St, Carrboro, NC', pin: [35.90983, -79.072008], blurb: 'Carrboro’s longest-running coffee shop, with a private room for small parties and celebrations.', photo: '/images/partners/open-eye-cafe.webp', icon: 'cup' },
 ];
 const groups = [['venue', 'Venues'], ['planner', 'Planners'], ['photo', 'Photographers'], ['food', 'Cafés & bakeries']] as const;
 const SHOW = 6;
@@ -53,7 +53,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
     <p class="pt-sub">The venues, planners and makers we love working with and recommend, around Raleigh &amp; all of North Carolina.</p>
   </div></section>
 
-  <section class="bg-white pt-sec" data-thumbs="monogram">
+  <section class="bg-white pt-sec" data-thumbs="photos">
     <div class="pt-wrap">
       <div class="pt-main">
         <nav class="pt-pills" aria-label="Filter partners">
@@ -68,7 +68,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
                 <li class="pt-item" data-extra={i >= SHOW ? '' : undefined} data-pin={p.pin ? p.pin.join(',') : undefined} data-name={p.n} data-site={p.site}>
                   <div class={`pt-th pt-th-${p.cat}`}>
                     <svg class="pt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[p.icon]} />
-                    {p.photo && <img class="pt-ph" src={p.photo} alt="" loading="lazy" width="96" height="96" />}
+                    {p.photo && <img class="pt-ph" src={p.photo} alt={p.n} loading="lazy" width="96" height="96" />}
                   </div>
                   <div class="pt-body">
                     <h3 class="pt-n">{p.n}{p.tag && <span class="pt-tag">{p.tag}</span>}</h3>
@@ -124,7 +124,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
 <script is:inline>
   (function () {
     var sec = document.querySelector('.pt-sec');
-    try { if (/[?&]thumbs=photos/.test(location.search)) sec.setAttribute('data-thumbs', 'photos'); } catch (e) {}
     // category pills
     var pills = document.querySelectorAll('.pt-pills button');
     pills.forEach(function (b) {
