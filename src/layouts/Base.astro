@@ -4,7 +4,8 @@ import { img, sized } from '../data/images';
 import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 
-interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help' | 'partner'; helpAt?: string; focus?: boolean; }
+interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help' | 'partner' | 'retail'; helpAt?: string; focus?: boolean; }
+const FP = { partner: { t: 'Partner with Soci', d: 'For venues, planners &amp; makers around Raleigh', items: ['SEO backlink', 'Couple referrals', 'Map listing', 'Vendor network'], line: 'SEO backlink · Referrals · Map listing', href: '/become-a-partner', bl: 'Become a partner', bs: 'Join' }, retail: { t: 'Soci Retail Partners', d: 'For shops, cafés, wineries &amp; farms', items: ['10% of pizza sales', 'No rent or lease', 'No minimums', 'Two-week trial'], line: '10% of pizza sales · No rent · No lease', href: '#retail-contact', bl: 'Let’s talk', bs: 'Talk' } };
 const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews', helpAt, focus = false } = Astro.props;
 let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = 'https://www.socipizza.com' + (path || '/');
@@ -170,20 +171,21 @@ const ldBusiness = {
     <main id="page">
       <slot />
     </main>
-    {floater === 'partner' ? (
+    {(floater === 'partner' || floater === 'retail') ? (() => { const f = FP[floater]; return (
     <div class="float-cta fcp" id="floatCta" aria-hidden="true" inert>
-      <div class="fcp-hd"><p class="fcp-t">Partner with Soci</p><p class="fcp-d">For venues, planners &amp; makers around Raleigh</p></div>
+      <div class="fcp-hd"><p class="fcp-t">{f.t}</p><p class="fcp-d" set:html={f.d} /></div>
       <ul class="fcp-list" aria-label="Partner benefits">
-        {['SEO backlink', 'Couple referrals', 'Map listing', 'Vendor network'].map((t) => <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}
+        {f.items.map((t) => <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}
       </ul>
       <div class="fcp-mini">
-        <p class="fcp-mt">Partner with Soci</p>
-        <p class="fcp-line"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SEO backlink · Referrals · Map listing</span></p>
-        <span class="fcp-rot">{['SEO backlink', 'Couple referrals', 'Map listing', 'Vendor network'].map((t, i) => <span class={'fcp-ri' + (i === 0 ? ' on' : '')}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</span>)}</span>
+        <p class="fcp-mt">{f.t}</p>
+        <p class="fcp-line"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{f.line}</span></p>
+        <span class="fcp-rot">{f.items.map((t, i) => <span class={'fcp-ri' + (i === 0 ? ' on' : '')}><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</span>)}</span>
       </div>
-      <a href="/become-a-partner" class="btn btn-sm fcp-btn"><span class="fcp-bl">Become a partner</span><span class="fcp-bs">Join</span><span class="fcp-arr" aria-hidden="true">→</span></a>
+      <a href={f.href} class="btn btn-sm fcp-btn"><span class="fcp-bl">{f.bl}</span><span class="fcp-bs">{f.bs}</span><span class="fcp-arr" aria-hidden="true">→</span></a>
     </div>
-    ) : floater === 'help' ? (
+    ); })()
+    : floater === 'help' ? (
     <div class="float-cta fc2 fc-help" id="floatCta" aria-hidden="true" inert>
       <div class="fc-rv"><a class="fc-rv-item" href="tel:6672904315" aria-label="Call or text Raphael at (667) 290-4315">
         <span class="live-av"><img src="/images/raphael-nieto-soci-pizza-owner-avatar.webp" alt="" width="56" height="56" loading="lazy" /></span>
