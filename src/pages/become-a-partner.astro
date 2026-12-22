@@ -29,7 +29,7 @@ const tick = '<svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill
         <ul class="pa-mperks">{PERKS.map((t) => <li><svg class="pa-ck" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
       </div>
       <div class="bk-grid">
-        <form class="form bk-form pa-form" data-form="partner" data-thanks="Thank you! We got your application and will be in touch soon. ❤️" novalidate>
+        <form class="form bk-form pa-form" data-form="partner" data-redirect="/partner-thank-you" data-thanks="Thank you! We got your application and will be in touch soon. ❤️" novalidate>
           <input type="hidden" name="subject" value="Partner application from the Soci Pizza website" />
           <div class="bk-prog" aria-label="Steps">
             {STEPS.map((s, i) => <button type="button" data-go={i} class={i === 0 ? 'on cur' : ''}><span></span><em>{s}</em></button>)}
