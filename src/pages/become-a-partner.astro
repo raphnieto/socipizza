@@ -529,7 +529,17 @@ const tick = '<svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill
     .pa .bk-step[data-step="1"] label.bk-choice { padding-top: 14px; padding-bottom: 14px; }
     .pa .bk-nav { margin-top: 18px; }
   }
-  @media (min-width: 768px) and (max-height: 820px) { .pa .bk-sub { display: none; } .pa .bk-intro h1 { font-size: 40px; } }
+  @media (min-width: 768px) {
+    .pa { padding-top: 8px; }
+    .pa textarea { min-height: 72px; height: 72px; }
+    .pa .bk-step .bk-q { font-size: clamp(30px, 3vw, 40px); }
+  }
+  @media (min-width: 768px) and (max-height: 960px) {
+    .pa .bk-sub { display: none; }
+    .pa .bk-intro h1 { font-size: 40px; }
+    .pa:not(.st-0) .bk-intro { display: none; }
+    .pa:not(.st-0) .bk-grid { margin-top: 0; }
+  }
   .pa-perks { list-style: none; margin: 14px 0 22px; padding: 0; display: grid; gap: 14px; }
   .pa-perks li { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 400; color: #111; }
   .pa-perks .pa-ck { flex-shrink: 0; }
