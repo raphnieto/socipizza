@@ -16,12 +16,12 @@ const partners: P[] = [
   { n: 'The Cornealius Properties', cat: 'venue', type: 'Chapel & farm venue', city: 'Goldsboro', addr: '1536 Old Smithfield Rd, Goldsboro, NC', pin: [35.39026, -78.08409], blurb: 'An open-air woodland chapel, an all-white carriage hall and farmhouses for the whole wedding weekend.', photo: '/images/partners/cornealius-properties.webp', icon: 'barn' },
   { n: 'The Magnolia Inn', cat: 'venue', type: 'Historic inn & boutique venue', city: 'Clayton', addr: '507 E Second St, Clayton, NC', pin: [35.647546, -78.454715], site: 'https://www.claytonmagnolia.com', blurb: 'A restored Victorian inn in downtown Clayton, made for intimate weddings, showers and parties.', photo: '/images/partners/magnolia-inn.webp', icon: 'castle' },
   { n: 'Morehead Planetarium', cat: 'venue', type: 'Science center & event host', city: 'Chapel Hill', addr: '250 E Franklin St, Chapel Hill, NC', pin: [35.914009, -79.050638], site: 'https://moreheadplanetarium.org', blurb: 'A Chapel Hill landmark on Franklin Street that hosts community food truck nights.', photo: '/images/partners/morehead-planetarium.webp', icon: 'star' },
-  { n: 'The Gathering Co.', cat: 'planner', type: 'Wedding planning & design', city: 'Raleigh area', site: 'https://www.thegatheringco.us', blurb: 'Intentional, beautifully organized weddings, from full planning to event management.', photo: '/images/partners/the-gathering-co.webp', icon: 'spark' },
-  { n: 'Chad Biggs Event Planning & Design', cat: 'planner', type: 'Wedding planning & design', city: 'Garner', site: 'https://www.chadbiggs.com', blurb: 'A boutique planning and design team known for elegant, seamless weddings, and the team behind The Distillery.', photo: '/images/partners/chad-biggs.webp', icon: 'spark' },
-  { n: 'Gina Myers Weddings & Events', cat: 'planner', type: 'Luxury wedding planning', city: 'Raleigh', blurb: 'High-touch planning and design for couples who want every detail handled, in NC and beyond.', photo: '/images/partners/gina-myers.webp', icon: 'spark' },
-  { n: 'Brianna Star Photography', cat: 'photo', type: 'Wedding & event photography', city: 'Raleigh area', site: 'https://www.briannastarphotography.com', blurb: 'Bright, joyful wedding and event photos. She shot our Heights House showcase.', photo: '/images/partners/brianna-star-photography.webp', icon: 'camera' },
-  { n: 'Guglhupf', cat: 'food', type: 'Bakery & restaurant', city: 'Durham', addr: '2706 Durham-Chapel Hill Blvd, Durham, NC', pin: [35.974513, -78.932371], site: 'https://www.guglhupf.com', blurb: 'Durham’s beloved German bakery, and the bread team behind our 72-hour dough.', tag: 'Dough partner', photo: '/images/partners/guglhupf.webp', icon: 'bread' },
-  { n: 'Siano Mozzarella', cat: 'food', type: 'Fresh mozzarella maker', city: 'Made in North Carolina', site: 'https://www.sianomozzarella.com', blurb: 'All-natural fior di latte, burrata and stracciatella, made fresh by a cheesemaking family from Campania.', icon: 'cheese' },
+  { n: 'The Gathering Co.', cat: 'planner', type: 'Wedding planning & design', city: 'Raleigh', pin: [35.7871, -78.6705], site: 'https://www.thegatheringco.us', blurb: 'Intentional, beautifully organized weddings, from full planning to event management.', photo: '/images/partners/the-gathering-co.webp', icon: 'spark' },
+  { n: 'Chad Biggs Event Planning & Design', cat: 'planner', type: 'Wedding planning & design', city: 'Garner', pin: [35.7113, -78.6142], site: 'https://www.chadbiggs.com', blurb: 'A boutique planning and design team known for elegant, seamless weddings, and the team behind The Distillery.', photo: '/images/partners/chad-biggs.webp', icon: 'spark' },
+  { n: 'Gina Myers Weddings & Events', cat: 'planner', type: 'Luxury wedding planning', city: 'Raleigh', pin: [35.8032, -78.6430], blurb: 'High-touch planning and design for couples who want every detail handled, in NC and beyond.', photo: '/images/partners/gina-myers.webp', icon: 'spark' },
+  { n: 'Brianna Star Photography', cat: 'photo', type: 'Wedding & event photography', city: 'Raleigh', pin: [35.7796, -78.6382], site: 'https://www.briannastarphotography.com', blurb: 'Bright, joyful wedding and event photos. She’s photographed Soci Pizza in action, and we love her work.', photo: '/images/partners/brianna-star-photography.webp', icon: 'camera' },
+  { n: 'Guglhupf', cat: 'food', type: 'Bakery & restaurant', city: 'Durham', addr: '2706 Durham-Chapel Hill Blvd, Durham, NC', pin: [35.974513, -78.932371], site: 'https://www.guglhupf.com', blurb: 'Durham’s beloved German bakery. We developed our 72-hour Neapolitan dough recipe together, in partnership.', photo: '/images/partners/guglhupf.webp', icon: 'bread' },
+  { n: 'Siano Mozzarella', cat: 'food', type: 'Fresh mozzarella maker', city: 'Charlotte', addr: 'Charlotte, NC', pin: [35.2271, -80.8431], site: 'https://www.sianomozzarella.com', blurb: 'Where our mozzarella comes from: fresh, all-natural fior di latte made in Charlotte by a cheesemaking family from Campania.', icon: 'cheese' },
 ];
 const groups = [['venue', 'Venues'], ['planner', 'Planners'], ['photo', 'Photographers'], ['food', 'Food partners & brands we love']] as const;
 const SHOW = 6;
@@ -47,11 +47,12 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   title="Our Partners: Venues, Planners & Makers — Soci Pizza"
   description="The Raleigh-area venues, wedding planners and food makers Soci Pizza loves working with and recommends, from Heights House Hotel to Guglhupf in Durham."
   header="white"
+  floater="partner"
   extraLd={[ld]}
 >
   <section class="bg-white"><div class="pt-intro">
     <h1>Our partners</h1>
-    <p class="pt-sub">The venues, planners and makers we love working with and recommend, around Raleigh &amp; all of North Carolina.</p>
+    <p class="pt-sub pt-sub-1">Venues, planners and makers we love and recommend, around Raleigh &amp; all of NC.</p>
   </div></section>
 
   <section class="bg-white pt-sec" data-thumbs="photos">
@@ -151,7 +152,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
     const L = (await import('leaflet')).default;
     box.innerHTML = '';
     const map = L.map(box, { scrollWheelZoom: false });
-    L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/light-v11/tiles/512/{z}/{x}/{y}@2x?access_token=' + import.meta.env.PUBLIC_MAPBOX_TOKEN, { tileSize: 512, zoomOffset: -1, maxZoom: 18, attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=' + import.meta.env.PUBLIC_MAPBOX_TOKEN, { tileSize: 512, zoomOffset: -1, maxZoom: 18, attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
     const icon = L.divIcon({ className: 'pt-pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 22], popupAnchor: [0, -20] });
     const marks: any[] = [];
     document.querySelectorAll<HTMLElement>('.pt-item[data-pin]').forEach((li) => {
@@ -172,6 +173,9 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   .pt-intro { max-width: 1440px; margin: 0 auto; padding: 56px 48px 8px; }
   .pt-intro h1 { color: var(--black); margin: 0 0 14px; }
   .pt-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 34em; }
+  .pt-sub-1 { max-width: none; }
+  @media (min-width: 768px) { .pt-sub-1 { white-space: nowrap; } }
+  .pt-sec { border-top: 0 !important; }
   .pt-sec { padding: 24px 0 80px; }
   .pt-wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
   .pt-main, .pt-mapwrap { min-width: 0; }

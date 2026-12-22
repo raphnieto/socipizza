@@ -480,3 +480,12 @@ body.nav-hide .dates-bar { transform: none; }
 .live-av { position: relative; display: inline-flex; flex: none; }
 .live-av::after { content: ''; display: none; position: absolute; top: 0; right: 0; width: 22%; height: 22%; min-width: 9px; min-height: 9px; box-sizing: border-box; border-radius: 50%; background: #34C759; border: 1px solid var(--live-bd, #fff); }
 html.is-live .live-av::after { display: block; }
+
+/* partners page floater: perks instead of reviews (variants: ?fc=a logos, b Raphael, c check icon) */
+.fc-partner .fc-pa, .fc-partner .fc-pi { display: none; }
+.fc-partner.fc-v-b .fc-pl, .fc-partner.fc-v-c .fc-pl { display: none; }
+.fc-partner.fc-v-b .fc-pa { display: inline-flex; }
+.fc-partner.fc-v-c .fc-pi { display: inline-flex; }
+.fc-partner .fc-pl { border-radius: 10px !important; }
+.fc-partner .fc-pi { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.16); align-items: center; justify-content: center; flex-shrink: 0; }
+.fc-partner .fc-rv-q strong { font-weight: 600; }
