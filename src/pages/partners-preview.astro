@@ -1,72 +1,236 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import '../styles/sub.css';
+import 'leaflet/dist/leaflet.css';
 
-// Only relationships confirmed in Soci's own bookings and emails. "Partner" = an ongoing, agreed partnership.
-const venues = [
-  ['Heights House Hotel', 'Raleigh', 'A pizza showcase with The Gathering Co. and a late-night wedding snack.'],
-  ['Lavender Oaks Farm', 'Chapel Hill', 'Wedding cocktail hour for 200 guests.'],
-  ['Sanctuary Farm', 'North Carolina', 'Catered events at the farm.'],
-  ['Oakland Farm', 'North Carolina', 'An 80th birthday celebration for 90 guests.'],
+// Partners directory. Everyone here is someone Soci has worked with. "pin" = map location (service-area businesses have none).
+type P = { n: string; cat: 'venue' | 'planner' | 'food' | 'gear'; type: string; city: string; addr?: string; pin?: [number, number]; site?: string; blurb: string; tag?: string; photo?: string; icon: string };
+const partners: P[] = [
+  { n: 'Heights House Hotel', cat: 'venue', type: 'Historic venue & boutique hotel', city: 'Raleigh', addr: '308 S Boylan Ave, Raleigh, NC', pin: [35.776606, -78.651076], site: 'https://www.heightshousenc.com', blurb: 'A restored 1858 Italianate mansion in Boylan Heights, full of classic, historic charm.', photo: '/images/instagram-17807727.webp', icon: 'castle' },
+  { n: 'Lavender Oaks Farm', cat: 'venue', type: 'Farm wedding venue', city: 'Chapel Hill', addr: '3833 Millard Whitley Rd, Chapel Hill, NC', pin: [35.889916, -79.148708], site: 'https://lavenderoaks.farm', blurb: 'Lavender fields, historic barns and 60 acres of forest just outside Chapel Hill.', photo: '/images/soci-pizza-truck-wedding-lavender-oaks-farm-chapel-hill-nc.webp', icon: 'flower' },
+  { n: 'Sanctuary Farm', cat: 'venue', type: 'Eco-friendly farm venue', city: 'Chapel Hill', addr: '8519 Pickards Meadow Rd, Chapel Hill, NC', pin: [35.950097, -79.153376], site: 'https://sanctuaryfarmnc.com', blurb: 'A solar-powered farm with a lake, gardens and the warmest hosts around.', photo: '/images/soci-pizza-truck-for-weddings-carrboro-nc.webp', icon: 'tree' },
+  { n: 'Oakland Farm', cat: 'venue', type: 'Barn & farm venue', city: 'Bear Creek', addr: '3355 Rosser Rd, Bear Creek, NC', pin: [35.58244, -79.23789], site: 'https://www.oaklandfarmvenue.com', blurb: 'A rustic-elegant barn on wooded acres in the heart of Chatham County.', photo: '/images/backyard-engagement-party-soci-pizza-nc.webp', icon: 'barn' },
+  { n: 'The Distillery', cat: 'venue', type: 'Modern industrial venue', city: 'Garner', addr: '101 Rand Mill Rd, Garner, NC', pin: [35.706275, -78.605106], blurb: 'A refined industrial-chic venue just outside Raleigh, made for weddings and celebrations.', icon: 'castle' },
+  { n: 'Morehead Planetarium', cat: 'venue', type: 'Science center & event host', city: 'Chapel Hill', addr: '250 E Franklin St, Chapel Hill, NC', pin: [35.914009, -79.050638], site: 'https://moreheadplanetarium.org', blurb: 'A Chapel Hill landmark on Franklin Street that hosts community food truck nights.', icon: 'spark' },
+  { n: 'The Gathering Co.', cat: 'planner', type: 'Wedding planning & design', city: 'Raleigh area', site: 'https://www.thegatheringco.us', blurb: 'Intentional, beautifully organized weddings, from full planning to event management.', photo: '/images/pizza-truck-wedding-raleigh-durham-nc-by-soci-pizza.webp', icon: 'spark' },
+  { n: 'Guglhupf', cat: 'food', type: 'Bakery & restaurant', city: 'Durham', addr: '2706 Durham-Chapel Hill Blvd, Durham, NC', pin: [35.974513, -78.932371], site: 'https://www.guglhupf.com', blurb: 'Durham’s beloved German bakery, and the bread team behind our 72-hour dough.', tag: 'Dough partner', photo: '/images/guglhupf-logo-bakery-rest.webp', icon: 'bread' },
+  { n: 'Gozney', cat: 'gear', type: 'Pizza oven maker', city: 'Ovens we cook on', site: 'https://www.gozney.com', blurb: 'The ovens behind every Soci pizza. We’ve cooked at Gozney demo days around the Triangle.', icon: 'flame' },
+  { n: 'Original Grills', cat: 'gear', type: 'Outdoor kitchen & grill store', city: 'Durham', addr: '4900 NC-55 Suite 410, Durham, NC', pin: [35.899305, -78.898455], blurb: 'Durham’s one-stop shop for grills, pizza ovens and outdoor kitchens.', icon: 'flame' },
 ];
-const pros = [
-  ['The Gathering Co.', 'Event planning &amp; design', 'Weddings and a pizza showcase at Heights House.', 'https://www.thegatheringco.us'],
-];
+const groups = [['venue', 'Venues'], ['planner', 'Planners'], ['food', 'Food partners'], ['gear', 'Gear & suppliers']] as const;
+const gmaps = (p: P) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.n + ', ' + (p.addr || p.city + ', NC'));
+const ICONS: Record<string, string> = {
+  castle: '<path d="M4 21V9l2-1V5h2v2l2-1 2 1V5h2v2l2-1V5h2v3l2 1v12z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/>',
+  flower: '<path d="M12 12c0-4 2-7 2-7s2 3 2 7M12 12c0-4-2-7-2-7S8 8 8 12M12 12v9"/><path d="M8 17c-2 0-3-1-4-2 1-1 2-2 4-2M16 17c2 0 3-1 4-2-1-1-2-2-4-2"/>',
+  tree: '<path d="M12 21v-5"/><path d="M12 3l6 9h-3l4 4H5l4-4H6z"/>',
+  barn: '<path d="M3 21V10l9-6 9 6v11z"/><path d="M8 21v-7h8v7M8 14l8 7M16 14l-8 7"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+  bread: '<path d="M5 11a7 4 0 0 1 14 0c0 1-1 2-2 2v7H7v-7c-1 0-2-1-2-2z"/>',
+  flame: '<path d="M12 21c-3.5 0-6-2.4-6-5.6 0-3.4 3-5.4 3.6-9.4 2.4 1.6 3.4 3.6 3.4 5.6 1-.6 1.6-1.8 1.8-3 1.8 1.6 3.2 4 3.2 6.8C18 18.6 15.5 21 12 21z"/>',
+};
+const arrow = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci Pizza partners', itemListElement: partners.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': p.cat === 'food' ? 'Bakery' : p.cat === 'venue' ? 'EventVenue' : p.cat === 'gear' ? 'Store' : 'LocalBusiness', name: p.n, url: p.site || gmaps(p), address: p.addr ? { '@type': 'PostalAddress', streetAddress: p.addr.split(',')[0], addressLocality: p.city, addressRegion: 'NC', addressCountry: 'US' } : undefined, areaServed: p.addr ? undefined : 'Raleigh, NC' } })) };
 ---
 <Base
-  title="Partners, Venues & Wedding Pros — Soci Pizza"
-  description="The Raleigh-area venues, wedding planners and food partners Soci Pizza has worked with, including our dough partner Guglhupf in Durham."
-  ogImage="/images/soci-pizza-truck-for-weddings-carrboro-nc.webp">
-  <PageHero img="/images/soci-pizza-truck-for-weddings-carrboro-nc.webp" alt="The Soci Pizza truck set up for a wedding in Carrboro, NC." rating={false}
-    h1='<strong>Good events are a team effort.</strong>'
-    sub="The venues, planners and food partners we’ve worked with around Raleigh &amp; North Carolina. Thank you for making every event better." />
+  title="Our Partners: Venues, Planners & Makers — Soci Pizza"
+  description="The Raleigh-area venues, wedding planners and food makers Soci Pizza loves working with and recommends, from Heights House Hotel to Guglhupf in Durham."
+  header="white"
+  extraLd={[ld]}
+>
+  <section class="bg-white"><div class="pt-intro">
+    <h1>Our partners</h1>
+    <p class="pt-sub">The venues, planners and makers we love working with and recommend, around Raleigh &amp; all of North Carolina.</p>
+  </div></section>
 
-  <section class="section bg-white">
-    <div class="sp pt">
-      <div class="pt-block">
-        <h2>Venues we’ve catered</h2>
-        <ul class="pt-list">
-          {venues.map(([n, c, d]) => <li><div><b>{n}</b><span class="pt-c">{c}</span></div><p>{d}</p></li>)}
-        </ul>
+  <section class="bg-white pt-sec" data-thumbs="monogram">
+    <div class="pt-wrap">
+      <div class="pt-main">
+        <nav class="pt-pills" aria-label="Filter partners">
+          <button type="button" class="on" data-f="all" aria-pressed="true">All <span>{partners.length}</span></button>
+          {groups.map(([k, l]) => <button type="button" data-f={k} aria-pressed="false">{l} <span>{partners.filter((p) => p.cat === k).length}</span></button>)}
+        </nav>
+        {groups.map(([k, l]) => (
+          <div class="pt-group" data-g={k}>
+            <h2 class="pt-h">{l}</h2>
+            <ul class="pt-list">
+              {partners.filter((p) => p.cat === k).map((p) => (
+                <li class="pt-item" data-pin={p.pin ? p.pin.join(',') : undefined} data-name={p.n} data-site={p.site}>
+                  <div class={`pt-th pt-th-${p.cat}`}>
+                    <svg class="pt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={ICONS[p.icon]} />
+                    {p.photo && <img class="pt-ph" src={p.photo} alt="" loading="lazy" width="96" height="96" />}
+                  </div>
+                  <div class="pt-body">
+                    <h3 class="pt-n">{p.n}{p.tag && <span class="pt-tag">{p.tag}</span>}</h3>
+                    <p class="pt-meta">{p.type} · {p.city}</p>
+                    <p class="pt-blurb">{p.blurb}</p>
+                    <p class="pt-links">
+                      {p.site && <a href={p.site} target="_blank" rel="noopener">Website <Fragment set:html={arrow} /></a>}
+                      <a data-g href={gmaps(p)} target="_blank" rel="noopener">Google profile <Fragment set:html={arrow} /></a>
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div class="pt-block">
-        <h2>Wedding &amp; event pros</h2>
-        <ul class="pt-list">
-          {pros.map(([n, c, d, u]) => <li><div><b><a href={u} target="_blank" rel="noopener">{n}</a></b><span class="pt-c" set:html={c} /></div><p>{d}</p></li>)}
-        </ul>
-      </div>
-      <div class="pt-block">
-        <h2>Food partners</h2>
-        <ul class="pt-list">
-          <li><div><b><a href="https://www.guglhupf.com" target="_blank" rel="noopener">Guglhupf Bakery &amp; Restaurant</a></b><span class="pt-c">Durham</span><span class="sp-tag">Partner</span></div><p>Our 72-hour Neapolitan dough is made with Guglhupf’s bread team, in an exclusive partnership.</p></li>
-        </ul>
-      </div>
-      <p class="sp-note">We list a venue or pro here when we’ve served an event there or with them. It isn’t an endorsement or a formal partnership unless it’s marked Partner.</p>
+      <aside class="pt-mapwrap" aria-label="Map of partner locations">
+        <div class="pt-map" id="ptMap"><p class="pt-map-load">Loading map…</p></div>
+      </aside>
     </div>
   </section>
 
-  <section class="section bg-cream">
-    <div class="sp">
-      <div class="sp-band">
-        <h2>Planners and venues: let’s work together</h2>
-        <p>We send our COI, plan load-in with your team and keep the timeline. Happy to join your preferred vendor list or bring pizza to your next showcase.</p>
-        <a class="btn btn-lg" href="mailto:book@socipizza.com?subject=Working%20together%20with%20Soci%20Pizza">Email Raphael</a>
-        <div class="sp-links"><a href="tel:6672904315">Call (667) 290-4315</a><a href="/soci-retail-preview">Own a shop? See Soci Retail</a></div>
+  <section class="section bg-cream" id="become">
+    <div class="pt-apply">
+      <div>
+        <h2 class="pt-h">Become a partner</h2>
+        <p class="pt-sub">Venues, planners, photographers, florists and makers around Raleigh: we love sending couples to people we trust. Tell us about you and we’ll be in touch.</p>
+        <ul class="pt-perks">
+          <li>Listed in our partners directory, with links to your website and Google profile</li>
+          <li>Recommended to our couples and event hosts</li>
+          <li>Pizza for your next showcase or open house</li>
+        </ul>
       </div>
+      <form class="pt-form" data-form="partner" data-thanks="Thank you! We’ll be in touch soon. ❤️" novalidate>
+        <input type="hidden" name="subject" value="Partner application from the Soci Pizza website" />
+        <input type="checkbox" name="botcheck" class="pt-hp" tabindex="-1" autocomplete="off" />
+        <div class="pt-types" role="group" aria-label="What do you do?">
+          {['Venue', 'Planner', 'Photo & video', 'Florist', 'Rentals', 'Other'].map((t, i) => <label><input type="radio" name="Partner type" value={t} required={i === 0} /><span>{t}</span></label>)}
+        </div>
+        <label class="pt-f"><span>Business name</span><input name="Business" required autocomplete="organization" /></label>
+        <label class="pt-f"><span>Your name</span><input name="Name" required autocomplete="name" /></label>
+        <label class="pt-f"><span>Email</span><input name="Email" type="email" required autocomplete="email" /></label>
+        <label class="pt-f"><span>Website or Instagram</span><input name="Website" autocomplete="url" /></label>
+        <label class="pt-f pt-f-wide"><span>Anything we should know?</span><textarea name="Message" rows="3"></textarea></label>
+        <button type="submit" class="btn btn-lg">Apply to become a partner</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </Base>
+<script is:inline src="/form.js" defer></script>
+<script is:inline>
+  (function () {
+    var sec = document.querySelector('.pt-sec');
+    try { if (/[?&]thumbs=photos/.test(location.search)) sec.setAttribute('data-thumbs', 'photos'); } catch (e) {}
+    // category pills
+    var pills = document.querySelectorAll('.pt-pills button');
+    pills.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        pills.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
+        document.querySelectorAll('.pt-group').forEach(function (g) { g.hidden = f !== 'all' && g.getAttribute('data-g') !== f; });
+        if (window._ptFit) window._ptFit(f);
+      });
+    });
+    // map loads (bundled Leaflet module below) when it comes into view
+    var box = document.getElementById('ptMap');
+    function start() { window._ptWant = true; window.dispatchEvent(new Event('pt-map')); }
+    if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px' }); io.observe(box); } else start();
+  })();
+</script>
+<script>
+  const ptMap = async () => {
+    const box = document.getElementById('ptMap');
+    if (!box || box.dataset.ready) return; box.dataset.ready = '1';
+    const L = (await import('leaflet')).default;
+    box.innerHTML = '';
+    const map = L.map(box, { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 18, attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map);
+    const icon = L.divIcon({ className: 'pt-pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 22], popupAnchor: [0, -20] });
+    const marks: any[] = [];
+    document.querySelectorAll<HTMLElement>('.pt-item[data-pin]').forEach((li) => {
+      const ll = li.dataset.pin!.split(',').map(Number) as [number, number];
+      const g = li.querySelector<HTMLAnchorElement>('.pt-links a[data-g]')!.href, site = li.dataset.site;
+      const m: any = L.marker(ll, { icon, title: li.dataset.name }).addTo(map)
+        .bindPopup('<b>' + li.dataset.name + '</b><br>' + (site ? '<a href="' + site + '" target="_blank" rel="noopener">Website ↗</a> · ' : '') + '<a href="' + g + '" target="_blank" rel="noopener">Google profile ↗</a>');
+      m._cat = li.closest('.pt-group')!.getAttribute('data-g'); marks.push(m);
+      li.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) return; map.flyTo(ll, 12, { duration: 0.6 }); m.openPopup(); });
+    });
+    (window as any)._ptFit = (f: string) => { const ms = marks.filter((m) => f === 'all' || !f || m._cat === f); if (ms.length) map.fitBounds(L.featureGroup(ms).getBounds().pad(0.25), { maxZoom: 12 }); };
+    (window as any)._ptFit('all');
+  };
+  window.addEventListener('pt-map', ptMap);
+  if ((window as any)._ptWant) ptMap();
+</script>
 <style>
-  .pt { max-width: 880px; }
-  .pt-block + .pt-block { margin-top: 48px; }
-  .pt-block h2 { font-size: var(--fs-h3); margin: 0 0 12px; }
-  .pt-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #000; }
-  .pt-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 6px 24px; padding: 16px 0; border-bottom: 1px solid #ebe7dc; }
-  .pt-list li > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-  .pt-list b { font-weight: 600; }
-  .pt-list a { color: inherit; text-underline-offset: 3px; }
-  .pt-c { color: #666; font-size: 14px; }
-  .pt-list p { margin: 0; font-size: 15px; color: #333; line-height: 1.5; }
-  @media (max-width: 767px) { .pt-list li { grid-template-columns: 1fr; } .pt-block + .pt-block { margin-top: 36px; } }
+  .pt-intro { max-width: 1440px; margin: 0 auto; padding: 56px 48px 8px; }
+  .pt-intro h1 { color: var(--black); margin: 0 0 14px; }
+  .pt-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0; max-width: 34em; }
+  .pt-sec { padding: 24px 0 80px; }
+  .pt-wrap { max-width: 1440px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .pt-main, .pt-mapwrap { min-width: 0; }
+  .pt-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 28px; }
+  .pt-pills button { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 999px; border: 1px solid #d9d3c2; color: #111; font-size: 15px; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+  .pt-pills button span { color: #888; margin-left: 2px; }
+  .pt-pills button:hover { border-color: #111; }
+  .pt-pills button.on { background: #111; color: #fff; border-color: #111; }
+  .pt-pills button.on span { color: #bbb; }
+  .pt-pills button:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+  .pt-group + .pt-group { margin-top: 40px; }
+  .pt-group[hidden] { display: none; }
+  .pt-h { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3vw, 42px); margin: 0 0 12px; }
+  .pt-list { list-style: none; margin: 0; padding: 0; }
+  .pt-item { display: flex; gap: 18px; padding: 20px 0; border-top: 1px solid #ebe7dc; cursor: default; }
+  .pt-item[data-pin] { cursor: pointer; }
+  .pt-item:last-child { border-bottom: 1px solid #ebe7dc; }
+  .pt-th { position: relative; flex: none; width: 88px; height: 88px; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #f3f3f3; color: #8a8579; }
+  .pt-th-venue { background: #eef1e8; color: #5d6b4a; }
+  .pt-th-planner { background: #f4ece6; color: #8a5a44; }
+  .pt-th-food { background: #f6efdf; color: #8a6d2f; }
+  .pt-th-gear { background: #efedf3; color: #5f5873; }
+  .pt-ic { width: 34px; height: 34px; }
+  .pt-ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+  .pt-sec[data-thumbs="photos"] .pt-ph { display: block; }
+  .pt-body { min-width: 0; }
+  .pt-n { font-family: var(--font); font-size: 19px; font-weight: 600; margin: 2px 0 2px; color: #111; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .pt-tag { font-family: var(--font); font-size: 12px; font-weight: 600; background: #E4EBD8; color: #3d4a2c; border-radius: 999px; padding: 3px 10px; }
+  .pt-meta { margin: 0 0 6px; font-size: 14px; color: #666; }
+  .pt-blurb { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #333; }
+  .pt-links { margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .pt-links a { display: inline-flex; align-items: center; gap: 3px; font-size: 14px; font-weight: 600; color: #111; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #c9c4b8; }
+  .pt-links a:hover { text-decoration-color: #111; }
+  .pt-mapwrap { position: sticky; top: 110px; }
+  .pt-map { height: min(620px, calc(100vh - 140px)); border-radius: 16px; overflow: hidden; background: #eef0ec; position: relative; z-index: 0; }
+  .pt-map-load { margin: 0; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #888; font-size: 14px; }
+  :global(.pt-pin span) { display: block; width: 18px; height: 18px; border-radius: 50% 50% 50% 0; background: var(--red); border: 2px solid #fff; transform: rotate(-45deg); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  :global(.leaflet-popup-content) { font-family: var(--font); font-size: 14px; line-height: 1.5; }
+  :global(.leaflet-popup-content a) { color: #111; font-weight: 600; }
+  .pt-apply { max-width: 1440px; margin: 0 auto; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .pt-perks { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .pt-perks li { position: relative; padding-left: 26px; font-size: 16px; line-height: 1.45; }
+  .pt-perks li::before { content: ''; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: #4E6B2A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 11px no-repeat; }
+  .pt-form { background: #fff; border-radius: 20px; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pt-hp { position: absolute; left: -9999px; }
+  .pt-types { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pt-types label { cursor: pointer; }
+  .pt-types input { position: absolute; opacity: 0; pointer-events: none; }
+  .pt-types span { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid #d9d3c2; font-size: 14px; }
+  .pt-types input:checked + span { background: #111; color: #fff; border-color: #111; }
+  .pt-types input:focus-visible + span { outline: 2px solid #111; outline-offset: 2px; }
+  .pt-f { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+  .pt-f input, .pt-f textarea { font: inherit; font-weight: 400; font-size: 16px; padding: 12px 14px; border: 1px solid #ddd8ca; border-radius: 12px; background: #fff; }
+  .pt-f-wide, .pt-form .btn, .pt-form .form-status { grid-column: 1 / -1; }
+  .pt-form .form-status { margin: 0; font-size: 14px; color: var(--red); min-height: 0; }
+  @media (max-width: 1100px) { .pt-intro, .pt-wrap, .pt-apply { padding-left: 28px; padding-right: 28px; gap: 32px; } }
+  @media (max-width: 900px) {
+    .pt-wrap, .pt-apply { grid-template-columns: 1fr; }
+    .pt-mapwrap { position: static; order: -1; }
+    .pt-map { height: 300px; }
+  }
+  @media (max-width: 767px) {
+    .pt-intro { padding: 32px 6vw 0; }
+    .pt-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
+    .pt-sub { font-size: 16px; line-height: 1.4; }
+    .pt-sec { padding: 20px 0 56px; }
+    .pt-wrap, .pt-apply { padding: 0 6vw; gap: 24px; }
+    .pt-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -6vw 22px; padding: 0 6vw; }
+    .pt-pills::-webkit-scrollbar { display: none; }
+    .pt-map { height: 260px; }
+    .pt-item { gap: 14px; padding: 16px 0; }
+    .pt-th { width: 72px; height: 72px; border-radius: 12px; }
+    .pt-ic { width: 28px; height: 28px; }
+    .pt-n { font-size: 17px; }
+    .pt-blurb { font-size: 14px; }
+    .pt-form { grid-template-columns: 1fr; padding: 18px; }
+  }
 </style>

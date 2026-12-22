@@ -94,8 +94,7 @@
           }
           form.innerHTML = '<p class="form-thanks">' + form.getAttribute('data-thanks') + '</p>';
           if (window.gtag) {
-            if (ADS_SEND_TO) gtag('event', 'conversion', { send_to: ADS_SEND_TO });
-            gtag('event', 'generate_lead', { form: form.getAttribute('data-form') });
+            if (kind !== 'partner') { if (ADS_SEND_TO) gtag('event', 'conversion', { send_to: ADS_SEND_TO }); gtag('event', 'generate_lead', { form: kind }); }
             gtag('event', evName, { form: kind });
           }
         })
