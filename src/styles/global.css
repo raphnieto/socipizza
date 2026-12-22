@@ -513,3 +513,29 @@ html.is-live .live-av::after { display: block; }
 @media (max-width: 767px) { .fc-partner .fc-rv-q { font-size: 13px; } .fc-partner .fc-pq { gap: 6px; } .float-cta.fc2.fc-partner .fc-book { padding: 0 12px; } }
 @media (min-width: 768px) { .float-cta.fc2.fc-partner { width: 450px; } }
 @media (max-width: 767px) { .float-cta.fc2.fc-partner .fc-rv-q { white-space: normal; overflow: visible; display: block; line-height: 1.2; } .fc-partner .fc-pq .fc-pi { padding-top: 1px; } }
+
+/* partners page floater v3: benefits at a glance (?fc=a card 2x2, b one-row bar, c stacked) */
+.float-cta.fcp { background: #fff; color: #111; border-radius: 18px; padding: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.18); display: flex; gap: 12px; }
+.fcp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 16px; }
+.fcp-list li { display: flex; align-items: center; gap: 7px; font-size: 14px; line-height: 1.2; white-space: nowrap; }
+.fcp-list svg { flex-shrink: 0; }
+.float-cta.fcp .fcp-btn { flex-shrink: 0; white-space: nowrap; min-height: 40px; padding: 0 16px; font-size: 14px; margin: 0; }
+.fcp-a { flex-direction: column; align-items: stretch; width: 340px; }
+.fcp-a .fcp-list { grid-template-columns: 1fr 1fr; padding: 2px 4px 0; }
+.fcp-a .fcp-btn { width: 100%; justify-content: center; }
+.fcp-b { flex-direction: row; align-items: center; border-radius: 999px; padding: 8px 8px 8px 22px; gap: 18px; }
+.fcp-b .fcp-list { grid-auto-flow: column; gap: 18px; }
+.fcp-c { flex-direction: column; align-items: stretch; width: 250px; }
+.fcp-c .fcp-list { padding: 2px 4px 0; gap: 9px; }
+.fcp-c .fcp-btn { width: 100%; justify-content: center; }
+@media (max-width: 767px) {
+  .float-cta.fcp { left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; }
+  .fcp-a .fcp-list { gap: 7px 10px; }
+  .fcp-b { border-radius: 18px; padding: 12px 10px 12px 16px; gap: 10px; }
+  .fcp-b .fcp-list { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 7px 10px; flex: 1; }
+  .fcp-b .fcp-btn { padding: 0 12px; }
+  .fcp-list li { font-size: 13px; }
+  .fcp-c { flex-direction: row; align-items: center; }
+  .fcp-c .fcp-list { flex: 1; gap: 6px; }
+  .fcp-c .fcp-btn { width: auto; }
+}
