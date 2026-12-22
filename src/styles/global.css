@@ -546,3 +546,6 @@ html.is-live .live-av::after { display: block; }
 .float-cta.fcp .fcp-btn { background: var(--red); color: #fff; border-color: var(--red); display: inline-flex; align-items: center; justify-content: center; }
 .fcp-arr { margin-left: 8px; }
 @media (max-width: 767px) { .fcp-c .fcp-hd { display: none; } .fcp-a .fcp-t { font-size: 19px; } }
+.float-cta.fcp .fcp-t { color: #111 !important; opacity: 1; }
+.float-cta.fcp .fcp-d { color: #666 !important; opacity: 1; }
+.float-cta.fcp .fcp-list li { color: #111; }
