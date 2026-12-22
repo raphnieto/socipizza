@@ -498,3 +498,14 @@ html.is-live .live-av::after { display: block; }
 @media (max-width: 767px) { .fc-partner .fc-rv-q { font-size: 13.5px; } .float-cta.fc2.fc-partner .fc-book { padding: 0 14px; font-size: 14px; } .fc-partner .fc-arrow { display: none; } }
 
 .float-cta.fc2.fc-partner .fc-rv-q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+
+/* partners floater: simple black check, top-aligned; arrow always on */
+.float-cta.fc2.fc-partner .fc-rv-item { align-items: flex-start; padding-top: 0; gap: 8px; }
+.float-cta.fc2.fc-partner .fc-rv-item { align-items: center; }
+.fc-partner .fc-pi, .fc-partner.fc-v-1 .fc-pi, .fc-partner.fc-v-2 .fc-pi, .fc-partner.fc-v-3 .fc-pi, .fc-partner.fc-v-4 .fc-pi { width: auto; height: auto; background: none; border: 0; border-radius: 0; color: #111; align-self: flex-start; margin-top: 0; }
+.fc-partner .fc-pi svg, .fc-partner.fc-v-4 .fc-pi svg { width: 16px; height: 16px; }
+.fc-partner .fc-rv-item { line-height: 1.25; }
+.fc-partner .fc-rv-item .fc-pi { padding-top: 1px; }
+.fc-partner .fc-arrow { display: inline !important; margin-left: 6px; }
+.fc-partner .fc-pq { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.fc-partner .fc-pq .fc-pi { padding-top: 2px; }
