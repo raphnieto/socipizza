@@ -228,8 +228,8 @@ const ldBusiness = {
         function show(on) { el.classList.toggle('on', on); el.setAttribute('aria-hidden', on ? 'false' : 'true'); el.inert = !on; }
         var helpSec = el.dataset.helpAt && document.querySelector(el.dataset.helpAt);
         function help() { if (helpSec) el.classList.toggle('fc-help', helpSec.getBoundingClientRect().top < window.innerHeight * 0.6); }
-        var foot = el.classList.contains('fcp') && document.querySelector('.site-footer');
-        function nearFoot() { return foot && foot.getBoundingClientRect().top < window.innerHeight - 10; }
+        var isP = el.classList.contains('fcp');
+        function nearFoot() { var f = isP && document.querySelector('.site-footer'); return !!f && f.getBoundingClientRect().top < window.innerHeight - 10; }
         function check() {
           help();
           var y = window.scrollY, dy = y - last;
