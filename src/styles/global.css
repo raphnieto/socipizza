@@ -539,3 +539,10 @@ html.is-live .live-av::after { display: block; }
   .fcp-c .fcp-list { flex: 1; gap: 6px; }
   .fcp-c .fcp-btn { width: auto; }
 }
+.fcp-hd { display: none; }
+.fcp-a .fcp-hd, .fcp-c .fcp-hd { display: block; padding: 2px 4px 2px; }
+.fcp-t { margin: 0; font-family: var(--serif); font-size: 22px; line-height: 1.1; color: #111; }
+.fcp-d { margin: 4px 0 0; font-size: 13px; color: #666; line-height: 1.3; }
+.float-cta.fcp .fcp-btn { background: var(--red); color: #fff; border-color: var(--red); display: inline-flex; align-items: center; justify-content: center; }
+.fcp-arr { margin-left: 8px; }
+@media (max-width: 767px) { .fcp-c .fcp-hd { display: none; } .fcp-a .fcp-t { font-size: 19px; } }

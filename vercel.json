@@ -46,6 +46,11 @@
       "source": "/pizza-classes",
       "destination": "/parties",
       "permanent": false
+    },
+    {
+      "source": "/partners-preview",
+      "destination": "/partners",
+      "permanent": true
     }
   ]
 }
