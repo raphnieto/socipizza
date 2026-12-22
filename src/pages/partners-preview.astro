@@ -18,12 +18,10 @@ const partners: P[] = [
   { n: 'Morehead Planetarium', cat: 'venue', type: 'Science center & event host', city: 'Chapel Hill', addr: '250 E Franklin St, Chapel Hill, NC', pin: [35.914009, -79.050638], site: 'https://moreheadplanetarium.org', blurb: 'A Chapel Hill landmark on Franklin Street that hosts community food truck nights.', icon: 'star' },
   { n: 'The Gathering Co.', cat: 'planner', type: 'Wedding planning & design', city: 'Raleigh area', site: 'https://www.thegatheringco.us', blurb: 'Intentional, beautifully organized weddings, from full planning to event management.', photo: '/images/partners/the-gathering-co.webp', icon: 'spark' },
   { n: 'Chad Biggs Event Planning & Design', cat: 'planner', type: 'Wedding planning & design', city: 'Garner', site: 'https://www.chadbiggs.com', blurb: 'A boutique planning and design team known for elegant, seamless weddings, and the team behind The Distillery.', photo: '/images/partners/chad-biggs.webp', icon: 'spark' },
-  { n: 'Gina Myers Weddings & Events', cat: 'planner', type: 'Luxury wedding planning', city: 'Raleigh', blurb: 'High-touch planning and design for couples who want every detail handled, in NC and beyond.', icon: 'spark' },
   { n: 'Brianna Star Photography', cat: 'photo', type: 'Wedding & event photography', city: 'Raleigh area', site: 'https://www.briannastarphotography.com', blurb: 'Bright, joyful wedding and event photos. She shot our Heights House showcase.', icon: 'camera' },
   { n: 'Guglhupf', cat: 'food', type: 'Bakery & restaurant', city: 'Durham', addr: '2706 Durham-Chapel Hill Blvd, Durham, NC', pin: [35.974513, -78.932371], site: 'https://www.guglhupf.com', blurb: 'Durham’s beloved German bakery, and the bread team behind our 72-hour dough.', tag: 'Dough partner', photo: '/images/guglhupf-logo-bakery-rest.webp', icon: 'bread' },
-  { n: 'Open Eye Cafe', cat: 'food', type: 'Coffee shop & roaster', city: 'Carrboro', addr: '101 S Greensboro St, Carrboro, NC', pin: [35.90983, -79.072008], blurb: 'Carrboro’s longest-running coffee shop, with a private room for small parties and celebrations.', photo: '/images/partners/open-eye-cafe.webp', icon: 'cup' },
 ];
-const groups = [['venue', 'Venues'], ['planner', 'Planners'], ['photo', 'Photographers'], ['food', 'Cafés & bakeries']] as const;
+const groups = [['venue', 'Venues'], ['planner', 'Planners'], ['photo', 'Photographers'], ['food', 'Food partners']] as const;
 const SHOW = 6;
 const gmaps = (p: P) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.n + ', ' + (p.addr || p.city + ', NC'));
 const ICONS: Record<string, string> = {
