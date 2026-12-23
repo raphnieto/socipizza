@@ -43,20 +43,20 @@ const faqs: [string, string][] = [
 <Base
   title="Become a Soci Retail Partner | Pizza Nights at Your Shop — Soci Pizza"
   description="Coffee shops, wineries, farms and food shops in Pittsboro, Cary and Raleigh: host recurring Soci pizza nights and earn 10% of pizza sales. No rent, no lease, no commitment."
-  ogImage="/images/soci-retail-partner-coffee-shop-window.webp" floater="retail">
-  <section class="hero bg-cream" id="rh" data-ck="1">
+  ogImage="/images/soci-retail-partner-storefront.webp" floater="retail">
+  <section class="hero bg-cream" id="rh">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1>Become a Soci Retail Partner</h1>
-        <p class="hero-sub">Pizza nights at your place. You earn 10% of every pizza.</p>
-        <ul class="hk">{['10% of pizza sales', 'Quiet hours, busier', 'No rent or commitment'].map((t) => <li><svg class="hk-a" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="hk-b" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
+        <h1>Make money while your shop is closed</h1>
+        <p class="hero-sub">We sell Neapolitan pizza in your space after hours, then clean up and leave it just as we found it.</p>
+        <ul class="hk">{['Earn 10% of every pizza sale', 'Zero work for your team', 'New customers discover your shop'].map((t) => <li><svg class="hk-a" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="hk-b" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
         <div class="hero-cta">
           <a href={APPLY} class="btn btn-lg">Become a partner <span aria-hidden="true">→</span></a>
-          <a class="btn-note hero-calc" href="#calc">Try the earnings calculator</a>
+          <p class="btn-note hero-calc">Est. avg earnings: $1K+ a month</p>
         </div>
       </div>
       <div class="hero-img">
-        <img src="/images/soci-retail-partner-coffee-shop-window.webp" alt="A Soci Pizza banner hanging in a coffee shop window at dusk." width="1254" height="1254" fetchpriority="high" />
+        <img src="/images/soci-retail-partner-storefront.webp" alt="A coffee shop storefront at dusk with a Soci Pizza sign in the window and the pizzaiolo working inside." width="732" height="568" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -134,8 +134,7 @@ const faqs: [string, string][] = [
   </section>
 </Base>
 <script is:inline>
-  (function () { var h = (location.search.match(/[?&]ck=([1-4])/) || [])[1]; if (h) document.getElementById('rh').dataset.ck = h; })();
-  (function () {
+    (function () {
     var inp = document.getElementById('rcIn'), rng = document.getElementById('rcRange');
     var f = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
     function show(v, from) {
@@ -164,26 +163,14 @@ const faqs: [string, string][] = [
   .hero-sub { font-size: var(--fs-body); line-height: 1.45; margin: 0 0 20px; max-width: 30em; }
   .hero-cta { display: flex; flex-direction: column; align-items: flex-start; }
   .hero-cta .btn { width: 300px; min-height: 56px; font-weight: 700; font-size: var(--fs-body); letter-spacing: 0; padding: 0 1em; gap: 8px; }
-  .hero-calc { margin: 12px 0 0; font-size: var(--fs-small); width: 300px; text-align: center; color: #56683a; text-decoration: underline; text-underline-offset: 3px; }
+  .hero-calc { margin: 12px 0 0; font-size: var(--fs-small); width: 300px; text-align: center; color: #2f4418; }
   .hero-img { justify-self: end; width: min(100%, calc((100svh - 160px) * 1.25)); }
-  .hero-img img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 60% 45%; border-radius: 16px; display: block; }
-  /* Check treatments: ?ck=1 white pills, 2 green-circle list, 3 simple black checks, 4 light green chips */
-  .hk { list-style: none; padding: 0; margin: 0 0 28px; }
-  .hk li { display: flex; align-items: center; gap: 9px; font-size: var(--fs-body); line-height: 1.3; }
+  .hero-img img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 50%; border-radius: 16px; display: block; }
+    .hk { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+  .hk li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-body); line-height: 1.3; font-weight: 700; }
   .hk svg { flex: none; }
+  .hk-a { width: 24px; height: 24px; }
   .hk-b { display: none; }
-  [data-ck="1"] .hk { display: flex; flex-wrap: wrap; gap: 8px; }
-  [data-ck="1"] .hk li { background: #fff; border-radius: 999px; padding: 7px 14px 7px 8px; font-size: 15px; font-weight: 600; }
-  [data-ck="2"] .hk { display: grid; gap: 12px; }
-  [data-ck="2"] .hk li { font-weight: 600; }
-  [data-ck="2"] .hk-a { width: 24px; height: 24px; }
-  [data-ck="3"] .hk { display: grid; gap: 10px; }
-  [data-ck="3"] .hk-a { display: none; }
-  [data-ck="3"] .hk-b { display: block; color: #000; margin-top: 1px; }
-  [data-ck="4"] .hk { display: flex; flex-wrap: wrap; gap: 8px; }
-  [data-ck="4"] .hk li { background: #E4EBD8; color: #27500A; border-radius: 999px; padding: 6px 14px 6px 10px; font-size: 15px; gap: 6px; }
-  [data-ck="4"] .hk-a { display: none; }
-  [data-ck="4"] .hk-b { display: block; width: 16px; height: 16px; }
   .rp-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .rp-steps li { background: var(--cream); border: 1px solid #ebe7dc; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
   .rp-n { width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
@@ -258,12 +245,11 @@ const faqs: [string, string][] = [
     .hero h1 { order: 2; margin-bottom: 8px; }
     .hero-sub { order: 3; font-size: 16px; line-height: 1.4; margin-bottom: 12px; }
     .hk { order: 3; margin-bottom: 16px; }
-    .hk li { font-size: 15px; }
-    [data-ck="1"] .hk, [data-ck="4"] .hk { gap: 6px; }
-    [data-ck="1"] .hk li, [data-ck="4"] .hk li { font-size: 14px; }
-    [data-ck="2"] .hk, [data-ck="3"] .hk { gap: 8px; }
+    .hk { gap: 8px; }
+    .hk li { font-size: 16px; }
+    .hk-a { width: 22px; height: 22px; }
     .hero-img { order: 4; width: 100%; flex: 1 1 0; min-height: 190px; display: flex; }
-    .hero-img img { aspect-ratio: auto; height: 100%; flex: 1; object-position: 68% 45%; }
+    .hero-img img { aspect-ratio: auto; height: 100%; flex: 1; object-position: 40% 50%; }
     .hero-cta { order: 5; margin-top: 16px; align-items: stretch; }
     .hero-cta .btn, .hero-calc { width: 100%; }
     .hero-calc { margin-top: 10px; }
