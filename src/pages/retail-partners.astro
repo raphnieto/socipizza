@@ -16,7 +16,7 @@ const steps = [
   ['One compact electric oven', 'A small portable station and one Soci pizzaiolo. No hood, no gas, no work for you.', '/images/retail-step-electric-oven.webp', 'Watercolor of a compact electric pizza oven.'],
   ['We sell, you earn 10%', 'Takeout and delivery only. We pack up spotless and send you 10% of every pizza.', '/images/retail-step-square-sales.webp', 'Watercolor of a card tapping a payment reader.'],
 ]
-const chips = [2500, 5000, 7500, 10000];
+const chips = [2500, 5000, 7500, 10000, 12500];
 const fits = [
   ['☕', 'Coffee shops', 'Closed by evening? Pizza nights fill the gap.'],
   ['🍷', 'Wineries & tasting rooms', 'Wine and Neapolitan pizza, a classic pair.'],
@@ -83,7 +83,7 @@ const faqs: [string, string][] = [
         <div class="rc-out" aria-live="polite">
           <p class="rc-k">Your extra income</p>
           <p class="rc-big"><b data-r="m">$1,000</b><span> / month</span></p>
-          <p class="rc-yr"><b data-r="y">$12,000</b> a year, from hours you’d otherwise be closed</p>
+          <p class="rc-yr"><b data-r="y">$12,000</b> a year while you’re closed</p>
         </div>
         <div class="rc-in">
           <label for="rcIn">If Soci sells this much pizza a month at your shop</label>
@@ -103,7 +103,7 @@ const faqs: [string, string][] = [
     <div class="sp rw-grid">
       <div class="rw-left">
         <h2>Who and where we’re looking for</h2>
-        <p class="rw-sub">Local shops in Pittsboro, Cary and Raleigh, where most of our followers and event bookings come from.</p>
+        <p class="rw-sub">Shops in Pittsboro, Cary and Raleigh, where most of our followers and bookings are.</p>
         <ul class="rw-fits">{fits.map(([ic, t, d]) => <li><span class="rw-ic" aria-hidden="true">{ic}</span><span><b>{t}</b><small>{d}</small></span></li>)}</ul>
         <p class="rw-note rw-must"><Fragment set:html={ck} /><span><b>Must-have:</b> a kitchen approved by the health department.</span></p>
         <p class="rw-note rw-no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BB1E1E"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Not a fit:</b> food truck lots or rotating truck schedules.</span></p>
@@ -243,6 +243,8 @@ const faqs: [string, string][] = [
   @media (max-width: 767px) {
     .rw { padding-top: 40px; padding-bottom: 40px; }
     .rw-grid { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
+    .rc-ex { gap: 6px; }
+    .rc-ex button { font-size: 13px; }
     .rw-left { display: contents; }
     .rw h2 { order: 1; text-align: center; }
     .rw-sub { order: 2; text-align: center; margin-bottom: 14px; font-size: 15px; }
@@ -293,8 +295,8 @@ const faqs: [string, string][] = [
   #rcRange::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #4E6B2A var(--p, 50%), #e3dfd2 var(--p, 50%)); }
   #rcRange::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 2px solid #4E6B2A; margin-top: -9px; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
   #rcRange::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #4E6B2A; }
-  .rc-ex { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-  .rc-ex button { font: inherit; font-size: 14px; border: 1px solid #d8d3c4; background: #fff; border-radius: 999px; padding: 7px 0; cursor: pointer; min-height: 38px; }
+  .rc-ex { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+  .rc-ex button { font: inherit; font-size: 14px; color: #111; border: 1px solid #d8d3c4; background: #fff; border-radius: 999px; padding: 7px 0; cursor: pointer; min-height: 38px; }
   .rc-ex button.on { background: #4E6B2A; border-color: #4E6B2A; color: #fff; }
   .rc-eq { margin: 12px 0 0; font-size: 14px; color: #2f4418; text-align: center; }
   .rc-out { display: flex; flex-direction: column; justify-content: center; background: #E4EBD8; border-color: #d3ddc3; color: #2f4418; }

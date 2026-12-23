@@ -2,8 +2,8 @@
 import Base from '../layouts/Base.astro';
 import '../styles/form.css';
 const STEPS = ['You', 'Business', 'Contact'];
-const TYPES = [['Coffee shop', '☕', 'Cafés with a kitchen'], ['Winery', '🍷', 'Wineries & tasting rooms'], ['Farm', '🌾', 'Farm-to-table & farm stores'], ['Restaurant', '🍽️', 'Kitchens with quiet nights'], ['Specialty food', '🧀', 'Markets, delis, food shops'], ['Other', '✨', 'Tell us about your space']];
-const PERKS = ['Earn 10% of pizza sales', 'Bring life to your quiet hours', 'More people through your door', 'No rent, lease or commitment'];
+const TYPES = [['Coffee shop', '☕', 'Cafés with a kitchen'], ['Winery', '🍷', 'Wineries & tasting rooms'], ['Farm', '🌾', 'Farm-to-table & farm stores'], ['Restaurant', '🍽️', 'Kitchens closed some nights'], ['Specialty food', '🧀', 'Markets, delis, food shops'], ['Other', '✨', 'Tell us about your space']];
+const PERKS = ['Earn 10% of every pizza sale', 'Takeout and delivery only', 'Zero work for your team', 'Try a few nights, stop anytime'];
 const LOGOS = ['heights-house', 'lavender-oaks', 'the-gathering-co', 'the-distillery', 'oakland-farm'];
 const ck = '<svg class="pa-ck" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const arr = '<svg class="bk-arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -26,7 +26,7 @@ const tick = '<svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill
       <div class="bk-intro">
         <h1>Try Soci at your shop</h1>
         <p class="bk-sub">Three quick steps. We’ll be in touch within a couple of days.</p>
-        <ul class="pa-mperks">{PERKS.map((t) => <li><svg class="pa-ck" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
+        <ul class="pa-mperks">{['10% of pizza sales, zero work, stop anytime'].map((t) => <li><svg class="pa-ck" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
       </div>
       <div class="bk-grid">
         <form class="form bk-form pa-form" data-form="retail" data-redirect="/partner-thank-you" data-thanks="Thank you! We got your application and will be in touch soon. ❤️" novalidate>
