@@ -11,9 +11,9 @@ const perksUnused = [
   ['No strings attached', 'Try it. Keep going as long as it works for you.'],
 ];
 const steps = [
-  ['We handle the permits', 'We visit, pick the evenings with you and get the health department approvals.'],
-  ['One compact electric oven', 'A small portable station and one Soci pizzaiolo. No hood, no gas, no work for you.'],
-  ['We sell, you earn 10%', 'Takeout and delivery only. We pack up spotless and send you 10% of every pizza.'],
+  ['We handle the permits', 'We visit, pick the evenings with you and get the health department approvals.', '/images/retail-step-permits.webp', 'Watercolor of a signed permit and a fountain pen.'],
+  ['One compact electric oven', 'A small portable station and one Soci pizzaiolo. No hood, no gas, no work for you.', '/images/retail-step-electric-oven.webp', 'Watercolor of a compact electric pizza oven.'],
+  ['We sell, you earn 10%', 'Takeout and delivery only. We pack up spotless and send you 10% of every pizza.', '/images/retail-step-square-sales.webp', 'Watercolor of a card tapping a payment reader.'],
 ]
 const chips = [2500, 5000, 7500, 10000];
 const fits = [
@@ -64,8 +64,8 @@ const faqs: [string, string][] = [
   <section class="section bg-white rp-sec">
     <div class="sp">
       <div class="sp-head rp-how"><h2>We handle the permits, <br class="rp-mbr" />a small electric oven and sales</h2><p>Here’s how pizza nights at your shop work.</p></div>
-      <ol class="rp-steps">
-        {steps.map(([t, d], i) => <li><span class="rp-n">{i + 1}.</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+      <ol class="rs" id="rs" data-st="c">
+        {steps.map(([t, d, im, alt], i) => <li><img class="rs-img" src={im} alt={alt} width="720" height="720" loading="lazy" /><div class="rs-txt"><h3><span class="rs-n">{i + 1}.</span> {t}</h3><p>{d}</p></div></li>)}
       </ol>
     </div>
   </section>
@@ -171,6 +171,24 @@ const faqs: [string, string][] = [
   .hk svg { flex: none; }
   .hk-a { width: 24px; height: 24px; }
   .hk-b { display: none; }
+  /* Steps with pictures: ?st=a open on white, d cream section + white cards, e white cards with a line, f white cards with a soft shadow */
+  .rs { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .rs li { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 8px; background: var(--cream); border-radius: 20px; padding: 8px 20px 26px; }
+  .rs-img { display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; margin: 0 auto; }
+  .rs h3 { margin: 0 0 6px; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 25px; line-height: 1.15; }
+  .rs-n { color: #111; }
+  .rs p { margin: 0; font-size: 15px; line-height: 1.5; color: #333; max-width: 26em; }
+  section:has(#rs[data-st="d"]) { background: var(--cream); }
+  [data-st="e"] li { border: 1px solid #e8e3d6; }
+  [data-st="f"] li { box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 10px 30px rgba(60,40,20,.08); }
+  @media (max-width: 767px) {
+    .rs { grid-template-columns: 1fr; gap: 12px; }
+    .rs li { flex-direction: row; align-items: center; text-align: left; gap: 10px; padding: 8px 16px 8px 4px; }
+    .rs-img { width: 112px; flex: none; margin: 0; }
+    .rs h3 { font-size: 21px; margin-bottom: 4px; }
+    .rs p { margin: 0; }
+    [data-st="a"] li { padding-left: 0; }
+  }
   .rp-how h2, .rp-how p { text-wrap: balance; }
   .rp-mbr { display: none; }
   @media (max-width: 767px) { .rp-mbr { display: inline; } }
