@@ -117,7 +117,7 @@ const faqs: [string, string][] = [
 
   <section class="section bg-white">
     <div class="sp">
-      <div class="sp-head"><h2>Questions</h2></div>
+      <div class="sp-head"><h2>Common retail partner questions</h2></div>
       <div class="rt-faq">
         {faqs.map(([q, a]) => <details><summary>{q}<span class="plus" aria-hidden="true"></span></summary><p>{a}</p></details>)}
       </div>
@@ -217,7 +217,7 @@ const faqs: [string, string][] = [
     [data-st="a"] li { padding-left: 0; }
   }
   /* Who + where, merged: list left, rounded map right */
-  .rw-grid { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; }
+  .rw-grid { max-width: 1440px; padding: 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); column-gap: 64px; align-items: stretch; }
   .rw-left { align-self: center; }
   .rw h2 { margin: 0 0 10px; font-size: var(--fs-h2); line-height: 1.1; text-wrap: balance; }
   .rw-sub { margin: 0 0 22px; }
@@ -232,7 +232,7 @@ const faqs: [string, string][] = [
   .rw-no { background: #fbeaea; color: #8f1616; }
   .rw-map { position: relative; display: flex; flex-direction: column; }
   .rw-map img { display: block; width: 100%; flex: 1; min-height: 420px; object-fit: cover; border-radius: 16px; background: #eceae4; }
-  .rw-mapbox { flex: 1; min-height: 420px; border-radius: 16px; overflow: hidden; background: #eceae4; z-index: 0; }
+  .rw-mapbox { flex: 1; min-height: 480px; border-radius: 16px; overflow: hidden; background: #eceae4; z-index: 0; }
   .rw-towns { list-style: none; padding: 0; margin: 0; position: absolute; z-index: 500; left: 14px; right: 14px; top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
   .rw-towns li { background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: flex; gap: 8px; align-items: center; }
   .rw-towns small { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #4E6B2A; }
@@ -243,7 +243,7 @@ const faqs: [string, string][] = [
   :global(.leaflet-tooltip.rw-tip::before) { display: none; }
   @media (max-width: 767px) {
     .rw { padding-top: 40px; padding-bottom: 40px; }
-    .rw-grid { grid-template-columns: 1fr; gap: 0; }
+    .rw-grid { grid-template-columns: 1fr; gap: 0; padding: 0 16px; }
     .rw-left { display: contents; }
     .rw h2 { order: 1; text-align: center; }
     .rw-sub { order: 2; text-align: center; margin-bottom: 14px; font-size: 15px; }
@@ -347,6 +347,9 @@ const faqs: [string, string][] = [
   .rp-band-l { list-style: none; padding: 0; margin: 0 0 24px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 20px; }
   .rp-band-l li { display: flex; align-items: center; gap: 8px; }
   .rp-band-btn { font-weight: 700; min-width: 280px; gap: 8px; }
+  @media (min-width: 768px) and (max-width: 1229px) {
+    .rw-grid { padding: 0 32px; column-gap: 40px; }
+  }
   @media (min-width: 600px) and (max-width: 1229px) {
     .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 40px; min-height: 0; padding: 48px 32px 64px; align-items: stretch; }
     .hero-text { max-width: none; }
