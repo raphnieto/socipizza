@@ -173,7 +173,7 @@ const faqs: [string, string][] = [
   .hk-b { display: none; }
   /* Steps with pictures: ?st=a open on white, d cream section + white cards, e white cards with a line, f white cards with a soft shadow */
   .rs { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .rs li { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 8px; background: var(--cream); border-radius: 20px; padding: 8px 20px 26px; }
+  .rs li { display: flex; flex-direction: column; align-items: stretch; text-align: left; gap: 8px; }
   .rs-img { display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 1; margin: 0 auto; }
   .rs h3 { margin: 0 0 6px; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 25px; line-height: 1.15; }
   .rs-n { color: #111; }
@@ -183,7 +183,7 @@ const faqs: [string, string][] = [
   [data-st="f"] li { box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 10px 30px rgba(60,40,20,.08); }
   @media (max-width: 767px) {
     .rs { grid-template-columns: 1fr; gap: 12px; }
-    .rs li { flex-direction: row; align-items: center; text-align: left; gap: 10px; padding: 8px 16px 8px 4px; }
+    .rs li { flex-direction: row; align-items: center; text-align: left; gap: 10px; }
     .rs-img { width: 112px; flex: none; margin: 0; }
     .rs h3 { font-size: 21px; margin-bottom: 4px; }
     .rs p { margin: 0; }
