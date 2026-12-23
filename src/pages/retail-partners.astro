@@ -63,7 +63,7 @@ const faqs: [string, string][] = [
 
   <section class="section bg-white rp-sec">
     <div class="sp">
-      <div class="sp-head"><h2>How it works</h2><p>We handle everything. You earn.</p></div>
+      <div class="sp-head rp-how"><h2>We handle the permits, <br class="rp-mbr" />a small electric oven and sales</h2><p>Here’s how pizza nights at your shop work.</p></div>
       <ol class="rp-steps">
         {steps.map(([t, d], i) => <li><span class="rp-n">{i + 1}.</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
       </ol>
@@ -171,6 +171,9 @@ const faqs: [string, string][] = [
   .hk svg { flex: none; }
   .hk-a { width: 24px; height: 24px; }
   .hk-b { display: none; }
+  .rp-how h2, .rp-how p { text-wrap: balance; }
+  .rp-mbr { display: none; }
+  @media (max-width: 767px) { .rp-mbr { display: inline; } }
   .rp-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .rp-steps li { background: var(--cream); border: 1px solid #ebe7dc; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
   .rp-n { font-family: var(--serif, Georgia, serif); font-size: 72px; line-height: .8; color: var(--red); flex: none; }
