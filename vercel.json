@@ -51,6 +51,11 @@
       "source": "/partners-preview",
       "destination": "/partners",
       "permanent": true
+    },
+    {
+      "source": "/soci-retail-preview",
+      "destination": "/retail-partners",
+      "permanent": true
     }
   ]
 }
