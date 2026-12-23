@@ -36,15 +36,15 @@ const towns: [string, string, string][] = [
   ['Raleigh', '', map(-78.6382, 35.7796)],
 ];
 const faqs: [string, string][] = [
-  ['How is the 10% calculated?', 'You receive 10% of Soci’s gross eligible pizza sales at your location. Sales tax, tips, refunds and chargebacks are left out. Everything runs through our Square POS, and you get sales reports so you can check the numbers yourself.'],
-  ['What does Soci bring?', 'Farm-to-table Neapolitan pizza, one Soci operator, an electric Ooni oven, a small fridge, a compact freezer, a prep table, all ingredients, our own payments, setup and cleanup.'],
-  ['What do I need to provide?', 'A kitchen approved by the health department that we can work from, a small agreed spot, a power outlet at no charge, room for a small sign, and your seating when it works for you.'],
-  ['Do I need extra staff?', 'No. We run the pizza side completely, including orders, payments and cleanup. You never manage our customers or staff.'],
-  ['What about permits?', 'Everything runs subject to the right food-service approvals. We work through them with your county before the first night.'],
-  ['What does it cost me?', 'Nothing. No rent, no lease, no fees and no minimum sales.'],
-  ['What if it isn’t working?', 'Either of us can stop at any time. We start with a two-week trial and look at the results together.'],
-  ['How will customers know we’re there?', 'We announce our nights to our followers and tag your business. A small lit “Soci Pizza served here” sign goes in your window while we’re serving.'],
-];
+  ['How is the 10% calculated, and how can I check it?', 'You get 10% of Soci’s gross eligible pizza sales at your location. Sales tax, tips, refunds and chargebacks are left out. Every sale runs through our Square system, and you get sales reports for your location so you can check the numbers yourself.'],
+  ['What’s the setup like, and how will it affect my space?', 'Soci brings one pizzaiolo, a small electric-only oven, a small fridge, a compact freezer, a prep table, all the ingredients, our own Square device and the small tools for setup and cleanup.'],
+  ['What do I need to provide?', 'A kitchen or space approved by the health department, a small agreed spot where we can work and hand out takeout and delivery orders, a power outlet at no charge, and room for a small sign at your entrance or window. That’s it.'],
+  ['Will it change the look or branding of my store?', 'No. Most of our presence is online, and that’s where our customers find us. At your shop there’s just a small sign that won’t clash with your branding or the look and feel of your store. We work out the details case by case.'],
+  ['Do I need to provide staff or handle any operations?', 'No, we handle everything. We bring our own professional pizzaiolo and run all the operations. We just need access to the kitchen area to hand off orders to our customers. You never manage our customers.'],
+  ['What about permits? Are you installing a hood or anything permanent?', 'No. We use farm-to-table quality ingredients and a compact electric oven, so there’s no hood and nothing permanent. We work with the county before the first night so everything runs smoothly.'],
+  ['What does it cost me?', 'Nothing. This is a partnership: you provide the space, and we don’t charge you anything.'],
+  ['Do we need a lease or contract? What if it isn’t working?', 'No lease. After a few trial nights, we put together a short, simple, non-binding agreement that either side can end at any time. If it works for you, it works for us.'],
+]
 ---
 <Base
   title="Become a Soci Retail Partner | Pizza Nights at Your Shop — Soci Pizza"
@@ -126,18 +126,23 @@ const faqs: [string, string][] = [
 
   <section class="section bg-cream">
     <div class="sp">
-      <div class="sp-band rp-band">
-        <p class="rp-band-ey">Two-week trial</p>
-        <h2>Let’s try it together</h2>
-        <p>Two weeks of pizza nights at your place. If it works for both of us, we keep going, for as long as you want.</p>
-        <ul class="rp-band-l">{['10% of pizza sales', 'No rent or lease', 'Stop anytime'].map((t) => <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#4E6B2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
-        <a class="btn btn-lg rp-band-btn" href={APPLY}>Try a few pizza nights <span aria-hidden="true">→</span></a>
-        <div class="sp-links"><a href="tel:6672904315">Questions? Call or text (667) 290-4315</a></div>
+      <div class="sp-band rp-band" id="rpBand" data-cta="1">
+        <div class="rb-txt">
+          <p class="rp-band-ey">Try it first</p>
+          <h2>Let’s try it together</h2>
+          <p class="rb-p">A few pizza nights at your place. If it works for both of us, we keep going.</p>
+          <ul class="rp-band-l">{['10% of pizza sales', 'Zero work for your team', 'Stop anytime'].map((t) => <li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#4E6B2A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{t}</li>)}</ul>
+        </div>
+        <div class="rb-act">
+          <a class="btn btn-lg rp-band-btn" href={APPLY}>Try a few pizza nights <span aria-hidden="true">→</span></a>
+          <div class="sp-links"><a href="tel:6672904315">Questions? Call or text (667) 290-4315</a></div>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 <script is:inline>
+  (function () { var h = (location.search.match(/[?&]cta=([1-3])/) || [])[1]; if (h) document.getElementById('rpBand').dataset.cta = h; })();
     (function () {
     var inp = document.getElementById('rcIn'), rng = document.getElementById('rcRange');
     var f = function (n) { return '$' + Math.round(n).toLocaleString('en-US'); };
@@ -256,6 +261,20 @@ const faqs: [string, string][] = [
     .rw-no { order: 6; }
     .rw-note { font-size: 13px; padding: 9px 12px; margin-top: 6px; }
       }
+  /* CTA band: ?cta=1 centered, 2 text left + button right, 3 one slim row */
+  [data-cta="2"], [data-cta="3"] { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; text-align: left; padding: 36px 44px; }
+  [data-cta="2"] .rp-band-ey, [data-cta="3"] .rp-band-ey { margin-left: 0 !important; }
+  [data-cta="2"] .rb-p { margin: 0 0 18px; }
+  [data-cta="2"] .rp-band-l, [data-cta="3"] .rp-band-l { justify-content: flex-start; margin-bottom: 0; }
+  [data-cta="2"] .sp-links, [data-cta="3"] .sp-links { justify-content: center; }
+  [data-cta="3"] { padding: 28px 40px; }
+  [data-cta="3"] .rp-band-ey, [data-cta="3"] .rb-p { display: none; }
+  [data-cta="3"] h2 { margin-bottom: 12px; }
+  @media (max-width: 767px) {
+    [data-cta="2"], [data-cta="3"] { grid-template-columns: 1fr; gap: 20px; padding: 28px 20px; text-align: center; }
+    [data-cta="2"] .rp-band-l, [data-cta="3"] .rp-band-l { justify-content: center; }
+    [data-cta="2"] .rp-band-ey, [data-cta="3"] .rp-band-ey { margin: 0 auto 8px !important; }
+  }
   .rp-how h2, .rp-how p { text-wrap: balance; }
   .rp-mbr { display: none; }
   @media (max-width: 767px) { .rp-mbr { display: inline; } }
