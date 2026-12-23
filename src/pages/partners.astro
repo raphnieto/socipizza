@@ -128,9 +128,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
     if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px' }); io.observe(box); } else start();
   })();
 </script>
-<script is:inline>
-  (function () { var h = (location.search.match(/[?&]pc=(green|white|yellow)/) || [])[1]; if (h) document.getElementById('pcBand').dataset.pc = h; })();
-</script>
 <script>
   const ptMap = async () => {
     const box = document.getElementById('ptMap');
@@ -156,7 +153,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   if ((window as any)._ptWant) ptMap();
 </script>
 <style>
-  /* Slim "become a partner" row: ?pc=green | white | yellow */
+  /* Slim "become a partner" row (green) */
   .pc-sec { padding: 8px 0 88px; }
   .pc { max-width: 1344px; margin: 0 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; border-radius: 22px; padding: 28px 40px; }
   @media (min-width: 1440px) { .pc { margin: 0 auto; } }
@@ -170,13 +167,6 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   [data-pc="green"] { background: var(--green, #4E6B2A); color: #fff; }
   [data-pc="green"] h2, [data-pc="green"] .pc-call { color: #fff; }
   [data-pc="green"] .pc-btn { background: #fff; color: #111; }
-  [data-pc="white"] { background: #fff; color: #111; border: 1px solid #e3dfd2; box-shadow: 0 10px 30px rgba(60,40,20,.07); }
-  [data-pc="white"] .pc-l li { color: #111; }
-  [data-pc="white"] .pc-l :global(svg) { color: #4E6B2A; }
-  [data-pc="white"] .pc-call { color: #56683a; }
-  [data-pc="yellow"] { background: #F6D03E; color: #111; }
-  [data-pc="yellow"] .pc-btn { background: #111; color: #fff; }
-  [data-pc="yellow"] .pc-call { color: #111; }
   @media (max-width: 767px) {
     .pc-sec { padding: 0 0 56px; }
     .pc { margin: 0 16px; grid-template-columns: 1fr; gap: 20px; padding: 28px 20px; text-align: center; border-radius: 18px; }
