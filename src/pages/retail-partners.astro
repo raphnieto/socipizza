@@ -11,9 +11,9 @@ const perksUnused = [
   ['No strings attached', 'Try it. Keep going as long as it works for you.'],
 ];
 const steps = [
-  ['We handle the permits', 'We visit your space, pick the evenings together and sort out the health department approvals before night one.'],
-  ['One compact electric oven', 'A small portable station and one Soci pizzaiolo. No hood, no gas, nothing for your team to run.'],
-  ['We sell, you earn 10%', 'We sell takeout and delivery, take the payments and pack up spotless. You get 10% of every pizza, with reports you can check.'],
+  ['We handle the permits', 'We visit, pick the evenings with you and get the health department approvals.'],
+  ['One compact electric oven', 'A small portable station and one Soci pizzaiolo. No hood, no gas, no work for you.'],
+  ['We sell, you earn 10%', 'Takeout and delivery only. We pack up spotless and send you 10% of every pizza.'],
 ]
 const chips = [2500, 5000, 7500, 10000];
 const fits = [
@@ -65,7 +65,7 @@ const faqs: [string, string][] = [
     <div class="sp">
       <div class="sp-head"><h2>How it works</h2><p>We handle everything. You earn.</p></div>
       <ol class="rp-steps">
-        {steps.map(([t, d], i) => <li><span class="rp-n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
+        {steps.map(([t, d], i) => <li><span class="rp-n">{i + 1}.</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
       </ol>
     </div>
   </section>
@@ -261,7 +261,7 @@ const faqs: [string, string][] = [
           .rp-sec { padding-top: 44px; padding-bottom: 44px; }
     .rp-steps { grid-template-columns: 1fr; gap: 10px; }
     .rp-steps li { flex-direction: row; align-items: flex-start; gap: 16px; padding: 16px; }
-    .rp-n { font-size: 56px; width: 30px; text-align: center; }
+    .rp-n { font-size: 56px; width: 40px; }
     .rp-steps h3 { font-size: 22px; }
     .rc { grid-template-columns: 1fr; gap: 10px; }
     .rc-in, .rc-out { padding: 16px; }
