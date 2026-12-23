@@ -171,7 +171,7 @@ const faqs: [string, string][] = [
     const pins: [string, number, number][] = JSON.parse(box.dataset.pins || '[]');
     const ms = pins.map(([t, la, ln]) => L.marker([la, ln], { icon, title: t, keyboard: false }).addTo(map));
     const pb = pins.find(([t]) => t === 'Pittsboro'); if (pb) L.marker([pb[1], pb[2]], { icon: L.divIcon({ className: 'rw-heart', html: '❤️', iconSize: [22, 22], iconAnchor: [11, 64] }), keyboard: false, interactive: false }).addTo(map);
-    map.fitBounds(L.featureGroup(ms).getBounds(), { paddingTopLeft: [50, 90], paddingBottomRight: [50, 40], maxZoom: 11 });
+    map.fitBounds(L.featureGroup(ms).getBounds(), { paddingTopLeft: [80, 100], paddingBottomRight: [80, 50], maxZoom: 11 });
   };
   const rwBox = document.getElementById('rwMap');
   if (rwBox && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); rwInit(); } }, { rootMargin: '300px' }); io.observe(rwBox); } else rwInit();
