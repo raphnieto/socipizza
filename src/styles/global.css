@@ -589,5 +589,5 @@ html.is-live .live-av::after { display: block; }
 
 /* Page edge: content lines up with the logo and the Book now button */
 :root { --ed: 48px; }
-@media (max-width: 1229px) { :root { --ed: 32px; } }
+@media (max-width: 1100px) { :root { --ed: 28px; } }
 @media (max-width: 767px) { :root { --ed: 16px; } }

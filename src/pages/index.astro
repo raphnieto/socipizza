@@ -106,7 +106,7 @@ import { img, sized } from '../data/images';
 
   /* Tablets and small laptops (768–1229px): keep photo beside the text, scaled to fit */
   @media (min-width: 600px) and (max-width: 1229px) {
-    .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 40px; min-height: 0; padding: 48px 32px 64px; }
+    .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 40px; min-height: 0; padding: 48px var(--ed) 64px; }
     .hero-text { max-width: none; }
     .hero h1 { font-size: clamp(32px, 2.9vw + 10px, 46px); margin-bottom: 16px; }
     .hero-sub { font-size: 16px; margin-bottom: 22px; }

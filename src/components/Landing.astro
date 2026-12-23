@@ -218,7 +218,7 @@ const icons: Record<string, string> = {
   .w-hero-img { justify-self: start; width: min(100%, calc((100svh - 160px) * 1.25)); }
   .w-hero-img img, .w-hero-img img.tall { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; display: block; }
   @media (min-width: 600px) and (max-width: 1229px) {
-    .w-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 40px; min-height: 0; padding: 48px 32px 64px; align-items: stretch; }
+    .w-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); column-gap: 40px; min-height: 0; padding: 48px var(--ed) 64px; align-items: stretch; }
     .w-hero-text { display: block; max-width: none; align-self: center; }
     .w-hero-text h1 { font-size: clamp(32px, 2.9vw + 10px, 46px); margin-bottom: 16px; }
     .w-hero-text .w-sub { font-size: 16px; margin-bottom: 22px; }
