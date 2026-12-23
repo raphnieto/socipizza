@@ -72,19 +72,20 @@ const faqs: [string, string][] = [
 
   <section class="section bg-cream rp-sec" id="calc">
     <div class="sp">
-      <div class="sp-head"><h2>What could your space earn?</h2><p>Real income from hours that would otherwise sit quiet.</p></div>
-      <div class="rc">
+      <div class="sp-head"><h2>What could your space earn?</h2><p>Real income from the hours your shop is closed.</p></div>
+      <div class="rc" id="rc" data-cv="1">
+        <div class="rc-out" aria-live="polite">
+          <p class="rc-k">Your extra income</p>
+          <p class="rc-big"><b data-r="m">$1,000</b><span> / month</span></p>
+          <p class="rc-yr"><b data-r="y">$12,000</b> a year, from hours you’d otherwise be closed</p>
+        </div>
         <div class="rc-in">
-          <label for="rcIn">Estimated monthly Soci pizza sales</label>
+          <label for="rcIn">If Soci sells this much pizza a month at your shop</label>
           <div class="rc-money"><span>$</span><input id="rcIn" type="text" inputmode="numeric" value="10,000" aria-describedby="rcNote" /></div>
           <input id="rcRange" type="range" min="1000" max="15000" step="250" value="10000" aria-label="Monthly Soci pizza sales" />
           <div class="rc-ex" role="group" aria-label="Example monthly sales">
             {chips.map((n) => <button type="button" data-v={n}>${(n / 1000).toLocaleString('en-US')}k</button>)}
           </div>
-        </div>
-        <div class="rc-out" aria-live="polite">
-          <div class="rc-row rc-you"><span>Your 10% each month</span><b data-r="m">$1,000</b></div>
-          <div class="rc-row"><span>Your 10% over a year</span><b data-r="y">$12,000</b></div>
           <p class="rc-eq" data-r="eq">$10,000 × 10% = $1,000</p>
         </div>
       </div>
@@ -142,9 +143,8 @@ const faqs: [string, string][] = [
       if (from !== 'in') inp.value = Math.round(v).toLocaleString('en-US');
       if (from !== 'rng') rng.value = Math.min(15000, Math.max(1000, v));
       rng.style.setProperty('--p', ((rng.value - rng.min) / (rng.max - rng.min) * 100) + '%');
-      document.querySelector('[data-r="m"]').textContent = f(v * .1);
-      document.querySelector('[data-r="y"]').textContent = f(v * 1.2);
-      document.querySelector('[data-r="eq"]').textContent = f(v) + ' × 10% = ' + f(v * .1);
+      var set = function (k, t) { document.querySelectorAll('[data-r="' + k + '"]').forEach(function (e) { e.textContent = t; }); };
+      set('m', f(v * .1)); set('y', f(v * 1.2)); set('eq', f(v) + ' sales × 10% = ' + f(v * .1) + ' for you');
       document.querySelectorAll('.rc-ex button').forEach(function (b) { b.classList.toggle('on', +b.dataset.v === Math.round(v)); });
     }
     inp.addEventListener('input', function () { show(+inp.value.replace(/[^0-9.]/g, ''), 'in'); });
@@ -197,10 +197,10 @@ const faqs: [string, string][] = [
   .rp-n { font-family: var(--serif, Georgia, serif); font-size: 72px; line-height: .8; color: var(--red); flex: none; }
   .rp-steps h3 { margin: 0 0 4px; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 25px; line-height: 1.1; }
   .rp-steps p { margin: 0; font-size: 15px; line-height: 1.5; color: #333; }
-  .rc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; max-width: 1000px; margin: 0 auto; }
+  .rc { max-width: 1000px; margin: 0 auto; display: grid; gap: 18px; }
   .rc-in, .rc-out { background: #fff; border: 1px solid #e3dfd2; border-radius: 18px; padding: 24px; }
   .rc-in label { display: block; font-size: 16px; font-weight: 700; margin-bottom: 10px; }
-  .rc-money { display: flex; align-items: center; border: 1px solid rgba(0,0,0,.35); border-radius: 12px; padding: 0 16px; font-size: 34px; font-weight: 700; }
+  .rc-money { display: flex; align-items: center; border: 1px solid rgba(0,0,0,.35); border-radius: 12px; padding: 0 16px; font-size: 30px; font-weight: 700; }
   .rc-money input { border: 0; outline: 0; font: inherit; width: 100%; padding: 8px 0 8px 4px; background: transparent; min-width: 0; }
   .rc-money:focus-within { border-color: #4E6B2A; box-shadow: 0 0 0 3px #E4EBD8; }
   #rcRange { width: 100%; height: 28px; margin: 16px 0 6px; appearance: none; -webkit-appearance: none; background: transparent; cursor: pointer; }
@@ -211,12 +211,23 @@ const faqs: [string, string][] = [
   .rc-ex { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
   .rc-ex button { font: inherit; font-size: 14px; border: 1px solid #d8d3c4; background: #fff; border-radius: 999px; padding: 7px 0; cursor: pointer; min-height: 38px; }
   .rc-ex button.on { background: #4E6B2A; border-color: #4E6B2A; color: #fff; }
-  .rc-out { display: flex; flex-direction: column; justify-content: center; }
-  .rc-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 0; border-bottom: 1px solid #ebe7dc; font-size: 15px; }
-  .rc-row b { font-size: 24px; font-weight: 700; white-space: nowrap; }
-  .rc-you { background: #E4EBD8; margin: 0 -12px 6px; padding: 18px 12px; border-radius: 12px; border: 0; color: #2f4418; }
-  .rc-you b { font-size: 40px; }
-  .rc-eq { margin: 14px 0 0; font-size: 15px; color: #2f4418; text-align: center; background: #f6f4ee; border-radius: 10px; padding: 9px; }
+  .rc-eq { margin: 12px 0 0; font-size: 14px; color: #2f4418; text-align: center; }
+  .rc-out { display: flex; flex-direction: column; justify-content: center; background: #E4EBD8; border-color: #d3ddc3; color: #2f4418; }
+  .rc-k { margin: 0 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .rc-big { margin: 0; line-height: 1; }
+  .rc-big b { font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 88px; letter-spacing: -1px; }
+  .rc-big span { font-size: 20px; }
+  .rc-yr { margin: 10px 0 0; font-size: 16px; }
+  .rc-yr b { font-weight: 700; }
+  /* 1: income card left, sales input right */
+  [data-cv="1"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  /* 2: one card, income on top, input below */
+  [data-cv="2"] { max-width: 620px; gap: 0; background: #fff; border: 1px solid #e3dfd2; border-radius: 20px; overflow: hidden; }
+  [data-cv="2"] .rc-out { border: 0; border-radius: 0; text-align: center; padding: 28px 24px; }
+  [data-cv="2"] .rc-in { border: 0; border-radius: 0; }
+  /* 3: dark green income banner, input card below */
+  [data-cv="3"] { max-width: 720px; }
+  [data-cv="3"] .rc-out { background: #4E6B2A; border-color: #4E6B2A; color: #fff; text-align: center; padding: 30px 24px; }
   .rc-note { max-width: 1000px; margin: 14px auto 0; text-align: center; }
   .rp-fits { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   .rp-fits li { background: var(--cream); border: 1px solid #ebe7dc; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 4px; }
@@ -284,13 +295,10 @@ const faqs: [string, string][] = [
     .rp-steps li { flex-direction: row; align-items: flex-start; gap: 16px; padding: 16px; }
     .rp-n { font-size: 56px; width: 40px; }
     .rp-steps h3 { font-size: 22px; }
-    .rc { grid-template-columns: 1fr; gap: 10px; }
+    .rc[data-cv] { grid-template-columns: 1fr; gap: 10px; }
+    .rc-big b { font-size: 64px; }
     .rc-in, .rc-out { padding: 16px; }
     .rc-money { font-size: 28px; }
-    .rc-row { padding: 10px 0; }
-    .rc-you { padding: 14px 12px; }
-    .rc-you b { font-size: 32px; }
-    .rc-eq { display: none; }
     .rp-fits { gap: 8px; }
     .rp-fits li { padding: 14px; }
     .rp-ic { font-size: 24px; margin-bottom: 4px; }
