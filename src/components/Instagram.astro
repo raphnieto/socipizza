@@ -72,7 +72,7 @@ const items: Item[] = (page ? order[page].map(byCode) : img.insta).map((p: any) 
   });
 </script>
 <style>
-  .ig { --edge: max(var(--gutter), calc((100vw - 1220px) / 2)); }
+  .ig { --edge: max(var(--ed), calc((100vw - 1440px) / 2 + var(--ed))); }
   .ig { padding: clamp(40px, 4.5vw, 72px) 0 clamp(32px, 3.5vw, 56px); color: var(--white); background: #5f7140; }
   .ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 var(--edge); margin-bottom: clamp(18px, 2vw, 28px); }
   .ig-title { margin: 0 0 6px; }

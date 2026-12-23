@@ -586,3 +586,8 @@ html.is-live .live-av::after { display: block; }
 .float-cta.fcp.fcp-f .fcp-line { display: none; }
 .float-cta.fcp.fcp-e .fcp-rot { display: none; }
 @media (min-width: 768px) { body.focus-mode:has(.pa) .site-header, body.focus-mode:has(.pa) .header-inner { background: transparent !important; box-shadow: none !important; border: 0 !important; pointer-events: none; } body.focus-mode:has(.pa) .focus-x { pointer-events: auto; } }
+
+/* Page edge: content lines up with the logo and the Book now button */
+:root { --ed: 48px; }
+@media (max-width: 1229px) { :root { --ed: 32px; } }
+@media (max-width: 767px) { :root { --ed: 16px; } }
