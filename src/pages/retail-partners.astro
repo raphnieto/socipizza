@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import '../styles/sub.css';
+import 'leaflet/dist/leaflet.css';
 
 const ck = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#4E6B2A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const APPLY = '/become-a-retail-partner';
@@ -24,6 +25,11 @@ const fits = [
 ];
 const tok = import.meta.env.PUBLIC_MAPBOX_TOKEN || '';
 const map = (lon: number, lat: number) => `https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/${lon},${lat},12.3,0/360x220@2x?logo=false&access_token=${tok}`;
+const enc = (pts: [number, number][]) => { let out = '', pl = 0, pg = 0; const e = (v: number) => { v = v < 0 ? ~(v << 1) : v << 1; let r = ''; while (v >= 0x20) { r += String.fromCharCode((0x20 | (v & 0x1f)) + 63); v >>= 5; } return r + String.fromCharCode(v + 63); }; for (const [lng, lat] of pts) { const a = Math.round(lat * 1e5), g = Math.round(lng * 1e5); out += e(a - pl) + e(g - pg); pl = a; pg = g; } return out; };
+const circle = (lng: number, lat: number, km: number) => Array.from({ length: 41 }, (_, i) => { const t = (i / 40) * 2 * Math.PI; return [lng + (km / (111.32 * Math.cos(lat * Math.PI / 180))) * Math.cos(t), lat + (km / 110.57) * Math.sin(t)] as [number, number]; });
+const areas: [string, string, number, number][] = [['Pittsboro', 'Home base', -79.1772, 35.7202], ['Cary', '', -78.7811, 35.7915], ['Raleigh', '', -78.6382, 35.7796]];
+const overlays = areas.map(([, , lng, lat]) => `path-3+4E6B2A-0.9+4E6B2A-0.18(${encodeURIComponent(enc(circle(lng, lat, 7)))})`).join(',');
+const regionMap = `https://api.mapbox.com/styles/v1/mapbox/streets-v12/static/${overlays}/auto/640x560@2x?padding=50&logo=false&attribution=false&access_token=${tok}`;
 const towns: [string, string, string][] = [
   ['Pittsboro', 'Home base', map(-79.1772, 35.7202)],
   ['Cary', '', map(-78.7811, 35.7915)],
@@ -93,22 +99,19 @@ const faqs: [string, string][] = [
     </div>
   </section>
 
-  <section class="section bg-white rp-sec">
-    <div class="sp">
-      <div class="sp-head"><h2>Who we’re looking for</h2><p>Local businesses whose customers already love good food.</p></div>
-      <ul class="rp-fits">{fits.map(([ic, t, d]) => <li><span class="rp-ic" aria-hidden="true">{ic}</span><b>{t}</b><small>{d}</small></li>)}</ul>
-      <div class="rp-notes">
-        <p class="rp-must"><Fragment set:html={ck} /><span><b>One must-have:</b> a kitchen approved by the health department that we can work from.</span></p>
-        <p class="rp-no"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BB1E1E"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Not a fit:</b> food truck lots or breweries with rotating truck schedules. We want one lasting partnership at a time.</span></p>
+  <section class="section bg-white rw" id="rw">
+    <div class="sp rw-grid">
+      <div class="rw-left">
+        <h2>Who and where we’re looking for</h2>
+        <p class="rw-sub">Local shops in Pittsboro, Cary and Raleigh, where most of our followers and event bookings come from.</p>
+        <ul class="rw-fits">{fits.map(([ic, t, d]) => <li><span class="rw-ic" aria-hidden="true">{ic}</span><span><b>{t}</b><small>{d}</small></span></li>)}</ul>
+        <p class="rw-note rw-must"><Fragment set:html={ck} /><span><b>Must-have:</b> a kitchen approved by the health department.</span></p>
+        <p class="rw-note rw-no"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#BB1E1E"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg><span><b>Not a fit:</b> food truck lots or rotating truck schedules.</span></p>
       </div>
-    </div>
-  </section>
-
-  <section class="section bg-cream rp-sec">
-    <div class="sp">
-      <div class="sp-head"><h2>Where we’re looking</h2><p>The towns where our customers, followers and event bookings already are.</p></div>
-      <ul class="rp-towns">{towns.map(([t, s, img]) => <li><img src={img} alt={`Map of ${t}, NC`} width="360" height="220" loading="lazy" /><span><b>{t}</b>{s && <small>{s}</small>}</span></li>)}</ul>
-      <p class="sp-note rp-attr">Maps © Mapbox © OpenStreetMap</p>
+      <div class="rw-map">
+        <div class="rw-mapbox" id="rwMap" role="img" aria-label="Map of Pittsboro, Cary and Raleigh, NC, with a pin on each town." data-pins={JSON.stringify(areas.map(([t, , lng, lat]) => [t, lat, lng]))}></div>
+        <ul class="rw-towns">{areas.map(([t, n]) => <li><b>{t}</b>{n && <small>{n}</small>}</li>)}</ul>
+      </div>
     </div>
   </section>
 
@@ -154,6 +157,23 @@ const faqs: [string, string][] = [
     show(10000);
   })();
 </script>
+<script>
+  const rwInit = async () => {
+    const box = document.getElementById('rwMap');
+    if (!box || box.dataset.ready) return; box.dataset.ready = '1';
+    const L = (await import('leaflet')).default;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomControl: !touch, attributionControl: true });
+    L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=' + import.meta.env.PUBLIC_MAPBOX_TOKEN, { tileSize: 512, zoomOffset: -1, maxZoom: 18, attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    const svg = '<svg width="27" height="43" viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 .5C6.3.5.5 6.3.5 13.5c0 9.7 13 28.6 13 28.6s13-18.9 13-28.6C26.5 6.3 20.7.5 13.5.5z" fill="#EA4335" stroke="#B31412"/><circle cx="13.5" cy="13.5" r="4.8" fill="#B31412"/></svg>';
+    const icon = L.divIcon({ className: 'rw-pin', html: svg, iconSize: [27, 43], iconAnchor: [13.5, 42], tooltipAnchor: [12, -28] });
+    const pins: [string, number, number][] = JSON.parse(box.dataset.pins || '[]');
+    const ms = pins.map(([t, la, ln]) => L.marker([la, ln], { icon, title: t, keyboard: false }).addTo(map).bindTooltip(t, { permanent: true, direction: 'right', className: 'rw-tip' }));
+    map.fitBounds(L.featureGroup(ms).getBounds().pad(touch ? 0.35 : 0.45));
+  };
+  const rwBox = document.getElementById('rwMap');
+  if (rwBox && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); rwInit(); } }, { rootMargin: '300px' }); io.observe(rwBox); } else rwInit();
+</script>
 <style>
   /* Hero: same layout as the home page */
   .hero { padding: 0; }
@@ -189,6 +209,50 @@ const faqs: [string, string][] = [
     .rs p { margin: 0; }
     [data-st="a"] li { padding-left: 0; }
   }
+  /* Who + where, merged: list left, rounded map right */
+  .rw-grid { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: stretch; }
+  .rw-left { align-self: center; }
+  .rw h2 { margin: 0 0 10px; font-size: var(--fs-h2); line-height: 1.1; text-wrap: balance; }
+  .rw-sub { margin: 0 0 22px; }
+  .rw-fits { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 14px; }
+  .rw-fits li { display: flex; gap: 14px; align-items: center; }
+  .rw-ic { font-size: 26px; width: 48px; height: 48px; border-radius: 14px; background: var(--cream); display: grid; place-items: center; flex: none; }
+  .rw-fits b { display: block; font-size: 17px; line-height: 1.25; }
+  .rw-fits small { display: block; font-size: 14px; color: #555; line-height: 1.4; }
+  .rw-note { margin: 8px 0 0; display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 11px 14px; font-size: 14px; line-height: 1.45; }
+  .rw-note :global(svg) { flex: none; width: 20px; height: 20px; }
+  .rw-must { background: #E4EBD8; color: #2f4418; }
+  .rw-no { background: #fbeaea; color: #8f1616; }
+  .rw-map { position: relative; display: flex; flex-direction: column; }
+  .rw-map img { display: block; width: 100%; flex: 1; min-height: 420px; object-fit: cover; border-radius: 16px; background: #eceae4; }
+  .rw-mapbox { flex: 1; min-height: 420px; border-radius: 16px; overflow: hidden; background: #eceae4; z-index: 0; }
+  .rw-towns { list-style: none; padding: 0; margin: 0; position: absolute; z-index: 500; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .rw-towns li { background: #fff; border-radius: 999px; padding: 7px 14px; font-size: 15px; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: flex; gap: 8px; align-items: center; }
+  .rw-towns small { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #4E6B2A; }
+  :global(.rw-pin) { background: none; border: 0; }
+  :global(.rw-pin svg) { display: block; filter: drop-shadow(0 1px 2px rgba(0,0,0,.3)); }
+  :global(.leaflet-tooltip.rw-tip) { background: none; border: 0; box-shadow: none; padding: 0 0 0 2px; font: 700 14px/1.2 var(--font); color: #B31412; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+  :global(.leaflet-tooltip.rw-tip::before) { display: none; }
+  @media (max-width: 767px) {
+    .rw { padding-top: 40px; padding-bottom: 40px; }
+    .rw-grid { grid-template-columns: 1fr; gap: 0; }
+    .rw-left { display: contents; }
+    .rw h2 { order: 1; text-align: center; }
+    .rw-sub { order: 2; text-align: center; margin-bottom: 14px; font-size: 15px; }
+    .rw-map { order: 3; margin-bottom: 14px; }
+    .rw-map img { flex: none; min-height: 0; aspect-ratio: 16 / 9; height: auto; border-radius: 14px; }
+    .rw-mapbox { flex: none; min-height: 0; height: 220px; border-radius: 14px; }
+    .rw-towns { bottom: 10px; left: 10px; gap: 6px; }
+    .rw-towns li { padding: 5px 10px; font-size: 13px; }
+    .rw-fits { order: 4; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .rw-fits li { flex-direction: column; align-items: flex-start; gap: 6px; background: var(--cream); border-radius: 14px; padding: 12px; }
+    .rw-ic { background: none; width: auto; height: auto; font-size: 24px; border-radius: 0; }
+    .rw-fits b { font-size: 15px; }
+    .rw-fits small { display: none; }
+    .rw-must { order: 5; }
+    .rw-no { order: 6; }
+    .rw-note { font-size: 13px; padding: 9px 12px; margin-top: 6px; }
+      }
   .rp-how h2, .rp-how p { text-wrap: balance; }
   .rp-mbr { display: none; }
   @media (max-width: 767px) { .rp-mbr { display: inline; } }
