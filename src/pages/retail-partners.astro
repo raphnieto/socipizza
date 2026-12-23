@@ -163,15 +163,15 @@ const faqs: [string, string][] = [
     if (!box || box.dataset.ready) return; box.dataset.ready = '1';
     const L = (await import('leaflet')).default;
     const touch = matchMedia('(pointer: coarse)').matches;
-    const map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomControl: false });
+    const map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomControl: false, zoomSnap: 0.25 });
     if (!touch) L.control.zoom({ position: 'topright' }).addTo(map);
     L.tileLayer('https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/512/{z}/{x}/{y}@2x?access_token=' + import.meta.env.PUBLIC_MAPBOX_TOKEN, { tileSize: 512, zoomOffset: -1, maxZoom: 18, attribution: '&copy; <a href="https://www.mapbox.com/about/maps/">Mapbox</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
     const svg = '<svg width="27" height="43" viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 .5C6.3.5.5 6.3.5 13.5c0 9.7 13 28.6 13 28.6s13-18.9 13-28.6C26.5 6.3 20.7.5 13.5.5z" fill="#EA4335" stroke="#B31412"/><circle cx="13.5" cy="13.5" r="4.8" fill="#B31412"/></svg>';
     const icon = L.divIcon({ className: 'rw-pin', html: svg, iconSize: [27, 43], iconAnchor: [13.5, 42], tooltipAnchor: [12, -28] });
     const pins: [string, number, number][] = JSON.parse(box.dataset.pins || '[]');
     const ms = pins.map(([t, la, ln]) => L.marker([la, ln], { icon, title: t, keyboard: false }).addTo(map));
-    const pb = pins.find(([t]) => t === 'Pittsboro'); if (pb) L.marker([pb[1], pb[2]], { icon: L.divIcon({ className: 'rw-heart', html: '❤️', iconSize: [22, 22], iconAnchor: [-6, 40] }), keyboard: false, interactive: false }).addTo(map);
-    map.fitBounds(L.featureGroup(ms).getBounds().pad(touch ? 0.3 : 0.28), { paddingTopLeft: [0, 30] });
+    const pb = pins.find(([t]) => t === 'Pittsboro'); if (pb) L.marker([pb[1], pb[2]], { icon: L.divIcon({ className: 'rw-heart', html: '❤️', iconSize: [22, 22], iconAnchor: [11, 64] }), keyboard: false, interactive: false }).addTo(map);
+    map.fitBounds(L.featureGroup(ms).getBounds(), { paddingTopLeft: [50, 90], paddingBottomRight: [50, 40], maxZoom: 11 });
   };
   const rwBox = document.getElementById('rwMap');
   if (rwBox && 'IntersectionObserver' in window) { const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); rwInit(); } }, { rootMargin: '300px' }); io.observe(rwBox); } else rwInit();
