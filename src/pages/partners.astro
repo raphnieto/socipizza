@@ -4,12 +4,12 @@ import 'leaflet/dist/leaflet.css';
 const PC_CK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 // Partners directory. Everyone here is someone Soci has worked with. "pin" = map location (service-area businesses have none).
-type P = { n: string; cat: 'venue' | 'planner' | 'photo' | 'food'; type: string; city: string; addr?: string; pin?: [number, number]; site?: string; blurb: string; tag?: string; photo?: string; icon: string };
+type P = { n: string; cat: 'venue' | 'planner' | 'photo' | 'food'; type: string; city: string; addr?: string; pin?: [number, number]; site?: string; blurb: string; tag?: string; photo?: string; icon: string; gig?: boolean };
 const partners: P[] = [
-  { n: 'Heights House Hotel', cat: 'venue', type: 'Historic venue & boutique hotel', city: 'Raleigh', addr: '308 S Boylan Ave, Raleigh, NC', pin: [35.776606, -78.651076], site: 'https://www.heightshousenc.com', blurb: 'A restored 1858 Italianate mansion in Boylan Heights, full of classic, historic charm.', photo: '/images/partners/heights-house.webp', icon: 'castle' },
-  { n: 'Lavender Oaks Farm', cat: 'venue', type: 'Farm wedding venue', city: 'Chapel Hill', addr: '3833 Millard Whitley Rd, Chapel Hill, NC', pin: [35.889916, -79.148708], site: 'https://lavenderoaks.farm', blurb: 'Lavender fields, historic barns and 60 acres of forest just outside Chapel Hill.', photo: '/images/partners/lavender-oaks.webp', icon: 'flower' },
-  { n: 'Sanctuary Farm', cat: 'venue', type: 'Eco-friendly farm venue', city: 'Chapel Hill', addr: '8519 Pickards Meadow Rd, Chapel Hill, NC', pin: [35.950097, -79.153376], site: 'https://sanctuaryfarmnc.com', blurb: 'A solar-powered farm with a lake, gardens and the warmest hosts around.', photo: '/images/partners/sanctuary-farm.webp', icon: 'tree' },
-  { n: 'Oakland Farm', cat: 'venue', type: 'Barn & farm venue', city: 'Bear Creek', addr: '3355 Rosser Rd, Bear Creek, NC', pin: [35.58244, -79.23789], site: 'https://www.oaklandfarmvenue.com', blurb: 'A rustic-elegant barn on wooded acres in the heart of Chatham County.', photo: '/images/partners/oakland-farm.webp', icon: 'barn' },
+  { n: 'Heights House Hotel', gig: true, cat: 'venue', type: 'Historic venue & boutique hotel', city: 'Raleigh', addr: '308 S Boylan Ave, Raleigh, NC', pin: [35.776606, -78.651076], site: 'https://www.heightshousenc.com', blurb: 'A restored 1858 Italianate mansion in Boylan Heights, full of classic, historic charm.', photo: '/images/partners/heights-house.webp', icon: 'castle' },
+  { n: 'Lavender Oaks Farm', gig: true, cat: 'venue', type: 'Farm wedding venue', city: 'Chapel Hill', addr: '3833 Millard Whitley Rd, Chapel Hill, NC', pin: [35.889916, -79.148708], site: 'https://lavenderoaks.farm', blurb: 'Lavender fields, historic barns and 60 acres of forest just outside Chapel Hill.', photo: '/images/partners/lavender-oaks.webp', icon: 'flower' },
+  { n: 'Sanctuary Farm', gig: true, cat: 'venue', type: 'Eco-friendly farm venue', city: 'Chapel Hill', addr: '8519 Pickards Meadow Rd, Chapel Hill, NC', pin: [35.950097, -79.153376], site: 'https://sanctuaryfarmnc.com', blurb: 'A solar-powered farm with a lake, gardens and the warmest hosts around.', photo: '/images/partners/sanctuary-farm.webp', icon: 'tree' },
+  { n: 'Oakland Farm', gig: true, cat: 'venue', type: 'Barn & farm venue', city: 'Bear Creek', addr: '3355 Rosser Rd, Bear Creek, NC', pin: [35.58244, -79.23789], site: 'https://www.oaklandfarmvenue.com', blurb: 'A rustic-elegant barn on wooded acres in the heart of Chatham County.', photo: '/images/partners/oakland-farm.webp', icon: 'barn' },
   { n: 'The Distillery', cat: 'venue', type: 'Modern industrial venue', city: 'Garner', addr: '101 Rand Mill Rd, Garner, NC', pin: [35.706275, -78.605106], site: 'https://www.thedistillerync.com', blurb: 'A refined industrial-chic venue just outside Raleigh, made for weddings and celebrations.', photo: '/images/partners/the-distillery.webp', icon: 'building' },
   { n: 'Cape Fear Botanical Garden', cat: 'venue', type: 'Botanical garden venue', city: 'Fayetteville', addr: '536 N Eastern Blvd, Fayetteville, NC', pin: [35.055918, -78.859222], site: 'https://capefearbg.org', blurb: 'Acres of gardens along the Cape Fear River, with indoor and outdoor spaces for every size of celebration.', photo: '/images/partners/cape-fear-botanical-garden.webp', icon: 'leaf' },
   { n: 'The Glen', cat: 'venue', type: 'Event venue', city: 'Durham', addr: '4026 Glenn Rd, Durham, NC', pin: [36.04849, -78.83529], blurb: 'A relaxed, green setting in north Durham for laid-back weddings and gatherings.', photo: '/images/partners/the-glen.webp', icon: 'tree' },
@@ -75,7 +75,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
                   </div>
                   <div class="pt-body">
                     <h3 class="pt-n">{p.n}{p.tag && <span class="pt-tag">{p.tag}</span>}</h3>
-                    <p class="pt-meta">{p.type} · {p.city}</p>
+                    <p class="pt-meta">{p.type} · {p.city}{p.gig && <span class="pt-d" aria-hidden="true"></span>}</p>
                     <p class="pt-blurb">{p.blurb}</p>
                     <p class="pt-links">
                       {p.site && <a href={p.site} target="_blank" rel="noopener">Website <Fragment set:html={arrow} /></a>}
@@ -214,6 +214,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Soci 
   .pt-sec[data-thumbs="photos"] .pt-ph { display: block; }
   .pt-body { min-width: 0; }
   .pt-n { font-family: var(--font); font-size: 19px; font-weight: 600; margin: 2px 0 2px; color: #111; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .pt-d { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: #9bb27a; margin-left: 7px; vertical-align: middle; }
   .pt-tag { font-family: var(--font); font-size: 12px; font-weight: 600; background: #E4EBD8; color: #3d4a2c; border-radius: 999px; padding: 3px 10px; }
   .pt-meta { margin: 0 0 6px; font-size: 14px; color: #666; }
   .pt-blurb { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: #333; }
