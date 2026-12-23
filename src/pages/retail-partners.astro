@@ -110,7 +110,7 @@ const faqs: [string, string][] = [
       </div>
       <div class="rw-map">
         <div class="rw-mapbox" id="rwMap" role="img" aria-label="Map of Pittsboro, Cary and Raleigh, NC, with a pin on each town." data-pins={JSON.stringify(areas.map(([t, , lng, lat]) => [t, lat, lng]))}></div>
-        <ul class="rw-towns">{areas.map(([t, n]) => <li><b>{t}</b>{n && <small>{n}</small>}</li>)}</ul>
+        <ul class="rw-towns">{areas.map(([t, n]) => <li><b>{t}</b>{n && <small>{n} <span aria-hidden="true">❤️</span></small>}</li>)}</ul>
       </div>
     </div>
   </section>
@@ -168,7 +168,7 @@ const faqs: [string, string][] = [
     const svg = '<svg width="27" height="43" viewBox="0 0 27 43" aria-hidden="true"><path d="M13.5 .5C6.3.5.5 6.3.5 13.5c0 9.7 13 28.6 13 28.6s13-18.9 13-28.6C26.5 6.3 20.7.5 13.5.5z" fill="#EA4335" stroke="#B31412"/><circle cx="13.5" cy="13.5" r="4.8" fill="#B31412"/></svg>';
     const icon = L.divIcon({ className: 'rw-pin', html: svg, iconSize: [27, 43], iconAnchor: [13.5, 42], tooltipAnchor: [12, -28] });
     const pins: [string, number, number][] = JSON.parse(box.dataset.pins || '[]');
-    const ms = pins.map(([t, la, ln]) => L.marker([la, ln], { icon, title: t, keyboard: false }).addTo(map).bindTooltip(t, { permanent: true, direction: 'right', className: 'rw-tip' }));
+    const ms = pins.map(([t, la, ln]) => L.marker([la, ln], { icon, title: t, keyboard: false }).addTo(map).bindTooltip(t === 'Pittsboro' ? t + ' ❤️' : t, { permanent: true, direction: 'right', className: 'rw-tip' }));
     map.fitBounds(L.featureGroup(ms).getBounds().pad(touch ? 0.35 : 0.45));
   };
   const rwBox = document.getElementById('rwMap');
