@@ -5,7 +5,7 @@ import '@fontsource/instrument-serif/400.css';
 import '../styles/global.css';
 
 interface Props { title: string; description?: string; ogTitle?: string; ogDescription?: string; header?: 'cream' | 'white' | 'green' | 'dark'; ogType?: string; ogImage?: string; extraLd?: object[]; floater?: 'reviews' | 'help' | 'partner' | 'retail'; helpAt?: string; focus?: boolean; }
-const FP = { partner: { t: 'Partner with Soci', d: 'For venues, planners &amp; makers around Raleigh', items: ['SEO backlink', 'Couple referrals', 'Map listing', 'Vendor network'], line: 'SEO backlink · Referrals · Map listing', href: '/become-a-partner', bl: 'Become a partner', bs: 'Join' }, retail: { t: 'Soci Retail Partners', d: 'For cafés, wineries, farms &amp; food shops', items: ['10% of pizza sales', 'Quiet hours, busier', 'No rent or lease', 'Two-week trial'], line: '10% of pizza sales · No rent', href: '/become-a-retail-partner', bl: 'Become a partner', bs: 'Join' } };
+const FP = { partner: { t: 'Partner with Soci', d: 'For venues, planners &amp; makers around Raleigh', items: ['SEO backlink', 'Couple referrals', 'Map listing', 'Vendor network'], line: 'SEO backlink · Referrals · Map listing', href: '/become-a-partner', bl: 'Become a partner', bs: 'Join' }, retail: { t: 'Soci Retail Partners', d: 'For cafés, wineries, farms &amp; food shops', items: ['10% of pizza sales', 'Quiet hours, busier', 'No rent or lease', 'Two-week trial'], line: '10% of pizza sales', href: '/become-a-retail-partner', bl: 'Become a partner', bs: 'Join' } };
 const { title, description = '', ogTitle = title, ogDescription = description, header = 'cream', ogType = 'website', ogImage, extraLd = [], floater = 'reviews', helpAt, focus = false } = Astro.props;
 let path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = 'https://www.socipizza.com' + (path || '/');
@@ -136,7 +136,7 @@ const ldBusiness = {
       if(!off&&h>=10&&h<18)document.documentElement.classList.add('is-live');}catch(e){}})();</script>
   </head>
   <body class={`hdr-${header}${focus ? ' focus-mode' : ''}`}>
-    {!focus && <a href="/book-now" class="dates-bar" aria-hidden="true" tabindex="-1">2027 &amp; 2028 dates are filling up. <span>Book now <span aria-hidden="true">→</span></span></a>}
+    {!focus && floater !== 'retail' && <a href="/book-now" class="dates-bar" aria-hidden="true" tabindex="-1">2027 &amp; 2028 dates are filling up. <span>Book now <span aria-hidden="true">→</span></span></a>}
     <header class="site-header">
       <div class="wrap header-inner">
         <a href="/" class="logo"><img src={sized(img.logo, 500)} alt="Soci Pizza" width="120" height="70" data-sizes="120px" /></a>
