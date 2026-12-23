@@ -49,7 +49,7 @@ const faqs: [string, string][] = [
 <Base
   title="Become a Soci Retail Partner | Pizza Nights at Your Shop — Soci Pizza"
   description="Coffee shops, wineries, farms and food shops in Pittsboro, Cary and Raleigh: host recurring Soci pizza nights and earn 10% of pizza sales. No rent, no lease, no commitment."
-  ogImage="/images/soci-retail-partner-storefront.webp" floater="retail">
+  ogImage="/images/soci-retail-partner-storefront-og.jpg" floater="retail">
   <section class="hero bg-cream" id="rh">
     <div class="wrap hero-grid">
       <div class="hero-text">
@@ -62,7 +62,7 @@ const faqs: [string, string][] = [
         </div>
       </div>
       <div class="hero-img">
-        <img src="/images/soci-retail-partner-storefront.webp" alt="A coffee shop storefront at dusk with a Soci Pizza sign in the window and the pizzaiolo working inside." width="732" height="568" fetchpriority="high" />
+        <img src="/images/soci-retail-partner-storefront.webp" srcset="/images/soci-retail-partner-storefront-640.webp 640w, /images/soci-retail-partner-storefront-960.webp 960w, /images/soci-retail-partner-storefront.webp 1152w" sizes="(max-width: 767px) 100vw, 50vw" alt="A Soci Pizza pizzaiolo in a red cap and apron working the counter of a neighborhood coffee shop, with a Soci Pizza Sold Here sign hanging in the front window." width="1152" height="893" fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
@@ -71,7 +71,7 @@ const faqs: [string, string][] = [
     <div class="sp">
       <div class="sp-head rp-how"><h2>We handle the permits, <br class="rp-mbr" />a small electric oven and sales</h2><p>Here’s how pizza nights at your shop work.</p></div>
       <ol class="rs" id="rs" data-st="c">
-        {steps.map(([t, d, im, alt], i) => <li><img class="rs-img" src={im} alt={alt} width="720" height="720" loading="lazy" /><div class="rs-txt"><h3><span class="rs-n">{i + 1}.</span> {t}</h3><p>{d}</p></div></li>)}
+        {steps.map(([t, d, im, alt], i) => <li><img class="rs-img" src={im} srcset={`${im.replace('.webp', '-360.webp')} 360w, ${im} 720w`} sizes="240px" alt={alt} width="720" height="720" loading="lazy" decoding="async" /><div class="rs-txt"><h3><span class="rs-n">{i + 1}.</span> {t}</h3><p>{d}</p></div></li>)}
       </ol>
     </div>
   </section>
