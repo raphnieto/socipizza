@@ -46,14 +46,13 @@ const faqs: [string, string][] = [
   ogImage="/images/soci-retail-partner-coffee-shop-window.webp" floater="retail">
   <section class="rh rh-c" id="rh">
     <div class="rh-in">
-      <div class="rh-img"><img src="/images/soci-retail-partner-coffee-shop-window.webp" alt="A round Soci Pizza sold here sign in a coffee shop window, with the pizzaiolo working inside." width="1254" height="1254" fetchpriority="high" /></div>
+      <div class="rh-img"><img src="/images/soci-retail-partner-coffee-shop-window.webp" alt="A Soci Pizza banner hanging in a coffee shop window at dusk." width="1254" height="1254" fetchpriority="high" /></div>
       <div class="rh-txt">
         <h1>Become a Soci Retail Partner</h1>
         <p class="rh-sub">Pizza nights at your place. You earn 10% of every pizza.</p>
         <ul class="rh-chips">{['10% of pizza sales', 'Quiet hours, busier', 'No rent or commitment'].map((t) => <li><Fragment set:html={ck} />{t}</li>)}</ul>
         <div class="rh-cta">
           <a class="btn btn-lg" href={APPLY}>Become a partner <span aria-hidden="true">→</span></a>
-          <a class="rh-2" href="#calc">See what you could earn</a>
         </div>
       </div>
     </div>
@@ -182,7 +181,7 @@ const faqs: [string, string][] = [
   .rh-c { background: var(--cream); padding: 40px 0 48px; text-align: center; }
   .rh-c .rh-in { max-width: 1100px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column-reverse; gap: 28px; }
   .rh-c .rh-img { height: 360px; border-radius: 18px; overflow: hidden; }
-  .rh-c .rh-img img { object-position: 50% 60%; }
+  .rh-c .rh-img img { object-position: 50% 52%; }
   .rh-c .rh-chips { justify-content: center; }
   .rh-c .rh-cta { flex-direction: column; gap: 12px; }
   @media (max-width: 767px) {
@@ -208,7 +207,6 @@ const faqs: [string, string][] = [
     .rh-c { padding: 16px 0 28px; }
     .rh-c .rh-in { padding: 0 16px; gap: 18px; }
     .rh-c .rh-img { height: 30vh; }
-    .rh-c .rh-img img { object-position: 32% 62%; }
   }
   .rp-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .rp-steps li { background: var(--cream); border: 1px solid #ebe7dc; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
