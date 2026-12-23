@@ -11,10 +11,10 @@ const perksUnused = [
   ['No strings attached', 'Try it. Keep going as long as it works for you.'],
 ];
 const steps = [
-  ['Quick visit', 'We see your space and agree on a small spot and the evenings that suit you.'],
-  ['We handle the setup', 'Approvals, oven, ingredients and one Soci operator. You don’t hire or manage anything.'],
-  ['Pizza nights, you earn', 'We serve and take payments. You get 10% of pizza sales, with reports you can check.'],
-];
+  ['We handle the permits', 'We visit your space, pick the evenings together and sort out the health department approvals before night one.'],
+  ['One compact electric oven', 'A small portable station and one Soci pizzaiolo. No hood, no gas, nothing for your team to run.'],
+  ['We sell, you earn 10%', 'We sell takeout and delivery, take the payments and pack up spotless. You get 10% of every pizza, with reports you can check.'],
+]
 const chips = [2500, 5000, 7500, 10000];
 const fits = [
   ['☕', 'Coffee shops', 'Busy mornings, quiet evenings. Pizza fills the gap.'],
@@ -63,7 +63,7 @@ const faqs: [string, string][] = [
 
   <section class="section bg-white rp-sec">
     <div class="sp">
-      <div class="sp-head"><h2>How it works</h2><p>Three simple steps. We do the heavy lifting.</p></div>
+      <div class="sp-head"><h2>How it works</h2><p>We handle everything. You earn.</p></div>
       <ol class="rp-steps">
         {steps.map(([t, d], i) => <li><span class="rp-n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>)}
       </ol>
@@ -173,7 +173,7 @@ const faqs: [string, string][] = [
   .hk-b { display: none; }
   .rp-steps { list-style: none; padding: 0; margin: 0 auto; max-width: 1040px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .rp-steps li { background: var(--cream); border: 1px solid #ebe7dc; border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-  .rp-n { width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+  .rp-n { font-family: var(--serif, Georgia, serif); font-size: 72px; line-height: .8; color: var(--red); flex: none; }
   .rp-steps h3 { margin: 0 0 4px; font-family: var(--serif, Georgia, serif); font-weight: 400; font-size: 25px; line-height: 1.1; }
   .rp-steps p { margin: 0; font-size: 15px; line-height: 1.5; color: #333; }
   .rc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; max-width: 1000px; margin: 0 auto; }
@@ -260,7 +260,8 @@ const faqs: [string, string][] = [
   @media (max-width: 767px) {
           .rp-sec { padding-top: 44px; padding-bottom: 44px; }
     .rp-steps { grid-template-columns: 1fr; gap: 10px; }
-    .rp-steps li { flex-direction: row; align-items: flex-start; gap: 14px; padding: 16px; }
+    .rp-steps li { flex-direction: row; align-items: flex-start; gap: 16px; padding: 16px; }
+    .rp-n { font-size: 56px; width: 30px; text-align: center; }
     .rp-steps h3 { font-size: 22px; }
     .rc { grid-template-columns: 1fr; gap: 10px; }
     .rc-in, .rc-out { padding: 16px; }
