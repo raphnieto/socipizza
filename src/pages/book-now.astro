@@ -215,7 +215,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-cal" data-cal></div>
             </div>
             <fieldset class="timef"><legend>When should service begin?</legend>
-              <p class="bk-thint" data-thint>Most dinners start 5–6 PM.</p>
+              <p class="bk-thint" data-thint>Weddings usually start 5–6 PM, parties 4–6 PM, corporate lunches around noon.</p>
               <div class="bk-tchips" data-tchips>{TIMES.map((t) => <button type="button" class="bk-tc" data-t={t} aria-pressed="false">{t.replace(':00', '')}</button>)}</div>
               <div class="bk-tsum" data-tcard aria-live="polite" hidden>
                 <svg class="bk-tsum-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -896,9 +896,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         DUR = m === autoDur(a) ? null : m; setEnd();
       });
       form.querySelector('[name="Event date"]').addEventListener('change', timeNote);
-      var HINT = { Wedding: ['Most wedding dinners start 5–6 PM. Late-night snacks, around 9 PM.', '6:00 PM'], Party: ['Most parties start 4–6 PM. Kids’ parties often run earlier.', '5:00 PM'], Corporate: ['Team lunches usually start 11:30 AM–12 PM. Evening events, 5–6 PM.', '12:00 PM'] };
+      var HTXT = 'Weddings usually start 5–6 PM, parties 4–6 PM, corporate lunches around noon.';
+      var HINT = { Wedding: [HTXT, '6:00 PM'], Party: [HTXT, '5:00 PM'], Corporate: [HTXT, '12:00 PM'] };
       function timeHint() {
-        var h = HINT[val('Event type')] || ['Most events start 5–6 PM.', '6:00 PM'];
+        var h = HINT[val('Event type')] || [HTXT, '6:00 PM'];
         form.querySelector('[data-thint]').textContent = h[0];
         var st = form.querySelector('[name=time_start]');
         if (!st.value || st.dataset.auto) { var c = form.querySelector('[data-tchips] .bk-tc[data-t="' + h[1] + '"]'); if (c) { form.querySelectorAll('[data-tchips] .bk-tc').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); st.value = h[1]; st.dataset.auto = '1'; setEnd(); } }
