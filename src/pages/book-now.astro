@@ -29,9 +29,9 @@ const PKGS = [
 const STEPS = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
 // a second, optional pick under the occasion (helps plan times and gives us better data)
 const SUBS = {
-  Wedding: ['Reception dinner', 'Cocktail hour', 'Late-night snack', 'Rehearsal dinner', 'Welcome party'],
-  Party: ['Birthday', 'Shower', 'Graduation', 'Holiday party', 'Backyard party'],
-  Corporate: ['Team lunch', 'Client event', 'Holiday party', 'Office party', 'Conference'],
+  Wedding: ['Reception dinner', 'Cocktail hour', 'Late-night snack', 'Rehearsal dinner', 'Welcome party', 'Engagement party'],
+  Party: ['Birthday', 'Baby shower', 'Graduation', 'Holiday party', 'Neighborhood party', 'Anniversary'],
+  Corporate: ['Team lunch', 'Client event', 'Holiday party', 'Office party', 'Trade show', 'Grand opening'],
 };
 // same six lines as the pricing section
 const INCL = [['clock', '2 hrs of service', ''], ['pizza', '4 signature pizzas**', ''], ['plate', 'Plates & utensils', ''], ['table', 'Tables & linens', ''], ['tent', 'Rain-ready tent*', ''], ['van', 'Free travel, 30 min*', '']];
@@ -72,8 +72,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               ))}
             </div>
             <div class="bk-subs" data-subs hidden>
-              <p class="bk-subs-q">What kind? <span>(optional)</span></p>
-              {Object.entries(SUBS).map(([ev, list]) => <div class="bk-pz-opts" data-sub-for={ev} hidden>{list.map((n) => <button type="button" class="bk-pz-o bk-sub-o" data-sub-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}</div>)}
+              <p class="bk-subs-q">What kind?</p>
+              {Object.entries(SUBS).map(([ev, list]) => <div class="bk-pz-opts" data-sub-for={ev} hidden>{[...list, 'Other'].map((n) => <button type="button" class={n === 'Other' ? 'bk-pz-o bk-sub-o bk-pz-ns' : 'bk-pz-o bk-sub-o'} data-sub-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}</div>)}
+              <input class="bk-sub-txt" data-sub-txt type="text" placeholder="Tell us the occasion" aria-label="Other occasion" hidden />
               <input type="hidden" name="Occasion detail" value="" />
             </div>
             <div class="bk-pub" data-public hidden>
@@ -226,11 +227,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-cal" data-cal></div>
             </div>
             <fieldset class="timef"><legend>When should service begin?</legend>
-              <ul class="bk-thint">
-                <li><b>Weddings:</b> cocktail hour around 4:30 PM, dinner 5–6 PM, late-night snack around 9 PM</li>
-                <li><b>Parties:</b> usually 4–6 PM, earlier for kids</li>
-                <li><b>Corporate:</b> lunches around noon, evening events 5–6 PM</li>
-              </ul>
+              <p class="bk-thint"><b>Weddings:</b> cocktails 4:30, dinner 5–6, late snack 9<br /><b>Parties:</b> 4–6 PM · <b>Corporate:</b> noon or 5–6 PM</p>
               <p class="bk-ec-lab" data-sclab hidden>Start time</p>
               <div class="bk-tchips" data-tchips>{TIMES.map((t) => <button type="button" class="bk-tc" data-t={t} aria-pressed="false">{t.replace(':00', '')}</button>)}</div>
               <p class="bk-ec-lab" data-eclab hidden>End time</p>
@@ -241,8 +238,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                   <button type="button" class="bk-tlink" data-tedit>Change end time</button>
                 </div>
                 <p class="bk-tsum-d" data-tdate></p>
+                <p class="bk-tinfo" data-tinfo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span></span></p>
               </div>
-              <p class="bk-alert" data-time-note hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Most events run 90 min to 2 hrs. Longer service may cost extra.</span></p>
+              <p class="bk-alert" data-time-note hidden style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Most events run 90 min to 2 hrs. Longer service may cost extra.</span></p>
               <input type="hidden" name="time_start" value="" />
               <input type="hidden" name="time_end" value="" />
             </fieldset>
@@ -378,7 +376,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           var dv = form.querySelector('[name="Event date"]').value;
           form.querySelector('[data-tdate]').textContent = (dv ? new Date(dv + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' : '') + hrs + (d === 60 ? ' hr' : ' hrs') + (DUR == null ? ' (typical)' : '');
         }
-        n.hidden = !(t.a != null && t.b != null && t.b - t.a > lim);
+        var over = t.a != null && t.b != null && t.b - t.a > lim; n.hidden = true;
+        var sd = form.querySelector('[name="Occasion detail"]').value, msg;
+        if (over) msg = (chef ? 'Chef includes 90 minutes.' : 'Packages include 2 hours.') + ' Longer service adds to your price.';
+        else if (sd === 'Cocktail hour') msg = '1 hour works great for cocktail hour. Up to 2 hours is included.';
+        else if (sd === 'Late-night snack') msg = '1 hour works great for a late-night snack. Up to 2 hours is included.';
+        else if (chef) msg = 'Chef includes 90 minutes, perfect for small groups. Need longer? Change the end time.';
+        else msg = 'Your package includes 2 hours, which works great for most events. Need longer? Change the end time.';
+        var ti = form.querySelector('[data-tinfo]'); ti.querySelector('span').textContent = msg; ti.classList.toggle('over', over);
         echips();
       }
       function setEnd() {
@@ -670,6 +675,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (!pub) form.querySelector('[name="Public event terms"]').value = '';
         if (!pub) { form.querySelector('[data-pub-main]').hidden = false; form.querySelector('[data-pub-sub]').hidden = true; }
       }
+      function SUBN() { var ev = val('Event type'); return !!form.querySelector('[data-sub-for="' + ev + '"]'); }
       function valid(i) {
         var bad = null;
         steps[i].querySelectorAll('[required]').forEach(function (el) {
@@ -677,6 +683,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (el.type === 'radio') { if (!form.querySelector('[name="' + el.name + '"]:checked')) bad = el; }
           else if (!el.checkValidity() || !String(el.value).trim()) bad = el;
         });
+        if (i === 0 && SUBN() && !form.querySelector('[name="Occasion detail"]').value) { var o = form.querySelector('.bk-sub-o[data-sub-v="Other"][aria-pressed="true"]'); form.querySelector('.form-status').textContent = o ? 'Tell us the occasion to continue.' : 'Pick what kind of event to continue.'; form.querySelector('[data-subs]').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
         if (i === 0 && val('Event type') === 'Public' && !form.querySelector('[name="Public event terms"]').value) { form.querySelector('.form-status').textContent = 'Pick “Yes, let’s talk” to continue with a package.'; return false; }
         if (i === 1 && !bad && !form.querySelector('[name="Pizzas"]').value) { form.querySelector('.form-status').textContent = 'Pick your pizzas, or choose “Not sure yet”.'; form.querySelector('[data-pz]').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
         if (i === 2) { var n = parseInt(G.value, 10); if (!(n >= +G.min && n <= 2000)) bad = G; }
@@ -777,14 +784,21 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (cur === 0) { var e0 = ev && ev !== 'Public'; next.hidden = !e0; form.querySelector('.bk-nav').hidden = !e0; document.querySelector('[data-dock-next]').hidden = !e0; }
         if (any) reveal(box);
       }
-      function subSync() { var b = form.querySelector('.bk-sub-o[aria-pressed="true"]'); form.querySelector('[name="Occasion detail"]').value = b && !b.closest('[hidden]') ? b.getAttribute('data-sub-v') : ''; }
+      function subSync() {
+        var b = form.querySelector('.bk-sub-o[aria-pressed="true"]'), tx = form.querySelector('[data-sub-txt]'), v = b && !b.closest('[hidden]') ? b.getAttribute('data-sub-v') : '';
+        tx.hidden = v !== 'Other';
+        form.querySelector('[name="Occasion detail"]').value = v === 'Other' ? (tx.value.trim() ? 'Other: ' + tx.value.trim() : '') : v;
+      }
       form.querySelector('[data-subs]').addEventListener('click', function (e) {
         var b = e.target.closest('.bk-sub-o'); if (!b) return;
         var on = b.getAttribute('aria-pressed') !== 'true';
         b.parentNode.querySelectorAll('.bk-sub-o').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b && on)); });
         subSync(); var st = form.querySelector('[name=time_start]'); if (st.dataset.auto || !st.value) { st.value = ''; } DUR = null;
-        if (on) setTimeout(function () { if (cur === 0) show(1); }, 220);
+        if (on && b.getAttribute('data-sub-v') === 'Other') { var tx = form.querySelector('[data-sub-txt]'); setTimeout(function () { tx.focus(); }, 50); }
+        else if (on) setTimeout(function () { if (cur === 0) show(1); }, 220);
+        form.querySelector('.form-status').textContent = '';
       });
+      form.querySelector('[data-sub-txt]').addEventListener('input', subSync);
       var pkWas = '';
       // jump between steps from the progress bar (forward only through valid steps)
       prog.forEach(function (b, j) { b.addEventListener('click', function () {
@@ -1115,7 +1129,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-helpme:has(input:checked) .bk-helpme-rad { border: 0; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
   .bk-x { display: none; }
   .bk-form, .bk-step, .timef { min-width: 0; max-width: 100%; }
-  .bk-thint { list-style: none; margin: 2px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 14px; color: #555; line-height: 1.4; }
+  .bk-thint { margin: 2px 0 12px; font-size: 14px; color: #555; line-height: 1.55; }
   .bk-thint b { color: #111; font-weight: 600; }
   .bk-subs { margin-top: 18px; } .bk-subs[hidden] { display: none; }
   .bk-subs-q { margin: 0 0 10px; font-size: 16px; } .bk-subs-q span { color: #888; font-size: 14px; }
@@ -1123,16 +1137,19 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-tchips, .bk-echips { max-width: 100%; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin: 0 -2px 6px; scrollbar-width: thin; }
   .bk-tc { flex: none; scroll-snap-align: start; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
   .bk-tc[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
-  .bk-tsum { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 4px; padding: 12px 16px; border: 1px solid #e3dfd2; border-radius: 14px; background: #fff; }
+  .bk-tsum { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 12px; margin-top: 4px; padding: 12px 16px; border: 1px solid #e3dfd2; border-radius: 14px; background: #fff; }
   .bk-tsum[hidden] { display: none; }
   .bk-tsum p { margin: 0; }
   .bk-tsum-l { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-  .bk-tsum-t { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; color: #111; }
-  .bk-tsum-ic { flex: none; color: #4E6B2A; }
+  .bk-tsum-t { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 1.2; font-weight: 600; color: #111; }
+  .bk-tsum-ic { flex: none; display: block; color: #111; }
   .bk-tsum-d { font-size: 14px; color: #666; text-align: right; padding-top: 2px; }
   .bk-tlink { background: none; border: 0; padding: 4px 0 0 26px; font: inherit; font-size: 14px; color: #111; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .bk-tlink[hidden] { display: none; }
-  @media (max-width: 767px) { .bk-tsum { flex-direction: column; gap: 2px; } .bk-tsum-d { text-align: left; padding: 0 0 0 26px; order: 2; } .bk-tsum-l { display: contents; } .bk-tlink { order: 3; } }
+  .bk-tinfo { flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px; margin-top: 8px !important; padding: 10px 12px; border-radius: 10px; background: #fff3d1; color: #7a4b00; font-size: 14px; line-height: 1.4; }
+  .bk-tinfo svg { flex: none; margin-top: 1px; }
+  .bk-sub-txt { margin-top: 10px; } .bk-sub-txt[hidden] { display: none; }
+  @media (max-width: 767px) { .bk-tsum { flex-direction: column; gap: 2px; } .bk-tsum-d { text-align: left; padding: 0 0 0 26px; order: 2; } .bk-tsum-l { display: contents; } .bk-tlink { order: 3; } .bk-tinfo { order: 4; } }
   .bk-ec-lab { margin: 4px 0 6px; font-size: 13px; color: #777; } .bk-ec-lab[hidden] { display: none; }
   .bk-echips { align-items: center; }
   .bk-echips[hidden] { display: none; }
