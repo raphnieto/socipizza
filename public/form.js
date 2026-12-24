@@ -23,7 +23,7 @@
       var a = pm(ts.value), b = pm(te.value);
       if (a == null) return [ts, 'Please enter a start time like 5:30 PM.'];
       if (b == null) return [te, 'Please enter an end time like 7:30 PM.'];
-      if (b <= a) return [te, 'The end time needs to be after the start time.'];
+      if (b <= a) b += 1440; // late-night service can run past midnight
     } else {
       var t = String(d['Service time'] || '');
       if (JUNK.test(t) || !/\d|noon|morning|afternoon|evening|lunch|dinner|brunch|night|midday/i.test(t)) return [f('Service time'), 'Please enter an approximate service time, for example 6–8pm.'];
@@ -127,6 +127,7 @@
     if (d['Other food vendors']) out['Other food vendors'] = d['Other food vendors'];
     if (d['Pizzas']) out['Pizzas'] = d['Pizzas'];
     if (d['Add-ons']) out['Add-ons'] = d['Add-ons'];
+    if (d['Dietary needs']) out['Dietary needs'] = d['Dietary needs'];
     if (d['How would you like to pay?']) out['Payment'] = d['How would you like to pay?'];
     if (d['Quick estimate']) out['Quick estimate shown'] = d['Quick estimate'];
     return out;

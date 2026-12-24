@@ -147,21 +147,23 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <p class="bk-q bk-pz-title">Which pizzas would you like?</p>
               <div class="bk-pz-sub"><span data-pz-lim>Pick up to 4 · change anytime</span><span class="bk-pz-cnt" data-pz-n></span></div>
               <div class="bk-pz-opts">
-                {['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arugula', 'Mushroom & truffle', 'All meats'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{POP.includes(n) && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
+                {['Margherita', 'Pepperoni & hot honey', 'Mushroom & truffle', 'Prosciutto & arugula', 'Bianca', 'All meats'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{POP.includes(n) && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
                 <button type="button" class="bk-pz-o bk-pz-ns" data-pz-ns aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Not sure yet, suggest some</button>
               </div>
               <input type="hidden" name="Pizzas" value="" />
             </div>
             <div class="bk-pz bk-ao" data-ao hidden>
-              <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks or bartending?</p>
+              <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks, dessert or bartending?</p>
               <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
               <div class="bk-pz-opts">
-                {[['Pizza dinner after class', '$21/guest', true], ['Dancer, 1 hour', '$360'], ['Caesar salad', '$5.25/guest', true], ['Caprese skewers', '$5.25/guest'], ['Cannoli', '$6.25/guest'], ['Gelato', '$8.25/guest'], ['Soft drinks', '$3.25/guest', true], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr'], ['Photo pack', '$205', true]].map(([n, pr, hot]) => <button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false" hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>)}
+                {[['Pizza dinner after class', '$21/guest', true], ['Dancer, 1 hour', '$360'], ['Caesar salad', '$5.25/guest', true, 'sv'], ['Caprese skewers', '$5.25/guest', false, 'sv'], ['Cannoli', '$6.25/guest', true, 'sv'], ['Gelato', '$8.25/guest', true, 'sv'], ['Soft drinks', '$3.25/guest', true, 'sv'], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr', false, 'hr'], ['Photo pack', '$205', true]].map(([n, pr, hot, u]) => <span class="bk-aow" data-aow={n} hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>{u && <span class="bk-aoq" data-aoq={n}><button type="button" class="bk-qb" data-q={n} data-qd="-1" aria-label={`Fewer ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><input type="number" inputmode="numeric" data-qi={n} aria-label={`${n} ${u === 'hr' ? 'hours' : 'servings'}`} /><button type="button" class="bk-qb" data-q={n} data-qd="1" aria-label={`More ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>}</span>)}
                 <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
               </div>
               <p class="bk-ao-warn" data-ao-bar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>You bring the beer and wine. We bring a professional bartender and bar setup for 2 hours. Served free to guests 21+, so no cash bar or ticketed entry.</span></p>
               <p class="bk-ao-info" data-ao-photo hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>We shoot on iPhone Pro with a professional flash and edit in Lightroom: 15–20 of the best moments. You get 5 sneak peeks within 48 hours, and the full set within 7 days.</span></p>
+              <div class="bk-alerts" data-ao-min aria-live="polite"></div>
               <input type="hidden" name="Add-ons" value="" />
+              <label class="bk-diet">Any allergies or dietary needs? <span class="req">(optional)</span><textarea name="Dietary needs" rows="2" placeholder="Nut allergy, dairy-free or vegetarian guests…"></textarea></label>
             </div>
           </fieldset>
 
@@ -212,15 +214,22 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <input type="date" name="Event date" required hidden />
               <div class="bk-cal" data-cal></div>
             </div>
-            <fieldset class="timef"><legend>Service time<small>2 hrs included (Chef: 90 min).</small></legend>
-              <div class="timer">
-                <select name="time_start" required aria-label="Start time"><option value="">Start time</option>{TIMES.map((t) => <option value={t}>{t}</option>)}</select>
-                <span class="to">to</span>
-                <select name="time_end" required aria-label="End time"><option value="">End time</option>{TIMES.map((t) => <option value={t}>{t}</option>)}</select>
+            <fieldset class="timef"><legend>When should service begin?</legend>
+              <p class="bk-thint" data-thint>Most dinners start 5–6 PM.</p>
+              <div class="bk-tchips" data-tchips>{TIMES.map((t) => <button type="button" class="bk-tc" data-t={t} aria-pressed="false">{t.replace(':00', '')}</button>)}</div>
+              <div class="bk-tsum" data-tcard aria-live="polite" hidden>
+                <svg class="bk-tsum-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <div class="bk-tsum-tx"><p class="bk-tsum-t" data-tend></p><p class="bk-tsum-d" data-tdate></p></div>
+                <button type="button" class="bk-tlink" data-tedit aria-expanded="false">Change end time</button>
               </div>
-              <p class="bk-time-note" data-time-note hidden></p>
+              <p class="bk-ec-lab" data-eclab hidden>Ends at</p>
+              <div class="bk-echips" data-echips hidden></div>
+              <p class="bk-alert" data-time-note hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Most events run 90 min to 2 hrs. Longer service may cost extra.</span></p>
+              <input type="hidden" name="time_start" value="" />
+              <input type="hidden" name="time_end" value="" />
             </fieldset>
             <label class="addr">Event location<input name="Event location" required data-keep-top data-address autocomplete="off" placeholder="Start typing address or venue" /></label>
+            <p class="bk-alert" data-addr-err hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Please add the event address or venue name.</span></p>
           </fieldset>
 
           <fieldset class="bk-step" data-step="5">
@@ -233,7 +242,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <label>Email<input type="email" name="Email" required autocomplete="email" /></label>
               <label>Phone <span class="req">(optional)</span><input type="tel" name="Phone" autocomplete="tel" /><small class="bk-ph-hint">Helpful if your date is in high demand.</small></label>
             </div>
-            <label>Venue details &amp; special considerations <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Gluten-free or allergy needs, where we’ll set up, parking or power at the venue…"></textarea></label>
+            <label>Anything else we should know? <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Where we’ll set up, parking or power at the venue…"></textarea></label>
             <fieldset class="bk-found"><legend>Pay by bank transfer through Square and save 3%?</legend>
               <div class="bk-found-opts bk-pay">
                 <label class="bk-found-opt bk-pay-yes"><input type="radio" name="How would you like to pay?" value="Bank transfer" /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Yes, <span data-save>save 3%</span></span></label>
@@ -313,9 +322,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var money = function (n) { return '$' + n.toLocaleString('en-US'); };
       function val(n) { var r = form.querySelector('[name="' + n + '"]:checked'); return r ? r.value : ''; }
       // [card price, per guest?, bank transfer price]
-      var AO = { 'Pizza dinner after class': [21, 1, 20], 'Dancer, 1 hour': [360, 0, 350], 'Caesar salad': [5.25, 1, 5], 'Caprese skewers': [5.25, 1, 5], 'Cannoli': [6.25, 1, 6], 'Gelato': [8.25, 1, 8], 'Soft drinks': [3.25, 1, 3], 'Beer & wine bartending': [360, 0, 350], 'Server help': [114, 0, 110], 'Photo pack': [205, 0, 199] };
+      var AO = { 'Pizza dinner after class': [21, 1, 20], 'Dancer, 1 hour': [360, 0, 350], 'Caesar salad': [5.25, 1, 5], 'Caprese skewers': [5.25, 1, 5], 'Cannoli': [6.25, 1, 6], 'Gelato': [8.25, 1, 8], 'Soft drinks': [3.25, 1, 3], 'Beer & wine bartending': [360, 0, 350], 'Server help': [57, 'hr', 55], 'Photo pack': [205, 0, 199] };
       function aoList() { return [].slice.call(document.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); }); }
-      function aoCost(k, g, bank) { var a = AO[k], u = bank ? a[2] : a[0]; return Math.round(a[1] ? u * g : u); }
+      var QMIN = { 'Gelato': 45, 'Server help': 2 }, QTY = {};
+      function qmin(k) { return QMIN[k] || 15; }
+      function qty(k, g) { if (QTY[k] != null) return QTY[k]; return AO[k][1] === 'hr' ? 2 : Math.max(qmin(k), g); }
+      function aoCost(k, g, bank) { var a = AO[k], u = bank ? a[2] : a[0]; return Math.round(a[1] === 'hr' ? u * qty(k, g) : a[1] ? u * (k === 'Pizza dinner after class' ? g : qty(k, g)) : u); }
       function aoSum(g, bank) { return aoList().reduce(function (t, k) { return t + aoCost(k, g, bank); }, 0); }
       function calc(p, g, bank) { return base(p, g, bank) + aoSum(g, bank); }
       function per(p, bank) { var b = PK[p]; return b[3] ? (bank ? b[4] : b[3]) : (bank ? PG_BANK : PG); }
@@ -333,14 +345,35 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       function times() {
         var st = form.querySelector('[name=time_start]'), en = form.querySelector('[name=time_end]');
         var a = parseT(st.value), b = parseT(en.value);
+        if (a != null && b != null && b <= a) b += 1440;
         return { st: st, en: en, a: a, b: b };
       }
+      var DUR = null;
+      function autoDur(a) { if (val('Which package are you interested in?') === 'Chef') return 90; return a != null && a >= 21 * 60 ? 60 : 120; }
       function timeNote() {
-        var t = times(), n = form.querySelector('[data-time-note]');
+        var t = times(), n = form.querySelector('[data-time-note]'), card = form.querySelector('[data-tcard]');
         var chef = val('Which package are you interested in?') === 'Chef', lim = chef ? 90 : 120;
-        if (t.a != null && t.b != null && t.b <= t.a) { n.hidden = false; n.innerHTML = '<b>Check the times.</b> The end time needs to be after the start time.'; return; }
+        card.hidden = t.a == null || t.b == null;
+        if (!card.hidden) {
+          var d = t.b - t.a, hrs = d % 60 ? (d / 60).toString().replace('.5', '½') : d / 60;
+          form.querySelector('[data-tend]').textContent = t.st.value.replace(':00', '') + ' – ' + t.en.value.replace(':00', '');
+          var dv = form.querySelector('[name="Event date"]').value;
+          form.querySelector('[data-tdate]').textContent = (dv ? new Date(dv + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ' · ' : '') + hrs + (d === 60 ? ' hr' : ' hrs') + (DUR == null ? ' (typical)' : '');
+        }
         n.hidden = !(t.a != null && t.b != null && t.b - t.a > lim);
-        n.innerHTML = chef ? '<b>Over 90 minutes.</b> Extra time will be added to your quote.' : '<b>Over 2 hours.</b> Extra time will be added to your quote.';
+        echips();
+      }
+      function setEnd() {
+        var a = parseT(form.querySelector('[name=time_start]').value);
+        form.querySelector('[name=time_end]').value = a != null ? fmtT(a + (DUR != null ? DUR : autoDur(a))) : '';
+        timeNote();
+      }
+      function echips() {
+        var box = form.querySelector('[data-echips]'); if (box.hidden) return;
+        var t = times(); if (t.a == null) { box.innerHTML = ''; return; }
+        var h = '';
+        for (var m = 60; m <= 240; m += 30) h += '<button type="button" class="bk-tc bk-ec" data-em="' + m + '" aria-pressed="' + (t.b - t.a === m) + '">' + fmtT(t.a + m).replace(':00', '') + '</button>';
+        box.innerHTML = h;
       }
       var touched = false, autoRole = '', lastPkg = '';
       function setRole(v) {
@@ -405,7 +438,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       }
       document.addEventListener('click', function (e) { if (e.target.closest('[data-ao-tog]')) { aoOpen = !aoOpen; estimate(); } });
       function aoItemRows(g, bk) {
-        return aoList().map(function (k) { var a = AO[k]; return '<div><span>' + k + ' <i>' + (a[1] ? '× ' + g + ' guests' : k === 'Server help' ? '2 hrs × $' + (bk ? 55 : 57) : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
+        return aoList().map(function (k) { var a = AO[k]; return '<div><span>' + k + ' <i>' + (a[1] === 'hr' ? qty(k, g) + ' hrs × $' + (bk ? a[2] : a[0]) : a[1] ? '× ' + (k === 'Pizza dinner after class' ? g : qty(k, g)) : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
       }
       function estimate() {
         rules();
@@ -540,8 +573,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var pk = form.querySelector('input[name="Which package are you interested in?"]:checked');
         if (pk && (!!(PK[pk.value] && PK[pk.value][3]) !== cls || (cls && pk.value === 'Help me choose'))) { pk.checked = false; pz && pz(); }
         var inc = form.querySelector('[data-incl]'); if (inc) inc.hidden = cls;
-        var din = form.querySelector('[data-ao-v="Pizza dinner after class"]'); if (din) { din.hidden = !cls; if (!cls && din.getAttribute('aria-pressed') === 'true') din.click(); }
-        var dan = form.querySelector('[data-ao-v="Dancer, 1 hour"]'); if (dan) { dan.hidden = true; if (ev !== 'Bachelorette' && dan.getAttribute('aria-pressed') === 'true') { dan.setAttribute('aria-pressed', 'false'); aoSync(); } } dnShow();
+        var din = form.querySelector('[data-ao-v="Pizza dinner after class"]'); if (din) { din.parentNode.hidden = !cls; if (!cls && din.getAttribute('aria-pressed') === 'true') din.click(); }
+        var dan = form.querySelector('[data-ao-v="Dancer, 1 hour"]'); if (dan) { dan.parentNode.hidden = true; if (ev !== 'Bachelorette' && dan.getAttribute('aria-pressed') === 'true') { dan.setAttribute('aria-pressed', 'false'); aoSync(); } } dnShow();
         publicCheck(); estimate();
       }
       // Truck or Moto: ask for a backup package in case it's booked that day (not part of the estimate)
@@ -631,10 +664,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (i === 2) { var n = parseInt(G.value, 10); if (!(n >= +G.min && n <= 2000)) bad = G; }
         if (i === 3 && !bad) {
           var t = times();
-          if (t.a == null) bad = t.st; else if (t.b == null) bad = t.en;
-          else if (t.b <= t.a) { timeNote(); form.querySelector('.form-status').textContent = ''; return false; }
+          if (t.a == null || t.b == null) { form.querySelector('.form-status').textContent = 'Please pick a start time and how long (your best guess is fine).'; form.querySelector('.timef').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
+          var ad = form.querySelector('[name="Event location"]'); if (!String(ad.value).trim()) { form.querySelector('[data-addr-err]').hidden = false; form.querySelector('.form-status').textContent = ''; ad.focus(); return false; }
         }
         var st = form.querySelector('.form-status');
+        if (bad && bad.name === 'Event location') { form.querySelector('[data-addr-err]').hidden = false; st.textContent = ''; bad.focus(); return false; }
         if (bad) {
           var msg = bad.type === 'radio' ? (bad.name === 'Which package are you interested in?' ? 'Please pick a package to continue.' : 'Please pick one option to continue.') : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
           st.textContent = msg; if (bad.type !== 'radio') bad.focus(); return false;
@@ -646,7 +680,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       form.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && cur < steps.length - 1) { e.preventDefault(); next.click(); } });
       form.addEventListener('submit', function (e) { if (!valid(cur)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
       form.addEventListener('change', function (e) {
-        if (e.target.name === 'time_start' || e.target.name === 'time_end' || e.target.name === 'Which package are you interested in?') timeNote();
+        if (e.target.name === 'Which package are you interested in?') setEnd();
         if (e.target.name === 'Which package are you interested in?') { buShow(); dnShow(); }
         if (e.target.name === 'Event type') { occasion(); if (e.target.value !== 'Public' && autoRole === 'Additional food vendor') setRole(''); }
         if (e.target.name === 'What role will Soci Pizza play?') autoRole = '';
@@ -709,7 +743,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       function aoSync() {
         var on = [].slice.call(form.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); });
         var none = form.querySelector('[data-ao-none]').getAttribute('aria-pressed') === 'true';
-        form.querySelector('[name="Add-ons"]').value = none ? 'None' : on.join(', ');
+        var g0 = parseInt(G.value, 10) || 0;
+        form.querySelector('[name="Add-ons"]').value = none ? 'None' : on.map(function (k) { var a = AO[k]; return a[1] === 'hr' ? k + ' (' + qty(k, g0) + ' hrs)' : (a[1] && k !== 'Pizza dinner after class') ? k + ' (' + qty(k, g0) + ')' : k; }).join(', ');
+        qtyRows(on, g0);
         var bar = form.querySelector('[data-ao-bar]'), barWas = bar.hidden; bar.hidden = on.indexOf('Beer & wine bartending') < 0;
         if (barWas && !bar.hidden) reveal(bar);
         var ph = form.querySelector('[data-ao-photo]'), phWas = ph.hidden; ph.hidden = on.indexOf('Photo pack') < 0;
@@ -844,8 +880,54 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         r.addEventListener('click', function () { if (was) { r.checked = false; was = false; r.dispatchEvent(new Event('change', { bubbles: true })); } });
       });
       // service time: once start and end are set, move on to the location
-      var ts = form.querySelector('[name="time_start"]'), te = form.querySelector('[name="time_end"]');
-      te.addEventListener('change', function () { var t = times(); if (t.a != null && t.b != null && t.b > t.a) guide(form.querySelector('label.addr')); });
+      form.querySelector('[data-tchips]').addEventListener('click', function (e) {
+        var b = e.target.closest('.bk-tc'); if (!b) return;
+        form.querySelectorAll('[data-tchips] .bk-tc').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        var st = form.querySelector('[name=time_start]'); st.value = b.getAttribute('data-t'); delete st.dataset.auto;
+        setEnd(); form.querySelector('.form-status').textContent = '';
+      });
+      form.querySelector('[data-tedit]').addEventListener('click', function (e) {
+        var bt = e.currentTarget, box = form.querySelector('[data-echips]'), open = box.hidden;
+        box.hidden = !open; form.querySelector('[data-eclab]').hidden = !open; bt.setAttribute('aria-expanded', String(open)); bt.textContent = open ? 'Done' : 'Change end time'; echips();
+      });
+      form.querySelector('[data-echips]').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-em]'); if (!b) return;
+        var a = parseT(form.querySelector('[name=time_start]').value), m = +b.getAttribute('data-em');
+        DUR = m === autoDur(a) ? null : m; setEnd();
+      });
+      form.querySelector('[name="Event date"]').addEventListener('change', timeNote);
+      var HINT = { Wedding: ['Most wedding dinners start 5–6 PM. Late-night snacks, around 9 PM.', '6:00 PM'], Party: ['Most parties start 4–6 PM. Kids’ parties often run earlier.', '5:00 PM'], Corporate: ['Team lunches usually start 11:30 AM–12 PM. Evening events, 5–6 PM.', '12:00 PM'] };
+      function timeHint() {
+        var h = HINT[val('Event type')] || ['Most events start 5–6 PM.', '6:00 PM'];
+        form.querySelector('[data-thint]').textContent = h[0];
+        var st = form.querySelector('[name=time_start]');
+        if (!st.value || st.dataset.auto) { var c = form.querySelector('[data-tchips] .bk-tc[data-t="' + h[1] + '"]'); if (c) { form.querySelectorAll('[data-tchips] .bk-tc').forEach(function (x) { x.setAttribute('aria-pressed', String(x === c)); }); st.value = h[1]; st.dataset.auto = '1'; setEnd(); } }
+      }
+      form.addEventListener('change', function (e) { if (e.target.name === 'Event type') timeHint(); });
+      // open the start-time row around the evening, where most events land
+      (function () { var row = form.querySelector('[data-tchips]'), c = row.querySelector('[data-t="4:00 PM"]'); new MutationObserver(function () { setTimeout(function () { timeHint(); c = row.querySelector('[aria-pressed="true"]') || c; if (c && c.previousElementSibling) c = c.previousElementSibling; if (row.offsetParent && !row.dataset.sc && c) { row.scrollLeft = c.offsetLeft - row.firstElementChild.offsetLeft; row.dataset.sc = '1'; } }, 60); }).observe(form.querySelector('[data-step="4"]'), { attributes: true, attributeFilter: ['class'] }); })();
+      form.querySelector('[name="Event location"]').addEventListener('input', function () { form.querySelector('[data-addr-err]').hidden = true; });
+      // add-on quantities: per-guest items and server hours, each with a minimum
+      function qtyRows(on, g) {
+        form.querySelectorAll('[data-aow]').forEach(function (w) {
+          var k = w.getAttribute('data-aow'), q = w.querySelector('[data-aoq]'), sel = on.indexOf(k) > -1;
+          w.classList.toggle('on', sel); if (!sel) { var ma = form.querySelector('[data-min-k="' + k + '"]'); if (ma) ma.remove(); } if (!q) return;
+          q.hidden = !sel; if (!sel) return;
+          var i = q.querySelector('[data-qi]'); if (document.activeElement !== i) i.value = qty(k, g);
+        });
+      }
+      function setQ(k, v) {
+        var m = qmin(k), box = form.querySelector('[data-ao-min]'), al = box.querySelector('[data-min-k="' + k + '"]');
+        if ((v || 0) < m) {
+          if (!al) { al = document.createElement('p'); al.className = 'bk-alert'; al.setAttribute('data-min-k', k); al.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span></span>'; box.appendChild(al); }
+          al.querySelector('span').textContent = AO[k][1] === 'hr' ? 'Server help has a 2-hour minimum.' : k + ' has a ' + m + '-serving minimum.';
+          clearTimeout(al._t); al._t = setTimeout(function () { al.remove(); }, 5000);
+        } else if (al) al.remove();
+        QTY[k] = Math.max(m, Math.min(AO[k][1] === 'hr' ? 8 : 2000, v || 0)); aoSync();
+      }
+      form.querySelector('[data-ao]').addEventListener('click', function (e) { var b = e.target.closest('[data-qd]'); if (!b) return; e.stopPropagation(); var k = b.getAttribute('data-q'), g = parseInt(G.value, 10) || 0, st = AO[k][1] === 'hr' ? 1 : 5; setQ(k, qty(k, g) + st * +b.getAttribute('data-qd')); }, true);
+      form.querySelector('[data-ao]').addEventListener('change', function (e) { var i = e.target.closest('[data-qi]'); if (i) { e.stopPropagation(); setQ(i.getAttribute('data-qi'), parseInt(i.value, 10)); } }, true);
+      G.addEventListener('change', aoSync); G.addEventListener('input', function () { if (aoList().length) aoSync(); });
       estimate();
     })();
   </script>
@@ -990,7 +1072,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pkg-img[data-pk="Private class"] img, .bk-pkg-img[data-pk="Team building"] img { object-fit: cover; object-position: center 85%; padding: 0; }
   form[data-ev="Pizza class"] label.bk-cls { display: flex; }
   form[data-ev="Pizza class"] label.bk-pkg:not(.bk-cls), form[data-ev="Pizza class"] label.bk-helpme { display: none; }
-  [data-ao-v="Pizza dinner after class"][hidden], [data-ao-v="Dancer, 1 hour"][hidden] { display: none !important; }
+  
   .form label.bk-helpme { grid-column: 1 / -1; border-style: dashed; border-color: #c9c2b0; gap: 14px; padding: 16px 18px; }
   .form label.bk-helpme:has(input:checked) { border: 2px solid #111; padding: 15px 17px; background: #fff; }
   .bk-helpme-ic { flex: none; color: var(--red); }
@@ -998,6 +1080,42 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-helpme-rad { margin-left: auto; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.5px solid #bbb; box-sizing: border-box; }
   .bk-helpme:has(input:checked) .bk-helpme-rad { border: 0; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L19 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
   .bk-x { display: none; }
+  .bk-form, .bk-step, .timef { min-width: 0; max-width: 100%; }
+  .bk-thint { margin: 2px 0 10px; font-size: 15px; color: #555; }
+  .bk-tchips, .bk-echips { max-width: 100%; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin: 0 -2px 6px; scrollbar-width: thin; }
+  .bk-tc { flex: none; scroll-snap-align: start; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; white-space: nowrap; }
+  .bk-tc[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
+  .bk-tsum { display: flex; align-items: center; gap: 12px; margin-top: 4px; padding: 12px 14px; border: 1px solid #e3dfd2; border-radius: 14px; background: #fff; }
+  .bk-tsum[hidden] { display: none; }
+  .bk-tsum-ic { flex: none; color: #4E6B2A; }
+  .bk-tsum-tx { flex: 1; min-width: 0; } .bk-tsum p { margin: 0; }
+  .bk-tsum-t { font-size: 17px; font-weight: 600; color: #111; }
+  .bk-tsum-d { font-size: 13px; color: #666; margin-top: 2px !important; }
+  .bk-tlink { flex: none; background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; color: #111; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .bk-ec-lab { margin: 12px 0 6px; font-size: 13px; color: #777; } .bk-ec-lab[hidden] { display: none; }
+  .bk-echips { align-items: center; }
+  .bk-echips[hidden] { display: none; }
+  .bk-echips :global(.bk-ec-l) { flex: none; font-size: 13px; color: #777; margin-right: 2px; white-space: nowrap; }
+  .bk-echips :global(.bk-ec) { flex: none; scroll-snap-align: start; min-height: 40px; padding: 0 14px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .bk-echips :global(.bk-ec[aria-pressed="true"]) { background: #111; border-color: #111; color: #fff; }
+  .bk-alerts { display: flex; flex-direction: column; gap: 8px; } .bk-alerts:empty { display: none; } .bk-alerts .bk-alert { margin: 0; } .bk-alerts:not(:empty) { margin-top: 12px; }
+  .bk-alert { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; padding: 10px 14px; border-radius: 12px; background: #fff3d1; color: #7a4b00; font-size: 14px; line-height: 1.4; }
+  .bk-alert[hidden] { display: none; }
+  .bk-alert svg { flex: none; margin-top: 1px; }
+  .bk-aow { display: inline-flex; align-items: center; border-radius: 999px; }
+  .bk-aow[hidden] { display: none !important; }
+  .bk-aow.on { background: #111; color: #fff; }
+  .bk-aow.on .bk-ao-o { border-color: #111; }
+  .bk-aow.on .bk-ao-o { padding-right: 10px; }
+  .bk-aoq { display: inline-flex; align-items: center; gap: 2px; margin: 0 3px 0 0; padding: 3px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; }
+  .bk-aoq[hidden] { display: none; }
+  .bk-qb { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 0; background: #fff; color: #111; cursor: pointer; padding: 0; }
+  .bk-qb:hover { background: #e9e9e9; }
+  .form .bk-aoq input { width: 34px; min-height: 0; height: 30px; padding: 0; border: 0; background: transparent; color: #fff; text-align: center; font: inherit; font-size: 15px; font-weight: 700; -moz-appearance: textfield; }
+  .bk-aoq input::-webkit-inner-spin-button, .bk-aoq input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  .bk-aow.on .bk-ao-pr { display: none; }
+  .form .bk-qty :global(.bk-qc input) { width: 52px; min-height: 0; padding: 4px 0; text-align: center; font: inherit; font-size: 17px; font-weight: 600; border: 0; background: transparent; -moz-appearance: textfield; }
+  .bk-diet { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-size: 15px; }
   .bk-time-note { margin: 10px 0 0; padding: 12px 16px; background: #fdf1ef; border-radius: 12px; font-size: 15px; }
   .bk-time-note[hidden] { display: none; }
   .bk-found { border: 0; padding: 0; margin: 0; }
@@ -1134,7 +1252,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-ph-hint { font-size: 13px; color: #777; margin-top: 2px; }
   .bk-contact { align-items: start; }
   /* errors match the light red notes */
-  .form-status:not(:empty) { padding: 12px 16px; background: #fdf1ef; border-radius: 12px; color: #111; font-size: 15px; }
+  .form-status:not(:empty) { display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px; background: #fff3d1; border-radius: 12px; color: #7a4b00; font-size: 14px; line-height: 1.4; }
+  .form-status:not(:empty)::before { content: ''; flex: none; width: 16px; height: 16px; margin-top: 1px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a4b00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 8v5M12 16.5v.5'/%3E%3C/svg%3E") center / 16px no-repeat; }
   /* desktop field widths */
   @media (min-width: 768px) { .form label.bk-w-email { max-width: 440px; } .form label.bk-w-phone { max-width: 280px; } }
   /* mobile top bar + dock (hidden on desktop) */
