@@ -72,7 +72,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               ))}
             </div>
             <div class="bk-subs" data-subs hidden>
-              <p class="bk-subs-q">What kind?</p>
+              <p class="bk-subs-q">What kind? <span>(optional)</span></p>
               {Object.entries(SUBS).map(([ev, list]) => <div class="bk-pz-opts" data-sub-for={ev} hidden>{[...list, 'Other'].map((n) => <button type="button" class={n === 'Other' ? 'bk-pz-o bk-sub-o bk-pz-ns' : 'bk-pz-o bk-sub-o'} data-sub-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}</button>)}</div>)}
               <input class="bk-sub-txt" data-sub-txt type="text" placeholder="Tell us the occasion" aria-label="Other occasion" hidden />
               <input type="hidden" name="Occasion detail" value="" />
@@ -744,7 +744,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           else form.querySelector('[data-ao-none]').setAttribute('aria-pressed', 'false');
           a.setAttribute('aria-pressed', String(pressed)); aoSync();
         }
-        var o = t.closest && !t.closest('[data-dn], [data-bu]') && t.closest('.bk-pz-o');
+        var o = t.closest && !t.closest('[data-dn], [data-bu], [data-subs]') && t.closest('.bk-pz-o');
         if (o) {
           if (o.hasAttribute('data-pz-ns')) { var on = o.getAttribute('aria-pressed') !== 'true'; form.querySelectorAll('[data-pz] .bk-pz-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); o.setAttribute('aria-pressed', String(on)); }
           else if (!o.classList.contains('off')) { o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed') !== 'true')); form.querySelector('[data-pz-ns]').setAttribute('aria-pressed', 'false'); }
