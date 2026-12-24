@@ -38,9 +38,10 @@ const fcReviews = [
 // Review category for the bottom review ticker: the page's own type comes first
 const cat = (e: string) => /wedding|rehearsal|engagement/i.test(e) ? 'wedding' : /team|corporate|office|luncheon/i.test(e) ? 'corporate' : 'party';
 const nav = [['Pricing', '/pricing'], ['Menu', '/catering-menu'], ['FAQ', '/faq'], ['About', '/about']];
+const navAfter = [['Retail partners', '/retail-partners']];
 // "Services" dropdown: the kinds of events we do, a divider, then the newer experiences
 const more = [
-  ['Weddings', '/weddings'], ['Parties', '/parties'], ['Corporate', '/corporate'],
+  ['Wedding pizza catering', '/weddings'], ['Pizza party catering', '/parties'], ['Corporate pizza catering', '/corporate'],
   // paused: ['Bachelorette parties', '/bachelorette-parties'], ['Pizza classes', '/pizza-classes'] (pages live at *-preview)
 ];
 const moreOn = more.some(([, h]) => h === path);
@@ -144,11 +145,12 @@ const ldBusiness = {
         <nav class="main-nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
           <details class="m-more d-more">
-            <summary class={moreOn ? 'active' : undefined}>Services <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary class={moreOn ? 'active' : undefined}>Event catering <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="d-more-menu">
               {more.map(([label, href], i) => <>{i === 3 && <span class="d-sep" aria-hidden="true"></span>}<a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a></>)}
             </div>
           </details>
+          {navAfter.map(([label, href]) => <a href={href} class={path === href ? 'active' : undefined} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
           <a href="/book-now" class="nav-book" aria-current={path === '/book-now' ? 'page' : undefined}>Book&nbsp;now</a>
         </nav>
         <nav class="m-nav" aria-label="Mobile">
@@ -157,17 +159,21 @@ const ldBusiness = {
           <a href="/faq">FAQ</a>
           <a href="/about">About</a>
           <details class="m-more">
-            <summary>Services <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <summary>More <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
             <div class="m-more-menu">
-              <a href="/weddings">Weddings</a>
-              <a href="/parties">Parties</a>
-              <a href="/corporate">Corporate</a>
-              <a href="/book-now" class="m-book">Book now</a>
+              <a href="/weddings">Wedding pizza catering</a>
+              <a href="/parties">Pizza party catering</a>
+              <a href="/corporate">Corporate pizza catering</a>
+              <span class="m-sep" aria-hidden="true"></span>
+              <a href="/retail-partners">Retail partners</a>
             </div>
           </details>
         </nav>
       </div>
     </header>
+    <script is:inline>
+      document.querySelectorAll('.d-more').forEach(function (d) { d.addEventListener('toggle', function () { var m = d.querySelector('.d-more-menu'); if (!m || !d.open) return; m.classList.remove('flip'); if (m.getBoundingClientRect().right > window.innerWidth - 16) m.classList.add('flip'); }); });
+    </script>
     <main id="page">
       <slot />
     </main>
