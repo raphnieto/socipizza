@@ -227,7 +227,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-cal" data-cal></div>
             </div>
             <fieldset class="timef"><legend>When should service begin?</legend>
-              <p class="bk-thint"><b>Weddings:</b> cocktails 4:30, dinner 5–6, snack 9 PM<br /><b>Parties:</b> 4–6 PM · <b>Corporate:</b> noon or 5–6 PM</p>
+              <p class="bk-thint"><b>Weddings:</b> cocktails 4:30, dinner 5–6, snack&nbsp;9&nbsp;PM<br /><b>Parties:</b> 4–6 PM · <b>Corporate:</b> noon or 5–6 PM</p>
               <p class="bk-ec-lab" data-sclab hidden>Start time</p>
               <div class="bk-tchips" data-tchips>{TIMES.map((t) => <button type="button" class="bk-tc" data-t={t} aria-pressed="false">{t.replace(':00', '')}</button>)}</div>
               <p class="bk-ec-lab" data-eclab hidden>End time</p>
@@ -235,10 +235,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-tsum" data-tcard aria-live="polite" hidden>
                 <div class="bk-tsum-l">
                   <p class="bk-tsum-t"><svg class="bk-tsum-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-tend></span></p>
-                  <button type="button" class="bk-tlink" data-tedit>Change end time</button>
                 </div>
                 <p class="bk-tsum-d" data-tdate></p>
-                <p class="bk-tinfo" data-tinfo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span></span></p>
+                <p class="bk-tinfo" data-tinfo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><span data-tmsg></span> <button type="button" class="bk-tlink" data-tedit>Change end time</button></span></p>
               </div>
               <p class="bk-alert" data-time-note hidden style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Most events run 90 min to 2 hrs. Longer service may cost extra.</span></p>
               <input type="hidden" name="time_start" value="" />
@@ -381,9 +380,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (over) msg = (chef ? 'Chef includes 90 minutes.' : 'Packages include 2 hours.') + ' Longer service adds to your price.';
         else if (sd === 'Cocktail hour') msg = '1 hour works great for cocktail hour. Up to 2 hours is included.';
         else if (sd === 'Late-night snack') msg = '1 hour works great for a late-night snack. Up to 2 hours is included.';
-        else if (chef) msg = 'Chef includes 90 minutes, perfect for small groups. Need longer? Change the end time.';
-        else msg = 'Your package includes 2 hours, which works great for most events. Need longer? Change the end time.';
-        var ti = form.querySelector('[data-tinfo]'); ti.querySelector('span').textContent = msg; ti.classList.toggle('over', over);
+        else if (chef) msg = 'Chef includes 90 minutes, perfect for small groups. Need longer?';
+        else msg = 'Your package includes 2 hours, which works great for most events. Need longer?';
+        var ti = form.querySelector('[data-tinfo]'); ti.querySelector('[data-tmsg]').textContent = msg; ti.classList.toggle('over', over);
         echips();
       }
       function setEnd() {
@@ -1144,12 +1143,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-tsum-t { display: flex; align-items: center; gap: 8px; font-size: 17px; line-height: 1.2; font-weight: 600; color: #111; }
   .bk-tsum-ic { flex: none; display: block; color: #111; }
   .bk-tsum-d { font-size: 14px; color: #666; text-align: right; padding-top: 2px; }
-  .bk-tlink { background: none; border: 0; padding: 4px 0 0 26px; font: inherit; font-size: 14px; color: #111; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .bk-tlink { background: none; border: 0; padding: 0; font: inherit; font-size: inherit; font-weight: 600; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .bk-tlink[hidden] { display: none; }
   .bk-tinfo { flex-basis: 100%; display: flex; align-items: flex-start; gap: 8px; margin-top: 8px !important; padding: 10px 12px; border-radius: 10px; background: #fff3d1; color: #7a4b00; font-size: 14px; line-height: 1.4; }
   .bk-tinfo svg { flex: none; margin-top: 1px; }
   .bk-sub-txt { margin-top: 10px; } .bk-sub-txt[hidden] { display: none; }
-  @media (max-width: 767px) { .bk-tsum { flex-direction: column; gap: 2px; } .bk-tsum-d { text-align: left; padding: 0 0 0 26px; order: 2; } .bk-tsum-l { display: contents; } .bk-tlink { order: 3; } .bk-tinfo { order: 4; } }
+  @media (max-width: 767px) { .bk-tsum { flex-direction: column; gap: 2px; } .bk-tsum-d { text-align: left; padding: 0 0 0 26px; order: 2; } .bk-tsum-l { display: contents; } .bk-tinfo { order: 4; } }
   .bk-ec-lab { margin: 4px 0 6px; font-size: 13px; color: #777; } .bk-ec-lab[hidden] { display: none; }
   .bk-echips { align-items: center; }
   .bk-echips[hidden] { display: none; }
