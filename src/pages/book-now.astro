@@ -260,7 +260,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <label>Email<input type="email" name="Email" required autocomplete="email" /></label>
               <label>Phone <span class="req">(optional)</span><input type="tel" name="Phone" autocomplete="tel" /><small class="bk-ph-hint">Helpful if your date is in high demand.</small></label>
             </div>
-            <label>Anything else we should know? <span class="req">(optional)</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Where we’ll set up, parking or power at the venue…"></textarea></label>
+            <label>Anything else we should know? <span class="req">(optional)</span><span class="bk-need">We bring our own power. All we need is good lighting and access to a bathroom.</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Where we’ll set up, parking, a surprise we should keep quiet…"></textarea></label>
             <fieldset class="bk-found"><legend>Pay by bank transfer through Square and save 3%?</legend>
               <div class="bk-found-opts bk-pay">
                 <label class="bk-found-opt bk-pay-yes"><input type="radio" name="How would you like to pay?" value="Bank transfer" /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>Yes, <span data-save>save 3%</span></span></label>
@@ -1134,6 +1134,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-form, .bk-step, .timef { min-width: 0; max-width: 100%; }
   .bk-thint { margin: 2px 0 12px; font-size: 14px; color: #555; line-height: 1.55; }
   .bk-subs { margin-top: 18px; } .bk-subs[hidden] { display: none; }
+  .bk-need { display: block; margin: 4px 0 8px; line-height: 1.45; font-size: 14px; color: #666; }
   .bk-opt { font-family: var(--font); font-size: 16px; font-weight: 400; color: #888; letter-spacing: 0; white-space: nowrap; }
   .bk-subs-q { margin: 0 0 10px; font-size: 16px; } .bk-subs-q span { color: #888; font-size: 14px; }
   .bk-subs [data-sub-for][hidden] { display: none; }
