@@ -2,45 +2,48 @@
 import Base from '../layouts/Base.astro';
 
 // Draft for review only (noindex via "preview" in the path). Prices are bank transfer (ACH); cards 3% more.
-// Each bundle = Tent setup + 2 hrs service + pizza + the add-ons listed, for 45 guests, then a per-guest rate.
+// One main way to shop (3 bundles), setup as a simple toggle on top, and one escape hatch (build your own / Chef).
 const SETUPS = [
-  ['tent', 'Tent', 0, 'Our most food-focused setup'],
-  ['moto', 'Moto', 300, 'Vintage scooter &amp; sidecar'],
-  ['truck', 'Truck', 600, 'Our 1991 Piaggio Ape'],
+  ['tent', 'Tent', 0],
+  ['moto', 'Moto', 300],
+  ['truck', 'Truck', 600],
 ];
 const B = [
   {
-    k: 'classica', name: 'La Classica', tag: 'Pizza &amp; salad', base: 1595, per: 32, alc: 1620,
+    k: 'famiglia', name: 'Famiglia', tag: 'Pizza &amp; salad', base: 1595, per: 32, alc: 1620,
     for: 'Backyard parties, birthdays, team lunches',
-    inc: ['Unlimited Neapolitan pizza, 2 hours', 'Up to 4 signature pizzas', 'Caesar salad for every guest', 'Plates, napkins, tables &amp; linens'],
+    inc: ['Unlimited Neapolitan pizza', 'Caesar salad for every guest'],
   },
   {
-    k: 'festa', name: 'La Festa', tag: 'Dinner &amp; dessert', base: 1995, per: 41, alc: 2070, pop: true,
+    k: 'festa', name: 'Festa', tag: 'Dinner &amp; dessert', base: 1995, per: 41, alc: 2070, pop: true,
     for: 'Rehearsal dinners, showers, most weddings',
-    inc: ['Everything in La Classica', 'Cannoli for every guest', 'Soft drinks for every guest', 'Dessert served after the last pie'],
+    inc: ['Unlimited Neapolitan pizza', 'Caesar salad for every guest', 'Cannoli for every guest', 'Soft drinks for every guest'],
   },
   {
-    k: 'grande', name: 'Il Grande', tag: 'The full experience', base: 2695, per: 45, alc: 2844,
+    k: 'granfesta', name: 'Gran Festa', tag: 'The whole celebration', base: 2495, per: 41, alc: 2619,
     for: 'Weddings and big celebrations',
-    inc: ['Everything in La Festa', 'Caprese skewers to start', 'Beer &amp; wine bartending, 2 hours (you bring the drinks)', 'Professional photo pack'],
+    inc: ['Everything in Festa', 'Beer &amp; wine bartending, 2 hours <small>(you bring the drinks)</small>', 'Professional photo pack <small>(15–20 edited photos)</small>'],
   },
 ];
 const money = (n: number) => '$' + n.toLocaleString('en-US');
 ---
-<Base title="Pizza catering packages | Soci Pizza (draft)" description="Draft bundles for review." header="white">
+<Base title="Pizza catering packages | Soci Pizza (draft)" description="Draft packages for review." header="white">
   <section class="bx bg-white">
     <div class="bx-wrap">
       <p class="bx-kicker">Draft for review · not live</p>
       <h1>Pick a package, we handle the rest</h1>
-      <p class="bx-sub">Every package includes a pizzaiolo crew, 2 hours of service, plates, tables and linens. Priced for 45 guests, then per extra guest.</p>
+      <p class="bx-sub">Every package comes with a pizzaiolo crew, 2 hours of service, up to 4 signature pizzas, plates, tables and linens, setup and cleanup.</p>
 
       <div class="bx-ctl">
-        <div class="bx-seg" role="radiogroup" aria-label="Setup">
-          {SETUPS.map(([k, n, up, d], i) => (
-            <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-up={up} data-k={k}><strong>{n}</strong><small>{up ? '+' + money(up as number) : 'Included'}</small></button>
-          ))}
+        <label class="bx-g"><span>Guests</span> <input type="range" min="20" max="200" step="5" value="75" data-g /> <b data-gv>75</b></label>
+        <div class="bx-setup">
+          <span>Setup</span>
+          <div class="bx-seg" role="radiogroup" aria-label="Setup">
+            {SETUPS.map(([k, n, up], i) => (
+              <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-up={up}>{n}<small>{up ? '+' + money(up as number) : 'Included'}</small></button>
+            ))}
+          </div>
         </div>
-        <label class="bx-g">Guests <input type="range" min="15" max="200" step="5" value="75" data-g /> <b data-gv>75</b></label>
       </div>
 
       <div class="bx-grid">
@@ -49,16 +52,19 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
             {b.pop && <span class="bx-badge">Most popular</span>}
             <p class="bx-tag" set:html={b.tag} />
             <h2>{b.name}</h2>
-            <p class="bx-price"><span data-total>{money(b.base)}</span><small data-pp></small></p>
-            <p class="bx-save" data-save></p>
+            <p class="bx-pp"><span data-pp>$0</span><small>/guest</small></p>
+            <p class="bx-total"><span data-total></span> total · <span class="bx-save" data-save></span></p>
             <ul>{b.inc.map((x) => <li set:html={x} />)}</ul>
             <p class="bx-for"><span>Great for</span> {b.for}</p>
-            <a class={'btn bx-btn' + (b.pop ? '' : ' ghost')} href={'/book-now?bundle=' + b.k}>Choose {b.name}</a>
+            <a class={'btn bx-btn' + (b.pop ? '' : ' ghost')} href={'/book-now?package=' + b.k}>Choose {b.name}</a>
           </article>
         ))}
       </div>
 
-      <p class="bx-own">Planning something smaller or different? <a href="/book-now">Build your own</a> · Chef package from $499 for up to 15 guests.</p>
+      <div class="bx-alt">
+        <a href="/book-now?package=custom"><strong>Just the pizza?</strong> <span>Build your own from $1,350, add extras one by one</span><i aria-hidden="true">→</i></a>
+        <a href="/book-now?package=chef"><strong>15 to 25 guests?</strong> <span>Chef package from $499, one pizzaiolo, 90 minutes</span><i aria-hidden="true">→</i></a>
+      </div>
       <p class="bx-fine">Prices via bank transfer (Square ACH), cards 3% more. Travel within 30 minutes of Pittsboro is free. Sides and drinks subject to availability.</p>
     </div>
   </section>
@@ -66,15 +72,26 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
   <section class="bx-notes">
     <div class="bx-wrap">
       <h2>Notes for tomorrow (only on this draft)</h2>
+      <h3>Where to draw the line</h3>
       <ul>
-        <li><b>How it works:</b> 3 food tiers, and the setup (Tent, Moto, Truck) is a separate pick on top, same +$300 / +$600 gaps you have today. So a couple can get Il Grande with the Truck, or La Classica in a Tent.</li>
-        <li><b>Bundle discount</b> vs. picking the same things one by one at 45 guests: La Classica saves $25, La Festa $75, Il Grande $149. Per-guest rates are your $27 plus the sides, rounded down a dollar or two.</li>
-        <li><b>Ticket size:</b> at 75 guests, La Festa in a Tent is about $3,225 and Il Grande with the Truck about $4,645. Most weddings landing on the middle tier gets you near the $4K average.</li>
-        <li><b>Names:</b> Italian, short, easy to say on a call. Alternatives: Margherita / Festa / Gran Festa, or Pranzo / Cena / Celebrazione.</li>
-        <li><b>Left out on purpose:</b> gelato (Geluna pass-through, keep it as an add-on), server help (big events only), and the Chef package (stays its own thing for small groups).</li>
-        <li><b>Ops check:</b> Il Grande adds caprese skewers, your heaviest prep. Could swap them for gelato or a second dessert if that's easier.</li>
-        <li><b>Booking form idea:</b> step 2 would show these 3 cards first, with "Build your own" under them. Picking a bundle pre-selects the extras step, so most people just tap Skip there.</li>
-        <li><b>Still open:</b> cocktail hour / late-night version (1 hour, cheaper), and whether bundles show on the Weddings page or only on Pricing.</li>
+        <li><b>One main way to shop:</b> the 3 packages. Setup (Tent, Moto, Truck) is a toggle on top, not a separate way to shop, so there's still only one decision path.</li>
+        <li><b>One way out:</b> "Build your own" and Chef sit under the cards as small links. That's the whole menu: 3 packages + 1 custom + 1 small-group. More than that and people stall or just email you to ask.</li>
+        <li><b>Guest count first,</b> so every card shows a real total and per-guest price, no math.</li>
+        <li><b>Booking form:</b> the package choice pre-fills the extras step. Custom keeps today's form as is.</li>
+      </ul>
+      <h3>Steering toward higher margins</h3>
+      <ul>
+        <li><b>Middle tier is the target.</b> Festa is marked popular and gets the only red button. Gran Festa sits next to it to make it look like a good deal.</li>
+        <li><b>Bundle your best-margin items:</b> cannoli (about 5x what gelato earns you), soft drinks, bartending and the photo pack (flat fees, little extra work). Left out: caprese skewers (heaviest prep) and gelato (Geluna pass-through), both still available as extras.</li>
+        <li><b>Tent is the default setup</b> (no towing). Truck is a visible upgrade, not the starting point.</li>
+        <li><b>Per-guest price is the big number,</b> since couples compare caterers per head (about $34, $43 and $50 per guest at 75 guests, close to your old Famiglia $37 and Festa $40).</li>
+        <li><b>Savings line</b> on each card ("save $75 vs. picking items") gives a reason to bundle instead of building custom.</li>
+      </ul>
+      <h3>Math (45 guests, Tent)</h3>
+      <ul>
+        <li>Famiglia $1,595 (items alone $1,620) · Festa $1,995 ($2,070) · Gran Festa $2,495 ($2,619). Extra guests $32 / $41 / $41.</li>
+        <li>At 75 guests: Festa in a Tent ≈ $3,225; Gran Festa with the Truck ≈ $4,325.</li>
+        <li>Names reuse your fall 2025 packages (Famiglia, Festa) so past customers and old links still make sense.</li>
       </ul>
     </div>
   </section>
@@ -88,11 +105,10 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
     const n = +g.value; gv.textContent = String(n);
     document.querySelectorAll<HTMLElement>('.bx-card').forEach((c) => {
       const base = +c.dataset.base!, per = +c.dataset.per!, alc = +c.dataset.alc!;
-      const extra = Math.max(0, n - 45), total = base + extra * per + up;
-      const save = alc - base + extra * 0; // savings shown at the 45-guest level
+      const total = base + Math.max(0, n - 45) * per + up;
+      c.querySelector('[data-pp]')!.textContent = fmt(total / Math.max(n, 45));
       c.querySelector('[data-total]')!.textContent = fmt(total);
-      c.querySelector('[data-pp]')!.textContent = ' · about ' + fmt(total / n) + ' per guest';
-      c.querySelector('[data-save]')!.textContent = 'Save ' + fmt(save) + ' vs. building it yourself';
+      c.querySelector('[data-save]')!.textContent = 'save ' + fmt(alc - base);
     });
   }
   document.querySelectorAll<HTMLButtonElement>('.bx-seg button').forEach((b) => b.addEventListener('click', () => {
@@ -107,42 +123,55 @@ const money = (n: number) => '$' + n.toLocaleString('en-US');
   .bx-wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
   .bx-kicker { display: inline-block; margin: 0 0 12px; padding: 4px 10px; border-radius: 999px; background: #fff3d1; color: #7a4b00; font-size: 13px; }
   .bx h1 { margin: 0 0 10px; font-size: var(--fs-h1); }
-  .bx-sub { margin: 0 0 24px; max-width: 640px; color: #555; }
-  .bx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-bottom: 28px; }
-  .bx-seg { display: inline-flex; gap: 6px; padding: 4px; border: 1px solid #e3dfd2; border-radius: 999px; }
-  .bx-seg button { display: flex; flex-direction: column; align-items: center; min-width: 92px; padding: 6px 16px; border: 0; border-radius: 999px; background: none; font: inherit; cursor: pointer; line-height: 1.2; }
-  .bx-seg button small { font-size: 12px; color: #777; }
+  .bx-sub { margin: 0 0 24px; max-width: 660px; color: #555; }
+  .bx-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 32px; margin-bottom: 30px; padding: 14px 18px; border-radius: 16px; background: var(--cream); }
+  .bx-ctl > label > span, .bx-setup > span { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #777; }
+  .bx-g { display: flex; align-items: center; gap: 12px; }
+  .bx-g input { width: 200px; accent-color: var(--red); }
+  .bx-g b { min-width: 30px; font-size: 18px; }
+  .bx-setup { display: flex; align-items: center; gap: 12px; }
+  .bx-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #fff; border: 1px solid #e3dfd2; }
+  .bx-seg button { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 15px; cursor: pointer; }
+  .bx-seg button small { font-size: 12px; color: #888; }
   .bx-seg button[aria-checked="true"] { background: #111; color: #fff; }
-  .bx-seg button[aria-checked="true"] small { color: #ccc; }
-  .bx-g { display: flex; align-items: center; gap: 10px; font-size: 15px; }
-  .bx-g input { width: 180px; accent-color: var(--red); }
-  .bx-g b { min-width: 30px; }
-  .bx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+  .bx-seg button[aria-checked="true"] small { color: #bbb; }
+  .bx-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .bx-card { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border: 1px solid #e3dfd2; border-radius: 18px; background: #fff; }
   .bx-card.pop { border: 2px solid #111; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
   .bx-badge { position: absolute; top: -12px; left: 22px; padding: 3px 10px; border-radius: 999px; background: var(--red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .03em; }
   .bx-tag { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #888; }
-  .bx-card h2 { margin: 4px 0 8px; font-size: 34px; }
-  .bx-price { margin: 0; font-family: var(--serif); font-size: 40px; line-height: 1.1; }
-  .bx-price small { font-family: var(--font); font-size: 14px; color: #666; }
-  .bx-save { margin: 6px 0 14px; font-size: 13px; color: #3f6212; }
-  .bx-card ul { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; }
+  .bx-card h2 { margin: 4px 0 10px; font-size: 36px; }
+  .bx-pp { margin: 0; font-family: var(--serif); font-size: 48px; line-height: 1; }
+  .bx-pp small { font-family: var(--font); font-size: 16px; color: #666; margin-left: 2px; }
+  .bx-total { margin: 8px 0 16px; font-size: 14px; color: #555; }
+  .bx-save { color: #3f6212; }
+  .bx-card ul { margin: 0 0 16px; padding: 16px 0 0; border-top: 1px solid #eee; list-style: none; display: grid; gap: 8px; font-size: 15px; }
   .bx-card li { position: relative; padding-left: 22px; }
+  .bx-card li small { color: #777; font-size: 13px; }
   .bx-card li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 10px; height: 6px; border-left: 2px solid #111; border-bottom: 2px solid #111; transform: rotate(-45deg); }
   .bx-for { margin: auto 0 16px; font-size: 14px; color: #555; }
   .bx-for span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #999; }
   .bx-btn { width: 100%; }
   .bx-btn.ghost { background: #fff; color: #111; border: 1.5px solid #111; }
-  .bx-own { margin: 24px 0 6px; text-align: center; }
-  .bx-own a { color: #111; font-weight: 700; }
+  .bx-alt { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 12px; }
+  .bx-alt a { display: flex; align-items: center; gap: 10px; padding: 14px 18px; border: 1px dashed #c9c2b0; border-radius: 14px; color: #111; text-decoration: none; font-size: 15px; }
+  .bx-alt a span { color: #666; flex: 1; }
+  .bx-alt a i { font-style: normal; font-size: 18px; }
+  .bx-alt a:hover { background: var(--cream); }
   .bx-fine { margin: 0; text-align: center; font-size: 13px; color: #777; }
   .bx-notes { padding: 40px 0 56px; background: #fff8e6; border-top: 1px dashed #e0c98a; }
-  .bx-notes h2 { margin: 0 0 14px; font-size: 26px; }
-  .bx-notes ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: 15px; }
+  .bx-notes h2 { margin: 0 0 12px; font-size: 26px; }
+  .bx-notes h3 { margin: 20px 0 8px; font-family: var(--font); font-size: 16px; font-weight: 700; }
+  .bx-notes ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 15px; }
   @media (max-width: 900px) {
     .bx-grid { grid-template-columns: 1fr; gap: 22px; }
     .bx-card.pop { order: -1; }
-    .bx-seg button { min-width: 0; padding: 6px 12px; }
-    .bx-g input { width: 140px; }
+    .bx-alt { grid-template-columns: 1fr; }
+    .bx-alt a { flex-wrap: wrap; }
+    .bx-g input { width: 150px; flex: 1; }
+    .bx-g { width: 100%; }
+    .bx-setup { width: 100%; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .bx-seg { width: 100%; box-sizing: border-box; }
+    .bx-seg button { flex: 1; flex-direction: column; align-items: center; gap: 0; padding: 6px 4px; line-height: 1.25; }
   }
 </style>
