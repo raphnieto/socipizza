@@ -26,7 +26,7 @@ const PKGS = [
   ['Chef', '$515', 'Up to 15 guests', 'Intimate'],
   ['Help me choose', '', 'We’ll recommend one', ''],
 ];
-const STEPS = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
+const STEPS = ['Event', 'Package', 'Guests', 'Extras', 'Date & place', 'You'];
 // a second, optional pick under the occasion (helps plan times and gives us better data)
 const SUBS = {
   Wedding: ['Reception dinner', 'Cocktail hour', 'Late-night snack', 'Rehearsal dinner', 'Welcome party', 'Engagement party'],
@@ -47,7 +47,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   <section class="bg-white bk st-0">
     <div class="bk-mtop">
       <button type="button" class="bk-mback" data-mback aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-      <span class="bk-mstep" data-mstep>Step 1 of 5 · Event</span>
+      <span class="bk-mstep" data-mstep>Step 1 of 6 · Event</span>
       <a href="/" class="bk-mx" aria-label="Close" onclick="if (document.referrer.indexOf(location.origin) === 0 && history.length > 1) { history.back(); return false; }"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
       <div class="bk-mseg" aria-hidden="true">{STEPS.map((_, i) => <i class={i === 0 ? 'on' : ''}></i>)}</div>
     </div>
@@ -62,7 +62,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           <div class="bk-prog" aria-label="Steps">
             {STEPS.map((s, i) => <button type="button" data-go={i} class={i === 0 ? 'on cur' : ''}><span></span><em>{s}</em></button>)}
           </div>
-          <p class="bk-prog-m" aria-live="polite">Step <b>1</b> of 5 · <span>Event</span></p>
+          <p class="bk-prog-m" aria-live="polite">Step <b>1</b> of 6 · <span>Event</span></p>
 
           <fieldset class="bk-step on" data-step="1">
             <legend class="bk-q">What’s the occasion?</legend>
@@ -164,19 +164,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               </div>
               <input type="hidden" name="Pizzas" value="" />
             </div>
-            <div class="bk-pz bk-ao" data-ao hidden>
-              <p class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks, dessert or bartending?</p>
-              <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
-              <div class="bk-pz-opts">
-                {[['Pizza dinner after class', '$21/guest', true], ['Dancer, 1 hour', '$360'], ['Caesar salad', '$5.25/guest', true, 'sv'], ['Caprese skewers', '$5.25/guest', false, 'sv'], ['Cannoli', '$6.25/guest', true, 'sv'], ['Gelato', '$8.25/guest', true, 'sv'], ['Soft drinks', '$3.25/guest', true, 'sv'], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr', false, 'hr'], ['Photo pack', '$205', true]].map(([n, pr, hot, u]) => <span class="bk-aow" data-aow={n} hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>{u && <span class="bk-aoq" data-aoq={n}><button type="button" class="bk-qb" data-q={n} data-qd="-1" aria-label={`Fewer ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><input type="number" inputmode="numeric" data-qi={n} aria-label={`${n} ${u === 'hr' ? 'hours' : 'servings'}`} /><button type="button" class="bk-qb" data-q={n} data-qd="1" aria-label={`More ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>}</span>)}
-                <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
-              </div>
-              <p class="bk-ao-warn" data-ao-bar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>You bring the beer and wine. We bring a professional bartender and bar setup for 2 hours. Served free to guests 21+, so no cash bar or ticketed entry.</span></p>
-              <p class="bk-ao-info" data-ao-photo hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>We shoot on iPhone Pro with a professional flash and edit in Lightroom: 15–20 of the best moments. You get 5 sneak peeks within 48 hours, and the full set within 7 days.</span></p>
-              <div class="bk-alerts" data-ao-min aria-live="polite"></div>
-              <input type="hidden" name="Add-ons" value="" />
-              <label class="bk-diet">Any allergies or dietary needs? <span class="req">(optional)</span><textarea name="Dietary needs" rows="2" placeholder="Nut allergy, dairy-free or vegetarian guests…"></textarea></label>
-            </div>
           </fieldset>
 
           <fieldset class="bk-step" data-step="3">
@@ -218,6 +205,22 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
             </div>
           </fieldset>
 
+          <fieldset class="bk-step" data-step="x">
+            <div class="bk-pz bk-ao" data-ao>
+              <legend class="bk-q bk-pz-title" data-ao-q>Caesar salad, drinks, dessert or bartending?</legend>
+              <div class="bk-pz-sub"><span>Pick as many as you’d like · depending on availability</span></div>
+              <div class="bk-pz-opts">
+                {[['Pizza dinner after class', '$21/guest', true], ['Dancer, 1 hour', '$360'], ['Caesar salad', '$5.25/guest', true, 'sv'], ['Caprese skewers', '$5.25/guest', false, 'sv'], ['Cannoli', '$6.25/guest', true, 'sv'], ['Gelato', '$8.25/guest', true, 'sv'], ['Soft drinks', '$3.25/guest', true, 'sv'], ['Beer & wine bartending', '$360', true], ['Server help', '$57/hr', false, 'hr'], ['Photo pack', '$205', true]].map(([n, pr, hot, u]) => <span class="bk-aow" data-aow={n} hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>{u && <span class="bk-aoq" data-aoq={n} hidden><button type="button" class="bk-qb" data-q={n} data-qd="-1" aria-label={`Fewer ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><input type="number" inputmode="numeric" data-qi={n} aria-label={`${n} ${u === 'hr' ? 'hours' : 'servings'}`} /><button type="button" class="bk-qb" data-q={n} data-qd="1" aria-label={`More ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>}</span>)}
+                <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No add-ons</button>
+              </div>
+              <p class="bk-ao-warn" data-ao-bar hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>You bring the beer and wine. We bring a professional bartender and bar setup for 2 hours. Served free to guests 21+, so no cash bar or ticketed entry.</span></p>
+              <p class="bk-ao-info" data-ao-photo hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span>We shoot on iPhone Pro with a professional flash and edit in Lightroom: 15–20 of the best moments. You get 5 sneak peeks within 48 hours, and the full set within 7 days.</span></p>
+              <div class="bk-alerts" data-ao-min aria-live="polite"></div>
+              <input type="hidden" name="Add-ons" value="" />
+              <label class="bk-diet">Any allergies or dietary needs? <span class="req">(optional)</span><textarea name="Dietary needs" rows="2" placeholder="Nut allergy, dairy-free or vegetarian guests…"></textarea></label>
+            </div>
+          </fieldset>
+
           <fieldset class="bk-step" data-step="4">
             <legend class="bk-q">When and where?</legend>
             <div class="bk-date">
@@ -227,7 +230,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-cal" data-cal></div>
             </div>
             <fieldset class="timef"><legend>When should service begin?</legend>
-              <p class="bk-thint"><b>Weddings:</b> cocktails 4:30, dinner 5–6, snack&nbsp;9&nbsp;PM<br /><b>Parties:</b> 4–6 PM · <b>Corporate:</b> noon or 5–6 PM</p>
+              <div class="bk-thint"><p>Here’s what usually works:</p><ul><li>Weddings: dinner around 5 PM, cocktail hour around 4, late-night snack at 9</li><li>Parties: 4 to 6 PM, a bit earlier with kids</li><li>Corporate: lunch at noon, evening events 5 to 6 PM</li></ul></div>
               <p class="bk-ec-lab" data-sclab hidden>Start time</p>
               <div class="bk-tchips" data-tchips>{TIMES.map((t) => <button type="button" class="bk-tc" data-t={t} aria-pressed="false">{t.replace(':00', '')}</button>)}</div>
               <p class="bk-ec-lab" data-eclab hidden>End time</p>
@@ -329,7 +332,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var steps = [].slice.call(form.querySelectorAll('.bk-step')), cur = 0;
       var back = form.querySelector('.bk-nav .bk-back'), next = form.querySelector('.bk-next'), send = form.querySelector('.bk-send');
       var prog = [].slice.call(form.querySelectorAll('.bk-prog > button')), progM = form.querySelector('.bk-prog-m');
-      var NAMES = ['Event', 'Package', 'Guests', 'Date & place', 'You'];
+      var NAMES = ['Event', 'Package', 'Guests', 'Extras', 'Date & place', 'You'];
       var G = form.querySelector('[name="How many guests will be eating pizza?"]');
       // [card price, guests included, ACH price, card per extra guest, ACH per extra guest]
       var PK = { Truck: [2010, 45, 1950], Moto: [1700, 45, 1650], Tent: [1390, 45, 1350], Chef: [515, 15, 499], 'Private class': [816, 8, 792, 102, 99], 'Team building': [1330, 10, 1290, 133, 129] };
@@ -501,21 +504,27 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                 form.querySelector('[name="Quick estimate"]').value = (PK[p] || p === 'Help me choose') && total !== '$0' ? total + ' (' + sum + ', ' + (bk ? 'bank transfer' : 'card') + ' price)' : '';
         fitCheck();
       }
+      function skipLbl() {
+        var sk = cur === 3 && !form.querySelector('.bk-ao-o[aria-pressed="true"]');
+        var dn = document.querySelector('[data-dock-next]'); if (dn && cur !== steps.length - 1) dn.firstChild.textContent = sk ? 'Skip ' : 'Next ';
+        if (next.firstChild && next.firstChild.nodeType === 3) next.firstChild.textContent = sk ? 'Skip ' : 'Continue ';
+      }
       function show(i) {
         var moved = i !== cur; cur = i;
         steps.forEach(function (s, j) { s.classList.toggle('on', j === i); });
         prog.forEach(function (p, j) { p.classList.toggle('on', j <= i); p.classList.toggle('cur', j === i); });
-        progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 5 · <span>' + NAMES[i] + '</span>';
+        progM.innerHTML = 'Step <b>' + (i + 1) + '</b> of 6 · <span>' + NAMES[i] + '</span>';
         var pkOn = !!val('Which package are you interested in?');
         var ev0 = i === 0 && val('Event type') && val('Event type') !== 'Public';
         back.hidden = i === 0; next.hidden = (i === 0 && !ev0) || i === steps.length - 1; next.classList.toggle('is-dis', (i === 1 && !pkOn) || (i === 2 && !form.querySelector('[data-roleblk]').hidden && !val('What role will Soci Pizza play?'))); send.hidden = i !== steps.length - 1;
         form.querySelector('.bk-nav').hidden = i === 0 && !ev0;
         var sec = form.closest('.bk'); sec.className = sec.className.replace(/\bst-\d\b/, 'st-' + i);
-        document.querySelector('[data-mstep]').textContent = 'Step ' + (i + 1) + ' of 5 · ' + NAMES[i];
+        document.querySelector('[data-mstep]').textContent = 'Step ' + (i + 1) + ' of 6 · ' + NAMES[i];
         document.querySelectorAll('.bk-mseg i').forEach(function (x, j) { x.classList.toggle('on', j <= i); });
         document.querySelector('[data-mback]').hidden = i === 0;
         var dn = document.querySelector('[data-dock-next]'); dn.hidden = i === 0 && !ev0; dn.classList.toggle('is-dis', next.classList.contains('is-dis'));
         dn.firstChild.textContent = i === steps.length - 1 ? 'Send ' : 'Next ';
+        skipLbl();
         document.querySelector('.bk-dock').classList.toggle('last', i === steps.length - 1);
         publicCheck();
         if (moved && window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -682,11 +691,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           if (el.type === 'radio') { if (!form.querySelector('[name="' + el.name + '"]:checked')) bad = el; }
           else if (!el.checkValidity() || !String(el.value).trim()) bad = el;
         });
-        if (i === 0 && SUBN() && !form.querySelector('[name="Occasion detail"]').value) { var o = form.querySelector('.bk-sub-o[data-sub-v="Other"][aria-pressed="true"]'); form.querySelector('.form-status').textContent = o ? 'Tell us the occasion to continue.' : 'Pick what kind of event to continue.'; form.querySelector('[data-subs]').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
+        if (false) { var o = form.querySelector('.bk-sub-o[data-sub-v="Other"][aria-pressed="true"]'); form.querySelector('.form-status').textContent = o ? 'Tell us the occasion to continue.' : 'Pick what kind of event to continue.'; form.querySelector('[data-subs]').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
         if (i === 0 && val('Event type') === 'Public' && !form.querySelector('[name="Public event terms"]').value) { form.querySelector('.form-status').textContent = 'Pick “Yes, let’s talk” to continue with a package.'; return false; }
         if (i === 1 && !bad && !form.querySelector('[name="Pizzas"]').value) { form.querySelector('.form-status').textContent = 'Pick your pizzas, or choose “Not sure yet”.'; form.querySelector('[data-pz]').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
         if (i === 2) { var n = parseInt(G.value, 10); if (!(n >= +G.min && n <= 2000)) bad = G; }
-        if (i === 3 && !bad) {
+        if (i === 4 && !bad) {
           var t = times();
           if (t.a == null || t.b == null) { form.querySelector('.form-status').textContent = 'Please pick a start time and how long (your best guess is fine).'; form.querySelector('.timef').scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
           var ad = form.querySelector('[name="Event location"]'); if (!String(ad.value).trim()) { form.querySelector('[data-addr-err]').hidden = false; form.querySelector('.form-status').textContent = ''; ad.focus(); return false; }
@@ -754,17 +763,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelector('[data-pz-lim]').textContent = 'Pick up to ' + max + ' · change anytime';
         form.querySelector('[data-pz-n]').textContent = picks.length + ' of ' + max;
         form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, suggest some' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
-        var ao = form.querySelector('[data-ao]'), wasHidden = ao.hidden;
-        ao.hidden = !p || !(picks.length || ns);
-        if (wasHidden && !ao.hidden) setTimeout(function () {
-          // slide up just enough to show the add-ons question, but never past the pizza question's title
-          var hdr = document.querySelector('.bk-mtop'), top = (hdr && hdr.getClientRects().length ? hdr.getBoundingClientRect().bottom : 0) + 12;
-          var dock = document.querySelector('.bk-dock'), bottom = window.innerHeight - (dock && dock.getClientRects().length ? dock.offsetHeight + 28 : 24);
-          var need = ao.querySelector('.bk-pz-opts').getBoundingClientRect().top + 60 - bottom, room = box.getBoundingClientRect().top - top;
-          var d = Math.min(need, room); if (d > 8) window.scrollBy({ top: d, behavior: 'smooth' });
-        }, 280);
       }
       function aoSync() {
+        setTimeout(skipLbl, 0);
         var on = [].slice.call(form.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); });
         var none = form.querySelector('[data-ao-none]').getAttribute('aria-pressed') === 'true';
         var g0 = parseInt(G.value, 10) || 0;
@@ -1019,10 +1020,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-pz-o[aria-pressed="true"], .bk-ao-o[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
   .bk-pz-o[aria-pressed="true"] svg, .bk-ao-o[aria-pressed="true"] svg { display: block; }
   .bk-pz-o.off { opacity: .4; cursor: not-allowed; }
-  .bk-pz-ns { border-style: dashed; border-color: #c9c2b0; }
+  .bk-pz-ns, .bk-role-opt:has(input[value="Not sure"]), .bk-vns .bk-found-opt, .bk-found-opt:has(input[value="Other"]) { border-style: dashed !important; border-color: #c9c2b0; }
+  .bk-pz-ns[aria-pressed="true"], .bk-role-opt:has(input[value="Not sure"]:checked), .bk-vns .bk-found-opt:has(input:checked), .bk-found-opt:has(input[value="Other"]:checked) { border-color: #111; }
   @media (max-width: 767px) { .bk-pz-sub { font-size: 14px; } .bk-pz-ns { text-align: left; } }
   @media (hover: hover) { .bk-pz-o:not([aria-pressed="true"]):not(.off):hover, .bk-ao-o:not([aria-pressed="true"]):hover { background: #f2f2f2; } }
   .bk-ao { margin-top: 28px; }
+  .bk-step > .bk-ao { margin-top: 0; }
   .bk-ao-pr { margin-left: 4px; font-size: 13px; color: #666; }
   .bk-ao-o[aria-pressed="true"] .bk-ao-pr, .bk-pz-o[aria-pressed="true"] .bk-ao-pr { color: #d9d9d9; }
   .bk-ao-warn { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #fbeceb; color: #a1251c; font-size: 14px; line-height: 1.4; }
@@ -1129,14 +1132,16 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-x { display: none; }
   .bk-form, .bk-step, .timef { min-width: 0; max-width: 100%; }
   .bk-thint { margin: 2px 0 12px; font-size: 14px; color: #555; line-height: 1.55; }
-  .bk-thint b { color: #111; font-weight: 600; }
+  .bk-thint p { margin: 0 0 2px; }
+  .bk-thint ul { margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 2px solid #e3dfd2; }
+  .bk-thint li { margin: 0; }
   .bk-subs { margin-top: 18px; } .bk-subs[hidden] { display: none; }
   .bk-subs-q { margin: 0 0 10px; font-size: 16px; } .bk-subs-q span { color: #888; font-size: 14px; }
   .bk-subs [data-sub-for][hidden] { display: none; }
   .bk-tchips, .bk-echips { max-width: 100%; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 8px; margin: 0 -2px 6px; scrollbar-width: thin; }
   .bk-tc { flex: none; scroll-snap-align: start; min-height: 44px; padding: 0 16px; border: 1px solid #e3dfd2; border-radius: 999px; background: #fff; color: #111; font: inherit; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; line-height: 1; white-space: nowrap; }
   .bk-tc[aria-pressed="true"] { background: #111; border-color: #111; color: #fff; }
-  .bk-tsum { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 12px; margin-top: 4px; padding: 12px 16px; border: 1px solid #e3dfd2; border-radius: 14px; background: #fff; }
+  .bk-tsum { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: 4px; padding: 12px 16px; border: 1px solid #e3dfd2; border-radius: 14px; background: #fff; }
   .bk-tsum[hidden] { display: none; }
   .bk-tsum p { margin: 0; }
   .bk-tsum-l { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
