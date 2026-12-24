@@ -230,7 +230,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-cal" data-cal></div>
             </div>
             <fieldset class="timef"><legend>When should service begin?</legend>
-              <div class="bk-thint"><p>Here’s what usually works:</p><ul><li>Weddings: dinner around 5 PM, cocktail hour around 4, late-night snack at 9</li><li>Parties: 4 to 6 PM, a bit earlier with kids</li><li>Corporate: lunch at noon, evening events 5 to 6 PM</li></ul></div>
+              <p class="bk-thint">Weddings: dinner usually starts around 5 PM<br />Parties: 4 to 6 PM works great<br />Corporate: lunch at noon</p>
               <p class="bk-ec-lab" data-sclab hidden>Start time</p>
               <div class="bk-tchips" data-tchips>{TIMES.map((t) => <button type="button" class="bk-tc" data-t={t} aria-pressed="false">{t.replace(':00', '')}</button>)}</div>
               <p class="bk-ec-lab" data-eclab hidden>End time</p>
@@ -240,7 +240,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
                   <p class="bk-tsum-t"><svg class="bk-tsum-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-tend></span></p>
                 </div>
                 <p class="bk-tsum-d" data-tdate></p>
-                <p class="bk-tinfo" data-tinfo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><span data-tmsg></span> <button type="button" class="bk-tlink" data-tedit>Change end time</button></span></p>
+                <p class="bk-tinfo" data-tinfo><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg><span><span data-tmsg></span> <span data-tq>Need longer? </span><button type="button" class="bk-tlink" data-tedit>Change end time</button></span></p>
               </div>
               <p class="bk-alert" data-time-note hidden style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Most events run 90 min to 2 hrs. Longer service may cost extra.</span></p>
               <input type="hidden" name="time_start" value="" />
@@ -383,9 +383,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (over) msg = (chef ? 'Chef includes 90 minutes.' : 'Packages include 2 hours.') + ' Longer service adds to your price.';
         else if (sd === 'Cocktail hour') msg = '1 hour works great for cocktail hour. Up to 2 hours is included.';
         else if (sd === 'Late-night snack') msg = '1 hour works great for a late-night snack. Up to 2 hours is included.';
-        else if (chef) msg = 'Chef includes 90 minutes, perfect for small groups. Need longer?';
-        else msg = 'Your package includes 2 hours, which works great for most events. Need longer?';
-        var ti = form.querySelector('[data-tinfo]'); ti.querySelector('[data-tmsg]').textContent = msg; ti.classList.toggle('over', over);
+        else if (chef) msg = 'Chef includes 90 minutes, perfect for small groups.';
+        else msg = 'Your package includes 2 hours, which works great for most events.';
+        var ti = form.querySelector('[data-tinfo]'); ti.querySelector('[data-tmsg]').textContent = msg; ti.querySelector('[data-tq]').hidden = over || /included\.$/.test(msg) || form.querySelector('[data-tedit]').hidden; ti.classList.toggle('over', over);
         echips();
       }
       function setEnd() {
@@ -935,13 +935,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       });
       form.querySelector('[data-tedit]').addEventListener('click', function (e) {
         var box = form.querySelector('[data-echips]');
-        box.hidden = false; form.querySelector('[data-eclab]').hidden = false; form.querySelector('[data-sclab]').hidden = false; e.currentTarget.hidden = true; echips();
+        box.hidden = false; form.querySelector('[data-eclab]').hidden = false; form.querySelector('[data-sclab]').hidden = false; e.currentTarget.hidden = true; form.querySelector('[data-tq]').hidden = true; echips();
         var sel = box.querySelector('[aria-pressed="true"]'); if (sel) box.scrollLeft = sel.offsetLeft - box.offsetLeft - 60;
+        reveal(form.querySelector('.bk-tsum'));
       });
       form.querySelector('[data-echips]').addEventListener('click', function (e) {
         var b = e.target.closest('[data-em]'); if (!b) return;
         var a = parseT(form.querySelector('[name=time_start]').value), m = +b.getAttribute('data-em');
-        DUR = m === autoDur(a) ? null : m; setEnd();
+        DUR = m === autoDur(a) ? null : m; setEnd(); reveal(form.querySelector('.bk-tsum'));
       });
       form.querySelector('[name="Event date"]').addEventListener('change', timeNote);
       var SUBSTART = { 'Cocktail hour': '4:30 PM', 'Late-night snack': '9:00 PM', 'Rehearsal dinner': '6:00 PM', 'Team lunch': '12:00 PM', 'Birthday': '4:00 PM' };
@@ -1132,9 +1133,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-x { display: none; }
   .bk-form, .bk-step, .timef { min-width: 0; max-width: 100%; }
   .bk-thint { margin: 2px 0 12px; font-size: 14px; color: #555; line-height: 1.55; }
-  .bk-thint p { margin: 0 0 2px; }
-  .bk-thint ul { margin: 0; padding: 0 0 0 14px; list-style: none; border-left: 2px solid #e3dfd2; }
-  .bk-thint li { margin: 0; }
   .bk-subs { margin-top: 18px; } .bk-subs[hidden] { display: none; }
   .bk-opt { font-family: var(--font); font-size: 16px; font-weight: 400; color: #888; letter-spacing: 0; white-space: nowrap; }
   .bk-subs-q { margin: 0 0 10px; font-size: 16px; } .bk-subs-q span { color: #888; font-size: 14px; }
