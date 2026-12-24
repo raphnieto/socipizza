@@ -121,7 +121,7 @@
       'Keep me posted': d['Keep me posted'] === 'Yes' ? 'Yes' : 'No',
       'Source (auto-detected)': d['Source (auto-detected)'] || 'Unknown', 'First page visited': d['First page visited'] || '—'
     };
-    if (d['Event type']) out['Event type'] = d['Event type'];
+    if (d['Event type']) out['Event type'] = d['Event type'] + (d['Occasion detail'] ? ' · ' + d['Occasion detail'] : '');
     if (d['Public event terms']) out['Public event terms'] = d['Public event terms'];
     if (d['Expected attendance']) out['Expected attendance'] = d['Expected attendance'];
     if (d['Other food vendors']) out['Other food vendors'] = d['Other food vendors'];
