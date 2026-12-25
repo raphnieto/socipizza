@@ -468,7 +468,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       }
       document.addEventListener('click', function (e) { if (e.target.closest('[data-ao-tog]')) { aoOpen = !aoOpen; estimate(); } });
       function aoItemRows(g, bk) {
-        return aoList().map(function (k) { var a = AO[k]; return '<div><span>' + k + ' <i>' + (a[1] === 'hr' ? qty(k, g) + ' hrs × $' + (bk ? a[2] : a[0]) : a[1] ? '× ' + (k === 'Pizza dinner after class' ? g : qty(k, g)) : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
+        return aoList().map(function (k) { var a = AO[k]; return '<div><span>' + (k === 'Caesar salad' ? 'Gourmet Caesar salad' : k) + ' <i>' + (a[1] === 'hr' ? qty(k, g) + ' hrs × $' + (bk ? a[2] : a[0]) : a[1] ? '× ' + (k === 'Pizza dinner after class' ? g : qty(k, g)) : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
       }
       function estimate() {
         rules();
