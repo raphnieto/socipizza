@@ -37,6 +37,7 @@ const extras = [
   ['Professional photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
 ];
 ---
+<span class="pt-sent" data-ptsent aria-hidden="true"></span>
 <div class="pt-bar" data-ptbar>
   <div class="pt-tog" role="tablist" aria-label="Shop by">
     <button type="button" role="tab" aria-selected="true" data-pt="setups">Setups</button>
@@ -124,7 +125,7 @@ const extras = [
   const card = (n: number) => Math.round((n * 1.03) / 5) * 5, $ = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
   function draw() {
     if (!g || !gv) return;
-    const n = +g.value; gv.textContent = String(n);
+    const n = +g.value; gv.textContent = String(n); g.style.setProperty('--p', ((n - +g.min) / (+g.max - +g.min) * 100) + '%');
     document.querySelectorAll<HTMLElement>('.bd').forEach((c) => {
       const d = c.dataset, min = +d.min!, max = +(d.max || 0), fixed = !!d.fixed;
       const over = !!(max && n > max), gn = over ? min : Math.max(n, min);
@@ -143,7 +144,8 @@ const extras = [
   g && g.addEventListener('input', draw); draw();
   document.querySelectorAll<HTMLElement>('.bd').forEach((c) => c.addEventListener('click', (e) => { if (c.classList.contains('dim') && g) { e.preventDefault(); g.value = '25'; draw(); } }));
   const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
-  function barTop() { if (!bar) return; const hid = document.body.classList.contains('nav-hide'); const a = ann ? Math.max(0, ann.getBoundingClientRect().bottom) : 0; const h = hdr && !hid ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0; bar.style.top = (Math.max(a, h) + 8) + 'px'; bar.classList.toggle('stuck', bar.getBoundingClientRect().top <= parseFloat(bar.style.top) + 1 && window.scrollY > 200); }
+  const sent = document.querySelector<HTMLElement>('[data-ptsent]');
+  function barTop() { if (!bar || !sent) return; const hid = document.body.classList.contains('nav-hide'); const h = hdr && !hid ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0; const t = h + 8; bar.style.top = t + 'px'; const stuck = sent.getBoundingClientRect().top < t; bar.classList.toggle('stuck', stuck); document.body.classList.toggle('ptbar-stuck', stuck); }
   window.addEventListener('scroll', barTop, { passive: true }); barTop();
 </script>
 <style>
@@ -163,6 +165,8 @@ const extras = [
   .pkg-badge-m { display: none; }
   .pkgs, .bds { margin-top: 14px; }
   .pt-bar { position: sticky; top: 8px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 5px; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; transition: top .3s ease, box-shadow .2s; }
+  :global(body.ptbar-stuck .dates-bar) { transform: translateY(-100%) !important; }
+  .pt-sent { display: block; height: 0; }
   .pt-bar.stuck { box-shadow: 0 8px 24px rgba(0,0,0,.12); }
   .pt-tog { display: flex; gap: 3px; }
   .pt-tog button { border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; padding: 8px 20px; border-radius: 999px; cursor: pointer; color: #111; }
@@ -170,7 +174,9 @@ const extras = [
   .pt-pane[hidden], [data-bd-only][hidden] { display: none !important; }
   .bd-g { display: flex; align-items: center; gap: 10px; font-size: 14px; }
   .bd-g span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777; }
-  .bd-g input { width: 170px; accent-color: var(--red); }
+  .bd-g input { width: 170px; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: linear-gradient(to right, #111 var(--p, 0%), #e3dfd2 var(--p, 0%)); outline: none; padding: 0; border: 0; margin: 0; }
+  .bd-g input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
+  .bd-g input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
   .bd-g b { min-width: 28px; font-size: 17px; }
   .bd-seg { display: inline-flex; gap: 3px; padding: 3px; margin-right: 2px; border-radius: 999px; background: var(--cream); }
   .bd-seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 5px 12px; border-radius: 999px; cursor: pointer; color: #111; white-space: nowrap; }
