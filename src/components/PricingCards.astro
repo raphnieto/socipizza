@@ -154,7 +154,8 @@ const extras = [
     .inc-title { font-size: 21px; padding: 10px 16px; gap: 14px; }
     .inc-w span { display: inline; }
     .inc-w span:nth-child(2)::after { content: ''; display: block; }
-    .inc-item { flex-direction: row; align-items: center; gap: 9px; padding: 10px 14px; font-size: 14.5px; line-height: 1.25; }
+    .inc-item { flex-direction: row; align-items: flex-start; gap: 9px; padding: 10px 14px; font-size: 14.5px; line-height: 1.3; }
+    .inc-item > svg:first-child { margin-top: -1px; }
     .inc-item > svg:first-child { flex: none; }
   }
   @media (max-width: 1199px) {
