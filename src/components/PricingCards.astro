@@ -144,7 +144,7 @@ const extras = [
   g && g.addEventListener('input', draw); draw();
   document.querySelectorAll<HTMLElement>('.bd').forEach((c) => c.addEventListener('click', (e) => { if (c.classList.contains('dim') && g) { e.preventDefault(); g.value = '25'; draw(); } }));
   const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
-  const sent = document.querySelector<HTMLElement>('[data-ptsent]');
+  const sent = document.querySelector<HTMLElement>('[data-ptsent]'); if (bar) document.body.classList.add('has-ptbar');
   function barTop() { if (!bar || !sent) return; const hid = document.body.classList.contains('nav-hide'); const h = hdr && !hid ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0; const t = h + 8; bar.style.top = t + 'px'; const stuck = sent.getBoundingClientRect().top < t; bar.classList.toggle('stuck', stuck); document.body.classList.toggle('ptbar-stuck', stuck); }
   window.addEventListener('scroll', barTop, { passive: true }); barTop();
 </script>
@@ -166,6 +166,7 @@ const extras = [
   .pkgs, .bds { margin-top: 14px; }
   .pt-bar { position: sticky; top: 8px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 5px; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; transition: top .3s ease, box-shadow .2s; }
   :global(body.ptbar-stuck .dates-bar) { transform: translateY(-100%) !important; }
+  @media (max-width: 767px) { :global(body.has-ptbar .dates-bar) { display: none !important; } }
   .pt-sent { display: block; height: 0; }
   .pt-bar.stuck { box-shadow: 0 8px 24px rgba(0,0,0,.12); }
   .pt-tog { display: flex; gap: 3px; }
