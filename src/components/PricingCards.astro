@@ -15,6 +15,16 @@ const packages = [
     desc: 'Your own pizzaiolo and oven for intimate gatherings. 90 min, 3 pizzas.', image: img.pkg2Chef,
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
+const BUNDLES = [
+  { k: 'piccolo', name: 'Piccolo', tag: 'Small groups', fixed: 'chef', min: 15, max: 25, base: 675, per: 38, alc: 694,
+    inc: ['Your own pizzaiolo &amp; oven, 90 min', '3 signature pizzas', 'Gourmet Caesar salad', 'Cannoli'], for: 'Dinner parties, showers, small birthdays' },
+  { k: 'insieme', name: 'Insieme', tag: 'Pizza & salad', min: 45, base: 1595, per: 32, alc: 1620,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad'], for: 'Backyard parties, team lunches' },
+  { k: 'famiglia', name: 'Famiglia', tag: 'Dinner & dessert', min: 45, base: 1995, per: 41, alc: 2070, hot: true,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Cannoli', 'Soft drinks'], for: 'Rehearsal dinners, most weddings' },
+  { k: 'festa', name: 'Festa', tag: 'The whole celebration', min: 45, base: 2495, per: 41, alc: 2619,
+    inc: ['Everything in Famiglia', 'Beer &amp; wine bartending, 2 hrs', 'Professional photo pack'], for: 'Weddings and big celebrations' },
+];
 const inc = [
   ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas**'], ['plate', 'Plates & utensils'],
   ['table', 'Tables & linens'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel, 30 min*'],
@@ -46,6 +56,11 @@ const extras = [
     ))}
   </div>
 </div>
+<div class="pt-tog" role="tablist" aria-label="Shop by">
+  <button type="button" role="tab" aria-selected="true" data-pt="setups">Setups</button>
+  <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
+</div>
+<div class="pt-pane" data-pane="setups">
 <div class="pkgs">
   {packages.map((p) => (
     <a class={`pkg${p.hot ? ' pkg-hot' : ''}`} href={`/book-now?package=${p.key}`}>
@@ -74,7 +89,65 @@ const extras = [
     </div>
   </div>
 </div>
+</div>
+<div class="pt-pane" data-pane="bundles" hidden>
+  <div class="bd-ctl">
+    <label class="bd-g"><span>Guests</span><input type="range" min="15" max="200" step="5" value="60" data-bg aria-label="Guests" /><b data-bgv>60</b></label>
+    <div class="bd-setup"><span>Setup</span>
+      <div class="bd-seg" role="radiogroup" aria-label="Setup">
+        <button type="button" role="radio" aria-checked="true" data-up="0">Tent</button>
+        <button type="button" role="radio" aria-checked="false" data-up="300">Moto <small>+$300</small></button>
+        <button type="button" role="radio" aria-checked="false" data-up="600">Truck <small>+$600</small></button>
+      </div>
+    </div>
+  </div>
+  <div class="bds">
+    {BUNDLES.map((b) => (
+      <a class={`bd${b.hot ? ' pkg-hot' : ''}`} href={`/book-now?bundle=${b.k}`} data-base={b.base} data-per={b.per} data-min={b.min} data-max={b.max || ''} data-alc={b.alc} data-fixed={b.fixed || ''}>
+        <span class={`pkg-badge${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Most popular' : b.tag}</span>
+        <p class="bd-name">{b.name}</p>
+        <p class="bd-total" data-total></p>
+        <p class="pkg-bank"><span>Pay via Square ACH</span><i aria-hidden="true"></i><b data-ach></b></p>
+        <p class="bd-pp" data-pp></p>
+        <ul>{b.inc.map((x) => <li set:html={x} />)}</ul>
+        <p class="bd-for">{b.for}</p>
+        <p class="bd-note" data-note></p>
+        <span class={`bd-btn${b.hot ? ' red' : ''}`}>Choose {b.name}</span>
+      </a>
+    ))}
+  </div>
+  <p class="bd-own">Prefer to pick items yourself? <button type="button" data-pt-go="setups">Shop by setup</button></p>
+</div>
 <p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
+<script>
+  const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
+  function pt(v: string) { tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); }
+  tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
+  document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
+  const g = document.querySelector<HTMLInputElement>('[data-bg]'), gv = document.querySelector('[data-bgv]');
+  let up = 0;
+  const card = (n: number) => Math.round((n * 1.03) / 5) * 5, $ = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
+  function draw() {
+    if (!g || !gv) return;
+    const n = +g.value; gv.textContent = String(n);
+    document.querySelectorAll<HTMLElement>('.bd').forEach((c) => {
+      const d = c.dataset, min = +d.min!, max = +(d.max || 0), fixed = !!d.fixed;
+      const gn = max ? Math.min(n, max) : n;
+      const ach = +d.base! + Math.max(0, gn - min) * +d.per! + (fixed ? 0 : up);
+      c.querySelector('[data-total]')!.textContent = $(card(ach));
+      c.querySelector('[data-ach]')!.textContent = $(ach);
+      c.querySelector('[data-pp]')!.textContent = 'about ' + $(card(ach) / Math.max(gn, min)) + ' per guest · ' + Math.max(gn, min) + ' guests';
+      const note = c.querySelector('[data-note]')!;
+      note.textContent = max && n > max ? 'For up to ' + max + ' guests' : fixed && up ? 'Chef setup, one oven' : '';
+      c.classList.toggle('dim', !!(max && n > max));
+    });
+  }
+  document.querySelectorAll<HTMLButtonElement>('.bd-seg button').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.bd-seg button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    up = +b.dataset.up!; draw();
+  }));
+  g && g.addEventListener('input', draw); draw();
+</script>
 <style>
   .inc { max-width: 1220px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 6fr); gap: 12px; }
   .inc-title { margin: 0; background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 16px; font-family: var(--serif); font-size: 26px; line-height: 1.05; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -87,9 +160,58 @@ const extras = [
   .pkg:hover, .pkg:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
   .pkg-hot { border: 2px solid var(--red); }
   .pkg img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
-  .pkg-badge { position: absolute; top: 12px; left: 12px; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .pkg-badge { position: absolute; top: -13px; left: 16px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
   .pkg-badge.hot, .pkg-badge-m.hot { background: #f6d03e; font-weight: 700; }
   .pkg-badge-m { display: none; }
+  .pkgs, .bds { margin-top: 14px; }
+  .pt-tog { display: flex; width: max-content; gap: 4px; padding: 4px; margin: 26px 0 8px; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; }
+  .pt-tog button { border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; padding: 9px 22px; border-radius: 999px; cursor: pointer; color: #111; }
+  .pt-tog button[aria-selected="true"] { background: #111; color: #fff; }
+  .pt-pane[hidden] { display: none; }
+  .bd-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin: 14px 0 22px; padding: 12px 18px; background: #fff; border: 1px solid #ddd6c4; border-radius: 16px; width: max-content; max-width: 100%; }
+  .bd-ctl > label > span, .bd-setup > span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777; }
+  .bd-g { display: flex; align-items: center; gap: 12px; }
+  .bd-g input { width: 200px; accent-color: var(--red); }
+  .bd-g b { min-width: 30px; font-size: 18px; }
+  .bd-setup { display: flex; align-items: center; gap: 12px; }
+  .bd-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: var(--cream); }
+  .bd-seg button { border: 0; background: none; font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 999px; cursor: pointer; color: #111; }
+  .bd-seg button small { font-size: 12px; color: #888; }
+  .bd-seg button[aria-checked="true"] { background: #111; color: #fff; }
+  .bd-seg button[aria-checked="true"] small { color: #bbb; }
+  .bds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .bd { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 24px 20px 20px; display: flex; flex-direction: column; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, opacity .2s; }
+  .bd:hover { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .bd.dim { opacity: .5; }
+  .bd p { margin: 0; }
+  .bd-name { font-family: var(--serif); font-size: 32px; line-height: 1.1; margin-bottom: 4px !important; }
+  .bd-total { font-family: var(--serif); font-size: 40px; line-height: 1.05; }
+  .bd .pkg-bank { margin: 4px 0 0; }
+  .bd-pp { font-size: 13px; color: #666; margin-top: 4px !important; }
+  .bd ul { list-style: none; margin: 14px 0 12px; padding: 14px 0 0; border-top: 1px solid #eee; display: grid; gap: 7px; font-size: 15px; }
+  .bd li { position: relative; padding-left: 22px; line-height: 1.35; }
+  .bd li::before { content: ''; position: absolute; left: 2px; top: 5px; width: 10px; height: 5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
+  .bd-for { margin-top: auto !important; font-size: 13px; color: #666; }
+  .bd-note { font-size: 13px; color: #9b1c1c; min-height: 0; }
+  .bd-btn { margin-top: 14px; display: block; text-align: center; padding: 11px; border-radius: 999px; border: 1.5px solid #111; font-weight: 700; font-size: 15px; }
+  .bd-btn.red { background: var(--red); border-color: var(--red); color: #fff; }
+  .bd-own { margin: 18px 0 0; font-size: 15px; }
+  .bd-own button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; color: #111; }
+  @media (max-width: 1100px) { .bds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .pt-tog { margin: 16px 0 4px; }
+    .pt-tog button { padding: 8px 18px; font-size: 15px; }
+    .bd-ctl { width: 100%; padding: 12px 14px; gap: 10px; }
+    .bd-g, .bd-setup { width: 100%; }
+    .bd-g input { flex: 1; width: auto; }
+    .bd-seg { flex: 1; } .bd-seg button { flex: 1; padding: 6px 6px; font-size: 14px; }
+    .bds { grid-template-columns: 1fr; gap: 20px; }
+    .bd { padding: 22px 16px 16px; }
+    .bd:hover { transform: none; box-shadow: none; }
+    .bd .pkg-badge { display: inline-block; }
+    .bd-name { font-size: 28px; } .bd-total { font-size: 34px; }
+    .bd.dim { order: 9; }
+  }
   .pkg-body { display: flex; flex-direction: column; gap: 8px; }
   .pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .pkg-name { font-family: var(--serif); font-size: 28px; }
