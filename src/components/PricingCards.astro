@@ -145,6 +145,7 @@ const extras = [
   document.querySelectorAll<HTMLElement>('.bd').forEach((c) => c.addEventListener('click', (e) => { if (c.classList.contains('dim') && g) { e.preventDefault(); g.value = '25'; draw(); } }));
   const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
   const sent = document.querySelector<HTMLElement>('[data-ptsent]'); if (bar && bar.closest('.pricing-page')) document.body.classList.add('has-ptbar');
+  bar && ['click', 'input'].forEach((ev) => bar.addEventListener(ev, () => document.body.classList.add('pt-used')));
   function barTop() { if (!bar || !sent) return; const hid = document.body.classList.contains('nav-hide'); const h = hdr && !hid ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0; const t = h + 8; bar.style.top = t + 'px'; const stuck = sent.getBoundingClientRect().top < t; bar.classList.toggle('stuck', stuck); document.body.classList.toggle('ptbar-stuck', stuck); }
   window.addEventListener('scroll', barTop, { passive: true }); barTop();
 </script>
