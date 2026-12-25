@@ -43,7 +43,7 @@ export const faqGroups: FaqGroup[] = [
       f('how-much', 'How much pizza do guests get?',
         '<p>As much as they want. Pizza is unlimited during service, and we make sure every guest is fed well. Most guests eat 2–3 slices, though appetites vary, and a few have been known to eat two whole pizzas. Either way, there’s nothing for you to count or worry about. We plan for your guest count and take care of everyone.</p>'),
       f('drinks', 'Do you provide drinks?',
-        '<p>Yes, as add-ons: soft drinks (iced tea, lemonade and sodas) for $3.25 per guest ($3 via Square ACH), and beer &amp; wine bartending for $360 ($350 via Square ACH): a professional bartender and full bar setup for 2 hours. You supply the beer and wine, served free to guests 21+.</p>'),
+        '<p>Yes, as add-ons: soft drinks (iced tea, lemonade and sodas) for $3.25 per guest ($3 via Square ACH), and beer &amp; wine bartending for $405 ($395 via Square ACH): a professional bartender and full bar setup for 2 hours. You supply the beer and wine, served free to guests 21+.</p>'),
       f('customize', 'Can I customize toppings or menu options?',
         '<p>We do our best! While staying true to Neapolitan methods, we can adjust toppings, offer vegetarian options, and occasionally accommodate special requests.</p>'),
       f('leftovers', 'Can guests take leftovers home?',
