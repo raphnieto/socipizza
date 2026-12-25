@@ -113,7 +113,7 @@ const extras = [
   </div>
   <p class="bd-own">Prefer to pick items yourself? <button type="button" data-pt-go="setups">Shop by setup</button></p>
 </div>
-<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
+<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow. Chef and Piccolo include 90 min of service and 3 pizzas.</p>
 <script>
   const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
   function pt(v: string) { tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
