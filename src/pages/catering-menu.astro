@@ -4,17 +4,17 @@ import Base from '../layouts/Base.astro';
 type Item = { name: string; desc: string; img: string; alt: string; tags: string[]; price?: string };
 const pizzas: Item[] = [
   { name: 'Margherita', desc: 'San Marzano tomatoes, fior di latte, local basil, parmesan, EVOO.', img: '/images/margherita-pizza-by-soci-pizza-durham-nc.webp', alt: 'Margherita Neapolitan pizza by Soci Pizza catering in Durham, NC.', tags: ['Popular', 'Vegetarian'] },
+  { name: 'Mushroom & truffle', desc: 'Fior di latte, mushrooms, Maldon salt flakes, truffle oil.', img: '/images/mushroom-truffle-pizza-soci-pizza-nc.webp', alt: 'Mushroom and truffle Neapolitan pizza by Soci Pizza in NC.', tags: ['Vegetarian'] },
   { name: 'Pepperoni & hot honey', desc: 'San Marzano tomatoes, fior di latte, pepperoni, parmesan, hot honey.', img: '/images/pepperoni-pizza-by-soci-pizza.webp', alt: 'A pepperoni pizza by Soci Pizza on a table with a bottle of hot honey in North Carolina.', tags: ['Popular'] },
+  { name: 'All meats', desc: 'San Marzano tomatoes, fior di latte, pepperoni, sausage, pancetta.', img: '/images/all-meats.webp', alt: 'All meats Neapolitan pizza with pepperoni, sausage and pancetta by Soci Pizza.', tags: [] },
   { name: 'Prosciutto & arugula', desc: 'Fior di latte, ricotta, arugula, Prosciutto di Parma, parmesan.', img: '/images/prosciutto-arugula-pizza-soci-pizza-catering-raleigh-durham-nc.webp', alt: 'Prosciutto and arugula pizza served from the Soci Pizza truck, catering in Raleigh and Durham.', tags: ['Popular'] },
   { name: 'Bianca', desc: 'Fior di latte, ricotta, lemon zest, Maldon salt flakes, EVOO.', img: '/images/bianca-pizza-with-lemon-soci-pizza-nc.webp', alt: 'Bianca pizza by Soci Pizza with a lemon on a red checkered table in North Carolina.', tags: ['Popular', 'Vegetarian'] },
-  { name: 'Mushroom & truffle', desc: 'Fior di latte, mushrooms, Maldon salt flakes, truffle oil.', img: '/images/mushroom-truffle-pizza-soci-pizza-nc.webp', alt: 'Mushroom and truffle Neapolitan pizza by Soci Pizza in NC.', tags: ['Vegetarian'] },
-  { name: 'All meats', desc: 'San Marzano tomatoes, fior di latte, pepperoni, sausage, pancetta.', img: '/images/all-meats.webp', alt: 'All meats Neapolitan pizza with pepperoni, sausage and pancetta by Soci Pizza.', tags: [] },
 ];
 const sides: Item[] = [
-  { name: 'Cannoli', desc: 'Imported Sicilian shells with house-made filling and Ghirardelli dark chocolate.', img: '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', alt: 'Fresh cannoli with Sicilian shells by Soci Pizza in NC.', tags: ['Popular', 'Vegetarian'], price: priceHtml(ADDON.cannoli) },
-  { name: 'Gelato', desc: 'Small-batch gelato by Geluna in Cary, named the best gelato outside Italy by The Local Palate.', img: '/images/gelato-cone-dessert-add-on-soci-pizza-nc.webp', alt: 'Cups of colorful small-batch gelato, seen from above.', tags: ['Popular', 'Vegetarian'], price: priceHtml(ADDON.gelato) },
-  { name: 'Caesar salad', desc: 'Baby kale, romaine and house-made Caesar dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Popular', 'Vegetarian'], price: priceHtml(ADDON.caesar) },
+  { name: 'Gourmet Caesar salad', desc: 'Baby kale, romaine and house-made Caesar dressing.', img: '/images/gourmet-caesar-salad-by-soci-pizza-raleigh-nc.webp', alt: 'Gourmet Caesar salad by Soci Pizza catering in Raleigh, NC.', tags: ['Popular', 'Vegetarian'], price: priceHtml(ADDON.caesar) },
   { name: 'Caprese skewers', desc: 'Basil, cherry tomatoes and mozzarella.', img: '/images/caprese-skewers-by-soci-pizza-durham-nc.webp', alt: 'Caprese skewers by Soci Pizza catering in Durham, NC.', tags: ['Vegetarian'], price: priceHtml(ADDON.caprese) },
+  { name: 'Cannoli', desc: 'Imported Sicilian shells with house-made filling and Ghirardelli dark chocolate.', img: '/images/fresh-cannoli-with-sicilian-shells-by-soci-pizza-in-nc.webp', alt: 'Fresh cannoli with Sicilian shells by Soci Pizza in NC.', tags: ['Vegetarian'], price: priceHtml(ADDON.cannoli) },
+  { name: 'Gelato', desc: 'Small-batch gelato by Geluna in Cary, named the best gelato outside Italy by The Local Palate.', img: '/images/gelato-cone-dessert-add-on-soci-pizza-nc.webp', alt: 'Cups of colorful small-batch gelato, seen from above.', tags: ['Popular', 'Vegetarian'], price: priceHtml(ADDON.gelato) },
 ];
 const extras = [
   ['Soft drinks', 'Iced tea, lemonade, sodas', priceHtml(ADDON.drinks)],

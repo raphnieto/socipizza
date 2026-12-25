@@ -159,7 +159,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <p class="bk-q bk-pz-title">Which pizzas would you like?</p>
               <div class="bk-pz-sub"><span data-pz-lim>Pick up to 4 · change anytime</span><span class="bk-pz-cnt" data-pz-n></span></div>
               <div class="bk-pz-opts">
-                {['Margherita', 'Pepperoni & hot honey', 'Mushroom & truffle', 'Prosciutto & arugula', 'Bianca', 'All meats'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{POP.includes(n) && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
+                {['Margherita', 'Mushroom & truffle', 'Pepperoni & hot honey', 'All meats', 'Prosciutto & arugula', 'Bianca'].map((n) => <button type="button" class="bk-pz-o" data-pz-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n}{POP.includes(n) && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}</button>)}
                 <button type="button" class="bk-pz-o bk-pz-ns" data-pz-ns aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>Not sure yet, suggest some</button>
               </div>
               <input type="hidden" name="Pizzas" value="" />

@@ -1,7 +1,7 @@
 // Add-on prices: card price first, then the bank transfer (Square ACH) price, like the packages.
 export type Addon = { name: string; card: string; ach: string; unit: '/guest' | '/hr' | '' };
 export const ADDON: Record<string, Addon> = {
-  caesar: { name: 'Caesar salad', card: '$6.25', ach: '$6', unit: '/guest' },
+  caesar: { name: 'Gourmet Caesar salad', card: '$6.25', ach: '$6', unit: '/guest' },
   caprese: { name: 'Caprese skewers', card: '$5.25', ach: '$5', unit: '/guest' },
   cannoli: { name: 'Cannoli', card: '$7.25', ach: '$7', unit: '/guest' },
   gelato: { name: 'Gelato', card: '$8.25', ach: '$8', unit: '/guest' },
