@@ -148,7 +148,15 @@ const extras = [
     .pkg-foot { margin-top: 12px; font-size: 12px; line-height: 1.45; }
   }
   /* large screens (1200px+) keep the original blocks with icons + arrow; below that, the simpler green card */
-  @media (min-width: 1200px) { .inc-chk { display: none; } }
+  @media (min-width: 1200px) {
+    .inc-chk { display: none; }
+    .inc { grid-template-columns: max-content minmax(0, 1fr); align-items: stretch; }
+    .inc-title { font-size: 21px; padding: 10px 16px; gap: 14px; }
+    .inc-w span { display: inline; }
+    .inc-w span:nth-child(2)::after { content: ''; display: block; }
+    .inc-item { flex-direction: row; align-items: center; gap: 9px; padding: 10px 14px; font-size: 14.5px; line-height: 1.25; }
+    .inc-item > svg:first-child { flex: none; }
+  }
   @media (max-width: 1199px) {
     /* simpler 'Every package includes': one light-green card with a check by each item (same as the booking estimate) */
     .inc { background: #E4EBD8; border-radius: 16px; padding: 18px 22px; align-items: center; gap: 8px 24px !important; }
