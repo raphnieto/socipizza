@@ -91,6 +91,8 @@ const ldBusiness = {
       gtag('config', 'G-0P88MP71XM');
       window.clarity = window.clarity || function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
       (function () {
+        // only count real visitors on the live site: skip local previews, draft links and automated browsers
+        if (navigator.webdriver || !/(^|\.)socipizza\.com$/.test(location.hostname)) return;
         var done = false;
         function add(src) { var t = document.createElement('script'); t.async = 1; t.src = src; document.head.appendChild(t); }
         function load() {
