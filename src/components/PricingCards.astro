@@ -22,7 +22,7 @@ const BUNDLES = [
     inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Cannoli', 'Soft drinks'], for: 'Rehearsal dinners, most weddings' },
   { k: 'insieme', name: 'Insieme', tag: 'Pizza & salad', min: 45, base: 1595, per: 32, alc: 1620,
     inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad'], for: 'Backyard parties, team lunches' },
-  { k: 'piccolo', name: 'Piccolo', tag: 'Up to 25 guests', fixed: 'chef', min: 15, max: 25, base: 575, per: 32, alc: 589,
+  { k: 'piccolo', name: 'Piccolo', tag: '15–25 guests', fixed: 'chef', min: 15, max: 25, base: 575, per: 32, alc: 589,
     inc: ['Your own pizzaiolo &amp; oven', '90 min of service, 3 pizzas', 'Gourmet Caesar salad'], for: 'Dinner parties, showers, small birthdays' },
 ];
 const inc = [
@@ -45,9 +45,9 @@ const extras = [
   </div>
   <label class="bd-g" data-bd-only hidden><span>Guests</span><input type="range" min="15" max="300" step="5" value="45" data-bg aria-label="Guests" /><b data-bgv>45</b></label>
   <div class="bd-seg" role="radiogroup" aria-label="Setup" data-bd-only hidden>
-    <button type="button" role="radio" aria-checked="true" data-up="0">Tent</button>
-    <button type="button" role="radio" aria-checked="false" data-up="300">Moto <small>+$300</small></button>
-    <button type="button" role="radio" aria-checked="false" data-up="600">Truck <small>+$600</small></button>
+    <button type="button" role="radio" aria-checked="true" data-up="600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8h11v8"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Truck</button>
+    <button type="button" role="radio" aria-checked="false" data-up="300"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h6.5l2-6h2.5M16.5 11l-1.5-4h-2.5M5.5 14.5l2-3.5h5"/></svg>Moto <small>−$300</small></button>
+    <button type="button" role="radio" aria-checked="false" data-up="0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10L12 3.5L21.5 10z"/><path d="M4 10v10M20 10v10M9 10v7M15 10v7"/></svg>Tent <small>−$600</small></button>
   </div>
 </div>
 <div class="inc">
@@ -68,6 +68,10 @@ const extras = [
       </span>
     ))}
   </div>
+</div>
+<div class="inc-mini" data-bd-only hidden>
+  <p>Every package includes</p>
+  <ul>{inc.map(([, label]) => <li>{label}</li>)}</ul>
 </div>
 <div class="pt-pane" data-pane="setups">
 <div class="pkgs">
@@ -103,25 +107,24 @@ const extras = [
   <div class="bds">
     {BUNDLES.map((b) => (
       <a class={`bd${b.hot ? ' pkg-hot' : ''}`} href={`/book-now?bundle=${b.k}`} data-base={b.base} data-per={b.per} data-min={b.min} data-max={b.max || ''} data-alc={b.alc} data-fixed={b.fixed || ''}>
-        <span class={`pkg-badge${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Most popular' : b.tag}</span>
+        <span class={`pkg-badge${b.hot ? ' hot' : ''}`} data-tag={b.tag}>{b.hot ? '🔥 Most popular' : b.tag}</span>
         <div class="pkg-top"><span class="pkg-name">{b.name}<span class={`pkg-badge-m${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Popular' : b.tag}</span></span><span class="pkg-price" data-total></span></div>
-        <p class="pkg-bank"><span>Pay via Square ACH</span><i aria-hidden="true"></i><b data-ach></b></p>
         <p class="pkg-guests" data-pp></p>
+        <p class="bd-ach">Square ACH: <b data-ach></b></p>
         <ul>{b.inc.map((x) => <li set:html={x} />)}</ul>
         <p class="bd-note" data-note></p>
       </a>
     ))}
   </div>
-  <p class="bd-own">Prefer to pick items yourself? <button type="button" data-pt-go="setups">Shop by setup</button></p>
 </div>
 <p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow. Chef and Piccolo include 90 min of service and 3 pizzas.</p>
 <script>
   const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
-  function pt(v: string) { tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
+  function pt(v: string) { document.body.dataset.pt = v; const mini = document.querySelector<HTMLElement>('.inc-mini'), pb = document.querySelector<HTMLElement>('[data-ptbar]'); if (mini && pb) requestAnimationFrame(() => mini.style.setProperty('--barh', pb.offsetHeight + 'px')); tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
   tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
   document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
   const g = document.querySelector<HTMLInputElement>('[data-bg]'), gv = document.querySelector('[data-bgv]');
-  let up = 0;
+  let up = 600;
   const card = (n: number) => Math.round((n * 1.03) / 5) * 5, $ = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
   function draw() {
     if (!g || !gv) return;
@@ -131,9 +134,12 @@ const extras = [
       const over = !!(max && n > max), gn = over ? min : Math.max(n, min);
       const ach = +d.base! + (gn - min) * +d.per! + (fixed ? 0 : up);
       c.querySelector('[data-total]')!.textContent = (over ? 'from ' : '') + $(card(ach));
-      c.querySelector('[data-ach]')!.textContent = $(ach);
+      c.querySelector('[data-ach]')!.textContent = $(ach) + ' · ' + $(ach / gn) + '/guest';
       c.querySelector('[data-pp]')!.textContent = gn + ' guests · about ' + $(card(ach) / gn) + '/guest';
-      c.querySelector('[data-note]')!.textContent = over ? 'For 15–25 guests · tap to set 25 guests' : !fixed && n < min ? 'Priced for our ' + min + '-guest minimum' : '';
+      const lock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>15–25 guests · tap to set</span>', tg = c.querySelector<HTMLElement>('[data-tag]');
+      if (fixed && tg) { if (over) tg.innerHTML = lock; else tg.textContent = tg.dataset.tag!; tg.classList.toggle('lock', over); }
+      const nt = c.querySelector<HTMLElement>('[data-note]')!;
+      if (over) nt.innerHTML = lock.replace('15–25 guests · tap to set', 'Tap to set 25 guests'); else nt.textContent = !fixed && n < min ? 'Priced for our ' + min + '-guest minimum' : '';
       c.classList.toggle('dim', over);
     });
   }
@@ -161,10 +167,11 @@ const extras = [
   .pkg:hover, .pkg:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
   .pkg-hot { border: 2px solid var(--red); }
   .pkg img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
-  .pkg-badge { position: absolute; top: -13px; left: 16px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .pkg-badge { position: absolute; top: 12px; right: 12px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
   .pkg-badge.hot, .pkg-badge-m.hot { background: #f6d03e; font-weight: 700; }
   .pkg-badge-m { display: none; }
   .pkgs, .bds { margin-top: 14px; }
+  @media (min-width: 768px) { .pkg { padding-top: 40px; } }
   .pt-bar { position: sticky; top: 8px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 5px; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; transition: top .3s ease, box-shadow .2s; }
   :global(body.ptbar-stuck .dates-bar) { transform: translateY(-100%) !important; }
   :global(body.has-ptbar .dates-bar) { display: none !important; }
@@ -177,7 +184,7 @@ const extras = [
   .pt-pane[hidden], [data-bd-only][hidden] { display: none !important; }
   .bd-g { display: flex; align-items: center; gap: 10px; font-size: 14px; }
   .bd-g span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777; }
-  .bd-g input { width: 170px; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: linear-gradient(to right, #111 var(--p, 0%), #e3dfd2 var(--p, 0%)); outline: none; padding: 0; border: 0; margin: 0; }
+  .bd-g input { width: 110px; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: linear-gradient(to right, #111 var(--p, 0%), #e3dfd2 var(--p, 0%)); outline: none; padding: 0; border: 0; margin: 0; }
   .bd-g input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
   .bd-g input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
   .bd-g b { min-width: 28px; font-size: 17px; }
@@ -187,7 +194,7 @@ const extras = [
   .bd-seg button[aria-checked="true"] { background: #111; color: #fff; }
   .bd-seg button[aria-checked="true"] small { color: #bbb; }
   .bds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-  .bd { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 22px 18px 18px; display: flex; flex-direction: column; gap: 8px; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, opacity .2s; }
+  .bd { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 46px 18px 18px; display: flex; flex-direction: column; gap: 8px; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, opacity .2s; }
   .bd:hover, .bd:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
   .bd.dim { opacity: .5; }
   .bd p { margin: 0; }
@@ -197,8 +204,25 @@ const extras = [
   .bd li { position: relative; padding-left: 20px; line-height: 1.35; }
   .bd li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
   .bd-note { font-size: 13px; color: #666; }
-  .bd.dim .bd-note { align-self: flex-start; opacity: 1; background: #111; color: #fff; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
-  .bd.dim > :not(.bd-note) { opacity: .45; }
+  .bd.dim .bd-note, .pkg-badge.lock { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; background: #EDE9DE; color: #3d3d3d; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .bd.dim:hover .pkg-badge.lock { background: #e4dfd0; }
+  @media (min-width: 768px) { .bd.dim .bd-note { display: none; } }
+  .bd-ach { font-size: 14px; color: #3B6D11; margin-top: -4px !important; }
+  .bd-ach b { font-weight: 400; }
+  .bd-seg button { display: inline-flex; align-items: center; gap: 5px; }
+  .bd-seg button svg { flex: none; }
+  .inc-mini { background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 10px 16px 11px; margin: 0 0 16px; }
+  .inc-mini p { margin: 0 0 5px; font-size: 13px; font-weight: 700; }
+  .inc-mini ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; }
+  .inc-mini li { position: relative; padding-left: 17px; line-height: 1.35; white-space: nowrap; }
+  .inc-mini li::before { content: ''; position: absolute; left: 1px; top: 5px; width: 8px; height: 4px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
+  @media (min-width: 768px) { :global(body[data-pt="bundles"]) .inc { display: none !important; } }
+  @media (max-width: 767px) { .inc-mini { display: none !important; } }
+  @media (min-width: 1200px) {
+    .inc-mini { width: max-content; box-sizing: border-box; margin: calc(-1 * var(--barh, 56px) - 16px) 0 16px auto; }
+    .inc-mini ul { display: grid; grid-template-columns: max-content max-content; }
+  }
+  .bd.dim > :not(.bd-note):not(.pkg-badge) { opacity: .45; }
   .bd.dim { opacity: 1 !important; cursor: pointer; background: #faf8f3; }
   .bd-own { margin: 16px 0 0; font-size: 15px; }
   .bd-own button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: #111; }
@@ -216,6 +240,7 @@ const extras = [
     .bd:hover { transform: none; box-shadow: none; }
     .bd .pkg-badge { display: none; }
     .bd .pkg-bank { margin: -2px 0 0; }
+    .bd-ach { font-size: 12px; margin-top: 0 !important; }
     .bd ul { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; border: 0; padding: 4px 0 0; margin: 0; }
     .bd li { padding-left: 14px; } .bd li::before { top: 5px; width: 7px; height: 4px; }
     .bd.dim { order: 9; }
