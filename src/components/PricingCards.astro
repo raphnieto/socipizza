@@ -2,16 +2,16 @@
 import { ADDON, priceHtml } from '../data/addons';
 import { img } from '../data/images';
 const packages = [
-  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$2,010', bank: '$1,950', guests: 'Up to 45 guests · $28/additional',
+  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$2,010', bank: '$1,950', pg: '$43', guests: 'Up to 45 guests · $28/additional',
     desc: 'The star of your event. Make your own pizza while we snap the moment.', image: img.pkg2Truck,
     alt: 'Illustration of a bride and groom in the window of the red Soci vintage pizza truck.' },
-  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,700', bank: '$1,650', guests: 'Up to 45 guests · $28/additional',
+  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,700', bank: '$1,650', pg: '$37', guests: 'Up to 45 guests · $28/additional',
     desc: 'Vintage scooter & sidecar. Honk the horn, feel the breeze, get the shot.', image: img.pkg2Moto,
     alt: 'Illustration of a bride and groom sharing pizza on the red Soci scooter and sidecar.' },
-  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,390', bank: '$1,350', guests: 'Up to 45 guests · $28/additional',
+  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,390', bank: '$1,350', pg: '$30', guests: 'Up to 45 guests · $28/additional',
     desc: 'All about the food. Same Neapolitan pizza, great value for any crowd.', image: img.pkg2Tent,
     alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
-  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', guests: 'Up to 15 guests · $28/additional, max 25',
+  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', pg: '$33', guests: 'Up to 15 guests · $28/additional, max 25',
     desc: 'Your own pizzaiolo and oven for intimate gatherings. 90 min, 3 pizzas.', image: img.pkg2Chef,
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
@@ -37,19 +37,25 @@ const extras = [
   ['Professional photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
 ];
 ---
+<div class="pt-lay" data-lay="a">
+<div class="pt-side">
 <span class="pt-sent" data-ptsent aria-hidden="true"></span>
 <div class="pt-bar" data-ptbar>
   <div class="pt-tog" role="tablist" aria-label="Shop by">
     <button type="button" role="tab" aria-selected="true" data-pt="setups">Setups</button>
     <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
   </div>
+  <div class="inc-in" aria-hidden="true"><p>Included:</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
   <label class="bd-g" data-bd-only hidden><span>Guests</span><input type="range" min="15" max="300" step="5" value="45" data-bg aria-label="Guests" /><b data-bgv>45</b></label>
   <div class="bd-seg" role="radiogroup" aria-label="Setup" data-bd-only hidden>
-    <button type="button" role="radio" aria-checked="true" data-up="600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8h11v8"/><path d="M14 11h4l3 3v2h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>Truck</button>
-    <button type="button" role="radio" aria-checked="false" data-up="300"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h6.5l2-6h2.5M16.5 11l-1.5-4h-2.5M5.5 14.5l2-3.5h5"/></svg>Moto <small>−$300</small></button>
-    <button type="button" role="radio" aria-checked="false" data-up="0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 10L12 3.5L21.5 10z"/><path d="M4 10v10M20 10v10M9 10v7M15 10v7"/></svg>Tent <small>−$600</small></button>
+    <button type="button" role="radio" aria-checked="true" data-up="600">Truck</button>
+    <button type="button" role="radio" aria-checked="false" data-up="300">Moto <small>−$300</small></button>
+    <button type="button" role="radio" aria-checked="false" data-up="0">Tent <small>−$600</small></button>
   </div>
 </div>
+<div class="inc-line"><p>Every package includes</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
+</div>
+<div class="pt-main">
 <div class="inc">
   <p class="inc-title"><span class="inc-w"><span>Every</span> <span>package</span> <span>includes</span></span><svg class="inc-arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
   <div class="inc-items">
@@ -69,10 +75,6 @@ const extras = [
     ))}
   </div>
 </div>
-<div class="inc-mini" data-bd-only hidden>
-  <p>Every package includes</p>
-  <ul>{inc.map(([, label]) => <li>{label}</li>)}</ul>
-</div>
 <div class="pt-pane" data-pane="setups">
 <div class="pkgs">
   {packages.map((p) => (
@@ -81,8 +83,8 @@ const extras = [
       <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" data-sizes="(max-width: 767px) 45vw, 300px" />
       <div class="pkg-body">
         <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
-        <p class="pkg-bank"><span>Pay via Square ACH</span><i aria-hidden="true"></i><b>{p.bank}</b></p>
         <p class="pkg-guests">{p.guests}</p>
+        <p class="bd-ach">Square ACH: <b>{p.bank} · {p.pg}/guest</b></p>
         <p class="pkg-desc">{p.desc}</p>
       </div>
     </a>
@@ -117,10 +119,18 @@ const extras = [
     ))}
   </div>
 </div>
+<div class="inc-after" aria-hidden="true"><p>Every package includes</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
+</div>
+</div>
 <p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow. Chef and Piccolo include 90 min of service and 3 pizzas.</p>
+<div class="lay-sw" aria-label="Draft layout options"><span>Layout</span><button type="button" data-lay-go="a">A</button><button type="button" data-lay-go="b">B</button><button type="button" data-lay-go="c">C</button></div>
 <script>
+  const lay = document.querySelector<HTMLElement>('[data-lay]');
+  function setLay(v: string) { if (!lay) return; lay.dataset.lay = v; document.querySelectorAll<HTMLElement>('[data-lay-go]').forEach((b) => b.classList.toggle('on', b.dataset.layGo === v)); const u = new URL(location.href); u.searchParams.set('v', v); history.replaceState(null, '', u); }
+  document.querySelectorAll<HTMLButtonElement>('[data-lay-go]').forEach((b) => b.addEventListener('click', () => setLay(b.dataset.layGo!)));
+  setLay(((new URLSearchParams(location.search).get('v') || 'a').toLowerCase().match(/^[abc]$/) || ['a'])[0]);
   const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
-  function pt(v: string) { document.body.dataset.pt = v; const mini = document.querySelector<HTMLElement>('.inc-mini'), pb = document.querySelector<HTMLElement>('[data-ptbar]'); if (mini && pb) requestAnimationFrame(() => mini.style.setProperty('--barh', pb.offsetHeight + 'px')); tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
+  function pt(v: string) { document.body.dataset.pt = v; tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
   tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
   document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
   const g = document.querySelector<HTMLInputElement>('[data-bg]'), gv = document.querySelector('[data-bgv]');
@@ -167,7 +177,7 @@ const extras = [
   .pkg:hover, .pkg:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
   .pkg-hot { border: 2px solid var(--red); }
   .pkg img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
-  .pkg-badge { position: absolute; top: 12px; right: 12px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .pkg-badge { position: absolute; top: 12px; left: 12px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
   .pkg-badge.hot, .pkg-badge-m.hot { background: #f6d03e; font-weight: 700; }
   .pkg-badge-m { display: none; }
   .pkgs, .bds { margin-top: 14px; }
@@ -209,18 +219,53 @@ const extras = [
   @media (min-width: 768px) { .bd.dim .bd-note { display: none; } }
   .bd-ach { font-size: 14px; color: #3B6D11; margin-top: -4px !important; }
   .bd-ach b { font-weight: 400; }
-  .bd-seg button { display: inline-flex; align-items: center; gap: 5px; }
-  .bd-seg button svg { flex: none; }
-  .inc-mini { background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 10px 16px 11px; margin: 0 0 16px; }
-  .inc-mini p { margin: 0 0 5px; font-size: 13px; font-weight: 700; }
-  .inc-mini ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 18px; font-size: 13px; }
-  .inc-mini li { position: relative; padding-left: 17px; line-height: 1.35; white-space: nowrap; }
-  .inc-mini li::before { content: ''; position: absolute; left: 1px; top: 5px; width: 8px; height: 4px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
-  @media (min-width: 768px) { :global(body[data-pt="bundles"]) .inc { display: none !important; } }
-  @media (max-width: 767px) { .inc-mini { display: none !important; } }
+
+  /* ---- draft layout options (desktop 1200px+). Below 1200px every option looks the same as before ---- */
+  .inc-line, .inc-in, .inc-after { color: #2f4418; }
+  .inc-line ul, .inc-in ul, .inc-after ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .inc-line li, .inc-in li, .inc-after li { position: relative; padding-left: 18px; white-space: nowrap; line-height: 1.35; }
+  .inc-line li::before, .inc-in li::before, .inc-after li::before { content: ''; position: absolute; left: 1px; top: 5px; width: 9px; height: 4.5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
+  .inc-line p, .inc-in p, .inc-after p { margin: 0; font-weight: 700; white-space: nowrap; }
+  .inc-line, .inc-in, .inc-after { display: none; }
+  .lay-sw { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 4px; background: #111; color: #fff; border-radius: 999px; padding: 5px 6px 5px 14px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+  .lay-sw span { margin-right: 6px; opacity: .7; }
+  .lay-sw button { border: 0; width: 32px; height: 32px; border-radius: 50%; background: #333; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .lay-sw button.on { background: var(--red); }
+  @media (max-width: 1199px) { .lay-sw { display: none; } }
   @media (min-width: 1200px) {
-    .inc-mini { width: max-content; box-sizing: border-box; margin: calc(-1 * var(--barh, 56px) - 16px) 0 16px auto; }
-    .inc-mini ul { display: grid; grid-template-columns: max-content max-content; }
+    .pt-side { display: contents; }
+    .pt-main > .inc { display: none !important; }
+    /* A: one slim green row with checks, right under the toggle, in both views */
+    .pt-lay[data-lay="a"] .inc-line { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #E4EBD8; border-radius: 14px; padding: 11px 20px; margin: 0 0 4px; font-size: 14.5px; }
+    .pt-lay[data-lay="a"] .inc-line ul { justify-content: space-between; flex: 1; flex-wrap: nowrap; }
+    /* B: the bar runs full width. Setups: the checks sit inside it, next to the toggle. Bundles: the controls take that spot and the checks move under the cards */
+    .pt-lay[data-lay="b"] .pt-bar { width: 100%; box-sizing: border-box; flex-wrap: nowrap; }
+    .pt-lay[data-lay="b"] .inc-in { display: flex; align-items: center; gap: 16px; flex: 1; justify-content: space-between; padding: 0 16px 0 20px; font-size: 13px; min-width: 0; }
+    .pt-lay[data-lay="b"] .inc-in ul { flex-wrap: nowrap; gap: 4px 14px; }
+    .pt-lay[data-lay="b"] .pt-tog { flex: none; }
+    @media (max-width: 1299px) { .pt-lay[data-lay="b"] .inc-in { font-size: 12.5px; padding-left: 12px; } .pt-lay[data-lay="b"] .inc-in ul { gap: 4px 11px; } .pt-lay[data-lay="b"] .pt-tog button { padding: 8px 16px; } }
+    .pt-lay[data-lay="b"] .inc-in { gap: 12px !important; }
+    :global(body[data-pt="bundles"]) .pt-lay[data-lay="b"] .inc-in { display: none; }
+    :global(body[data-pt="bundles"]) .pt-lay[data-lay="b"] .bd-seg { margin-left: auto; }
+    :global(body[data-pt="bundles"]) .pt-lay[data-lay="b"] .inc-after { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 12px 0 0; border-top: 1px solid #e3dfd2; font-size: 14px; }
+    /* C: a sticky side panel holds the toggle, the bundle controls and the checklist; cards sit to the right */
+    .pt-lay[data-lay="c"] { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .pt-lay[data-lay="c"] .pt-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 96px; }
+    .pt-lay[data-lay="c"] .pt-sent { display: none; }
+    .pt-lay[data-lay="c"] .pt-bar { position: static; width: auto; margin: 0; flex-direction: column; align-items: stretch; border-radius: 20px; padding: 6px; gap: 14px; box-shadow: none !important; }
+    .pt-lay[data-lay="c"] .pt-tog button { flex: 1; border-radius: 15px; }
+    .pt-lay[data-lay="c"] .bd-g { padding: 0 8px; } .pt-lay[data-lay="c"] .bd-g input { flex: 1; width: auto; }
+    .pt-lay[data-lay="c"] .bd-seg { border-radius: 15px; margin: 0; } .pt-lay[data-lay="c"] .bd-seg button { flex: 1; border-radius: 12px; padding: 6px 4px; font-size: 13px; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+    .pt-lay[data-lay="c"] .inc-line { display: block; background: #E4EBD8; border-radius: 18px; padding: 16px 18px; font-size: 14.5px; }
+    .pt-lay[data-lay="c"] .inc-line p { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.1; margin-bottom: 10px; white-space: normal; }
+    .pt-lay[data-lay="c"] .inc-line ul { flex-direction: column; gap: 7px; }
+    .pt-lay[data-lay="c"] .pkgs, .pt-lay[data-lay="c"] .bds { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pt-lay[data-lay="c"] .pkg { flex-direction: row; align-items: center; gap: 16px; padding: 44px 18px 18px; }
+    .pt-lay[data-lay="c"] .pkg img { width: 42%; flex: none; }
+    .pt-lay[data-lay="c"] .pkg-body { flex: 1; min-width: 0; }
+    .pt-lay[data-lay="c"] .pkg-name { font-size: 26px; } .pt-lay[data-lay="c"] .pkg-price { font-size: 28px; }
+    .pt-lay[data-lay="c"] .pkg-desc { font-size: 14px; }
+    .pt-lay[data-lay="c"] .addons-cols { grid-template-columns: 1fr; }
   }
   .bd.dim > :not(.bd-note):not(.pkg-badge) { opacity: .45; }
   .bd.dim { opacity: 1 !important; cursor: pointer; background: #faf8f3; }
