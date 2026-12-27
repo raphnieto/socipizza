@@ -1,4 +1,5 @@
 ---
+const { center = false } = Astro.props;
 import { ADDON, priceHtml } from '../data/addons';
 import { img } from '../data/images';
 const packages = [
@@ -37,7 +38,7 @@ const extras = [
   ['Professional photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
 ];
 ---
-<div class="pt-lay" data-lay="a">
+<div class:list={["pt-lay", { "pt-center": center }]} data-lay="a">
 <div class="pt-side">
 <span class="pt-sent" data-ptsent aria-hidden="true"></span>
 <div class="pt-bar" data-ptbar>
@@ -45,12 +46,13 @@ const extras = [
     <button type="button" role="tab" aria-selected="true" data-pt="setups">Setups</button>
     <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
   </div>
-  <div class="inc-in" aria-hidden="true"><p>Included:</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
+  <div class="bd-ctl" data-bd-only hidden>
   <label class="bd-g" data-bd-only hidden><span>Guests</span><input type="range" min="15" max="300" step="5" value="45" data-bg aria-label="Guests" /><b data-bgv>45</b></label>
   <div class="bd-seg" role="radiogroup" aria-label="Setup" data-bd-only hidden>
     <button type="button" role="radio" aria-checked="true" data-up="600">Truck</button>
     <button type="button" role="radio" aria-checked="false" data-up="300">Moto <small>−$300</small></button>
     <button type="button" role="radio" aria-checked="false" data-up="0">Tent <small>−$600</small></button>
+  </div>
   </div>
 </div>
 <div class="inc-line"><p>Every package includes</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
@@ -119,16 +121,10 @@ const extras = [
     ))}
   </div>
 </div>
-<div class="inc-after" aria-hidden="true"><p>Every package includes</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
 </div>
 </div>
 <p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow. Chef and Piccolo include 90 min of service and 3 pizzas.</p>
-<div class="lay-sw" aria-label="Draft layout options"><span>Layout</span><button type="button" data-lay-go="a">A</button><button type="button" data-lay-go="b">B</button><button type="button" data-lay-go="c">C</button></div>
 <script>
-  const lay = document.querySelector<HTMLElement>('[data-lay]');
-  function setLay(v: string) { if (!lay) return; lay.dataset.lay = v; document.querySelectorAll<HTMLElement>('[data-lay-go]').forEach((b) => b.classList.toggle('on', b.dataset.layGo === v)); const u = new URL(location.href); u.searchParams.set('v', v); history.replaceState(null, '', u); }
-  document.querySelectorAll<HTMLButtonElement>('[data-lay-go]').forEach((b) => b.addEventListener('click', () => setLay(b.dataset.layGo!)));
-  setLay(((new URLSearchParams(location.search).get('v') || 'a').toLowerCase().match(/^[abc]$/) || ['a'])[0]);
   const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
   function pt(v: string) { document.body.dataset.pt = v; tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
   tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
@@ -192,6 +188,16 @@ const extras = [
   .pt-tog button { border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; padding: 8px 20px; border-radius: 999px; cursor: pointer; color: #111; }
   .pt-tog button[aria-selected="true"] { background: #111; color: #fff; }
   .pt-pane[hidden], [data-bd-only][hidden] { display: none !important; }
+  .bd-ctl { display: contents; }
+  .pt-side { display: contents; }
+  @media (min-width: 768px) {
+    /* home and landing pages: centered, and the Setups/Bundles pill never moves; bundle controls drop in below it */
+    .pt-center .pt-bar { flex-direction: column; align-items: center; gap: 8px; width: 100%; margin: 0 auto 16px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none !important; pointer-events: none; }
+    .pt-center .pt-tog, .pt-center .bd-ctl { pointer-events: auto; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; padding: 5px; transition: box-shadow .2s; }
+    .pt-center .bd-ctl { display: flex; align-items: center; gap: 24px; padding-left: 20px; }
+    .pt-center .pt-bar.stuck .pt-tog, .pt-center .pt-bar.stuck .bd-ctl { box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  }
+
   .bd-g { display: flex; align-items: center; gap: 10px; font-size: 14px; }
   .bd-g span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777; }
   .bd-g input { width: 110px; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: linear-gradient(to right, #111 var(--p, 0%), #e3dfd2 var(--p, 0%)); outline: none; padding: 0; border: 0; margin: 0; }
@@ -221,17 +227,12 @@ const extras = [
   .bd-ach b { font-weight: 400; }
 
   /* ---- draft layout options (desktop 1200px+). Below 1200px every option looks the same as before ---- */
-  .inc-line, .inc-in, .inc-after { color: #2f4418; }
-  .inc-line ul, .inc-in ul, .inc-after ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .inc-line li, .inc-in li, .inc-after li { position: relative; padding-left: 18px; white-space: nowrap; line-height: 1.35; }
-  .inc-line li::before, .inc-in li::before, .inc-after li::before { content: ''; position: absolute; left: 1px; top: 5px; width: 9px; height: 4.5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
-  .inc-line p, .inc-in p, .inc-after p { margin: 0; font-weight: 700; white-space: nowrap; }
-  .inc-line, .inc-in, .inc-after { display: none; }
-  .lay-sw { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 4px; background: #111; color: #fff; border-radius: 999px; padding: 5px 6px 5px 14px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-  .lay-sw span { margin-right: 6px; opacity: .7; }
-  .lay-sw button { border: 0; width: 32px; height: 32px; border-radius: 50%; background: #333; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-  .lay-sw button.on { background: var(--red); }
-  @media (max-width: 1199px) { .lay-sw { display: none; } }
+  .inc-line { color: #2f4418; }
+  .inc-line ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .inc-line li { position: relative; padding-left: 18px; white-space: nowrap; line-height: 1.35; }
+  .inc-line li::before { content: ''; position: absolute; left: 1px; top: 5px; width: 9px; height: 4.5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
+  .inc-line p { margin: 0; font-weight: 700; white-space: nowrap; }
+  .inc-line { display: none; }
   @media (min-width: 1200px) {
     .pt-side { display: contents; }
     .pt-main > .inc { display: none !important; }
@@ -239,33 +240,7 @@ const extras = [
     .pt-lay[data-lay="a"] .inc-line { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #E4EBD8; border-radius: 14px; padding: 11px 20px; margin: 0 0 4px; font-size: 14.5px; }
     .pt-lay[data-lay="a"] .inc-line ul { justify-content: space-between; flex: 1; flex-wrap: nowrap; }
     /* B: the bar runs full width. Setups: the checks sit inside it, next to the toggle. Bundles: the controls take that spot and the checks move under the cards */
-    .pt-lay[data-lay="b"] .pt-bar { width: 100%; box-sizing: border-box; flex-wrap: nowrap; }
-    .pt-lay[data-lay="b"] .inc-in { display: flex; align-items: center; gap: 16px; flex: 1; justify-content: space-between; padding: 0 16px 0 20px; font-size: 13px; min-width: 0; }
-    .pt-lay[data-lay="b"] .inc-in ul { flex-wrap: nowrap; gap: 4px 14px; }
-    .pt-lay[data-lay="b"] .pt-tog { flex: none; }
-    @media (max-width: 1299px) { .pt-lay[data-lay="b"] .inc-in { font-size: 12.5px; padding-left: 12px; } .pt-lay[data-lay="b"] .inc-in ul { gap: 4px 11px; } .pt-lay[data-lay="b"] .pt-tog button { padding: 8px 16px; } }
-    .pt-lay[data-lay="b"] .inc-in { gap: 12px !important; }
-    :global(body[data-pt="bundles"]) .pt-lay[data-lay="b"] .inc-in { display: none; }
-    :global(body[data-pt="bundles"]) .pt-lay[data-lay="b"] .bd-seg { margin-left: auto; }
-    :global(body[data-pt="bundles"]) .pt-lay[data-lay="b"] .inc-after { display: flex; align-items: center; gap: 18px; margin-top: 18px; padding: 12px 0 0; border-top: 1px solid #e3dfd2; font-size: 14px; }
     /* C: a sticky side panel holds the toggle, the bundle controls and the checklist; cards sit to the right */
-    .pt-lay[data-lay="c"] { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; }
-    .pt-lay[data-lay="c"] .pt-side { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 96px; }
-    .pt-lay[data-lay="c"] .pt-sent { display: none; }
-    .pt-lay[data-lay="c"] .pt-bar { position: static; width: auto; margin: 0; flex-direction: column; align-items: stretch; border-radius: 20px; padding: 6px; gap: 14px; box-shadow: none !important; }
-    .pt-lay[data-lay="c"] .pt-tog button { flex: 1; border-radius: 15px; }
-    .pt-lay[data-lay="c"] .bd-g { padding: 0 8px; } .pt-lay[data-lay="c"] .bd-g input { flex: 1; width: auto; }
-    .pt-lay[data-lay="c"] .bd-seg { border-radius: 15px; margin: 0; } .pt-lay[data-lay="c"] .bd-seg button { flex: 1; border-radius: 12px; padding: 6px 4px; font-size: 13px; display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
-    .pt-lay[data-lay="c"] .inc-line { display: block; background: #E4EBD8; border-radius: 18px; padding: 16px 18px; font-size: 14.5px; }
-    .pt-lay[data-lay="c"] .inc-line p { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.1; margin-bottom: 10px; white-space: normal; }
-    .pt-lay[data-lay="c"] .inc-line ul { flex-direction: column; gap: 7px; }
-    .pt-lay[data-lay="c"] .pkgs, .pt-lay[data-lay="c"] .bds { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .pt-lay[data-lay="c"] .pkg { flex-direction: row; align-items: center; gap: 16px; padding: 44px 18px 18px; }
-    .pt-lay[data-lay="c"] .pkg img { width: 42%; flex: none; }
-    .pt-lay[data-lay="c"] .pkg-body { flex: 1; min-width: 0; }
-    .pt-lay[data-lay="c"] .pkg-name { font-size: 26px; } .pt-lay[data-lay="c"] .pkg-price { font-size: 28px; }
-    .pt-lay[data-lay="c"] .pkg-desc { font-size: 14px; }
-    .pt-lay[data-lay="c"] .addons-cols { grid-template-columns: 1fr; }
   }
   .bd.dim > :not(.bd-note):not(.pkg-badge) { opacity: .45; }
   .bd.dim { opacity: 1 !important; cursor: pointer; background: #faf8f3; }
