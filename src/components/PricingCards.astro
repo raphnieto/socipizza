@@ -147,6 +147,7 @@ const extras = [
       const nt = c.querySelector<HTMLElement>('[data-note]')!;
       if (over) nt.innerHTML = lock.replace('15–25 guests · tap to set', 'Tap to set 25 guests'); else nt.textContent = !fixed && n < min ? 'Priced for our ' + min + '-guest minimum' : '';
       c.classList.toggle('dim', over);
+      const k = (c.getAttribute('href') || '').match(/bundle=(\w+)/); if (k) c.setAttribute('href', '/book-now?bundle=' + k[1] + '&package=' + (fixed ? 'chef' : up === 600 ? 'truck' : up === 300 ? 'moto' : 'tent') + '&guests=' + (over ? max : n));
     });
   }
   document.querySelectorAll<HTMLButtonElement>('.bd-seg button').forEach((b) => b.addEventListener('click', () => {
