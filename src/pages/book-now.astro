@@ -207,13 +207,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
 
           <fieldset class="bk-step" data-step="x">
             <div class="bk-pz bk-ao" data-ao>
-              <legend class="bk-q bk-pz-title" data-ao-q>Any sides or desserts? <span class="bk-opt">(optional)</span></legend>
-              <div class="bk-pz-sub"><span>Priced per guest · subject to availability</span></div>
+              <legend class="bk-q bk-pz-title" data-ao-q>Any sides or desserts?</legend>
+              <div class="bk-pz-sub"><span>Optional · priced per guest · subject to availability</span></div>
               <div class="bk-pz-opts">
                 {[['Pizza dinner after class', '$21/guest', true], ['Caesar salad', '$6.25', true, 'sv'], ['Caprese skewers', '$5.25', false, 'sv'], ['Cannoli', '$7.25', false, 'sv'], ['Gelato', '$8.25', true, 'sv']].map(([n, pr, hot, u]) => <span class="bk-aow" data-aow={n} hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n === 'Caesar salad' ? 'Gourmet Caesar salad' : n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>{u && <span class="bk-aoq" data-aoq={n} hidden><button type="button" class="bk-qb" data-q={n} data-qd="-1" aria-label={`Fewer ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><input type="number" inputmode="numeric" data-qi={n} aria-label={`${n} ${u === 'hr' ? 'hours' : 'servings'}`} /><button type="button" class="bk-qb" data-q={n} data-qd="1" aria-label={`More ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>}</span>)}
               </div>
-              <p class="bk-q bk-pz-title bk-ao-q2">Drinks, photos or extra help? <span class="bk-opt">(optional)</span></p>
-              <div class="bk-pz-sub"><span>Subject to availability</span></div>
+              <p class="bk-q bk-pz-title bk-ao-q2">Drinks, photos or extra help?</p>
+              <div class="bk-pz-sub"><span>Optional · subject to availability</span></div>
               <div class="bk-pz-opts">
                 {[['Dancer, 1 hour', '$360'], ['Soft drinks', '$3.25/guest', false, 'sv'], ['Beer & wine bartending', '$405 flat · 2 hrs', true], ['Server help', '$57/hr', false, 'hr'], ['Photo pack', '$310 flat', true]].map(([n, pr, hot, u]) => <span class="bk-aow" data-aow={n} hidden={n === 'Pizza dinner after class' || n.startsWith('Dancer')}><button type="button" class="bk-ao-o" data-ao-v={n} aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>{n === 'Caesar salad' ? 'Gourmet Caesar salad' : n}{hot && <span class="bk-pz-pop" aria-label="popular"> 🔥</span>}<span class="bk-ao-pr">{pr}</span></button>{u && <span class="bk-aoq" data-aoq={n} hidden><button type="button" class="bk-qb" data-q={n} data-qd="-1" aria-label={`Fewer ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><input type="number" inputmode="numeric" data-qi={n} aria-label={`${n} ${u === 'hr' ? 'hours' : 'servings'}`} /><button type="button" class="bk-qb" data-q={n} data-qd="1" aria-label={`More ${n}`}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6h7M6 2.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></span>}</span>)}
                 <button type="button" class="bk-ao-o bk-pz-ns" data-ao-none aria-pressed="false" hidden style="display:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg>No extras, thanks</button>
@@ -357,7 +357,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var BUN_ALL = { festa: { n: 'Festa', base: 2695, per: 41, min: 45, items: ['Caesar salad', 'Cannoli', 'Soft drinks', 'Beer & wine bartending', 'Photo pack'], incl: 'Pizza, Gourmet Caesar, cannoli, soft drinks, bartending & photo pack' }, famiglia: { n: 'Famiglia', base: 1995, per: 41, min: 45, items: ['Caesar salad', 'Cannoli', 'Soft drinks'], incl: 'Pizza, Gourmet Caesar, cannoli & soft drinks' }, insieme: { n: 'Insieme', base: 1595, per: 32, min: 45, items: ['Caesar salad'], incl: 'Pizza & Gourmet Caesar' }, piccolo: { n: 'Piccolo', base: 575, per: 32, min: 15, max: 25, chef: true, items: ['Caesar salad'], incl: 'Pizza & Gourmet Caesar, 90 min' } };
       var BUN = BUN_ALL[(new URLSearchParams(location.search).get('bundle') || '').toLowerCase()] || null, BUP = { Truck: 600, Moto: 300, Tent: 0 };
       function bunAch(p, g) { var gn = Math.max(BUN.min, BUN.max ? Math.min(g, BUN.max) : g); return BUN.base + (gn - BUN.min) * BUN.per + (BUN.chef ? 0 : (BUP[p] || 0)); }
-      function bunHead() { return 'Your ' + BUN.n + '<small class="bk-bun-sub">' + (BUN.chef ? 'Chef' : val('Which package are you interested in?')) + ' setup · ' + BUN.incl + '</small>'; }
       function bunPrice(p, g, bank) { var a = bunAch(p, g); return bank ? a : Math.round(a * 1.03 / 5) * 5; }
       function calc(p, g, bank) { return (BUN ? bunPrice(p, g, bank) : base(p, g, bank)) + aoSum(g, bank); }
       function per(p, bank) { var b = PK[p]; return b[3] ? (bank ? b[4] : b[3]) : (bank ? PG_BANK : PG); }
@@ -614,7 +613,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.dataset.ev = ev || '';
         if (H1) H1.textContent = o ? o[0] : H1d;
         if (LEAD && LEAD.tagName === 'P') LEAD.textContent = o ? o[2] : LEADd;
-        if (BUN) PKQ.innerHTML = bunHead(); else PKQ.textContent = o ? o[1] : PKQd;
+        PKQ.hidden = !!BUN; if (!BUN) PKQ.textContent = o ? o[1] : PKQd;
         var pk = form.querySelector('input[name="Which package are you interested in?"]:checked');
         if (pk && (!!(PK[pk.value] && PK[pk.value][3]) !== cls || (cls && pk.value === 'Help me choose'))) { pk.checked = false; pz && pz(); }
         var inc = form.querySelector('[data-incl]'); if (inc) inc.hidden = cls;
@@ -932,8 +931,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         // step 2 becomes "Your Festa": the setup is already chosen, so only the pizza picks (and Truck/Moto backup) stay
         NAMES[1] = BUN.n; if (prog[1]) prog[1].querySelector('em').textContent = BUN.n;
         form.querySelector('.bk-pkgs').hidden = true;
-        PKQ.innerHTML = bunHead();
-        var aq = form.querySelector('[data-ao-q]'); if (aq) aq.innerHTML = 'Anything to add to your ' + BUN.n + '? <span class="bk-opt">(optional)</span>';
+        PKQ.hidden = true;
+        var aq = form.querySelector('[data-ao-q]'); if (aq) aq.textContent = 'Any additional sides?';
         estimate(); show(cur);
       }
       // last step: after each pill answer, bring the next thing into view (Other opens its text box)
@@ -1019,7 +1018,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; margin-top: 32px; }
   .form.bk-form { width: auto; margin: 0; gap: 0; }
   .bk-prog { display: flex; gap: 8px; margin-bottom: 30px; }
-  :global(.bk-bun-sub) { display: block; margin-top: 8px; font-family: var(--font); font-size: 15px; line-height: 1.4; color: #555; letter-spacing: 0; }
   :global(.est-incl) { margin-top: -6px; } :global(.est-incl i) { font-style: normal; font-size: 12.5px; color: #6b6b6b; line-height: 1.35; }
   .bk-prog > button { flex: 1; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
   .bk-prog span { display: block; height: 4px; border-radius: 4px; background: #e3dfd2; transition: background .2s; }

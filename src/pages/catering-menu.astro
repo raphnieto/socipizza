@@ -216,7 +216,8 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
     .mn-intro h1 { font-size: clamp(34px, 9vw, 42px); margin-bottom: 10px; }
     .mn-sub { font-size: 16px; line-height: 1.4; }
     .mn-section { padding-top: 24px; }
-    .mn-grid { grid-template-columns: 1fr; gap: 10px; }
+    .mn-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .mn-card > :not(img) { min-width: 0; }
     .mn-card { padding: 12px; min-height: 138px; box-sizing: border-box; }
     .mn-card img { width: 100px; height: 100px; }
     .mn-txt h3 { font-size: 16px; }
@@ -256,7 +257,8 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
   #mv .pt-row[data-logo="rect"] .lg-gug img { padding: 4px 6px; }
   @media (max-width: 1023px) { #mv .pt-c { flex-direction: column; align-items: flex-start; gap: 10px; } }
   @media (max-width: 767px) {
-    #mv .pt-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+    #mv .pt-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
+    #mv .pt-c { min-width: 0; } #mv .pt-t strong { overflow-wrap: anywhere; }
     #mv .pt-c { flex-direction: row; align-items: center; gap: 10px; padding: 10px 30px 10px 10px; }
     #mv .pt-c:first-child { grid-column: 1 / -1; }
     #mv .pt-logo { width: 44px; height: 44px; } #mv .pt-row[data-logo="rect"] .pt-logo { width: 64px; height: 40px; }
@@ -287,7 +289,8 @@ const cats = [['pizzas', 'Pizzas'], ['sides', 'Sides & dessert'], ['extras', 'Dr
     #mv .gug-x img { height: 34px; } #mv .gx-t { font-size: 13px; line-height: 1.35; }
     #mv .gx-arrow { width: 30px; height: 30px; top: 50%; margin-top: -15px; }
     /* phones: side-by-side list cards with a rectangle photo */
-    .v-c .mn-grid { grid-template-columns: 1fr; gap: 10px; }
+    .v-c .mn-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .v-c .mn-card img { max-width: 34%; }
     .v-c .mn-card { padding: 12px; gap: 14px; }
     .v-c .mn-card img { width: 120px; height: 100px; }
     .v-c .mn-txt h3 { font-size: 16px; } .v-c .mn-txt p { font-size: 13px; }
