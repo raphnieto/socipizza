@@ -12,6 +12,12 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* phones: never let the page slide sideways */
+html, body { overflow-x: clip; }
+/* iPhones zoom into any text field under 16px when it's tapped, which leaves the page zoomed and sliding left/right */
+@media (max-width: 767px) {
+  input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=hidden]), textarea, select { font-size: 16px !important; }
+}
 /* Squarespace fluid type: size = k*vw + 1rem (measured live at 1024/1200/1440) */
 :root { --fs-body: calc(0.36vw + 14px); --fs-h1: calc(3vw + 14px); --fs-h2: calc(1.8vw + 14px); --fs-h3: calc(0.96vw + 14px); --fs-h4: calc(0.6vw + 14px); --fs-nav: calc(14px - 0.24vw); --gutter: 4vw; --inset: 7.85vw; }
 body { margin: 0; font-family: var(--font); color: var(--black); background: var(--cream); font-size: var(--fs-body); line-height: 1.6; letter-spacing: 0.28px; }
