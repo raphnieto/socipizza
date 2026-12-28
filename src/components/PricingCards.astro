@@ -126,6 +126,20 @@ const extras = [
   const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
   function pt(v: string) { document.body.dataset.pt = v; tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
   tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
+  // same card height in Setups and Bundles (desktop), so the page doesn't jump when toggling
+  const cardsAll = () => document.querySelectorAll<HTMLElement>('.pkgs > .pkg, .bds > .bd');
+  function eqH() {
+    const all = cardsAll(); all.forEach((c) => (c.style.minHeight = ''));
+    if (innerWidth < 768) return;
+    const hid = [...panes].filter((p) => p.hidden);
+    const vis = [...panes].find((p) => !p.hidden), w = vis ? vis.offsetWidth : 0;
+    hid.forEach((p) => { p.hidden = false; p.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:' + w + 'px'; });
+    let h = 0; all.forEach((c) => (h = Math.max(h, c.offsetHeight)));
+    hid.forEach((p) => { p.hidden = true; p.style.cssText = ''; });
+    all.forEach((c) => (c.style.minHeight = h + 'px'));
+  }
+  let eqT = 0; addEventListener('resize', () => { clearTimeout(eqT); eqT = setTimeout(eqH, 120); });
+  addEventListener('load', eqH); document.fonts && document.fonts.ready.then(eqH); eqH();
   document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
   const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
   const sent = document.querySelector<HTMLElement>('[data-ptsent]'); if (bar && bar.closest('.pricing-page')) document.body.classList.add('has-ptbar');
@@ -188,7 +202,7 @@ const extras = [
   .bd.dim { opacity: .5; }
   .bd p { margin: 0; }
   .bd-sum { display: none; }
-  .bd-img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
+  .bd-img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; display: block; }
   @media (min-width: 768px) { .bd { padding: 40px 18px 20px; } }
   .bd .pkg-bank { margin: -10px 0 0; }
   .bd .pkg-guests { font-weight: 400; color: #555; }
