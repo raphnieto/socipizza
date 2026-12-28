@@ -350,8 +350,12 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       function aoList() { return [].slice.call(document.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); }); }
       var QMIN = { 'Gelato': 45, 'Server help': 2 }, QTY = {};
       function qmin(k) { return QMIN[k] || 15; }
-      function qty(k, g) { if (QTY[k] != null) return QTY[k]; return AO[k][1] === 'hr' ? 2 : Math.max(qmin(k), g); }
-      function aoCost(k, g, bank) { var a = AO[k], u = bank ? a[2] : a[0]; return Math.round(a[1] === 'hr' ? u * qty(k, g) : a[1] ? u * (k === 'Pizza dinner after class' ? g : qty(k, g)) : u); }
+      function qty(k, g) { if (QTY[k] != null) return QTY[k]; return AO[k][1] === 'hr' ? 2 : bunHas(k) ? bunG(g) : Math.max(qmin(k), g); }
+      function bunHas(k) { return !!(BUN && BUN.items.indexOf(k) > -1); }
+      function bunG(g) { return BUN ? Math.max(BUN.min, BUN.max ? Math.min(g, BUN.max) : g) : g; }
+      function aoCost(k, g, bank) { var a = AO[k], u = bank ? a[2] : a[0];
+        // in a bundle, included items cost nothing; per-guest ones only change the price when the servings move off the bundle's guest count
+        if (bunHas(k)) return a[1] === 1 ? Math.round(u * (qty(k, g) - bunG(g))) : 0; return Math.round(a[1] === 'hr' ? u * qty(k, g) : a[1] ? u * (k === 'Pizza dinner after class' ? g : qty(k, g)) : u); }
       function aoSum(g, bank) { return aoList().reduce(function (t, k) { return t + aoCost(k, g, bank); }, 0); }
       // ?bundle=festa from the pricing page: the bundle price replaces the package + included sides; anything added on top is priced as usual
       var BUN_ALL = { festa: { n: 'Festa', base: 2695, per: 42, min: 45, items: ['Caesar salad', 'Gelato', 'Soft drinks', 'Beer & wine bartending', 'Photo pack'], incl: 'Pizza, Gourmet Caesar, gelato, soft drinks, bartending & event photo pack' }, famiglia: { n: 'Famiglia', base: 2045, per: 42, min: 45, items: ['Caesar salad', 'Gelato', 'Soft drinks'], incl: 'Pizza, Gourmet Caesar, gelato & soft drinks' }, insieme: { n: 'Insieme', base: 1595, per: 32, min: 45, items: ['Caesar salad'], incl: 'Pizza & Gourmet Caesar' }, piccolo: { n: 'Piccolo', base: 575, per: 32, min: 15, max: 25, chef: true, items: ['Caesar salad'], incl: 'Pizza & Gourmet Caesar, 90 min' } };
@@ -474,7 +478,10 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       }
       document.addEventListener('click', function (e) { if (e.target.closest('[data-ao-tog]')) { aoOpen = !aoOpen; estimate(); } });
       function aoItemRows(g, bk) {
-        return aoList().map(function (k) { var a = AO[k]; return '<div><span>' + (k === 'Caesar salad' ? 'Gourmet Caesar salad' : k) + ' <i>' + (a[1] === 'hr' ? qty(k, g) + ' hrs × $' + (bk ? a[2] : a[0]) : a[1] ? '× ' + (k === 'Pizza dinner after class' ? g : qty(k, g)) : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
+        return aoList().map(function (k) { var a = AO[k];
+          if (bunHas(k)) { var c = aoCost(k, g, bk), n = k === 'Caesar salad' ? 'Gourmet Caesar salad' : k, d = a[1] === 1 ? qty(k, g) - bunG(g) : 0;
+            return c ? '<div><span>' + n + ' <i>' + (d > 0 ? d + ' extra' : -d + ' fewer') + ' × $' + (bk ? a[2] : a[0]) + '</i></span><span>' + (c < 0 ? '−' + money(-c) : money(c)) + '</span></div>' : ''; }
+          return '<div><span>' + (k === 'Caesar salad' ? 'Gourmet Caesar salad' : k) + ' <i>' + (a[1] === 'hr' ? qty(k, g) + ' hrs × $' + (bk ? a[2] : a[0]) : a[1] ? '× ' + (k === 'Pizza dinner after class' ? g : qty(k, g)) : 'flat') + '</i></span><span>' + money(aoCost(k, g, bk)) + '</span></div>'; }).join('');
       }
       function estimate() {
         rules();
@@ -490,19 +497,20 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           else rows = cls ? '<div><span>' + p + ' <i>' + Math.max(g, b[1]) + ' guests × $' + ppg + (g < b[1] ? ' (min ' + b[1] + ')' : '') + '</i></span><span>' + money(base(p, g, bk)) + '</span></div>' + aoRows(g, bk) : '<div><span>' + p + ' package <i>up to ' + b[1] + ' guests</i></span><span>' + money(bk ? b[2] : b[0]) + '</span></div>' + (extra ? '<div><span>' + extra + (pub ? ' more covered' : ' extra guests') + ' <i>× $' + ppg + '</i></span><span>' + money(extra * ppg) + '</span></div>' : '') + (pub ? '<div><span>Everyone else <i>buys by the slice</i></span><span>—</span></div>' : '') + aoRows(g, bk);
         }
         else if (g && p === 'Help me choose') {
-          var pubH = val('Event type') === 'Public', list = (!pubH && g <= 25 ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']);
+          var pubH = val('Event type') === 'Public', list = (!BUN && !pubH && g <= 25 ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']);
           var prices = list.map(function (k) { return calc(k, g, bk); });
           total = money(Math.min.apply(null, prices)) + '–' + money(Math.max.apply(null, prices));
           sum = g + ' guests · ' + (!pubH && g <= 25 ? 'likely fit: Chef' : 'Tent, Moto or Truck');
           // package prices first, then a divider and the add-ons (same rows and folding as a picked package)
-          rows = list.map(function (k) { return '<div><span>' + k + ' <i>' + g + ' guests</i></span><span>' + money(base(k, g, bk)) + '</span></div>'; }).join('') + (aoList().length ? '<div class="est-sep"></div>' + aoRows(g, bk) : '');
+          if (BUN) sum = BUN.n + ' bundle · ' + g + ' guests · Tent, Moto or Truck';
+          rows = list.map(function (k) { return '<div><span>' + (BUN ? BUN.n + ' · ' : '') + k + ' <i>' + g + ' guests</i></span><span>' + money(BUN ? bunPrice(k, g, bk) : base(k, g, bk)) + '</span></div>'; }).join('') + (aoList().length ? '<div class="est-sep"></div>' + aoRows(g, bk) : '');
         }
         var sv = document.querySelector('[data-save]');
         if (sv) {
           var saveTxt = 'save 3%';
           if (PK[p] && g) { var sd = calc(p, g, false) - calc(p, g, true); if (sd > 0) saveTxt = 'save ' + money(sd); }
           else if (p === 'Help me choose' && g) {
-            var sl = ((val('Event type') !== 'Public' && g <= 25) ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']).map(function (k) { return calc(k, g, false) - calc(k, g, true); });
+            var sl = ((!BUN && val('Event type') !== 'Public' && g <= 25) ? ['Chef'] : []).concat(['Tent', 'Moto', 'Truck']).map(function (k) { return calc(k, g, false) - calc(k, g, true); });
             var lo = Math.min.apply(null, sl), hi = Math.max.apply(null, sl); if (hi > 0) saveTxt = 'save ' + (lo === hi ? money(lo) : money(lo) + '–' + money(hi));
           }
           sv.textContent = saveTxt;
@@ -607,13 +615,13 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         'Pizza class': ['Book a pizza class', 'Which class is for you?', 'A hands-on pizza class at your place.']
       };
       var H1 = document.querySelector('.bk-head h1, h1'), H1d = H1 ? H1.textContent : '', LEAD = H1 && H1.nextElementSibling, LEADd = LEAD ? LEAD.textContent : '';
-      var PKQ = form.querySelector('[data-pk-q]'), PKQd = PKQ.textContent;
+      var PKQ = form.querySelector('[data-pk-q]'), PKQd = PKQ.textContent, bunQ = 'Would you like to upgrade your setup?<small class="bk-bun-sub">The tent is included</small>';
       function occasion() {
         var ev = val('Event type'), o = OCC[ev], cls = ev === 'Pizza class';
         form.dataset.ev = ev || '';
         if (H1) H1.textContent = o ? o[0] : H1d;
         if (LEAD && LEAD.tagName === 'P') LEAD.textContent = o ? o[2] : LEADd;
-        PKQ.hidden = !!(BUN && BUN.chef); PKQ.textContent = BUN && !BUN.chef ? 'Which setup would you like?' : o ? o[1] : PKQd;
+        PKQ.hidden = !!(BUN && BUN.chef); if (BUN && !BUN.chef) PKQ.innerHTML = bunQ; else PKQ.textContent = o ? o[1] : PKQd;
         var pk = form.querySelector('input[name="Which package are you interested in?"]:checked');
         if (pk && (!!(PK[pk.value] && PK[pk.value][3]) !== cls || (cls && pk.value === 'Help me choose'))) { pk.checked = false; pz && pz(); }
         var inc = form.querySelector('[data-incl]'); if (inc) inc.hidden = cls;
@@ -751,6 +759,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         if (t.name === 'What role will Soci Pizza play?') guide(form.querySelector(t.value === 'Additional food vendor' ? '[data-vendors]' : '[data-gblk]'));
         if (t.matches && t.matches('[data-vend-ns]') && t.checked) { var nx = form.querySelector('[data-vendors]').nextElementSibling; while (nx && nx.hidden) nx = nx.nextElementSibling; guide(nx); }
         var a = t.closest && t.closest('.bk-ao-o');
+        if (a && bunHas(a.getAttribute('data-ao-v'))) a = null;
         if (a) {
           var pressed = a.getAttribute('aria-pressed') !== 'true';
           if (a.hasAttribute('data-ao-none')) form.querySelectorAll('.bk-ao-o').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
@@ -778,7 +787,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         form.querySelector('[name="Pizzas"]').value = ns ? 'Not sure yet, suggest some' : picks.map(function (x) { return x.getAttribute('data-pz-v'); }).join(', ');
       }
       function aoSync() {
-        var btp = form.querySelector('[data-aow="Beer & wine bartending"] .bk-ao-pr'); if (btp) btp.textContent = '$405 flat · ' + (val('Which package are you interested in?') === 'Chef' ? '1½ hrs' : '2 hrs');
+        var btp = form.querySelector('[data-aow="Beer & wine bartending"] .bk-ao-pr'); if (btp && !bunHas('Beer & wine bartending')) btp.textContent = '$405 flat · ' + (val('Which package are you interested in?') === 'Chef' ? '1½ hrs' : '2 hrs');
         setTimeout(skipLbl, 0);
         var on = [].slice.call(form.querySelectorAll('.bk-ao-o[data-ao-v][aria-pressed="true"]')).map(function (x) { return x.getAttribute('data-ao-v'); });
         var none = form.querySelector('[data-ao-none]').getAttribute('aria-pressed') === 'true';
@@ -925,12 +934,22 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       if (BUN) {
         var bf = form.querySelector('[name="Bundle"]'); if (bf) bf.value = BUN.n;
         if (BUN.chef) { var cr = form.querySelector('input[name="Which package are you interested in?"][value="Chef"]'); if (cr && !cr.checked) { cr.checked = true; pkWas = 'Chef'; pz(); buShow(); dnShow(); } }
-        var gq = parseInt(new URLSearchParams(location.search).get('guests'), 10); if (gq) { G.value = BUN.max ? Math.min(gq, BUN.max) : gq; G.dispatchEvent(new Event('input', { bubbles: true })); }
-        // what the bundle already covers isn't offered again on the Extras step
-        BUN.items.forEach(function (k) { var w = form.querySelector('[data-aow="' + k + '"]'); if (w) w.hidden = true; });
-        // step 2 becomes "Your Festa": the setup is already chosen, so only the pizza picks (and Truck/Moto backup) stay
+        // start from the bundle's own guest count so the estimate shows right away; they can change it on the Guests step
+        var gq = parseInt(new URLSearchParams(location.search).get('guests'), 10) || BUN.min; G.value = BUN.max ? Math.min(gq, BUN.max) : gq; G.dispatchEvent(new Event('input', { bubbles: true }));
+        // bundles are priced with the tent: it starts selected, Moto and Truck show what the upgrade adds, Chef and classes are hidden
+        if (!BUN.chef) {
+          var tr = form.querySelector('input[name="Which package are you interested in?"][value="Tent"]'); if (tr && !tr.checked) { tr.checked = true; pkWas = 'Tent'; pz(); buShow(); dnShow(); }
+          var UPC = { Tent: 'Included', Moto: '+$310', Truck: '+$620' };
+          form.querySelectorAll('.bk-pkg').forEach(function (l) { var v = l.querySelector('input').value, pr = l.querySelector('.pr');
+            if (v === 'Chef' || l.classList.contains('bk-cls')) l.hidden = true; else if (pr && UPC[v]) pr.textContent = UPC[v]; });
+          var hm = form.querySelector('.bk-helpme small'); if (hm) hm.textContent = 'From ' + money(bunPrice('Tent', BUN.min, false)) + ' to ' + money(bunPrice('Truck', BUN.min, false)) + ', we’ll recommend one';
+          PKQ.innerHTML = bunQ;
+        }
+        // what the bundle covers shows on the Extras step as included and locked; per-guest ones can still go up or down
+        BUN.items.forEach(function (k) { var b = form.querySelector('.bk-ao-o[data-ao-v="' + k + '"]'); if (!b) return; b.setAttribute('aria-pressed', 'true'); b.classList.add('bk-incl'); b.setAttribute('aria-disabled', 'true'); var pr = b.querySelector('.bk-ao-pr'); if (pr) pr.textContent = 'Included'; });
+        aoSync();
         NAMES[1] = BUN.n; if (prog[1]) prog[1].querySelector('em').textContent = BUN.n;
-        form.querySelector('.bk-pkgs').hidden = !!BUN.chef; if (!BUN.chef) PKQ.textContent = 'Which setup would you like?';
+        form.querySelector('.bk-pkgs').hidden = !!BUN.chef;
         PKQ.hidden = !!BUN.chef;
         var aq = form.querySelector('[data-ao-q]'); if (aq) aq.textContent = 'Any additional sides?';
         estimate(); show(cur);
@@ -1018,6 +1037,9 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .bk-grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; align-items: start; margin-top: 32px; }
   .form.bk-form { width: auto; margin: 0; gap: 0; }
   .bk-prog { display: flex; gap: 8px; margin-bottom: 30px; }
+  :global(.bk-ao-o.bk-incl) { cursor: default; }
+  :global(.bk-ao-o.bk-incl .bk-ao-pr) { font-weight: 700; }
+  :global(.bk-bun-sub) { display: block; margin-top: 6px; font-family: var(--font); font-size: 15px; line-height: 1.4; color: #555; letter-spacing: 0; }
   :global(.est-incl) { margin-top: -6px; } :global(.est-incl i) { font-style: normal; font-size: 12.5px; color: #6b6b6b; line-height: 1.35; }
   .bk-prog > button { flex: 1; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
   .bk-prog span { display: block; height: 4px; border-radius: 4px; background: #e3dfd2; transition: background .2s; }
@@ -1206,6 +1228,8 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .form .bk-aoq input { width: 34px; min-height: 0; height: 30px; padding: 0; border: 0; background: transparent; color: #fff; text-align: center; font: inherit; font-size: 15px; font-weight: 700; -moz-appearance: textfield; }
   .bk-aoq input::-webkit-inner-spin-button, .bk-aoq input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .bk-aow.on .bk-ao-pr { display: none; }
+  .bk-aow.on .bk-ao-o.bk-incl .bk-ao-pr { display: inline; color: #b9d79a; font-size: 12px; }
+  .bk-ao-o.bk-incl .bk-pz-pop { display: none; }
   .form .bk-qty :global(.bk-qc input) { width: 52px; min-height: 0; padding: 4px 0; text-align: center; font: inherit; font-size: 17px; font-weight: 600; border: 0; background: transparent; -moz-appearance: textfield; }
   .bk-diet { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-size: 15px; }
   .bk-time-note { margin: 10px 0 0; padding: 12px 16px; background: #fdf1ef; border-radius: 12px; font-size: 15px; }
