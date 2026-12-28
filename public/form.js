@@ -153,7 +153,8 @@
     form.addEventListener('change', sync); sync();
   });
 
-  // Address / venue autocomplete (Mapbox Search Box, biased to the Triangle)
+  // Address / venue search (Mapbox Search Box, biased to the Raleigh area). The browser can also fill a saved address;
+  // that fires 'input', so the matching suggestions still show up to finish it with the city.
   var MAPBOX = window.SOCI_MAPBOX || '';
   document.querySelectorAll('input[data-address]').forEach(function (inp) {
     var session = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()), list = document.createElement('ul'), timer, items = [], active = -1;
