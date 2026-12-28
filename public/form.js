@@ -130,6 +130,8 @@
     if (d['Dietary needs']) out['Dietary needs'] = d['Dietary needs'];
     if (d['How would you like to pay?']) out['Payment'] = d['How would you like to pay?'];
     if (d['Quick estimate']) out['Quick estimate shown'] = d['Quick estimate'];
+    if (d['Bundle']) out['Bundle'] = d['Bundle'];
+    if (d['Backup package']) out['Backup setup'] = d['Backup package'];
     return out;
   }
   function buildEmail(d) {

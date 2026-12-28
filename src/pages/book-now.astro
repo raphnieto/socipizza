@@ -26,7 +26,7 @@ const PKGS = [
   ['Chef', '$515', 'Up to 15 guests', 'Intimate'],
   ['Help me choose', '', 'We’ll recommend one', ''],
 ];
-const STEPS = ['Event', 'Package', 'Guests', 'Extras', 'Date & place', 'You'];
+const STEPS = ['Event', 'Setup', 'Guests', 'Extras', 'Date & place', 'You'];
 // a second, optional pick under the occasion (helps plan times and gives us better data)
 const SUBS = {
   Wedding: ['Reception dinner', 'Cocktail hour', 'Late-night snack', 'Rehearsal dinner', 'Welcome party', 'Engagement party'],
@@ -102,7 +102,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           </fieldset>
 
           <fieldset class="bk-step" data-step="2">
-            <legend class="bk-q" data-pk-q>Which package is for you?</legend>
+            <legend class="bk-q" data-pk-q>Which setup is right for you?</legend>
             <div class="bk-choices bk-pkgs">
               {PKGS.filter(([v]) => v !== 'Help me choose').map(([v, price, g, badge]) => (
                 <label class={'bk-choice bk-pkg' + (v === 'Moto' ? ' bk-hot' : '')}><input type="radio" name="Which package are you interested in?" value={v} required />{PIMG[v] && <span class="bk-pkg-img" data-pk={v}><img src={PIMG[v]} alt="" width="600" height="400" loading="lazy" data-sizes="(max-width: 767px) 50vw, 200px" />{badge && <span class={'bk-badge' + (v === 'Moto' ? ' hot' : '')}>{badge}</span>}<i class="bk-x" aria-hidden="true"></i></span>}<span class="bk-pkg-txt"><span class="bk-pkg-top"><b>{v}</b>{price && <span class="pr">{price}</span>}</span><small>{g}</small></span></label>
@@ -338,7 +338,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       var steps = [].slice.call(form.querySelectorAll('.bk-step')), cur = 0;
       var back = form.querySelector('.bk-nav .bk-back'), next = form.querySelector('.bk-next'), send = form.querySelector('.bk-send');
       var prog = [].slice.call(form.querySelectorAll('.bk-prog > button')), progM = form.querySelector('.bk-prog-m');
-      var NAMES = ['Event', 'Package', 'Guests', 'Extras', 'Date & place', 'You'];
+      var NAMES = ['Event', 'Setup', 'Guests', 'Extras', 'Date & place', 'You'];
       var G = form.querySelector('[name="How many guests will be eating pizza?"]');
       // [card price, guests included, ACH price, card per extra guest, ACH per extra guest]
       var PK = { Truck: [2010, 45, 1950], Moto: [1700, 45, 1650], Tent: [1390, 45, 1350], Chef: [515, 15, 499], 'Private class': [816, 8, 792, 102, 99], 'Team building': [1330, 10, 1290, 133, 129] };
@@ -612,11 +612,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
       })();
       // occasion: classes show class cards instead of packages; bachelorettes get their own wording
       var OCC = {
-        'Bachelorette': ['Plan your bachelorette', 'Which package fits your bachelorette?', 'Pizza for the bride and her whole crew.'],
+        'Bachelorette': ['Plan your bachelorette', 'Which setup fits your bachelorette?', 'Pizza for the bride and her whole crew.'],
         'Pizza class': ['Book a pizza class', 'Which class is for you?', 'A hands-on pizza class at your place.']
       };
       var H1 = document.querySelector('.bk-head h1, h1'), H1d = H1 ? H1.textContent : '', LEAD = H1 && H1.nextElementSibling, LEADd = LEAD ? LEAD.textContent : '';
-      var PKQ = form.querySelector('[data-pk-q]'), PKQd = PKQ.textContent, bunQ = 'Would you like to upgrade your setup?<small class="bk-bun-sub">The tent is included</small>';
+      var PKQ = form.querySelector('[data-pk-q]'), PKQd = PKQ.textContent, bunQ = 'Which setup is right for you?';
       function occasion() {
         var ev = val('Event type'), o = OCC[ev], cls = ev === 'Pizza class';
         form.dataset.ev = ev || '';
@@ -725,7 +725,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         var st = form.querySelector('.form-status');
         if (bad && bad.name === 'Event location') { form.querySelector('[data-addr-err]').hidden = false; st.textContent = ''; bad.focus(); return false; }
         if (bad) {
-          var msg = bad.type === 'radio' ? (bad.name === 'Which package are you interested in?' ? 'Please pick a package to continue.' : 'Please pick one option to continue.') : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
+          var msg = bad.type === 'radio' ? (bad.name === 'Which package are you interested in?' ? 'Please pick a setup to continue.' : 'Please pick one option to continue.') : bad === G ? 'Please enter how many guests you expect (an estimate like 80 is fine).' : /^time_/.test(bad.name) ? 'Please pick a start and end time (your best guess is fine).' : bad.name === 'Event date' ? 'Please pick your event date.' : 'Please fill this in to continue.';
           st.textContent = msg; if (bad.type !== 'radio') bad.focus(); return false;
         }
         st.textContent = ''; return true;
@@ -949,7 +949,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         // what the bundle covers shows on the Extras step as included and locked; per-guest ones can still go up or down
         BUN.items.forEach(function (k) { var b = form.querySelector('.bk-ao-o[data-ao-v="' + k + '"]'); if (!b) return; b.setAttribute('aria-pressed', 'true'); });
         aoSync();
-        NAMES[1] = BUN.n; if (prog[1]) prog[1].querySelector('em').textContent = BUN.n;
         form.querySelector('.bk-pkgs').hidden = !!BUN.chef;
         PKQ.hidden = !!BUN.chef;
         var aq = form.querySelector('[data-ao-q]'); if (aq) aq.textContent = 'Any additional sides?';
