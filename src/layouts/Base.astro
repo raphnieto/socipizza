@@ -374,6 +374,10 @@ const ldBusiness = {
           if (!typing) root.classList.remove('kb-room');
         }
         if (vv) vv.addEventListener('resize', kb);
+        // scrolling while the keyboard is up closes it, so the Next / Send bar comes back
+        var ty0 = null;
+        document.addEventListener('touchstart', function (e) { ty0 = root.classList.contains('kb-open') ? e.touches[0].clientY : null; }, { passive: true });
+        document.addEventListener('touchmove', function (e) { if (ty0 === null || !root.classList.contains('kb-open')) return; if (Math.abs(e.touches[0].clientY - ty0) > 40) { var a = document.activeElement; if (a && a.blur) a.blur(); ty0 = null; } }, { passive: true });
         document.addEventListener('focusin', function () { setTimeout(kb, 400); });
         document.addEventListener('focusout', function () { setTimeout(kb, 60); });
       })()

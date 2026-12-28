@@ -1,20 +1,33 @@
 ---
+const { center = false } = Astro.props;
 import { ADDON, priceHtml } from '../data/addons';
 import { img } from '../data/images';
 const packages = [
-  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$2,010', bank: '$1,950', guests: 'Up to 45 guests · $28/additional',
+  { name: 'Truck', key: 'truck', badge: 'Wow centerpiece', price: '$2,010', bank: '$1,950', pg: '$43', guests: 'Up to 45 guests · $28/additional',
     desc: 'The star of your event. Make your own pizza while we snap the moment.', image: img.pkg2Truck,
     alt: 'Illustration of a bride and groom in the window of the red Soci vintage pizza truck.' },
-  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,700', bank: '$1,650', guests: 'Up to 45 guests · $28/additional',
+  { name: 'Moto', key: 'moto', badge: '🔥 New & popular', hot: true, price: '$1,700', bank: '$1,650', pg: '$37', guests: 'Up to 45 guests · $28/additional',
     desc: 'Vintage scooter & sidecar. Honk the horn, feel the breeze, get the shot.', image: img.pkg2Moto,
     alt: 'Illustration of a bride and groom sharing pizza on the red Soci scooter and sidecar.' },
-  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,390', bank: '$1,350', guests: 'Up to 45 guests · $28/additional',
+  { name: 'Tent', key: 'tent', badge: 'Food-focused', price: '$1,390', bank: '$1,350', pg: '$30', guests: 'Up to 45 guests · $28/additional',
     desc: 'All about the food. Same Neapolitan pizza, great value for any crowd.', image: img.pkg2Tent,
     alt: 'Illustration of two Soci pizzaiolos cooking Neapolitan pizza under the red Soci tent.' },
-  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', guests: 'Up to 15 guests · $28/additional, max 25',
+  { name: 'Chef', key: 'chef', badge: 'Intimate', price: '$515', bank: '$499', pg: '$33', guests: 'Up to 15 guests · $28/additional, max 25',
     desc: 'Your own pizzaiolo and oven for intimate gatherings. 90 min, 3 pizzas.', image: img.pkg2Chef,
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
+const BUNDLES = [
+  { k: 'festa', mtag: 'Everything', img: '/images/festa-bundle-pizza-wine-gelato-photos-soci-pizza.webp', alt: 'Watercolor of Neapolitan pizzas, a glass of wine, gelato and a camera at a celebration', name: 'Festa', tag: 'The whole celebration', min: 45, base: 2695, per: 42, alc: 2809,
+    inc: ['Everything in Famiglia', 'Beer &amp; wine bartending, 2 hrs', 'Photo pack'], sum: 'Everything in Famiglia, plus 2 hrs of beer &amp; wine bartending and a photo pack.', for: 'Weddings and big celebrations' },
+  { k: 'famiglia', img: '/images/famiglia-bundle-pizza-caesar-gelato-drinks-soci-pizza.webp', alt: 'Watercolor of a Neapolitan pizza with Caesar salad, gelato and an iced drink', name: 'Famiglia', tag: 'Dinner & dessert', min: 45, base: 2045, per: 42, alc: 2115, hot: true,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Gelato', 'Soft drinks'], sum: 'Unlimited Neapolitan pizza, Gourmet Caesar salad, gelato and soft drinks.', for: 'Rehearsal dinners, most weddings' },
+  { k: 'insieme', img: '/images/insieme-bundle-pizza-caesar-salad-soci-pizza.webp', alt: 'Watercolor of two Neapolitan pizzas shared with bowls of Caesar salad', name: 'Insieme', tag: 'Pizza & salad', min: 45, base: 1595, per: 32, alc: 1620,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad'], sum: 'Unlimited Neapolitan pizza and Gourmet Caesar salad.', for: 'Backyard parties, team lunches' },
+  { k: 'piccolo', img: '/images/piccolo-bundle-pizza-salad-dinner-party-soci-pizza.webp', alt: 'Watercolor of a Neapolitan pizza and a Caesar salad at a small dinner party', name: 'Piccolo', tag: '15–25 guests', fixed: 'chef', min: 15, max: 25, base: 575, per: 32, alc: 589,
+    inc: ['Your own pizzaiolo &amp; oven', '90 min of service, 3 pizzas', 'Gourmet Caesar salad'], sum: 'Your own pizzaiolo and oven for 90 min, 3 pizzas and Gourmet Caesar salad.', for: 'Dinner parties, showers, small birthdays' },
+];
+const cardP = (n: number) => '$' + (Math.round((n * 1.03) / 5) * 5).toLocaleString('en-US');
+const achP = (n: number) => '$' + n.toLocaleString('en-US');
 const inc = [
   ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas**'], ['plate', 'Plates & utensils'],
   ['table', 'Tables & linens'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel, 30 min*'],
@@ -24,9 +37,21 @@ const extras = [
   ['Server help', 'Serving, bussing, cleanup', priceHtml(ADDON.server)],
   ['Beer & wine bartending', 'A bartender and full bar setup for 2 hrs. You supply the beer and wine', priceHtml(ADDON.bar)],
   ['Soft drinks', 'Iced tea, lemonade, sodas', priceHtml(ADDON.drinks)],
-  ['Professional photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
+  ['Photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
 ];
 ---
+<div class:list={["pt-lay", { "pt-center": center }]} data-lay="a">
+<div class="pt-side">
+<span class="pt-sent" data-ptsent aria-hidden="true"></span>
+<div class="pt-bar" data-ptbar>
+  <div class="pt-tog" role="tablist" aria-label="Shop by">
+    <button type="button" role="tab" aria-selected="true" data-pt="setups">Setups</button>
+    <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
+  </div>
+</div>
+<div class="inc-line"><p class="il-t">Every package includes</p><ul class="il-n">{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
+</div>
+<div class="pt-main">
 <div class="inc">
   <p class="inc-title"><span class="inc-w"><span>Every</span> <span>package</span> <span>includes</span></span><svg class="inc-arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
   <div class="inc-items">
@@ -46,6 +71,7 @@ const extras = [
     ))}
   </div>
 </div>
+<div class="pt-pane" data-pane="setups">
 <div class="pkgs">
   {packages.map((p) => (
     <a class={`pkg${p.hot ? ' pkg-hot' : ''}`} href={`/book-now?package=${p.key}`}>
@@ -53,7 +79,7 @@ const extras = [
       <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" data-sizes="(max-width: 767px) 45vw, 300px" />
       <div class="pkg-body">
         <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
-        <p class="pkg-bank"><span>Pay via Square ACH</span><i aria-hidden="true"></i><b>{p.bank}</b></p>
+        <p class="pkg-bank"><span>Square ACH price</span><i aria-hidden="true"></i><b>{p.bank}</b></p>
         <p class="pkg-guests">{p.guests}</p>
         <p class="pkg-desc">{p.desc}</p>
       </div>
@@ -74,7 +100,57 @@ const extras = [
     </div>
   </div>
 </div>
-<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow.</p>
+</div>
+<div class="pt-pane" data-pane="bundles" hidden>
+  <div class="bds">
+    {BUNDLES.map((b) => (
+      <a class={`bd${b.hot ? ' pkg-hot' : ''}`} href={`/book-now?bundle=${b.k}`}>
+        <span class={`pkg-badge${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Most popular' : b.tag}</span>
+        <picture class="bd-pic"><source media="(max-width: 767px)" srcset={b.img.replace('.webp', '-thumb.webp')} /><img class="bd-img" src={b.img} alt={b.alt} loading="lazy" width="400" height="520" /></picture>
+        <div class="pkg-body">
+        <div class="pkg-top"><span class="pkg-name">{b.name}<span class={`pkg-badge-m${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Popular' : (b.mtag || b.tag)}</span></span><span class="pkg-price">{cardP(b.base)}</span></div>
+        <p class="pkg-bank"><span>Square ACH price</span><i aria-hidden="true"></i><b>{achP(b.base)}</b></p>
+        <p class="pkg-guests">{b.max ? `${b.min}–${b.max} guests` : `Up to ${b.min} guests`} · {'$' + Math.round(b.per * 1.03)}/additional</p>
+        <ul class="bd-list">{b.inc.map((x) => <li set:html={x} />)}</ul>
+        <p class="pkg-desc bd-sum" set:html={b.sum} />
+        </div>
+      </a>
+    ))}
+  </div>
+  <p class="pkg-save"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M4 10h16M12 3l8 5H4z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>Pay by bank transfer (ACH) through Square and save 3%. Cards welcome at the listed price.</p>
+  <p class="bd-foot">Bundle prices include our tent setup. You can upgrade to the Truck (+$620) or Moto (+$310) when you book.</p>
+</div>
+</div>
+</div>
+<p class="pkg-foot">*Over 30 min away? Travel is quoted upfront. Tent covers light to moderate rain, and we skip it on clear days.<br>**For 150+ guests, we suggest 3 pizzas for a smoother flow. Chef and Piccolo include 90 min of service and 3 pizzas.</p>
+<script>
+  const tog = document.querySelectorAll<HTMLButtonElement>('[data-pt]'), panes = document.querySelectorAll<HTMLElement>('[data-pane]');
+  function pt(v: string) { document.body.dataset.pt = v; tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
+  tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
+  // same card height in Setups and Bundles (desktop), so the page doesn't jump when toggling
+  const cardsAll = () => document.querySelectorAll<HTMLElement>('.pkgs > .pkg, .bds > .bd');
+  function eqH() {
+    const all = cardsAll(); all.forEach((c) => (c.style.minHeight = ''));
+    const hid = [...panes].filter((p) => p.hidden);
+    const vis = [...panes].find((p) => !p.hidden), w = vis ? vis.offsetWidth : 0;
+    hid.forEach((p) => { p.hidden = false; p.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:' + w + 'px'; });
+    let h = 0; all.forEach((c) => (h = Math.max(h, c.offsetHeight)));
+    hid.forEach((p) => { p.hidden = true; p.style.cssText = ''; });
+    all.forEach((c) => (c.style.minHeight = h + 'px'));
+  }
+  let eqT = 0; addEventListener('resize', () => { clearTimeout(eqT); eqT = setTimeout(eqH, 120); });
+  addEventListener('load', eqH); document.fonts && document.fonts.ready.then(eqH); eqH();
+  document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
+  const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
+  const sent = document.querySelector<HTMLElement>('[data-ptsent]'); if (bar && bar.closest('.pricing-page')) document.body.classList.add('has-ptbar');
+  bar && ['click', 'input'].forEach((ev) => bar.addEventListener(ev, () => document.body.classList.add('pt-used')));
+  function barTop() { if (!bar || !sent) return; const hid = document.body.classList.contains('nav-hide'); const h = hdr && !hid ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0; const t = h + 8; bar.style.top = t + 'px'; const stuck = sent.getBoundingClientRect().top < t; bar.classList.toggle('stuck', stuck); document.body.classList.toggle('ptbar-stuck', stuck); }
+  window.addEventListener('scroll', barTop, { passive: true }); barTop();
+  // the "dates are filling up" banner slides away once someone scrolls into the pricing section (home, weddings, parties, corporate…)
+  const sec = document.querySelector<HTMLElement>('.pt-lay')?.closest<HTMLElement>('section, .pricing') || document.querySelector<HTMLElement>('.pt-lay');
+  function reached() { if (sec) document.body.classList.toggle('pt-reached', sec.getBoundingClientRect().top < innerHeight * 0.6); }
+  window.addEventListener('scroll', reached, { passive: true }); reached();
+</script>
 <style>
   .inc { max-width: 1220px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 6fr); gap: 12px; }
   .inc-title { margin: 0; background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 16px; font-family: var(--serif); font-size: 26px; line-height: 1.05; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -85,11 +161,111 @@ const extras = [
   .pkgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1220px; margin: 0 auto; }
   .pkg { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
   .pkg:hover, .pkg:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
-  .pkg-hot { border: 2px solid var(--red); }
+  .pkg-hot, .bd.pkg-hot { border: 2px solid var(--red); }
+  .bd-foot { margin: 12px 0 0; font-size: 13px; color: #666; }
   .pkg img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
-  .pkg-badge { position: absolute; top: 12px; left: 12px; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
+  .pkg-badge { position: absolute; top: 12px; left: 12px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
   .pkg-badge.hot, .pkg-badge-m.hot { background: #f6d03e; font-weight: 700; }
   .pkg-badge-m { display: none; }
+  .pkgs, .bds { margin-top: 14px; }
+  @media (min-width: 768px) { .pkg { padding-top: 40px; } }
+  .pt-bar { position: sticky; top: 8px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 5px; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; transition: top .3s ease, box-shadow .2s; }
+  :global(body.ptbar-stuck .dates-bar), :global(body.pt-reached .dates-bar) { transform: translateY(-100%) !important; }
+  :global(body.has-ptbar .dates-bar) { display: none !important; }
+  :global(body.pt-used .dates-bar) { display: none !important; }
+  .pt-sent { display: block; height: 0; }
+  .pt-bar.stuck { box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  .pt-tog { display: flex; gap: 3px; }
+  .pt-tog button { border: 0; background: none; font: inherit; font-size: 16px; font-weight: 600; padding: 8px 20px; border-radius: 999px; cursor: pointer; color: #111; }
+  .pt-tog button[aria-selected="true"] { background: #111; color: #fff; }
+  .pt-pane[hidden], [data-bd-only][hidden] { display: none !important; }
+  .bd-ctl { display: contents; }
+  .pt-side { display: contents; }
+  @media (min-width: 768px) {
+    /* home and landing pages: centered, and the Setups/Bundles pill never moves; bundle controls drop in below it */
+    .pt-center .pt-bar { flex-direction: column; align-items: center; gap: 8px; width: 100%; margin: 0 auto 16px; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none !important; pointer-events: none; }
+    .pt-center .pt-tog, .pt-center .bd-ctl { pointer-events: auto; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; padding: 5px; transition: box-shadow .2s; }
+    .pt-center .bd-ctl { display: flex; align-items: center; gap: 24px; padding-left: 20px; }
+    .pt-center .pt-bar.stuck .pt-tog, .pt-center .pt-bar.stuck .bd-ctl { box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+  }
+
+  .bd-g { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .bd-g span { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #777; }
+  .bd-g input { width: 110px; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 6px; background: linear-gradient(to right, #111 var(--p, 0%), #e3dfd2 var(--p, 0%)); outline: none; padding: 0; border: 0; margin: 0; }
+  .bd-g input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
+  .bd-g input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--red); border: 3px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3); cursor: grab; }
+  .bd-g b { min-width: 28px; font-size: 17px; }
+  .bd-seg { display: inline-flex; gap: 3px; padding: 3px; margin-right: 2px; border-radius: 999px; background: var(--cream); }
+  .bd-seg button { border: 0; background: none; font: inherit; font-size: 14px; padding: 5px 12px; border-radius: 999px; cursor: pointer; color: #111; white-space: nowrap; }
+  .bd-seg button small { font-size: 11.5px; color: #888; }
+  .bd-seg button[aria-checked="true"] { background: #111; color: #fff; }
+  .bd-seg button[aria-checked="true"] small { color: #bbb; }
+  .bds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .bd { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 46px 18px 18px; display: flex; flex-direction: column; gap: 8px; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease, opacity .2s; }
+  .bd:hover, .bd:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
+  .bd.dim { opacity: .5; }
+  .bd p { margin: 0; }
+  .bd-sum { display: none; }
+  @media (max-width: 767px) { .bd-list { display: none !important; } .bd-sum { display: block; } }
+  .bd-img { width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: contain; display: block; }
+  @media (min-width: 768px) { .bd { padding: 40px 18px 20px; } }
+  .bd .pkg-bank { margin: -10px 0 0; }
+
+  .bd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 15px; font-weight: 400; color: #000; }
+  .bd li { line-height: 1.3 !important; }
+  .bd li { position: relative; padding-left: 20px; line-height: 1.35; }
+  .bd li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
+  .bd-note { font-size: 13px; color: #666; }
+  .bd.dim .bd-note, .pkg-badge.lock { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; background: #EDE9DE; color: #3d3d3d; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+  .bd.dim:hover .pkg-badge.lock { background: #e4dfd0; }
+  @media (min-width: 768px) { .bd.dim .bd-note { display: none; } }
+  .bd-ach { font-size: 14px; color: #3B6D11; margin-top: -4px !important; }
+  .bd-ach b { font-weight: 400; }
+
+  /* ---- draft layout options (desktop 1200px+). Below 1200px every option looks the same as before ---- */
+  .inc-line { color: #2f4418; }
+  .inc-line ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .inc-line li { position: relative; padding-left: 18px; white-space: nowrap; line-height: 1.35; }
+  .inc-line li::before { content: ''; position: absolute; left: 1px; top: 5px; width: 9px; height: 4.5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
+  .inc-line p { margin: 0; font-weight: 700; white-space: nowrap; }
+  .inc-line { display: none; }
+  @media (min-width: 1200px) {
+    .pt-side { display: contents; }
+    .pt-main > .inc { display: none !important; }
+    /* A: one slim green row with checks, right under the toggle, in both views */
+    /* includes: one line of text under the Setups/Bundles toggle */
+    .pt-lay .inc-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; width: 100%; box-sizing: border-box; justify-content: space-between; margin: -2px 0 18px; padding: 10px 20px; background: #E4EBD8; border-radius: 12px; font-size: 13.5px; color: #3a4a2a; }
+    .pt-center .inc-line { margin-left: auto; margin-right: auto; }
+    .pt-lay .inc-line .il-t { color: #2f4418; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.1; }
+    .pt-lay .inc-line .il-n { gap: 4px 12px; flex: 1; flex-wrap: nowrap; justify-content: space-between; margin-left: 12px; }
+    .pt-center .inc-line .il-n { flex: none; justify-content: center; margin-left: 0; }
+    .pt-center .inc-line { justify-content: center; }
+    /* B: the bar runs full width. Setups: the checks sit inside it, next to the toggle. Bundles: the controls take that spot and the checks move under the cards */
+    /* C: a sticky side panel holds the toggle, the bundle controls and the checklist; cards sit to the right */
+  }
+  .bd.dim > :not(.bd-note):not(.pkg-badge) { opacity: .45; }
+  .bd.dim { opacity: 1 !important; cursor: pointer; background: #faf8f3; }
+  .bd-own { margin: 16px 0 0; font-size: 15px; }
+  .bd-own button { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: #111; }
+  .bd-note:empty { display: none; }
+  @media (max-width: 1100px) { .bds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .pt-bar { border-radius: 24px; width: 100%; padding: 5px; gap: 8px; }
+    .pt-tog button { border-radius: 19px; }
+    .bd-seg { border-radius: 19px; } .bd-seg button { border-radius: 16px; }
+    .pt-tog { width: 100%; } .pt-tog button { flex: 1; padding: 8px 10px; font-size: 15px; }
+    .bd-g { width: 100%; padding: 0 8px; } .bd-g input { flex: 1; width: auto; }
+    .bd-seg { width: 100%; margin: 0; } .bd-seg button { flex: 1; padding: 5px 4px; font-size: 13.5px; }
+    .bds { grid-template-columns: 1fr; gap: 8px; }
+    .bd { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
+    .bd-pic { flex-shrink: 0; } .bd-img { width: 92px; height: 84px; aspect-ratio: auto; object-fit: contain; }
+    .bd:hover { transform: none; box-shadow: none; }
+    .bd .pkg-badge { display: none; }
+    .bd .pkg-bank { margin: -2px 0 0; }
+    .bd-ach { font-size: 12px; margin-top: 0 !important; }
+    .bd li { padding-left: 14px; } .bd li::before { top: 5px; width: 7px; height: 4px; }
+    .bd.dim { order: 9; }
+  }
   .pkg-body { display: flex; flex-direction: column; gap: 8px; }
   .pkg-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .pkg-name { font-family: var(--serif); font-size: 28px; }
@@ -182,3 +358,4 @@ const extras = [
     .inc-item { font-size: 14px !important; }
   }
 </style>
+
