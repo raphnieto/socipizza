@@ -17,15 +17,17 @@ const packages = [
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
 const BUNDLES = [
-  { k: 'festa', name: 'Festa', tag: 'The whole celebration', min: 45, base: 2695, per: 41, alc: 2764,
-    inc: ['Everything in Famiglia', 'Beer &amp; wine bartending, 2 hrs', 'Professional photo pack'], for: 'Weddings and big celebrations' },
-  { k: 'famiglia', name: 'Famiglia', tag: 'Dinner & dessert', min: 45, base: 1995, per: 41, alc: 2070, hot: true,
-    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Cannoli', 'Soft drinks'], for: 'Rehearsal dinners, most weddings' },
+  { k: 'festa', name: 'Festa', tag: 'The whole celebration', min: 45, base: 2695, per: 42, alc: 2809,
+    inc: ['Everything in Famiglia', 'Beer &amp; wine bartending, 2 hrs', 'Event photo pack, Lightroom-edited'], for: 'Weddings and big celebrations' },
+  { k: 'famiglia', name: 'Famiglia', tag: 'Dinner & dessert', min: 45, base: 2045, per: 42, alc: 2115, hot: true,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Gelato', 'Soft drinks'], for: 'Rehearsal dinners, most weddings' },
   { k: 'insieme', name: 'Insieme', tag: 'Pizza & salad', min: 45, base: 1595, per: 32, alc: 1620,
     inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad'], for: 'Backyard parties, team lunches' },
   { k: 'piccolo', name: 'Piccolo', tag: '15–25 guests', fixed: 'chef', min: 15, max: 25, base: 575, per: 32, alc: 589,
     inc: ['Your own pizzaiolo &amp; oven', '90 min of service, 3 pizzas', 'Gourmet Caesar salad'], for: 'Dinner parties, showers, small birthdays' },
 ];
+const cardP = (n: number) => '$' + (Math.round((n * 1.03) / 5) * 5).toLocaleString('en-US');
+const achP = (n: number) => '$' + n.toLocaleString('en-US');
 const inc = [
   ['clock', '2 hrs of service'], ['pizza', '4 signature pizzas**'], ['plate', 'Plates & utensils'],
   ['table', 'Tables & linens'], ['tent', 'Rain-ready tent*'], ['van', 'Free travel, 30 min*'],
@@ -35,7 +37,7 @@ const extras = [
   ['Server help', 'Serving, bussing, cleanup', priceHtml(ADDON.server)],
   ['Beer & wine bartending', 'A bartender and full bar setup for 2 hrs. You supply the beer and wine', priceHtml(ADDON.bar)],
   ['Soft drinks', 'Iced tea, lemonade, sodas', priceHtml(ADDON.drinks)],
-  ['Professional photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
+  ['Event photo pack', '15–20 shots on iPhone Pro with a pro flash, edited in Lightroom. 5 sneak peeks in 48 hours, full set in 7 days', priceHtml(ADDON.photo)],
 ];
 ---
 <div class:list={["pt-lay", { "pt-center": center }]} data-lay="a">
@@ -46,16 +48,9 @@ const extras = [
     <button type="button" role="tab" aria-selected="true" data-pt="setups">Setups</button>
     <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
   </div>
-  <div class="bd-ctl" data-bd-only hidden>
-  <label class="bd-g" data-bd-only hidden><span>Guests</span><input type="range" min="15" max="300" step="5" value="45" data-bg aria-label="Guests" /><b data-bgv>45</b></label>
-  <div class="bd-seg" role="radiogroup" aria-label="Setup" data-bd-only hidden>
-    <button type="button" role="radio" aria-checked="true" data-up="600">Truck</button>
-    <button type="button" role="radio" aria-checked="false" data-up="300">Moto <small>−$300</small></button>
-    <button type="button" role="radio" aria-checked="false" data-up="0">Tent <small>−$600</small></button>
-  </div>
-  </div>
 </div>
-<div class="inc-line"><p>Every package includes</p><ul>{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
+<div class="inc-line" data-incv="a"><p class="il-t">Every package includes<span class="il-c">:</span></p><ul class="il-n">{inc.map(([, label]) => <li>{label.replace(/\*+$/, '')}</li>)}</ul><p class="il-s">{inc.map(([, label]) => label.replace(/\*+$/, '')).map((l, i) => i ? l.charAt(0).toLowerCase() + l.slice(1) : l).join(', ')}.</p></div>
+<div class="inc-sw" aria-hidden="true"><span>Includes</span><button type="button" data-incgo="a">A</button><button type="button" data-incgo="b">B</button><button type="button" data-incgo="c">C</button></div>
 </div>
 <div class="pt-main">
 <div class="inc">
@@ -85,8 +80,8 @@ const extras = [
       <img src={p.image} alt={p.alt} loading="lazy" width="1200" height="800" data-sizes="(max-width: 767px) 45vw, 300px" />
       <div class="pkg-body">
         <div class="pkg-top"><span class="pkg-name">{p.name}<span class={`pkg-badge-m${p.hot ? ' hot' : ''}`}>{p.badge}</span></span><span class="pkg-price">{p.price}</span></div>
+        <p class="pkg-bank"><span>Square ACH price</span><i aria-hidden="true"></i><b>{p.bank}</b></p>
         <p class="pkg-guests">{p.guests}</p>
-        <p class="bd-ach">Square ACH: <b>{p.bank} · {p.pg}/guest</b></p>
         <p class="pkg-desc">{p.desc}</p>
       </div>
     </a>
@@ -110,16 +105,16 @@ const extras = [
 <div class="pt-pane" data-pane="bundles" hidden>
   <div class="bds">
     {BUNDLES.map((b) => (
-      <a class={`bd${b.hot ? ' pkg-hot' : ''}`} href={`/book-now?bundle=${b.k}`} data-base={b.base} data-per={b.per} data-min={b.min} data-max={b.max || ''} data-alc={b.alc} data-fixed={b.fixed || ''}>
-        <span class={`pkg-badge${b.hot ? ' hot' : ''}`} data-tag={b.tag}>{b.hot ? '🔥 Most popular' : b.tag}</span>
-        <div class="pkg-top"><span class="pkg-name">{b.name}<span class={`pkg-badge-m${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Popular' : b.tag}</span></span><span class="pkg-price" data-total></span></div>
-        <p class="pkg-guests" data-pp></p>
-        <p class="bd-ach">Square ACH: <b data-ach></b></p>
+      <a class={`bd${b.hot ? ' pkg-hot' : ''}`} href={`/book-now?bundle=${b.k}`}>
+        <span class={`pkg-badge${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Most popular' : b.tag}</span>
+        <div class="pkg-top"><span class="pkg-name">{b.name}<span class={`pkg-badge-m${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Popular' : b.tag}</span></span><span class="pkg-price">{cardP(b.base)}</span></div>
+        <p class="pkg-bank"><span>Square ACH price</span><i aria-hidden="true"></i><b>{achP(b.base)}</b></p>
+        <p class="pkg-guests">{b.max ? `${b.min}–${b.max} guests` : `Up to ${b.min} guests`} · {'$' + Math.round(b.per * 1.03)}/additional</p>
         <ul>{b.inc.map((x) => <li set:html={x} />)}</ul>
-        <p class="bd-note" data-note></p>
       </a>
     ))}
   </div>
+  <p class="bd-foot">Bundle prices include our tent setup. Pick the Truck (+$600) or Moto (+$300) when you book.</p>
 </div>
 </div>
 </div>
@@ -129,33 +124,11 @@ const extras = [
   function pt(v: string) { document.body.dataset.pt = v; tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
   tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
   document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
-  const g = document.querySelector<HTMLInputElement>('[data-bg]'), gv = document.querySelector('[data-bgv]');
-  let up = 600;
-  const card = (n: number) => Math.round((n * 1.03) / 5) * 5, $ = (n: number) => '$' + Math.round(n).toLocaleString('en-US');
-  function draw() {
-    if (!g || !gv) return;
-    const n = +g.value; gv.textContent = String(n); g.style.setProperty('--p', ((n - +g.min) / (+g.max - +g.min) * 100) + '%');
-    document.querySelectorAll<HTMLElement>('.bd').forEach((c) => {
-      const d = c.dataset, min = +d.min!, max = +(d.max || 0), fixed = !!d.fixed;
-      const over = !!(max && n > max), gn = over ? min : Math.max(n, min);
-      const ach = +d.base! + (gn - min) * +d.per! + (fixed ? 0 : up);
-      c.querySelector('[data-total]')!.textContent = (over ? 'from ' : '') + $(card(ach));
-      c.querySelector('[data-ach]')!.textContent = $(ach) + ' · ' + $(ach / gn) + '/guest';
-      c.querySelector('[data-pp]')!.textContent = gn + ' guests · about ' + $(card(ach) / gn) + '/guest';
-      const lock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>15–25 guests · tap to set</span>', tg = c.querySelector<HTMLElement>('[data-tag]');
-      if (fixed && tg) { if (over) tg.innerHTML = lock; else tg.textContent = tg.dataset.tag!; tg.classList.toggle('lock', over); }
-      const nt = c.querySelector<HTMLElement>('[data-note]')!;
-      if (over) nt.innerHTML = lock.replace('15–25 guests · tap to set', 'Tap to set 25 guests'); else nt.textContent = !fixed && n < min ? 'Priced for our ' + min + '-guest minimum' : '';
-      c.classList.toggle('dim', over);
-      const k = (c.getAttribute('href') || '').match(/bundle=(\w+)/); if (k) c.setAttribute('href', '/book-now?bundle=' + k[1] + '&package=' + (fixed ? 'chef' : up === 600 ? 'truck' : up === 300 ? 'moto' : 'tent') + '&guests=' + (over ? max : n));
-    });
-  }
-  document.querySelectorAll<HTMLButtonElement>('.bd-seg button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.bd-seg button').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    up = +b.dataset.up!; draw();
-  }));
-  g && g.addEventListener('input', draw); draw();
-  document.querySelectorAll<HTMLElement>('.bd').forEach((c) => c.addEventListener('click', (e) => { if (c.classList.contains('dim') && g) { e.preventDefault(); g.value = '25'; draw(); } }));
+  const il = document.querySelector<HTMLElement>('.inc-line'), pb = document.querySelector<HTMLElement>('[data-ptbar]');
+  function incv(v: string) { if (!il) return; il.dataset.incv = v; document.querySelectorAll<HTMLElement>('[data-incgo]').forEach((b) => b.classList.toggle('on', b.dataset.incgo === v)); }
+  document.querySelectorAll<HTMLButtonElement>('[data-incgo]').forEach((b) => b.addEventListener('click', () => incv(b.dataset.incgo!)));
+  incv(((new URLSearchParams(location.search).get('inc') || 'a').match(/^[abc]$/) || ['a'])[0]);
+  function barH() { if (il && pb) il.style.setProperty('--barh', pb.offsetHeight + 'px'); } barH(); window.addEventListener('resize', barH);
   const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
   const sent = document.querySelector<HTMLElement>('[data-ptsent]'); if (bar && bar.closest('.pricing-page')) document.body.classList.add('has-ptbar');
   bar && ['click', 'input'].forEach((ev) => bar.addEventListener(ev, () => document.body.classList.add('pt-used')));
@@ -172,7 +145,8 @@ const extras = [
   .pkgs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1220px; margin: 0 auto; }
   .pkg { position: relative; background: #fff; border: 1px solid #ddd6c4; border-radius: 20px; padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 8px; color: #000; text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
   .pkg:hover, .pkg:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
-  .pkg-hot { border: 2px solid var(--red); }
+  .pkg-hot, .bd.pkg-hot { border: 2px solid var(--red); }
+  .bd-foot { margin: 12px 0 0; font-size: 13px; color: #666; }
   .pkg img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
   .pkg-badge { position: absolute; top: 12px; left: 12px; z-index: 1; background: #E4EBD8; border-radius: 999px; padding: 4px 12px; font-size: 13px; }
   .pkg-badge.hot, .pkg-badge-m.hot { background: #f6d03e; font-weight: 700; }
@@ -238,8 +212,24 @@ const extras = [
     .pt-side { display: contents; }
     .pt-main > .inc { display: none !important; }
     /* A: one slim green row with checks, right under the toggle, in both views */
-    .pt-lay[data-lay="a"] .inc-line { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #E4EBD8; border-radius: 14px; padding: 11px 20px; margin: 0 0 4px; font-size: 14.5px; }
-    .pt-lay[data-lay="a"] .inc-line ul { justify-content: space-between; flex: 1; flex-wrap: nowrap; }
+    /* includes sits to the right of the Setups/Bundles toggle, as plain text (three draft options) */
+    .pt-lay .inc-line { display: flex; align-items: center; justify-content: flex-end; gap: 10px 16px; min-height: var(--barh, 54px); margin: calc(-1 * var(--barh, 54px) - 16px) 0 16px 260px; font-size: 14px; color: #555; background: none; padding: 0; }
+    .il-s { display: none; margin: 0; white-space: normal !important; font-weight: 400 !important; }
+    .pt-center .inc-line { margin: 0 auto 18px; justify-content: center; }
+    .pt-center .inc-line[data-incv="a"] .il-s, .pt-center .inc-line[data-incv="c"] { text-align: center; align-items: center; }
+    .inc-line[data-incv="a"] .il-n, .inc-line[data-incv="a"] .il-t { display: none; }
+    .inc-line[data-incv="a"] .il-s { display: block; text-align: right; line-height: 1.45; }
+    .inc-line[data-incv="a"] .il-s::before { content: 'Every package includes '; font-weight: 700; color: #111; }
+    .inc-line[data-incv="b"] .il-t { font-weight: 700; color: #111; }
+    .inc-line[data-incv="b"] .il-c { display: none; }
+    .inc-line[data-incv="b"] { margin-left: 290px; }
+    .inc-line[data-incv="b"] .il-n { flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
+    .inc-line[data-incv="c"] { flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px; }
+    .inc-line[data-incv="c"] .il-t { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #888; font-weight: 700; }
+    .inc-line[data-incv="c"] .il-c { display: none; }
+    .inc-line[data-incv="c"] .il-n { gap: 0; }
+    .inc-line[data-incv="c"] .il-n li { padding: 0; } .inc-line[data-incv="c"] .il-n li::before { display: none; }
+    .inc-line[data-incv="c"] .il-n li + li::before { display: inline; content: '·'; position: static; border: 0; width: auto; height: auto; transform: none; margin: 0 8px; color: #aaa; }
     /* B: the bar runs full width. Setups: the checks sit inside it, next to the toggle. Bundles: the controls take that spot and the checks move under the cards */
     /* C: a sticky side panel holds the toggle, the bundle controls and the checklist; cards sit to the right */
   }
@@ -356,5 +346,15 @@ const extras = [
     .inc-w span { display: inline; }
     .inc-items { display: grid !important; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr) !important; gap: 7px 10px !important; }
     .inc-item { font-size: 14px !important; }
+  }
+</style>
+
+<style>
+  .inc-sw { display: none; }
+  @media (min-width: 1200px) {
+    .inc-sw { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 4px; background: #111; color: #fff; border-radius: 999px; padding: 5px 6px 5px 14px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+    .inc-sw span { margin-right: 6px; opacity: .7; }
+    .inc-sw button { border: 0; width: 32px; height: 32px; border-radius: 50%; background: #333; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+    .inc-sw button.on { background: var(--red); }
   }
 </style>
