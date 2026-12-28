@@ -94,7 +94,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               <div class="bk-pub-sub" data-pub-sub hidden>
                 <p class="bk-pub-t">No problem</p>
                 <p class="bk-pub-d">Add your email and we’ll let you know if we start doing public events.</p>
-                <div class="bk-pub-row" data-keep-visible><input type="email" data-sub-email placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
+                <div class="bk-pub-row" data-keep-visible><input type="email" data-sub-email autocomplete="email" spellcheck="false" placeholder="you@email.com" aria-label="Email for updates" /><button type="button" class="btn bk-dark" data-sub-go>Keep me posted</button></div>
                 <p class="bk-pub-ok" data-sub-ok hidden>Thanks! You’re on the list. ❤️</p>
               </div>
             </div>
@@ -258,11 +258,11 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
           <fieldset class="bk-step" data-step="5">
             <legend class="bk-q">Where should we send your quote?</legend>
             <div class="row2">
-              <label>First name<input name="First Name" required autocomplete="given-name" /></label>
-              <label>Last name<input name="Last Name" autocomplete="family-name" /></label>
+              <label>First name<input name="First Name" required autocomplete="given-name" autocapitalize="words" /></label>
+              <label>Last name<input name="Last Name" autocomplete="family-name" autocapitalize="words" /></label>
             </div>
             <div class="row2 bk-contact">
-              <label>Email<input type="email" name="Email" required autocomplete="email" /></label>
+              <label>Email<input type="email" name="Email" required autocomplete="email" spellcheck="false" /></label>
               <label>Phone <span class="req">(optional)</span><input type="tel" name="Phone" autocomplete="tel" /><small class="bk-ph-hint">Helpful if your date is in high demand.</small></label>
             </div>
             <label>Anything else we should know? <span class="req">(optional)</span><span class="bk-need">All we need is a bathroom and good lighting at night. We bring everything else.</span><textarea name="Anything else you'd like to share?" rows="3" placeholder="Where we’ll set up, parking, a surprise we should keep quiet…"></textarea></label>
