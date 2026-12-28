@@ -49,8 +49,7 @@ const extras = [
     <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
   </div>
 </div>
-<div class="inc-line" data-incv="a"><p class="il-t">Every package includes<span class="il-c">:</span></p><ul class="il-n">{inc.map(([, label]) => <li>{label.replace(/\*+$/, '')}</li>)}</ul><p class="il-s">{inc.map(([, label]) => label.replace(/\*+$/, '')).map((l, i) => i ? l.charAt(0).toLowerCase() + l.slice(1) : l).join(', ')}.</p></div>
-<div class="inc-sw" aria-hidden="true"><span>Includes</span><button type="button" data-incgo="a">A</button><button type="button" data-incgo="b">B</button><button type="button" data-incgo="c">C</button></div>
+<div class="inc-line"><p class="il-t">Every package includes:</p><ul class="il-n">{inc.map(([, label]) => <li>{label.replace(/\*+$/, '')}</li>)}</ul></div>
 </div>
 <div class="pt-main">
 <div class="inc">
@@ -124,11 +123,6 @@ const extras = [
   function pt(v: string) { document.body.dataset.pt = v; tog.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pt === v))); panes.forEach((p) => (p.hidden = p.dataset.pane !== v)); document.querySelectorAll<HTMLElement>('[data-bd-only]').forEach((e) => (e.hidden = v !== 'bundles')); }
   tog.forEach((b) => b.addEventListener('click', () => pt(b.dataset.pt!)));
   document.querySelectorAll<HTMLButtonElement>('[data-pt-go]').forEach((b) => b.addEventListener('click', () => pt(b.dataset.ptGo!)));
-  const il = document.querySelector<HTMLElement>('.inc-line'), pb = document.querySelector<HTMLElement>('[data-ptbar]');
-  function incv(v: string) { if (!il) return; il.dataset.incv = v; document.querySelectorAll<HTMLElement>('[data-incgo]').forEach((b) => b.classList.toggle('on', b.dataset.incgo === v)); }
-  document.querySelectorAll<HTMLButtonElement>('[data-incgo]').forEach((b) => b.addEventListener('click', () => incv(b.dataset.incgo!)));
-  incv(((new URLSearchParams(location.search).get('inc') || 'a').match(/^[abc]$/) || ['a'])[0]);
-  function barH() { if (il && pb) il.style.setProperty('--barh', pb.offsetHeight + 'px'); } barH(); window.addEventListener('resize', barH);
   const bar = document.querySelector<HTMLElement>('[data-ptbar]'), hdr = document.querySelector<HTMLElement>('.site-header'), ann = document.querySelector<HTMLElement>('.dates-bar');
   const sent = document.querySelector<HTMLElement>('[data-ptsent]'); if (bar && bar.closest('.pricing-page')) document.body.classList.add('has-ptbar');
   bar && ['click', 'input'].forEach((ev) => bar.addEventListener(ev, () => document.body.classList.add('pt-used')));
@@ -212,24 +206,11 @@ const extras = [
     .pt-side { display: contents; }
     .pt-main > .inc { display: none !important; }
     /* A: one slim green row with checks, right under the toggle, in both views */
-    /* includes sits to the right of the Setups/Bundles toggle, as plain text (three draft options) */
-    .pt-lay .inc-line { display: flex; align-items: center; justify-content: flex-end; gap: 10px 16px; min-height: var(--barh, 54px); margin: calc(-1 * var(--barh, 54px) - 16px) 0 16px 260px; font-size: 14px; color: #555; background: none; padding: 0; }
-    .il-s { display: none; margin: 0; white-space: normal !important; font-weight: 400 !important; }
-    .pt-center .inc-line { margin: 0 auto 18px; justify-content: center; }
-    .pt-center .inc-line[data-incv="a"] .il-s, .pt-center .inc-line[data-incv="c"] { text-align: center; align-items: center; }
-    .inc-line[data-incv="a"] .il-n, .inc-line[data-incv="a"] .il-t { display: none; }
-    .inc-line[data-incv="a"] .il-s { display: block; text-align: right; line-height: 1.45; }
-    .inc-line[data-incv="a"] .il-s::before { content: 'Every package includes '; font-weight: 700; color: #111; }
-    .inc-line[data-incv="b"] .il-t { font-weight: 700; color: #111; }
-    .inc-line[data-incv="b"] .il-c { display: none; }
-    .inc-line[data-incv="b"] { margin-left: 290px; }
-    .inc-line[data-incv="b"] .il-n { flex-wrap: wrap; justify-content: flex-end; gap: 4px 16px; }
-    .inc-line[data-incv="c"] { flex-direction: column; align-items: flex-end; justify-content: center; gap: 3px; }
-    .inc-line[data-incv="c"] .il-t { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: #888; font-weight: 700; }
-    .inc-line[data-incv="c"] .il-c { display: none; }
-    .inc-line[data-incv="c"] .il-n { gap: 0; }
-    .inc-line[data-incv="c"] .il-n li { padding: 0; } .inc-line[data-incv="c"] .il-n li::before { display: none; }
-    .inc-line[data-incv="c"] .il-n li + li::before { display: inline; content: '·'; position: static; border: 0; width: auto; height: auto; transform: none; margin: 0 8px; color: #aaa; }
+    /* includes: one line of text under the Setups/Bundles toggle */
+    .pt-lay .inc-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin: -4px 0 18px; font-size: 14px; color: #555; }
+    .pt-lay .inc-line .il-t { color: #111; font-weight: 700; }
+    .pt-lay .inc-line .il-n { gap: 4px 14px; }
+    .pt-center .inc-line { justify-content: center; }
     /* B: the bar runs full width. Setups: the checks sit inside it, next to the toggle. Bundles: the controls take that spot and the checks move under the cards */
     /* C: a sticky side panel holds the toggle, the bundle controls and the checklist; cards sit to the right */
   }
@@ -349,12 +330,3 @@ const extras = [
   }
 </style>
 
-<style>
-  .inc-sw { display: none; }
-  @media (min-width: 1200px) {
-    .inc-sw { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 4px; background: #111; color: #fff; border-radius: 999px; padding: 5px 6px 5px 14px; font-size: 13px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-    .inc-sw span { margin-right: 6px; opacity: .7; }
-    .inc-sw button { border: 0; width: 32px; height: 32px; border-radius: 50%; background: #333; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-    .inc-sw button.on { background: var(--red); }
-  }
-</style>
