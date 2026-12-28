@@ -146,6 +146,10 @@ const extras = [
   bar && ['click', 'input'].forEach((ev) => bar.addEventListener(ev, () => document.body.classList.add('pt-used')));
   function barTop() { if (!bar || !sent) return; const hid = document.body.classList.contains('nav-hide'); const h = hdr && !hid ? Math.max(0, hdr.getBoundingClientRect().bottom) : 0; const t = h + 8; bar.style.top = t + 'px'; const stuck = sent.getBoundingClientRect().top < t; bar.classList.toggle('stuck', stuck); document.body.classList.toggle('ptbar-stuck', stuck); }
   window.addEventListener('scroll', barTop, { passive: true }); barTop();
+  // the "dates are filling up" banner slides away once someone scrolls into the pricing section (home, weddings, parties, corporate…)
+  const sec = document.querySelector<HTMLElement>('.pt-lay')?.closest<HTMLElement>('section, .pricing') || document.querySelector<HTMLElement>('.pt-lay');
+  function reached() { if (sec) document.body.classList.toggle('pt-reached', sec.getBoundingClientRect().top < innerHeight * 0.6); }
+  window.addEventListener('scroll', reached, { passive: true }); reached();
 </script>
 <style>
   .inc { max-width: 1220px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 6fr); gap: 12px; }
@@ -166,7 +170,7 @@ const extras = [
   .pkgs, .bds { margin-top: 14px; }
   @media (min-width: 768px) { .pkg { padding-top: 40px; } }
   .pt-bar { position: sticky; top: 8px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 5px; background: #fff; border: 1px solid #ddd6c4; border-radius: 999px; transition: top .3s ease, box-shadow .2s; }
-  :global(body.ptbar-stuck .dates-bar) { transform: translateY(-100%) !important; }
+  :global(body.ptbar-stuck .dates-bar), :global(body.pt-reached .dates-bar) { transform: translateY(-100%) !important; }
   :global(body.has-ptbar .dates-bar) { display: none !important; }
   :global(body.pt-used .dates-bar) { display: none !important; }
   .pt-sent { display: block; height: 0; }
