@@ -17,14 +17,14 @@ const packages = [
     alt: 'Illustration of a Soci private pizza chef with one oven at a small gathering.' },
 ];
 const BUNDLES = [
-  { k: 'festa', name: 'Festa', tag: 'The whole celebration', min: 45, base: 2695, per: 42, alc: 2809,
-    inc: ['Everything in Famiglia', 'Beer &amp; wine bartending, 2 hrs', 'Event photo pack, Lightroom-edited'], for: 'Weddings and big celebrations' },
-  { k: 'famiglia', name: 'Famiglia', tag: 'Dinner & dessert', min: 45, base: 2045, per: 42, alc: 2115, hot: true,
-    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Gelato', 'Soft drinks'], for: 'Rehearsal dinners, most weddings' },
-  { k: 'insieme', name: 'Insieme', tag: 'Pizza & salad', min: 45, base: 1595, per: 32, alc: 1620,
-    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad'], for: 'Backyard parties, team lunches' },
-  { k: 'piccolo', name: 'Piccolo', tag: '15–25 guests', fixed: 'chef', min: 15, max: 25, base: 575, per: 32, alc: 589,
-    inc: ['Your own pizzaiolo &amp; oven', '90 min of service, 3 pizzas', 'Gourmet Caesar salad'], for: 'Dinner parties, showers, small birthdays' },
+  { k: 'festa', mtag: 'Everything', img: '/images/festa-bundle-pizza-wine-gelato-photos-soci-pizza.webp', alt: 'Watercolor of Neapolitan pizzas, a glass of wine, gelato and a camera at a celebration', name: 'Festa', tag: 'The whole celebration', min: 45, base: 2695, per: 42, alc: 2809,
+    inc: ['Everything in Famiglia', 'Beer &amp; wine bartending, 2 hrs', 'Edited event photo pack'], sum: 'Everything in Famiglia, plus bartending and edited photos', for: 'Weddings and big celebrations' },
+  { k: 'famiglia', img: '/images/famiglia-bundle-pizza-caesar-gelato-drinks-soci-pizza.webp', alt: 'Watercolor of a Neapolitan pizza with Caesar salad, gelato and an iced drink', name: 'Famiglia', tag: 'Dinner & dessert', min: 45, base: 2045, per: 42, alc: 2115, hot: true,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad', 'Gelato', 'Soft drinks'], sum: 'Unlimited pizza, Gourmet Caesar, gelato and soft drinks', for: 'Rehearsal dinners, most weddings' },
+  { k: 'insieme', img: '/images/insieme-bundle-pizza-caesar-salad-soci-pizza.webp', alt: 'Watercolor of two Neapolitan pizzas shared with bowls of Caesar salad', name: 'Insieme', tag: 'Pizza & salad', min: 45, base: 1595, per: 32, alc: 1620,
+    inc: ['Unlimited Neapolitan pizza', 'Gourmet Caesar salad'], sum: 'Unlimited pizza and Gourmet Caesar salad', for: 'Backyard parties, team lunches' },
+  { k: 'piccolo', img: '/images/piccolo-bundle-pizza-salad-dinner-party-soci-pizza.webp', alt: 'Watercolor of a Neapolitan pizza and a Caesar salad at a small dinner party', name: 'Piccolo', tag: '15–25 guests', fixed: 'chef', min: 15, max: 25, base: 575, per: 32, alc: 589,
+    inc: ['Your own pizzaiolo &amp; oven', '90 min of service, 3 pizzas', 'Gourmet Caesar salad'], sum: 'Your own pizzaiolo and oven, 90 min, 3 pizzas and Gourmet Caesar', for: 'Dinner parties, showers, small birthdays' },
 ];
 const cardP = (n: number) => '$' + (Math.round((n * 1.03) / 5) * 5).toLocaleString('en-US');
 const achP = (n: number) => '$' + n.toLocaleString('en-US');
@@ -106,10 +106,14 @@ const extras = [
     {BUNDLES.map((b) => (
       <a class={`bd${b.hot ? ' pkg-hot' : ''}`} href={`/book-now?bundle=${b.k}`}>
         <span class={`pkg-badge${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Most popular' : b.tag}</span>
-        <div class="pkg-top"><span class="pkg-name">{b.name}<span class={`pkg-badge-m${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Popular' : b.tag}</span></span><span class="pkg-price">{cardP(b.base)}</span></div>
+        <img class="bd-img" src={b.img} alt={b.alt} loading="lazy" width="400" height="520" />
+        <div class="pkg-body">
+        <div class="pkg-top"><span class="pkg-name">{b.name}<span class={`pkg-badge-m${b.hot ? ' hot' : ''}`}>{b.hot ? '🔥 Popular' : (b.mtag || b.tag)}</span></span><span class="pkg-price">{cardP(b.base)}</span></div>
         <p class="pkg-bank"><span>Square ACH price</span><i aria-hidden="true"></i><b>{achP(b.base)}</b></p>
         <p class="pkg-guests">{b.max ? `${b.min}–${b.max} guests` : `Up to ${b.min} guests`} · {'$' + Math.round(b.per * 1.03)}/additional</p>
         <ul>{b.inc.map((x) => <li set:html={x} />)}</ul>
+        <p class="bd-sum" set:html={b.sum} />
+        </div>
       </a>
     ))}
   </div>
@@ -183,9 +187,13 @@ const extras = [
   .bd:hover, .bd:focus-visible { transform: translateY(-6px); box-shadow: 0 14px 30px rgba(0,0,0,.10); }
   .bd.dim { opacity: .5; }
   .bd p { margin: 0; }
+  .bd-sum { display: none; }
+  .bd-img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: contain; display: block; }
+  @media (min-width: 768px) { .bd { padding: 40px 18px 20px; } }
   .bd .pkg-bank { margin: -10px 0 0; }
   .bd .pkg-guests { font-weight: 400; color: #555; }
-  .bd ul { list-style: none; margin: 4px 0 0; padding: 10px 0 0; border-top: 1px solid #eee; display: grid; gap: 5px; font-size: 15px; }
+  .bd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 14.5px; }
+  .bd li { line-height: 1.3 !important; }
   .bd li { position: relative; padding-left: 20px; line-height: 1.35; }
   .bd li::before { content: ''; position: absolute; left: 2px; top: 6px; width: 9px; height: 5px; border-left: 2px solid #4E6B2A; border-bottom: 2px solid #4E6B2A; transform: rotate(-45deg); }
   .bd-note { font-size: 13px; color: #666; }
@@ -209,7 +217,7 @@ const extras = [
     /* includes: one line of text under the Setups/Bundles toggle */
     .pt-lay .inc-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; width: 100%; box-sizing: border-box; justify-content: space-between; margin: -2px 0 18px; padding: 10px 20px; background: #E4EBD8; border-radius: 12px; font-size: 13.5px; color: #3a4a2a; }
     .pt-center .inc-line { margin-left: auto; margin-right: auto; }
-    .pt-lay .inc-line .il-t { color: #2f4418; font-weight: 700; }
+    .pt-lay .inc-line .il-t { color: #2f4418; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.1; }
     .pt-lay .inc-line .il-n { gap: 4px 12px; flex: 1; flex-wrap: nowrap; justify-content: space-between; margin-left: 12px; }
     .pt-center .inc-line .il-n { flex: none; justify-content: center; margin-left: 0; }
     .pt-center .inc-line { justify-content: center; }
@@ -230,12 +238,14 @@ const extras = [
     .bd-g { width: 100%; padding: 0 8px; } .bd-g input { flex: 1; width: auto; }
     .bd-seg { width: 100%; margin: 0; } .bd-seg button { flex: 1; padding: 5px 4px; font-size: 13.5px; }
     .bds { grid-template-columns: 1fr; gap: 8px; }
-    .bd { border-radius: 16px; padding: 10px 14px; gap: 2px; }
+    .bd { flex-direction: row; align-items: center; gap: 10px; border-radius: 16px; padding: 8px 12px 8px 8px; }
+    .bd-img { width: 92px; height: 84px; aspect-ratio: auto; flex-shrink: 0; }
     .bd:hover { transform: none; box-shadow: none; }
     .bd .pkg-badge { display: none; }
     .bd .pkg-bank { margin: -2px 0 0; }
     .bd-ach { font-size: 12px; margin-top: 0 !important; }
-    .bd ul { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; border: 0; padding: 4px 0 0; margin: 0; }
+    .bd ul { display: none; }
+    .bd-sum { display: block; font-size: 12.5px; line-height: 1.35; color: #111; margin-top: 2px !important; }
     .bd li { padding-left: 14px; } .bd li::before { top: 5px; width: 7px; height: 4px; }
     .bd.dim { order: 9; }
   }
