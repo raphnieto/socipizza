@@ -49,10 +49,9 @@ const extras = [
     <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
   </div>
 </div>
-<div class="inc-line"><p class="il-t">Every package includes:</p><ul class="il-n">{inc.map(([, label]) => <li>{label.replace(/\*+$/, '')}</li>)}</ul></div>
 </div>
 <div class="pt-main">
-<div class="inc">
+<div class="inc" hidden>
   <p class="inc-title"><span class="inc-w"><span>Every</span> <span>package</span> <span>includes</span></span><svg class="inc-arr" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
   <div class="inc-items">
     {inc.map(([icon, label]) => (
@@ -130,6 +129,7 @@ const extras = [
   window.addEventListener('scroll', barTop, { passive: true }); barTop();
 </script>
 <style>
+  .inc[hidden] { display: none !important; }
   .inc { max-width: 1220px; margin: 0 auto 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 6fr); gap: 12px; }
   .inc-title { margin: 0; background: #E4EBD8; color: #2f4418; border-radius: 16px; padding: 16px; font-family: var(--serif); font-size: 26px; line-height: 1.05; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .inc-w span { display: block; }
