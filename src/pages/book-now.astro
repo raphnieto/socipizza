@@ -939,14 +939,14 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
         // bundles are priced with the tent: it starts selected, Moto and Truck show what the upgrade adds, Chef and classes are hidden
         if (!BUN.chef) {
           var tr = form.querySelector('input[name="Which package are you interested in?"][value="Tent"]'); if (tr && !tr.checked) { tr.checked = true; pkWas = 'Tent'; pz(); buShow(); dnShow(); }
-          var UPC = { Tent: 'Included', Moto: '+$310', Truck: '+$620' };
+          var UPC = { Tent: '$0', Moto: '+$310', Truck: '+$620' };
           form.querySelectorAll('.bk-pkg').forEach(function (l) { var v = l.querySelector('input').value, pr = l.querySelector('.pr');
             if (v === 'Chef' || l.classList.contains('bk-cls')) l.hidden = true; else if (pr && UPC[v]) pr.textContent = UPC[v]; });
           var hm = form.querySelector('.bk-helpme small'); if (hm) hm.textContent = 'From ' + money(bunPrice('Tent', BUN.min, false)) + ' to ' + money(bunPrice('Truck', BUN.min, false)) + ', we’ll recommend one';
           PKQ.innerHTML = bunQ;
         }
         // what the bundle covers shows on the Extras step as included and locked; per-guest ones can still go up or down
-        BUN.items.forEach(function (k) { var b = form.querySelector('.bk-ao-o[data-ao-v="' + k + '"]'); if (!b) return; b.setAttribute('aria-pressed', 'true'); b.classList.add('bk-incl'); b.setAttribute('aria-disabled', 'true'); var pr = b.querySelector('.bk-ao-pr'); if (pr) pr.textContent = 'Included'; });
+        BUN.items.forEach(function (k) { var b = form.querySelector('.bk-ao-o[data-ao-v="' + k + '"]'); if (!b) return; b.setAttribute('aria-pressed', 'true'); b.classList.add('bk-incl'); b.setAttribute('aria-disabled', 'true'); });
         aoSync();
         NAMES[1] = BUN.n; if (prog[1]) prog[1].querySelector('em').textContent = BUN.n;
         form.querySelector('.bk-pkgs').hidden = !!BUN.chef;
@@ -1228,7 +1228,6 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
   .form .bk-aoq input { width: 34px; min-height: 0; height: 30px; padding: 0; border: 0; background: transparent; color: #fff; text-align: center; font: inherit; font-size: 15px; font-weight: 700; -moz-appearance: textfield; }
   .bk-aoq input::-webkit-inner-spin-button, .bk-aoq input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
   .bk-aow.on .bk-ao-pr { display: none; }
-  .bk-aow.on .bk-ao-o.bk-incl .bk-ao-pr { display: inline; color: #b9d79a; font-size: 12px; }
   .bk-ao-o.bk-incl .bk-pz-pop { display: none; }
   .form .bk-qty :global(.bk-qc input) { width: 52px; min-height: 0; padding: 4px 0; text-align: center; font: inherit; font-size: 17px; font-weight: 600; border: 0; background: transparent; -moz-appearance: textfield; }
   .bk-diet { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; font-size: 15px; }
