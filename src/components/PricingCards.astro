@@ -49,7 +49,7 @@ const extras = [
     <button type="button" role="tab" aria-selected="false" data-pt="bundles">Bundles</button>
   </div>
 </div>
-<div class="inc-line"><p class="il-t">Every package includes:</p><ul class="il-n">{inc.map(([, label]) => <li>{label.replace(/\*+$/, '')}</li>)}</ul></div>
+<div class="inc-line"><p class="il-t">Every package includes</p><ul class="il-n">{inc.map(([, label]) => <li>{label}</li>)}</ul></div>
 </div>
 <div class="pt-main">
 <div class="inc">
@@ -207,9 +207,10 @@ const extras = [
     .pt-main > .inc { display: none !important; }
     /* A: one slim green row with checks, right under the toggle, in both views */
     /* includes: one line of text under the Setups/Bundles toggle */
-    .pt-lay .inc-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin: -4px 0 18px; font-size: 14px; color: #555; }
-    .pt-lay .inc-line .il-t { color: #111; font-weight: 700; }
-    .pt-lay .inc-line .il-n { gap: 4px 14px; }
+    .pt-lay .inc-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; width: fit-content; max-width: 100%; box-sizing: border-box; margin: -2px 0 18px; padding: 9px 18px; background: #E4EBD8; border-radius: 12px; font-size: 13.5px; color: #3a4a2a; }
+    .pt-center .inc-line { margin-left: auto; margin-right: auto; }
+    .pt-lay .inc-line .il-t { color: #2f4418; font-weight: 700; }
+    .pt-lay .inc-line .il-n { gap: 4px 18px; }
     .pt-center .inc-line { justify-content: center; }
     /* B: the bar runs full width. Setups: the checks sit inside it, next to the toggle. Bundles: the controls take that spot and the checks move under the cards */
     /* C: a sticky side panel holds the toggle, the bundle controls and the checklist; cards sit to the right */
