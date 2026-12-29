@@ -153,11 +153,10 @@
     form.addEventListener('change', sync); sync();
   });
 
-  // Address / venue search (Mapbox Search Box, biased to the Raleigh area). The browser can also fill a saved address;
-  // that fires 'input', so the matching suggestions still show up to finish it with the city.
-  var MAPBOX = window.SOCI_MAPBOX || '';
+  // Address / venue search with Photon (OpenStreetMap, free, no key), biased to the Raleigh area, North Carolina only.
+  // The browser can also fill a saved address; that fires 'input', so the matching suggestions still show up to finish it.
   document.querySelectorAll('input[data-address]').forEach(function (inp) {
-    var session = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()), list = document.createElement('ul'), timer, items = [], active = -1;
+    var list = document.createElement('ul'), timer, items = [], active = -1, seq = 0;
     list.className = 'addr-list'; list.hidden = true; inp.parentNode.appendChild(list);
     function close() { list.hidden = true; active = -1; }
     function pick(i) {
@@ -174,7 +173,6 @@
           if (over > 0) window.scrollBy({ top: over, behavior: 'smooth' });
         }, 350);
       }
-      fetch('https://api.mapbox.com/search/searchbox/v1/retrieve/' + it.id + '?session_token=' + session + '&access_token=' + MAPBOX).catch(function () {});
     }
     function render() {
       list.innerHTML = '';
@@ -186,13 +184,25 @@
       });
       list.hidden = !items.length;
     }
+    function toItem(f) {
+      var p = f.properties || {}, street = [p.housenumber, p.street].filter(Boolean).join(' ');
+      var place = p.city || p.town || p.village || p.district || p.county || '';
+      var full = [street || (p.name && p.osm_key !== 'place' ? '' : ''), place, [p.state, p.postcode].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+      var name = p.name && p.name !== street ? p.name : (street || place);
+      return { name: name, full: full, state: p.state || '' };
+    }
     inp.addEventListener('input', function () {
-      clearTimeout(timer); var q = inp.value.trim();
+      clearTimeout(timer); var q = inp.value.trim(), my = ++seq;
       if (q.length < 3) { items = []; render(); return; }
       timer = setTimeout(function () {
-        fetch('https://api.mapbox.com/search/searchbox/v1/suggest?q=' + encodeURIComponent(q) + '&language=en&country=us&limit=5&types=address,poi,place&proximity=-78.9,35.8&session_token=' + session + '&access_token=' + MAPBOX)
+        fetch('https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=8&lang=en&lat=35.8&lon=-78.9&bbox=-84.33,33.84,-75.46,36.59')
           .then(function (r) { return r.json(); })
-          .then(function (j) { items = (j.suggestions || []).map(function (s) { return { id: s.mapbox_id, name: s.name, full: s.full_address || s.place_formatted || '' }; }).filter(function (it) { return /north carolina/i.test(it.full) || /north carolina/i.test(it.name); }); active = -1; render(); })
+          .then(function (j) {
+            if (my !== seq) return;
+            var seen = {};
+            items = (j.features || []).map(toItem).filter(function (it) { var k = it.name + '|' + it.full; if (!/north carolina/i.test(it.state) || seen[k]) return false; seen[k] = 1; return true; }).slice(0, 5);
+            active = -1; render();
+          })
           .catch(function () {});
       }, 250);
     });
