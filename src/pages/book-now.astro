@@ -273,7 +273,7 @@ const POP = ['Margherita', 'Pepperoni & hot honey', 'Bianca', 'Prosciutto & arug
               </div>
             </fieldset>
             <fieldset class="bk-found"><legend>How did you find us? <span class="req">(optional)</span></legend>
-              <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>{t}</span></label>)}</div>
+              <div class="bk-found-opts">{[['Google Ads', 'Google ad'], ['Google Organic', 'Google search'], ['Instagram', 'Instagram'], ['Facebook', 'Facebook'], ['Youtube', 'YouTube'], ['ChatGPT', 'ChatGPT'], ['Claude', 'Claude'], ['Referral', 'Friend or venue'], ['Other', 'Other']].map(([v, t]) => <label class="bk-found-opt"><input type="radio" name="How did you find us?" value={v} /><svg class="bk-ck" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg><span>{t}</span></label>)}</div>
             </fieldset>
             <input name="found_other" data-other-for="How did you find us?" placeholder="Tell us where" hidden />
             <input type="text" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
